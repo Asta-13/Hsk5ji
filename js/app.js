@@ -114,7 +114,8 @@ var DATA=window.DATA;
     prLibFree:["Үнэгүй: эхний номын 1-р хэсэг. Бусад хэсэг 🔒 Premium-д.","Free: part 1 of the first book. Other parts are 🔒 Premium.","Бесплатно: часть 1 первой книги. Остальное 🔒 в Premium.","無料：最初の本のパート1。他は🔒プレミアム。"],
     cdTitle:["Бүх толь (CC-CEDICT, 100 мянга+ үг)","Full dictionary (CC-CEDICT)","Полный словарь (CC-CEDICT)","辞書全体 (CC-CEDICT)"],
     cdAll:["Пиньинь / англи үгээр бүх толиос хайх (~3 MB)","Search all by pinyin / English (~3 MB)","Искать по всему словарю (~3 МБ)","全辞書をピンイン/英語で検索 (~3MB)"],
-    cdHint:["HSK-д олдохгүй бол доорх товчоор бүх толиос хай.","Not in HSK? Use the button below to search everything.","Нет в HSK? Нажмите кнопку ниже.","HSKにない場合は下のボタンで検索。"],
+    cdFirst:["⏳ Толийг анх удаа татаж байна (~3 MB). Дахиж татахгүй, дараа нь шууд гарна.","⏳ Downloading the dictionary once (~3 MB). Instant next time.","⏳ Словарь загружается один раз (~3 МБ). Потом мгновенно.","⏳ 辞書を初回のみ取得中 (~3MB)。次回からすぐ表示。"],
+    cdHint:["Пиньинь эсвэл англи үгээ 2+ тэмдэгтээр бич.","Type 2+ characters of pinyin or English.","Введите 2+ символа пиньинь или английского.","ピンインか英語を2文字以上入力。"],
     cdNone:["Толинд олдсонгүй","Not found in the dictionary","В словаре не найдено","辞書に見つかりません"],
     prUntil:["Дуусах: {d}","Until {d}","До {d}","期限 {d}"],
     pushErr:["Сануулга асааж чадсангүй","Could not enable reminders","Не удалось включить","オンにできませんでした"],
@@ -1861,15 +1862,17 @@ var DATA=window.DATA;
     var el=$('hskDict');if(!el)return;var q=(hQ||'').trim();
     if(!q){el.innerHTML='';CDR=[];return}
     var tok=++CDTOK,cjk=/[\u4e00-\u9fff]/.test(q),have=haveSet();
-    el.innerHTML='<div class="card"><b>📚 '+esc(T('cdTitle'))+'</b><div class="hint" id="cdBody">…</div>'+(cjk?'':'<button class="btn small ghost" type="button" data-cdall="1">'+esc(T('cdAll'))+'</button>')+'</div>';
+    el.innerHTML='<div class="card"><b>📚 '+esc(T('cdTitle'))+'</b><div class="hint" id="cdBody">…</div></div>';
     var show=function(list){if(tok!==CDTOK)return;var b=$('cdBody');if(!b)return;b.outerHTML='<div id="cdBody">'+(list.length?cdRows(list,haveSet()):'<div class="hint">'+esc(T('cdNone'))+'</div>')+'</div>'};
     if(cjk){cdLoad(Array.from(q)[0]).then(function(sh){
       var L=Object.keys(sh).filter(function(w){return w.indexOf(q)===0&&!hskLookup(w)}).sort(function(a,b){return a.length-b.length||(a<b?-1:1)}).slice(0,30).map(function(w){return [w,sh[w]]});show(L)})}
-    else{var b=$('cdBody');if(b)b.textContent=T('cdHint')}
+    else if(q.length<2){var b=$('cdBody');if(b)b.textContent=T('cdHint')}
+    else{clearTimeout(dictPanel.t);dictPanel.t=setTimeout(function(){if(tok===CDTOK)cdSearchAll()},350)}
   }
   function cdSearchAll(){
-    var q=(hQ||'').trim().toLowerCase(),qp=pyPlain(q),tok=++CDTOK,b=$('cdBody');if(!q)return;if(b)b.textContent='⏳ …';
+    var q=(hQ||'').trim().toLowerCase(),qp=pyPlain(q),tok=++CDTOK,b=$('cdBody');if(!q)return;var first=true;try{first=!localStorage.getItem('hsk-cd-ready')}catch(e){}if(b)b.textContent=first?T('cdFirst'):'⏳ …';
     cdAll().then(function(m){
+      try{localStorage.setItem('hsk-cd-ready','1')}catch(e){}
       if(tok!==CDTOK)return;var L=[];
       for(var w in m){var e=m[w],hit=false;for(var k=0;k<e.length;k+=2){if((qp&&pyPlain(e[k])===qp)||(q.length>=3&&e[k+1].toLowerCase().indexOf(q)>-1)||(qp.length>=2&&pyPlain(e[k]).indexOf(qp)===0&&w.length<=3)){hit=true;break}}
         if(hit&&!hskLookup(w))L.push([w,e])}
