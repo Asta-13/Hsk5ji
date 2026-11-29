@@ -943,7 +943,7 @@ var DATA=window.DATA;
     return {t:hzTapN>0?line:T(g,{n:nick})+(line?' '+line:''),m:m};
   }
   function hzRender(){
-    if(!window.Hanzi||typeof HZD==='undefined'||!HZD)return;
+    if(!window.Hanzi||typeof HZD==='undefined'||!HZD||!HZD.sub)return;
     $('heroCard').hidden=!hasProfile();
     document.querySelectorAll('[data-hz]').forEach(function(el){
       var d=hzLine(el.dataset.hz);
@@ -2843,8 +2843,8 @@ var DATA=window.DATA;
     });
   }
   /* ---------- Pleco маягийн ухаалаг карт: ямар ч үг, ямар ч иероглиф ---------- */
-  var HZD=null,HZL=null,CDS={};
-  function hzLoad(){return HZL||(HZL=fetch('data/hanzi.json').then(function(r){return r.ok?r.json():{}}).then(function(d){HZD=d;return d}).catch(function(){HZD={};return HZD}))}
+  var HZDATA=null,HZL=null,CDS={};
+  function hzLoad(){return HZL||(HZL=fetch('data/hanzi.json').then(function(r){return r.ok?r.json():{}}).then(function(d){HZDATA=d;return d}).catch(function(){HZDATA={};return HZDATA}))}
   function cdShard(n){var k=(n<10?'0':'')+n;return CDS[k]||(CDS[k]=fetch('data/cd/'+k+'.json').then(function(r){return r.ok?r.json():{}}).catch(function(){return {}}))}
   function cdLoad(w){return cdShard(w.codePointAt(0)%64)}
   function enShort(d,n){return String(d||'').split(/[;,]/)[0].trim().slice(0,n||24)}

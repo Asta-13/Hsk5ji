@@ -1328,3 +1328,27 @@ body{padding-bottom:96px}
 .txlv{display:flex;align-items:center;justify-content:center;border-radius:6px;min-width:22px;font-size:.72rem;color:#0b1020;background:#8ea2ff}
 .txlv.l1{background:#6ee7b7}.txlv.l2{background:#a7f3d0}.txlv.l3{background:#fde68a}.txlv.l4{background:#fdba74}.txlv.l5{background:#fca5a5}.txlv.l6{background:#c4b5fd}
 .txflow .row{display:flex;flex-wrap:wrap;gap:8px}
+
+/* Ханзи багш чат: цэвэр, "live" мэдрэмжтэй */
+.hzcback{background:rgba(6,10,22,.62);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
+.hzcpanel{background:linear-gradient(180deg,rgba(40,52,110,.35),transparent 140px),var(--bg);border:1px solid rgba(142,162,255,.22);box-shadow:0 -10px 50px rgba(0,0,0,.45)}
+.hzchead{background:rgba(255,255,255,.03);border-bottom:1px solid rgba(142,162,255,.18)}
+.hzcav{position:relative}
+.hzcav::after{content:"";position:absolute;right:-1px;bottom:6px;width:11px;height:11px;border-radius:50%;background:#34d399;border:2px solid var(--bg);box-shadow:0 0 0 0 rgba(52,211,153,.6);animation:hzlive 2.4s infinite}
+@keyframes hzlive{0%{box-shadow:0 0 0 0 rgba(52,211,153,.55)}70%,100%{box-shadow:0 0 0 8px rgba(52,211,153,0)}}
+.hzct small::before{content:"● ";color:#34d399;font-size:.7em}
+.hzclog{padding:14px 12px;gap:8px}
+.hzm{animation:hzin .22s ease-out}
+@keyframes hzin{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+.hzb{background:rgba(255,255,255,.06);border:1px solid rgba(142,162,255,.2);color:var(--fg);box-shadow:0 6px 18px -10px rgba(0,0,0,.5);max-width:88%}
+.hzm.me .hzb{background:linear-gradient(135deg,#e0533a,#c23d2a);color:#fff}
+.hzcq{flex-wrap:nowrap;overflow-x:auto;overflow-y:hidden;max-height:none;gap:8px;padding:10px 12px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+.hzcq::-webkit-scrollbar{display:none}
+.hzcq .chip{flex:none;white-space:nowrap;background:rgba(142,162,255,.12);border-color:rgba(142,162,255,.3)}
+.hzcq .chip:active{transform:scale(.96)}
+.hzcin{background:rgba(255,255,255,.03)}
+.hzcin input{background:rgba(255,255,255,.07);border:1px solid rgba(142,162,255,.28);color:var(--fg);border-radius:99px;padding:11px 16px}
+.hzcin input::placeholder{color:var(--muted)}
+.hzcin input:focus{outline:none;border-color:#8ea2ff;box-shadow:0 0 0 3px rgba(142,162,255,.22)}
+.hzcin .btn{border-radius:50%;width:46px;height:46px;padding:0;flex:none}
+@media(prefers-reduced-motion:reduce){.hzm,.hzcav::after{animation:none}}
