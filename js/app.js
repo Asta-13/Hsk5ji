@@ -114,6 +114,8 @@ var DATA=window.DATA;
     prLibFree:["Үнэгүй: эхний номын 1-р хэсэг. Бусад хэсэг 🔒 Premium-д.","Free: part 1 of the first book. Other parts are 🔒 Premium.","Бесплатно: часть 1 первой книги. Остальное 🔒 в Premium.","無料：最初の本のパート1。他は🔒プレミアム。"],
     cdTitle:["Бүх толь (CC-CEDICT, 100 мянга+ үг)","Full dictionary (CC-CEDICT)","Полный словарь (CC-CEDICT)","辞書全体 (CC-CEDICT)"],
     cdAll:["Пиньинь / англи үгээр бүх толиос хайх (~3 MB)","Search all by pinyin / English (~3 MB)","Искать по всему словарю (~3 МБ)","全辞書をピンイン/英語で検索 (~3MB)"],
+    glTitle:["Үгийн жагсаалт · утга","Word list · meanings","Список слов · значения","単語リスト・意味"],
+    cdRel:["Холбоотой үгс","Related words","Связанные слова","関連語"],
     cdFirst:["⏳ Толийг анх удаа татаж байна (~3 MB). Дахиж татахгүй, дараа нь шууд гарна.","⏳ Downloading the dictionary once (~3 MB). Instant next time.","⏳ Словарь загружается один раз (~3 МБ). Потом мгновенно.","⏳ 辞書を初回のみ取得中 (~3MB)。次回からすぐ表示。"],
     cdHint:["Пиньинь эсвэл англи үгээ 2+ тэмдэгтээр бич.","Type 2+ characters of pinyin or English.","Введите 2+ символа пиньинь или английского.","ピンインか英語を2文字以上入力。"],
     cdNone:["Толинд олдсонгүй","Not found in the dictionary","В словаре не найдено","辞書に見つかりません"],
@@ -1858,6 +1860,8 @@ var DATA=window.DATA;
     CDR=list;
     return list.map(function(r,i){var w=r[0],e=r[1];return '<div class="w wc"><span class="h" lang="zh">'+esc(w)+'</span><span><span class="p">'+esc(e[0])+'</span><br><small>'+esc(e[1])+'</small></span><span class="row"><button class="btn small ghost" type="button" data-speak="'+esc(w)+'" aria-label="Audio">🔊</button><button class="btn small ghost" type="button" data-cdadd="'+i+'"'+(have[w]?' disabled>✓':'>+')+'</button></span></div>'}).join('');
   }
+  var CDRR=[];
+  function cdRows2(list,have,off){var all=CDR.slice(0,off).concat(list);CDR=all;return list.map(function(r,j){var i=off+j,w=r[0],e=r[1];return '<div class="w wc"><span class="h" lang="zh">'+esc(w)+'</span><span><span class="p">'+esc(e[0])+'</span><br><small>'+esc(e[1])+'</small></span><span class="row"><button class="btn small ghost" type="button" data-speak="'+esc(w)+'" aria-label="Audio">🔊</button><button class="btn small ghost" type="button" data-cdadd="'+i+'"'+(have[w]?' disabled>✓':'>+')+'</button></span></div>'}).join('')}
   function dictPanel(){
     var el=$('hskDict');if(!el)return;var q=(hQ||'').trim();
     if(!q){el.innerHTML='';CDR=[];return}
@@ -1865,7 +1869,15 @@ var DATA=window.DATA;
     el.innerHTML='<div class="card"><b>📚 '+esc(T('cdTitle'))+'</b><div class="hint" id="cdBody">…</div></div>';
     var show=function(list){if(tok!==CDTOK)return;var b=$('cdBody');if(!b)return;b.outerHTML='<div id="cdBody">'+(list.length?cdRows(list,haveSet()):'<div class="hint">'+esc(T('cdNone'))+'</div>')+'</div>'};
     if(cjk){cdLoad(Array.from(q)[0]).then(function(sh){
-      var L=Object.keys(sh).filter(function(w){return w.indexOf(q)===0&&!hskLookup(w)}).sort(function(a,b){return a.length-b.length||(a<b?-1:1)}).slice(0,30).map(function(w){return [w,sh[w]]});show(L)})}
+      var L=Object.keys(sh).filter(function(w){return w.indexOf(q)===0&&!hskLookup(w)}).sort(function(a,b){return a.length-b.length||(a<b?-1:1)}).slice(0,30).map(function(w){return [w,sh[w]]});show(L);
+      var first=true;try{first=!localStorage.getItem('hsk-cd-ready')}catch(e){}
+      var rb=$('cdRel');if(!rb&&tok===CDTOK){var host=$('cdBody');if(host)host.insertAdjacentHTML('afterend','<div id="cdRel" class="hint">'+esc(first?T('cdFirst'):'⏳ …')+'</div>')}
+      cdAll().then(function(m){try{localStorage.setItem('hsk-cd-ready','1')}catch(e){}
+        if(tok!==CDTOK)return;var seen={};L.forEach(function(r){seen[r[0]]=1});var R=[];
+        for(var w in m){if(w.indexOf(q)>0&&w.length<=4&&!seen[w]&&!hskLookup(w))R.push([w,m[w]])}
+        R.sort(function(a,b){return a[0].length-b[0].length||(a[0]<b[0]?-1:1)});R=R.slice(0,30);
+        var el2=$('cdRel');if(el2){CDRR=R;el2.outerHTML='<div id="cdRel">'+(R.length?'<div class="label" style="margin-top:10px">'+esc(T('cdRel'))+'</div>'+cdRows2(R,haveSet(),L.length):'')+'</div>'}
+      })})}
     else if(q.length<2){var b=$('cdBody');if(b)b.textContent=T('cdHint')}
     else{clearTimeout(dictPanel.t);dictPanel.t=setTimeout(function(){if(tok===CDTOK)cdSearchAll()},350)}
   }
@@ -2580,6 +2592,39 @@ var DATA=window.DATA;
     if(txGet().trim())renderTextOut();
   }
   document.addEventListener('input',function(e){if(e.target&&e.target.id==='txIn')txSet(e.target.value)});
+  /* ---------- Текстийн бүх үгийн жагсаалт (пиньинь + утга) ---------- */
+  var GLV=[];
+  function glossFor(text){
+    var firsts={};Array.from(text).forEach(function(c){if(/[一-鿿]/.test(c))firsts[c.codePointAt(0)%64]=1});
+    return Promise.all([hzLoad()].concat(Object.keys(firsts).map(function(k){return cdShard(+k)}))).then(function(r){
+      var hz=r[0],sh={};r.slice(1).forEach(function(o){Object.assign(sh,o)});
+      var out=[],seen={},buf='';
+      function push(w,py,m,en,l){if(seen[w])return;seen[w]=1;out.push({h:w,p:py,m:m,en:en,l:l})}
+      function flush(){
+        var cs=Array.from(buf);buf='';var k=0;
+        while(k<cs.length){var done=false;
+          for(var n=Math.min(5,cs.length-k);n>=1&&!done;n--){var w=cs.slice(k,k+n).join('');
+            if(n>=2&&sh[w]){push(w,sh[w][0],'',sh[w][1],0);k+=n;done=true}
+            else if(n===1&&hz[w]){push(w,hz[w][0],'',enShort(hz[w][1],40),0);k++;done=true}}
+          if(!done)k++}
+      }
+      segW(text).forEach(function(x){
+        if(x.h){flush();var hit=hskLookup(x.h),m=hM(x.h);push(x.h,hP(x.h,hit.p),m,m?'':(sh[x.h]?sh[x.h][1]:''),hit.l)}
+        else if(x.d){flush();push(x.d,WDICT[x.d][0],WDICT[x.d][1]||'','',0)}
+        else if(x.t&&/[一-鿿]/.test(x.t))buf+=x.t;
+        else flush();
+      });flush();
+      GLV=out;var hv=haveSet();
+      if(!out.length)return '<div class="hint">—</div>';
+      return out.slice(0,120).map(function(w,i){var mean=w.m||w.en;
+        return '<div class="w wc"><span class="h" lang="zh">'+esc(w.h)+'</span><span><span class="p">'+esc(w.p)+'</span> '+(w.l?'<span class="badge">HSK '+w.l+'</span>':'')+'<br>'+(w.m?'':'<span class="badge en">EN</span> ')+'<small>'+esc(mean)+'</small></span><span class="row"><button class="btn small ghost" type="button" data-speak="'+esc(w.h)+'" aria-label="Audio">🔊</button><button class="btn small ghost" type="button" data-glad="'+i+'"'+(hv[w.h]?' disabled>✓':'>+')+'</button></span></div>'}).join('');
+    });
+  }
+  document.addEventListener('click',function(e){
+    var b=e.target.closest&&e.target.closest('[data-glad]');if(!b)return;
+    var w=GLV[+b.dataset.glad];if(!w||haveSet()[w.h])return;var m=w.m||w.en;if(!m)return;
+    addWord(w.h,w.p,String(m).slice(0,120),'',TODAY,w.l||((+$('fL').value)||1));syncSummary(TODAY);toast(T('tAdded'),'cheer');b.disabled=true;b.textContent='✓';renderAll();
+  });
   function renderTextOut(){
     var out=$('txOut');if(!out)return;
     var t=txGet().trim();
@@ -2589,8 +2634,11 @@ var DATA=window.DATA;
     var body=t.split(/\n+/).map(function(l){return '<p>'+zhRuby(l,hv,'mfw')+'</p>'}).join('');
     out.innerHTML='<div class="card txres"><div class="between"><span class="hint">'+esc(nw.length?T('txNew',{n:nw.length}):T('txNone'))+'</span>'+
       (nw.length?'<button class="btn small" type="button" data-txadd>'+esc(T('txAdd'))+'</button>':'')+'</div>'+
-      '<div class="wzh txbody" lang="zh">'+body+'</div>'+(isPrem()?'':'<div class="hint">'+esc(T('prTxLim',{c:TXF.c,n:TXF.n}))+'</div>')+'</div><div class="card mfcard" id="wfCard" hidden></div>';
+      '<div class="wzh txbody" lang="zh">'+body+'</div>'+(isPrem()?'':'<div class="hint">'+esc(T('prTxLim',{c:TXF.c,n:TXF.n}))+'</div>')+'</div><div class="card mfcard" id="wfCard" hidden></div>'+
+      '<div class="card"><h3>📖 '+esc(T('glTitle'))+'</h3><div class="list" id="txGl"><div class="hint">…</div></div></div>';
+    var gt=++GLT;glossFor(t).then(function(h){var g=$('txGl');if(g&&gt===GLT)g.innerHTML=h})
   }
+  var GLT=0;
   function renderMediaItem(it){
     var hv=haveSet(),ws=mediaWords(it),nw=ws.filter(function(w){return !hv[w.h]&&w.m});
     var lines=(it.lines||[]).map(function(ln,i){
@@ -2604,6 +2652,8 @@ var DATA=window.DATA;
       '<div class="card"><div class="between"><h3>'+esc(T('mNew',{n:nw.length}))+'</h3>'+(nw.length?'<button class="btn small" type="button" id="mAddAll">'+esc(T('mAddAll'))+'</button>':'')+'</div>'+
       (nw.length?'<div class="list">'+nw.map(function(w){return '<div class="w"><span class="h" lang="zh">'+esc(w.h)+'</span><span><span class="p">'+esc(w.p)+'</span><br><span class="m">'+esc(w.m)+'</span></span><span class="badge">HSK '+w.l+'</span><button class="btn small ghost" type="button" data-ma="'+esc(w.h)+'">+</button></div>'}).join('')+'</div>':'<div class="empty">'+T('mAllKnown')+'</div>')+
       (ws.length>=4?'<button class="btn" type="button" id="mQuizBtn">'+esc(T('mQuiz'))+'</button>':'')+'<div id="mQuiz"></div></div>';
+    var gz=(it.lines||[]).map(function(l){return l.zh}).join('\n');
+    if(gz.trim()){$('mBody').insertAdjacentHTML('beforeend','<div class="card"><h3>📖 '+esc(T('glTitle'))+'</h3><div class="list" id="mGl"><div class="hint">…</div></div></div>');glossFor(gz).then(function(h){var g=$('mGl');if(g)g.innerHTML=h})}
     var v=$('mVid');
     if(v&&(it.lines||[]).some(function(l){return l.t!=null}))v.addEventListener('timeupdate',function(){
       var cur=-1;(it.lines||[]).forEach(function(l,i){if(l.t!=null&&l.t<=v.currentTime)cur=i});
@@ -2746,7 +2796,7 @@ var DATA=window.DATA;
         var nw=wNewWords(x).length;
         return '<section class="mslide wslide w-'+x.cat+'" data-wi="'+x.id+'"><div class="wtop"><span class="wbadge">'+x.e+' '+esc(wMeta(x))+'</span><span class="wnum">'+(i+1)+' / '+L.length+'</span></div>'+
           '<div class="wmid"><div class="wemo">'+x.e+'</div><h3 class="wtt" data-wsay="'+x.id+'">'+esc(x.t)+(wLevel(x)?' <span class="badge">HSK '+wLevel(x)+'</span>':'')+'</h3><div class="wzh" lang="zh">'+zhRuby(x.zh,hv,'mfw')+'</div><div class="wmn" data-wsay="'+x.id+'">'+wTail(x)+'</div>'+wKeys(x,hv)+'</div>'+
-          '<div class="mfside"><button type="button" data-wsay="'+x.id+'" aria-label="sound">🔊</button><button type="button" data-wpy aria-label="pinyin">拼</button><button type="button" data-wwords="'+x.id+'">📚<small>'+nw+'</small></button></div>'+
+          '<div class="mfside"><button type="button" data-wsay="'+x.id+'" aria-label="sound">🔊</button><button type="button" data-wpy aria-label="pinyin">拼</button><button type="button" data-wwords="'+x.id+'">📚<small>'+nw+'</small></button><button type="button" data-wgl="'+x.id+'" aria-label="words">📖</button></div>'+
           (i===0?'<div class="wswipe">'+esc(T('wGuide'))+'<br>'+esc(T('wSwipe'))+'</div>':'')+'</section>';
       }).join('')+'</div><div class="card mfcard" id="wfCard" hidden></div>';
     });
@@ -2817,6 +2867,7 @@ var DATA=window.DATA;
       var h=b.dataset.h,hit=hskLookup(h);speak(h);toast(h+' · '+hP(h,hit&&hit.p)+' — '+(hM(h)||''),'think');return}
     if(!t.closest('#wFeed')&&!t.closest('#wfCard')&&!t.closest('#txOut'))return;
     if(t.closest('[data-wpy]')){var f=$('wFeed');f.classList.toggle('pin');return}
+    if((b=t.closest('[data-wgl]'))){var xg=wById(b.dataset.wgl),cg=$('wfCard');if(xg&&cg){cg.hidden=false;cg.innerHTML='<div class="between"><b>📖 '+esc(T('glTitle'))+'</b><button class="btn small ghost" type="button" data-wfx>×</button></div><div class="list">…</div>';glossFor(xg.zh).then(function(h){cg.innerHTML='<div class="between"><b>📖 '+esc(T('glTitle'))+'</b><button class="btn small ghost" type="button" data-wfx>×</button></div><div class="list">'+h+'</div>';cg.scrollIntoView({block:'nearest',behavior:'smooth'})})}return}
     if((b=t.closest('[data-wwords]'))){
       var x3=wById(b.dataset.wwords),n3=0;
       x3&&wNewWords(x3).forEach(function(w){if(mediaAdd(w.h))n3++});
