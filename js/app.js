@@ -127,6 +127,15 @@ var DATA=window.DATA;
     txGo:["Уншуулах","Read","Читать","読む"],
     txClr:["Цэвэрлэх","Clear","Очистить","クリア"],
     txNew:["{n} шинэ HSK үг","{n} new HSK words","Новых слов HSK: {n}","新しいHSK単語 {n}"],
+    txPy:["Пиньинь","Pinyin","Пиньинь","ピンイン"],
+    txRead:["🔊 Унших","🔊 Read aloud","🔊 Читать","🔊 読み上げ"],
+    txStop:["⏹ Зогсоох","⏹ Stop","⏹ Стоп","⏹ 停止"],
+    txCov:["Таны мэддэг {a}% · шинэ {b}% · бусад {c}%","You know {a}% · new {b}% · other {c}%","Знаете {a}% · новые {b}% · прочее {c}%","既知 {a}% · 新出 {b}% · その他 {c}%"],
+    txFlow:["Дараагийн алхам","Next steps","Дальше","次のステップ"],
+    txQuiz:["🎯 Эдгээр үгээр шалгах","🎯 Quiz these words","🎯 Проверить эти слова","🎯 この単語でクイズ"],
+    txCards:["🗂 Карт давтах","🗂 Review cards","🗂 Повторить карточки","🗂 カード復習"],
+    txLv:["Түвшин","Levels","Уровни","レベル"],
+    txChars:["{n} тэмдэгт · {w} өвөрмөц үг","{n} characters · {w} unique words","{n} знаков · {w} слов","{n}文字 · {w}語"],
     txAdd:["+ Бүгдийг нэмэх","+ Add all","+ Добавить все","+ すべて追加"],
     txNone:["Шинэ HSK үг олдсонгүй","No new HSK words found","Новых слов HSK нет","新しいHSK単語はありません"],
     mFeed:["🔥 Лент","🔥 Feed","🔥 Лента","🔥 フィード"],
@@ -934,7 +943,7 @@ var DATA=window.DATA;
     return {t:hzTapN>0?line:T(g,{n:nick})+(line?' '+line:''),m:m};
   }
   function hzRender(){
-    if(!window.Hanzi)return;
+    if(!window.Hanzi||typeof HZD==='undefined'||!HZD)return;
     $('heroCard').hidden=!hasProfile();
     document.querySelectorAll('[data-hz]').forEach(function(el){
       var d=hzLine(el.dataset.hz);
@@ -1013,6 +1022,7 @@ var DATA=window.DATA;
     stopped:["За, болъё. Хэрэгтэй үедээ дуудаарай!","OK, let's stop. Call me whenever you need!","Хорошо, остановимся. Зови, когда нужно!","わかりました。いつでも呼んでね！"],
     gramGo:["Дүрмийн хэсэгт үзье:","Let's look at it in Grammar:","Посмотрим в разделе грамматики:","文法セクションで見よう："]
   };
+  setTimeout(function(){try{hzRender()}catch(e){}},0);
   function HT(k,v){
     var a=HZD&&HZD[k];if(!a)return k;
     var s=a[LI[lang]];if(s==null||s==='')s=a[1];
@@ -2582,6 +2592,8 @@ var DATA=window.DATA;
   function txUse(inc){var k='hsk-txq',d=TODAY,c=0;try{var v=(localStorage.getItem(k)||'').split('|');if(v[0]===d)c=+v[1]||0;if(inc){c++;localStorage.setItem(k,d+'|'+c)}}catch(e){}return c}
   function txGet(){if(MED.tx==null){try{MED.tx=localStorage.getItem('hsk-text')||''}catch(e){MED.tx=''}}return MED.tx}
   function txSet(v){MED.tx=v;try{localStorage.setItem('hsk-text',v)}catch(e){}}
+  var TXV={py:1,sz:1};try{var _tv=JSON.parse(localStorage.getItem('hsk-txv')||'null');if(_tv)TXV=Object.assign(TXV,_tv)}catch(e){}
+  function txSave(){try{localStorage.setItem('hsk-txv',JSON.stringify(TXV))}catch(e){}}
   function renderTextReader(){
     var box=$('mBody');if(!box)return;
     box.innerHTML='<div class="card txcard"><div class="hint">'+esc(T('txHint'))+'</div>'+
@@ -2625,19 +2637,48 @@ var DATA=window.DATA;
     var w=GLV[+b.dataset.glad];if(!w||haveSet()[w.h])return;var m=w.m||w.en;if(!m)return;
     addWord(w.h,w.p,String(m).slice(0,120),'',TODAY,w.l||((+$('fL').value)||1));syncSummary(TODAY);toast(T('tAdded'),'cheer');b.disabled=true;b.textContent='✓';renderAll();
   });
+  function txTools(){
+    return '<div class="txtools" role="toolbar">'+
+      '<button type="button" class="chip'+(TXV.py?' on':'')+'" data-txpy aria-pressed="'+(TXV.py?'true':'false')+'">'+esc(T('txPy'))+'</button>'+
+      '<span class="txsz"><button type="button" class="chip" data-txsz="-1" aria-label="A-">A−</button><button type="button" class="chip" data-txsz="1" aria-label="A+">A+</button></span>'+
+      '<button type="button" class="chip" data-txread>'+esc(T('txRead'))+'</button></div>';
+  }
+  function txStats(t,ws,hv){
+    var n=Array.from(t).filter(function(c){return /[一-鿿]/.test(c)}).length,tot=ws.length||1,kn=0,nw=0,L={};
+    ws.forEach(function(w){if(hv[w.h])kn++;else if(w.m)nw++;L[w.l]=(L[w.l]||0)+1});
+    var a=Math.round(kn/tot*100),b=Math.round(nw/tot*100),c=Math.max(0,100-a-b);
+    var lv=[1,2,3,4,5,6].filter(function(l){return L[l]}).map(function(l){return '<span class="txlv l'+l+'" style="flex:'+L[l]+'"><b>'+l+'</b></span>'}).join('');
+    return '<div class="txstat"><div class="hint">'+esc(T('txChars',{n:n,w:ws.length}))+'</div>'+
+      '<div class="txbar" role="img" aria-label="'+esc(T('txCov',{a:a,b:b,c:c}))+'"><i class="k" style="width:'+a+'%"></i><i class="n" style="width:'+b+'%"></i><i class="o" style="width:'+c+'%"></i></div>'+
+      '<div class="hint">'+esc(T('txCov',{a:a,b:b,c:c}))+'</div>'+
+      (lv?'<div class="txlvs" title="'+esc(T('txLv'))+'">'+lv+'</div>':'')+'</div>';
+  }
   function renderTextOut(){
     var out=$('txOut');if(!out)return;
     var t=txGet().trim();
     if(!t){out.innerHTML='';return}
     var cut=false;if(!isPrem()&&t.length>TXF.c){t=t.slice(0,TXF.c);cut=true}
-    var hv=haveSet(),nw=mediaWords({lines:[{zh:t}]}).filter(function(w){return !hv[w.h]&&w.m});
+    var hv=haveSet(),all=mediaWords({lines:[{zh:t}]}),nw=all.filter(function(w){return !hv[w.h]&&w.m});
     var body=t.split(/\n+/).map(function(l){return '<p>'+zhRuby(l,hv,'mfw')+'</p>'}).join('');
-    out.innerHTML='<div class="card txres"><div class="between"><span class="hint">'+esc(nw.length?T('txNew',{n:nw.length}):T('txNone'))+'</span>'+
-      (nw.length?'<button class="btn small" type="button" data-txadd>'+esc(T('txAdd'))+'</button>':'')+'</div>'+
-      '<div class="wzh txbody" lang="zh">'+body+'</div>'+(isPrem()?'':'<div class="hint">'+esc(T('prTxLim',{c:TXF.c,n:TXF.n}))+'</div>')+'</div><div class="card mfcard" id="wfCard" hidden></div>'+
+    out.innerHTML='<div class="card txres">'+txStats(t,all,hv)+txTools()+
+      '<div class="wzh txbody'+(TXV.py?'':' nopy')+'" lang="zh" style="font-size:'+(1.15*TXV.sz).toFixed(2)+'rem">'+body+'</div>'+(isPrem()?'':'<div class="hint">'+esc(T('prTxLim',{c:TXF.c,n:TXF.n}))+'</div>')+'</div><div class="card mfcard" id="wfCard" hidden></div>'+
+      '<div class="card txflow"><h3>'+esc(T('txFlow'))+'</h3><div class="row">'+
+      (nw.length?'<button class="btn small" type="button" data-txadd>'+esc(T('txAdd'))+' ('+nw.length+')</button>':'<span class="hint">'+esc(T('txNone'))+'</span>')+
+      (all.filter(function(w){return w.m}).length>=4?'<button class="btn small ghost" type="button" data-txquiz>'+esc(T('txQuiz'))+'</button>':'')+
+      '<button class="btn small ghost" type="button" data-txcards>'+esc(T('txCards'))+'</button></div><div id="mQuiz"></div></div>'+
       '<div class="card"><h3>📖 '+esc(T('glTitle'))+'</h3><div class="list" id="txGl"><div class="hint">…</div></div></div>';
     var gt=++GLT;glossFor(t).then(function(h){var g=$('txGl');if(g&&gt===GLT)g.innerHTML=h})
   }
+  document.addEventListener('click',function(e){
+    var t=e.target.closest&&e.target.closest('[data-txpy],[data-txsz],[data-txread],[data-txquiz],[data-txcards]');if(!t)return;
+    if(t.hasAttribute('data-txpy')){TXV.py=TXV.py?0:1;txSave();var b=document.querySelector('.txbody');if(b)b.classList.toggle('nopy',!TXV.py);t.classList.toggle('on',!!TXV.py);t.setAttribute('aria-pressed',TXV.py?'true':'false')}
+    else if(t.hasAttribute('data-txsz')){TXV.sz=Math.max(.8,Math.min(1.8,TXV.sz+(+t.dataset.txsz)*.15));txSave();var b2=document.querySelector('.txbody');if(b2)b2.style.fontSize=(1.15*TXV.sz).toFixed(2)+'rem'}
+    else if(t.hasAttribute('data-txread')){
+      if(window.speechSynthesis&&speechSynthesis.speaking){speechSynthesis.cancel();t.textContent=T('txRead');return}
+      var tx=txGet().trim().slice(0,isPrem()?2000:TXF.c);if(!tx)return;t.textContent=T('txStop');speak(tx,function(){t.textContent=T('txRead')})}
+    else if(t.hasAttribute('data-txquiz')){var tq=txGet().trim().slice(0,isPrem()?2000:TXF.c);mediaQuiz({lines:[{zh:tq}]});var q=$('mQuiz');if(q)q.scrollIntoView({block:'nearest',behavior:'smooth'})}
+    else if(t.hasAttribute('data-txcards')){showTab('cards')}
+  });
   var GLT=0;
   function renderMediaItem(it){
     var hv=haveSet(),ws=mediaWords(it),nw=ws.filter(function(w){return !hv[w.h]&&w.m});
