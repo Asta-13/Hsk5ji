@@ -2714,6 +2714,7 @@ var DATA=window.DATA;
   function hzLoad(){return HZL||(HZL=fetch('data/hanzi.json').then(function(r){return r.ok?r.json():{}}).then(function(d){HZD=d;return d}).catch(function(){HZD={};return HZD}))}
   function cdLoad(w){var k=(w.codePointAt(0)%64);k=(k<10?'0':'')+k;return CDS[k]||(CDS[k]=fetch('data/cd/'+k+'.json').then(function(r){return r.ok?r.json():{}}).catch(function(){return {}}))}
   function enShort(d,n){return String(d||'').split(/[;,]/)[0].trim().slice(0,n||24)}
+  var WCARD=null;
   function wAnyCard(h,ctx){
     var c=$('wfCard');if(!c)return;c.hidden=false;
     c.innerHTML='<div class="between"><span class="h big" lang="zh">'+esc(h)+'</span></div><div class="hint">…</div>';
@@ -2741,8 +2742,9 @@ var DATA=window.DATA;
         var ws=Object.keys(sh).filter(function(w){return w!==h&&w.charAt(0)===h&&w.length<=3&&w.length>1}).sort(function(a,b){return a.length-b.length||(a<b?-1:1)}).slice(0,6);
         if(ws.length)html+='<div class="wparts">'+ws.map(function(w){return '<button class="chip xw" type="button" data-xw="'+esc(w)+'" lang="zh">'+esc(w)+'</button>'}).join('')+'</div>';
       }
-      var has=haveSet()[h];
-      html+='<div class="row"><button class="btn ghost small" type="button" data-msp="'+esc(h)+'">🔊</button>'+(hit&&m?(has?'<span class="hint">'+esc(T('mHave'))+'</span>':'<button class="btn small" type="button" data-wfa="'+esc(h)+'">+ '+esc(T('mAddOne'))+'</button>'):'')+'<button class="btn small ghost" type="button" data-wfx>×</button></div>';
+      var has=haveSet()[h],canHsk=hit&&m;
+      WCARD={h:h,py:py,m:mn||en||''};
+      html+='<div class="row"><button class="btn ghost small" type="button" data-msp="'+esc(h)+'">🔊</button>'+(has?'<span class="hint">'+esc(T('mHave'))+'</span>':(canHsk?'<button class="btn small" type="button" data-wfa="'+esc(h)+'">+ '+esc(T('mAddOne'))+'</button>':((mn||en)?'<button class="btn small" type="button" data-wfc="1">+ '+esc(T('mAddOne'))+'</button>':'')))+'<button class="btn small ghost" type="button" data-wfx>×</button></div>';
       c.innerHTML=html;
     });
   }
@@ -2780,6 +2782,7 @@ var DATA=window.DATA;
       return}
     if((b=t.closest('[data-xw]'))){wAnyCard(b.dataset.xw);return}
     if((b=t.closest('.mfw'))){if(b.dataset.x){wCharCard(b.dataset.x,b.dataset.ctx);return}wWordCard(b.dataset.h);return}
+    if(t.closest('[data-wfc]')){var cd=WCARD;if(cd&&cd.m&&!haveSet()[cd.h]){var ch2=hskLookup(cd.h);addWord(cd.h,cd.py,cd.m.slice(0,120),'',TODAY,ch2?ch2.l:((+$('fL').value)||1));syncSummary(TODAY);toast(T('tAdded'),'cheer');renderAll();wAnyCard(cd.h)}return}
     if((b=t.closest('[data-wfa]'))){if(mediaAdd(b.dataset.wfa)){syncSummary(TODAY);toast(T('tAdded'),'cheer');renderAll();wWordCard(b.dataset.wfa)}return}
     if(t.closest('[data-wfx]')){$('wfCard').hidden=true}
   });
