@@ -1310,3 +1310,7 @@ body{padding-bottom:96px}
 .prem label.row{align-items:center;flex-wrap:nowrap}
 #premAdmin .row input[type=text]{flex:1 1 90px;min-width:0;width:auto}
 #premAdmin textarea,#premAdmin .row{margin-bottom:8px}
+
+.badge.en{background:var(--accent-soft);color:var(--accent);font-size:.66rem;padding:1px 6px;vertical-align:middle}
+.wparts{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}
+.chip.xw{font-size:1.05rem;padding:4px 10px}
