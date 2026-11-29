@@ -112,6 +112,10 @@ var DATA=window.DATA;
     prSub:["Бүгдийг нь хязгааргүй нээ","Unlock everything, no limits","Откройте всё без ограничений","すべてを制限なしで解放"],
     prPop:["Алдартай","Popular","Хит","人気"],prBest:["Хамгийн хямд","Best value","Выгодно","お得"],
     prLibFree:["Үнэгүй: эхний номын 1-р хэсэг. Бусад хэсэг 🔒 Premium-д.","Free: part 1 of the first book. Other parts are 🔒 Premium.","Бесплатно: часть 1 первой книги. Остальное 🔒 в Premium.","無料：最初の本のパート1。他は🔒プレミアム。"],
+    cdTitle:["Бүх толь (CC-CEDICT, 100 мянга+ үг)","Full dictionary (CC-CEDICT)","Полный словарь (CC-CEDICT)","辞書全体 (CC-CEDICT)"],
+    cdAll:["Пиньинь / англи үгээр бүх толиос хайх (~3 MB)","Search all by pinyin / English (~3 MB)","Искать по всему словарю (~3 МБ)","全辞書をピンイン/英語で検索 (~3MB)"],
+    cdHint:["HSK-д олдохгүй бол доорх товчоор бүх толиос хай.","Not in HSK? Use the button below to search everything.","Нет в HSK? Нажмите кнопку ниже.","HSKにない場合は下のボタンで検索。"],
+    cdNone:["Толинд олдсонгүй","Not found in the dictionary","В словаре не найдено","辞書に見つかりません"],
     prUntil:["Дуусах: {d}","Until {d}","До {d}","期限 {d}"],
     pushErr:["Сануулга асааж чадсангүй","Could not enable reminders","Не удалось включить","オンにできませんでした"],
     mText:["✍ Өөрийн текст","✍ My text","✍ Мой текст","✍ 自分のテキスト"],
@@ -1845,6 +1849,40 @@ var DATA=window.DATA;
       if(bi<0)break;out+=esc(t.slice(pos,bi))+'<mark>'+esc(t.slice(bi,bi+bl))+'</mark>';pos=bi+bl}
     return out+esc(t.slice(pos))}
   var hLim=60,hOnly=false,hJust='',wlQ='';
+  /* ---------- HSK хайлтаас гадуурх бүх толь (CC-CEDICT) ---------- */
+  var CDR=[],CDTOK=0,CDALL=null;
+  function pyPlain(s){return String(s||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/ü/g,'u').toLowerCase().replace(/[^a-z0-9]/g,'')}
+  function cdAll(){return CDALL||(CDALL=Promise.all(Array.from({length:64},function(_,k){return cdShard(k)})).then(function(a){var m={};a.forEach(function(o){Object.assign(m,o)});return m}))}
+  function cdRows(list,have){
+    CDR=list;
+    return list.map(function(r,i){var w=r[0],e=r[1];return '<div class="w wc"><span class="h" lang="zh">'+esc(w)+'</span><span><span class="p">'+esc(e[0])+'</span><br><small>'+esc(e[1])+'</small></span><span class="row"><button class="btn small ghost" type="button" data-speak="'+esc(w)+'" aria-label="Audio">🔊</button><button class="btn small ghost" type="button" data-cdadd="'+i+'"'+(have[w]?' disabled>✓':'>+')+'</button></span></div>'}).join('');
+  }
+  function dictPanel(){
+    var el=$('hskDict');if(!el)return;var q=(hQ||'').trim();
+    if(!q){el.innerHTML='';CDR=[];return}
+    var tok=++CDTOK,cjk=/[\u4e00-\u9fff]/.test(q),have=haveSet();
+    el.innerHTML='<div class="card"><b>📚 '+esc(T('cdTitle'))+'</b><div class="hint" id="cdBody">…</div>'+(cjk?'':'<button class="btn small ghost" type="button" data-cdall="1">'+esc(T('cdAll'))+'</button>')+'</div>';
+    var show=function(list){if(tok!==CDTOK)return;var b=$('cdBody');if(!b)return;b.outerHTML='<div id="cdBody">'+(list.length?cdRows(list,haveSet()):'<div class="hint">'+esc(T('cdNone'))+'</div>')+'</div>'};
+    if(cjk){cdLoad(Array.from(q)[0]).then(function(sh){
+      var L=Object.keys(sh).filter(function(w){return w.indexOf(q)===0&&!hskLookup(w)}).sort(function(a,b){return a.length-b.length||(a<b?-1:1)}).slice(0,30).map(function(w){return [w,sh[w]]});show(L)})}
+    else{var b=$('cdBody');if(b)b.textContent=T('cdHint')}
+  }
+  function cdSearchAll(){
+    var q=(hQ||'').trim().toLowerCase(),qp=pyPlain(q),tok=++CDTOK,b=$('cdBody');if(!q)return;if(b)b.textContent='⏳ …';
+    cdAll().then(function(m){
+      if(tok!==CDTOK)return;var L=[];
+      for(var w in m){var e=m[w],hit=false;for(var k=0;k<e.length;k+=2){if((qp&&pyPlain(e[k])===qp)||(q.length>=3&&e[k+1].toLowerCase().indexOf(q)>-1)||(qp.length>=2&&pyPlain(e[k]).indexOf(qp)===0&&w.length<=3)){hit=true;break}}
+        if(hit&&!hskLookup(w))L.push([w,e])}
+      L.sort(function(a,b2){return a[0].length-b2[0].length||(a[0]<b2[0]?-1:1)});L=L.slice(0,40);
+      var bb=$('cdBody');if(bb)bb.outerHTML='<div id="cdBody">'+(L.length?cdRows(L,haveSet()):'<div class="hint">'+esc(T('cdNone'))+'</div>')+'</div>';
+    });
+  }
+  document.addEventListener('click',function(e){
+    var t=e.target.closest&&e.target.closest('[data-cdall],[data-cdadd]');if(!t)return;
+    if(t.dataset.cdall){t.disabled=true;cdSearchAll();return}
+    var r=CDR[+t.dataset.cdadd];if(!r||haveSet()[r[0]])return;
+    addWord(r[0],r[1][0],String(r[1][1]).slice(0,120),'',TODAY,(+$('fL').value)||1);syncSummary(TODAY);toast(T('tAdded'),'cheer');t.disabled=true;t.textContent='✓';renderAll();
+  });
   function renderHsk(){
     if(!$('hskList'))return;
     var have={};wordsArr().forEach(function(w){have[w.h]=1});
@@ -1871,6 +1909,7 @@ var DATA=window.DATA;
     $('hskProg').style.width=(tot?Math.round(added*100/tot):0)+'%';
     $('hskInfo').textContent=inBk?'':T('hskProg',{a:added,b:tot});
     $('hskCnt').textContent=items.length+' / '+allN;
+    try{dictPanel()}catch(e){}
     var h2=items.slice(0,hLim).map(function(x){
       return '<div class="w wc lv'+x.l+(x.bk?' bkw':'')+(x.got?' got':'')+'"><span class="h" lang="zh">'+hl(x.h,hQ)+'</span><span><span class="p">'+tonePy(x.p)+'</span> <span class="badge">'+(x.bk?'📖 '+esc(x.bk):'HSK '+x.l)+(x.o?' · '+x.o:'')+'</span><br><span class="m">'+(x.m?hl(x.m,hQ):'<span class="hint">'+T('hskNoTr')+'</span>')+'</span>'+partsHint(x.h)+'</span><span class="wca">'+
         '<button class="btn small ghost" type="button" data-speak="'+esc(x.h)+'" aria-label="Audio">🔊</button> <button class="btn small ghost star" type="button" data-fav="'+esc(x.h)+'" aria-pressed="'+(isFav(x.h)?'true':'false')+'" aria-label="Favorite">'+(isFav(x.h)?'★':'☆')+'</button> <button class="btn small ghost" type="button" data-write="'+esc(x.h)+'" aria-label="Write">✍</button> '+(isOwner?'<button class="btn small ghost" type="button" data-hedit="'+esc(x.h)+'">✎</button> ':'')+
@@ -2712,7 +2751,8 @@ var DATA=window.DATA;
   /* ---------- Pleco маягийн ухаалаг карт: ямар ч үг, ямар ч иероглиф ---------- */
   var HZD=null,HZL=null,CDS={};
   function hzLoad(){return HZL||(HZL=fetch('data/hanzi.json').then(function(r){return r.ok?r.json():{}}).then(function(d){HZD=d;return d}).catch(function(){HZD={};return HZD}))}
-  function cdLoad(w){var k=(w.codePointAt(0)%64);k=(k<10?'0':'')+k;return CDS[k]||(CDS[k]=fetch('data/cd/'+k+'.json').then(function(r){return r.ok?r.json():{}}).catch(function(){return {}}))}
+  function cdShard(n){var k=(n<10?'0':'')+n;return CDS[k]||(CDS[k]=fetch('data/cd/'+k+'.json').then(function(r){return r.ok?r.json():{}}).catch(function(){return {}}))}
+  function cdLoad(w){return cdShard(w.codePointAt(0)%64)}
   function enShort(d,n){return String(d||'').split(/[;,]/)[0].trim().slice(0,n||24)}
   var WCARD=null;
   function wAnyCard(h,ctx){
