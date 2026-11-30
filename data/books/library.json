@@ -1,5 +1,6 @@
 {
- "base": "https://huggingface.co/datasets/Byambaa13/Library/resolve/main/",
+ "base": "https://hsk-library.hanyukaoshi51.workers.dev/",
+ "auth": true,
  "books": [
   {
    "n": 1,
@@ -55,7 +56,7 @@
      "f": "2. 初级综合 2_part3_249-295.pdf",
      "a": 249,
      "b": 295,
-     "mb": 13.0
+     "mb": 13
     }
    ]
   },
@@ -230,7 +231,7 @@
      "f": "13. 中级阅读 1_part1_15-133.pdf",
      "a": 15,
      "b": 133,
-     "mb": 40.0
+     "mb": 40
     }
    ]
   },
@@ -245,7 +246,7 @@
      "f": "14. 中级阅读 2_part1_15-136.pdf",
      "a": 15,
      "b": 136,
-     "mb": 42.0
+     "mb": 42
     }
    ]
   },
@@ -304,7 +305,7 @@
      "f": "17. 中级写作 1_part1_16-99.pdf",
      "a": 16,
      "b": 99,
-     "mb": 23.0
+     "mb": 23
     },
     {
      "p": 2,
