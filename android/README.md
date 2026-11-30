@@ -19,3 +19,8 @@ root нь `asta-13.github.io` нэртэй тусдаа репо дээр бай
 ## Тараах
 APK-г GitHub Releases / өөрийн сайт дээр тавина. Утсанд "үл мэдэгдэх эх сурвалжаас суулгах"-ыг зөвшөөрнө.
 Дараа нь Play Store-д гаргах бол Google Play Billing-ийг тусад нь хийх шаардлагатай.
+
+
+## Бэлэн файлууд
+`android/site-root/` — `asta-13.github.io` репод шууд хуулах файлууд (`index.html`, `.nojekyll`, `.well-known/assetlinks.json`).
+`node android/make_assetlinks.mjs <SHA-256> <зам>` — fingerprint-ээс assetlinks.json үүсгэнэ.
