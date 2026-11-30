@@ -2141,7 +2141,7 @@ var DATA=window.DATA;
   function pdfOpen(url,title){
     pdfClose();
     var o=document.createElement('div');o.id='pdfView';o.className='pdfview';
-    o.innerHTML='<div class="pdfbar"><b class="pdft">'+esc(title||'PDF')+'</b><a class="btn small ghost" href="'+esc(url)+'" target="_blank" rel="noopener" aria-label="open in new tab">↗</a><button class="btn small" type="button" id="pdfX" aria-label="close">✕</button></div>'+
+    o.innerHTML='<div class="pdfbar"><b class="pdft">'+esc(title||'PDF')+'</b>'+(auth?'':'<a class="btn small ghost" href="'+esc(url)+'" target="_blank" rel="noopener" aria-label="open in new tab">↗</a>')+'<button class="btn small" type="button" id="pdfX" aria-label="close">✕</button></div>'+
       '<iframe class="pdfframe" src="'+esc(url)+'" title="'+esc(title||'PDF')+'" referrerpolicy="no-referrer"></iframe>';
     document.body.appendChild(o);document.body.style.overflow='hidden';
     document.getElementById('pdfX').addEventListener('click',pdfClose);rdAttach(o);
@@ -2177,17 +2177,20 @@ var DATA=window.DATA;
     sc.onload=function(){try{pdfjsLib.GlobalWorkerOptions.workerSrc='js/vendor/pdf.worker.min.js'}catch(e){}cb()};
     sc.onerror=err;document.head.appendChild(sc);
   }
-  function pdfRead(url,title,firstPg){
+  function libTok(){return sb&&sb.auth?sb.auth.getSession().then(function(r){return (r&&r.data&&r.data.session&&r.data.session.access_token)||''},function(){return ''}):Promise.resolve('')}
+  function pdfRead(url,title,firstPg,tok){
+    var auth=!!(BK.lib&&BK.lib.auth);
+    if(auth&&tok===undefined){libTok().then(function(t){pdfRead(url,title,firstPg,t||'')});return}
     pdfClose();
     var o=document.createElement('div');o.id='pdfView';o.className='pdfview';
-    o.innerHTML='<div class="pdfbar"><b class="pdft">'+esc(title)+'</b><label class="pgjump">'+esc(T('libGo'))+' <input id="pgGo" type="number" min="1" value="1" inputmode="numeric"> / <span id="pgN">…</span></label><a class="btn small ghost" href="'+esc(url)+'" target="_blank" rel="noopener" aria-label="open in new tab">↗</a><button class="btn small" type="button" id="pdfX" aria-label="close">✕</button></div>'+
+    o.innerHTML='<div class="pdfbar"><b class="pdft">'+esc(title)+'</b><label class="pgjump">'+esc(T('libGo'))+' <input id="pgGo" type="number" min="1" value="1" inputmode="numeric"> / <span id="pgN">…</span></label>'+(auth?'':'<a class="btn small ghost" href="'+esc(url)+'" target="_blank" rel="noopener" aria-label="open in new tab">↗</a>')+'<button class="btn small" type="button" id="pdfX" aria-label="close">✕</button></div>'+
       '<div class="pgscroll" id="pgScroll"><div class="pgload" id="pgLoad">'+esc(T('libLoading'))+'</div></div>';
     document.body.appendChild(o);document.body.style.overflow='hidden';
     document.getElementById('pdfX').addEventListener('click',pdfClose);rdAttach(o);
     var gone=false;
-    function fallback(){if(gone||!document.getElementById('pdfView'))return;gone=true;pdfOpen(url,title)}
+    function fallback(){if(gone||!document.getElementById('pdfView'))return;gone=true;if(auth){var l=document.getElementById('pgLoad');if(l)l.textContent=T('prLockD');return}pdfOpen(url,title)}
     pdfjsLoad(function(){
-      var task=pdfjsLib.getDocument({url:url,withCredentials:false});
+      var opt={url:url,withCredentials:false};if(auth&&tok)opt.httpHeaders={Authorization:'Bearer '+tok};var task=pdfjsLib.getDocument(opt);
       task.onProgress=function(p){var l=document.getElementById('pgLoad');if(l&&p.total)l.textContent=T('libLoading')+' '+Math.round(p.loaded*100/p.total)+'%'};
       task.promise.then(function(doc){
         if(!document.getElementById('pdfView')||gone)return;

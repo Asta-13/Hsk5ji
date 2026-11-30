@@ -1,0 +1,14 @@
+name = "hsk-library"
+main = "lib-worker.js"
+compatibility_date = "2025-01-01"
+
+[[r2_buckets]]
+binding = "BUCKET"
+bucket_name = "hsk-library"
+
+[vars]
+SUPABASE_URL = "https://nyrhcrsylkhdkzahtgnl.supabase.co"
+SUPABASE_KEY = "sb_publishable_nQd1gT78flu0FR9QmVLEAA_0Nb83DKP"   # publishable (нийтэд ил) түлхүүр, нууц биш
+ALLOWED_ORIGIN = "https://asta-13.github.io"
+# Нэвтрэлтгүй нээгдэх үнэгүй файл(ууд), '|'-ээр тусгаарла (R2 дахь яг нэр):
+FREE_KEYS = "1. 初级综合 1_part1_21-132.pdf"

@@ -1,0 +1,19 @@
+{
+  "packageId": "mn.hsk5ji.app",
+  "host": "asta-13.github.io",
+  "name": "HSK бэлтгэл",
+  "launcherName": "HSK",
+  "display": "standalone",
+  "orientation": "portrait",
+  "themeColor": "#1F3F8F",
+  "navigationColor": "#1F3F8F",
+  "backgroundColor": "#1F3F8F",
+  "startUrl": "/hsk5ji/index.html",
+  "iconUrl": "https://asta-13.github.io/hsk5ji/icon-512.png",
+  "maskableIconUrl": "https://asta-13.github.io/hsk5ji/icon-maskable-512.png",
+  "webManifestUrl": "https://asta-13.github.io/hsk5ji/manifest.json",
+  "appVersion": "1.0.0",
+  "appVersionCode": 1,
+  "enableNotifications": true,
+  "signingKey": { "path": "./hsk5ji.keystore", "alias": "hsk5ji" }
+}
