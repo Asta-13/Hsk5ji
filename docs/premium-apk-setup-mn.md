@@ -17,7 +17,7 @@
 | **Python 3** | HF-ээс татах (заавал биш) | `python --version` |
 
 Суулгах:
-- Windows: `winget install Git.Git OpenJS.NodeJS.LTS ArtifaxLtd.Ghostscript EclipseAdoptium.Temurin.17.JDK` (эсвэл албан ёсны сайтуудаас нь)
+- Windows: `winget install ArtifexSoftware.GhostScript` ба `winget install EclipseAdoptium.Temurin.17.JDK` (тус тусад нь; Git, Node нь суусан бол алгас). Суулгасны дараа терминалаа хаагаад **дахин нээ** (PATH шинэчлэгдэнэ)
 - macOS: `brew install git node ghostscript openjdk@17`
 - Linux: `sudo apt install git nodejs npm ghostscript openjdk-17-jdk`
 
