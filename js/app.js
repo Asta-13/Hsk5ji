@@ -971,6 +971,16 @@ var DATA=window.DATA;
     q_add:["＋ Үгэндээ нэм","＋ Add to my words","＋ В мои слова","＋ 単語帳に追加"],
     q_stop:["✋ Болъё","✋ Stop","✋ Стоп","✋ やめる"],
     q_hsk:["🔎 Үгийн сан","🔎 Word bank","🔎 Словарь","🔎 単語帳"],
+    q_tr:["✍ Орчуулж бичье","✍ Translate to Chinese","✍ Переведи на китайский","✍ 中国語に訳そう"],
+    trAsk:["Хятадаар бич ({i}/{n}):\n«{m}»","Write it in Chinese ({i}/{n}):\n“{m}”","Напиши по-китайски ({i}/{n}):\n«{m}»","中国語で書いて（{i}/{n}）：\n「{m}」"],
+    trPerfect:["Төгс! 👏","Perfect! 👏","Идеально! 👏","完璧！👏"],
+    trClose:["Бараг зөв! Жаахан зөрүүтэй байна. Зөв нь:","Almost! Small differences. Correct:","Почти! Небольшие различия. Правильно:","惜しい！正しくは："],
+    trNo:["Одоохондоо биш. Зөв хариу:","Not yet. The answer:","Пока нет. Ответ:","まだです。答え："],
+    trNeedZh:["Хятад иероглифээр бичээрэй (пиньинь биш).","Please type Chinese characters (not pinyin).","Пиши иероглифами, не пиньинем.","漢字で入力してね（ピンインではなく）。"],
+    trHint:["💡 Сануулга","💡 Hint","💡 Подсказка","💡 ヒント"],
+    trSkip:["⏭ Алгасах","⏭ Skip","⏭ Пропустить","⏭ スキップ"],
+    trNone:["Одоохондоо тохирох өгүүлбэр олдсонгүй.","No suitable sentences yet.","Подходящих предложений пока нет.","適切な文がまだありません。"],
+    trEnd:["Дасгал дууслаа: {a}/{b}. {c}","Practice done: {a}/{b}. {c}","Практика окончена: {a}/{b}. {c}","練習終了：{a}/{b}。{c}"],
     q_gram:["📖 Дүрэм","📖 Grammar","📖 Грамматика","📖 文法"],
     q_cards:["🗂 Карт давтах","🗂 Review cards","🗂 Повторить","🗂 復習カード"],
     q_again:["🔁 Өөр яриа","🔁 Another dialogue","🔁 Другой диалог","🔁 別の会話"],
@@ -1088,7 +1098,7 @@ var DATA=window.DATA;
       $('hzcQ').innerHTML=list.map(function(c){return '<button type="button" class="chip" data-hza="'+c.a+'"'+(c.d!=null?' data-hzd="'+esc(String(c.d))+'"':'')+'>'+esc(c.t)+'</button>'}).join('');
     });
   }
-  function hzMain(){return [{t:HT('q_teach'),a:'teach'},{t:HT('q_role'),a:'role'},{t:HT('q_quiz'),a:'quiz'},{t:HT('q_advice'),a:'advice'},{t:HT('q_hsk'),a:'go',d:'hsk'},{t:HT('q_gram'),a:'go',d:'gram'}]}
+  function hzMain(){return [{t:HT('q_teach'),a:'teach'},{t:HT('q_role'),a:'role'},{t:HT('q_quiz'),a:'quiz'},{t:HT('q_tr'),a:'tr'},{t:HT('q_advice'),a:'advice'},{t:HT('q_hsk'),a:'go',d:'hsk'},{t:HT('q_gram'),a:'go',d:'gram'}]}
   function hzComment(a,b){var r=b?a/b:0;return HT(r>=.8?'c_hi':r>=.5?'c_mid':'c_lo')}
   function hzGo(tab){
     hzClose();
@@ -1172,6 +1182,45 @@ var DATA=window.DATA;
     var x=String(a).replace(/[^\u4e00-\u9fff]/g,''),y=String(b).replace(/[^\u4e00-\u9fff]/g,'');
     if(!x||!y)return 0;var hit=0;for(var i=0;i<x.length;i++)if(y.indexOf(x[i])>-1)hit++;
     return hit/Math.max(x.length,y.length);
+  }
+  function hzLcs(a,b){
+    var x=String(a).replace(/[^\u4e00-\u9fff]/g,''),y=String(b).replace(/[^\u4e00-\u9fff]/g,'');
+    if(!x||!y)return 0;var m=[],i,j;for(i=0;i<=x.length;i++){m[i]=[];for(j=0;j<=y.length;j++)m[i][j]=0}
+    for(i=1;i<=x.length;i++)for(j=1;j<=y.length;j++)m[i][j]=x[i-1]===y[j-1]?m[i-1][j-1]+1:Math.max(m[i-1][j],m[i][j-1]);
+    return m[x.length][y.length]/Math.max(x.length,y.length);
+  }
+  function hzTrStart(){
+    var lv=hzLv(),all=Object.keys(HSKD||buildD(HSKRAW)),pool=[],seen={};
+    all.sort(function(){return Math.random()-.5});
+    for(var i=0;i<all.length&&pool.length<5;i++){
+      var h=all[i],hit=hskLookup(h);if(!hit||hit.l>lv)continue;
+      var e=exFor(h).filter(function(x){var n=x.z.replace(/[^\u4e00-\u9fff]/g,'').length;return x.m&&n>=3&&n<=14})[0];
+      if(e&&!seen[e.z]){seen[e.z]=1;pool.push({z:e.z,m:e.m,h:h})}
+    }
+    if(!pool.length){hzBot(HT('trNone'),'think');hzChips(hzMain());return}
+    HZC.mode='tr';HZC.tr={q:pool,i:0,ok:0};hzTrAsk();
+  }
+  function hzTrAsk(){
+    var R=HZC.tr,q=R.q[R.i];
+    hzBot(esc(HT('trAsk',{i:R.i+1,n:R.q.length,m:q.m})).replace(/\n/g,'<br>'),'think');
+    hzChips([{t:HT('trHint'),a:'trh'},{t:HT('trSkip'),a:'trs'},{t:HT('q_stop'),a:'stop'}]);
+  }
+  function hzTrNext(){
+    var R=HZC.tr;R.i++;
+    if(R.i<R.q.length){hzTrAsk();return}
+    hzBot(HT('trEnd',{a:R.ok,b:R.q.length,c:hzComment(R.ok,R.q.length)}),R.ok>=R.q.length/2?'cheer':'hi');
+    HZC.mode=null;HZC.tr=null;
+    hzChips([{t:HT('q_tr'),a:'tr'},{t:HT('q_teach'),a:'teach'},{t:HT('q_quiz'),a:'quiz'},{t:HT('q_menu'),a:'menu'}]);
+  }
+  function hzTrAnswer(t){
+    var R=HZC.tr,q=R.q[R.i];
+    if(!/[\u4e00-\u9fff]/.test(t)){hzUser(esc(t));hzBot(HT('trNeedZh'),'think');return}
+    hzUser(esc(t));
+    var s=hzLcs(t,q.z),ans='<div class="exz"><span lang="zh">'+esc(q.z)+'</span> '+hzSayBtn(q.z)+'</div>';
+    if(s>=.95){R.ok++;hzBot(HT('trPerfect')+ans,'cheer',q.z)}
+    else if(s>=.6){R.ok+=.5;hzBot(HT('trClose')+ans,'hi',q.z)}
+    else hzBot(HT('trNo')+ans,'oops',q.z);
+    hzTrNext();
   }
   function hzRoleStart(){
     var lv=hzLv(),SC=(window.DATA&&DATA.SCN)||[],pool=SC.filter(function(x){return x.l<=lv&&HZC.rseen.indexOf(x)<0});
@@ -1282,6 +1331,7 @@ var DATA=window.DATA;
       if(han){hzRoleAnswer(hzSim(t,want)>=.6,t);return}
       hzUser(esc(t));hzBot(HT('roleYou'),'think');return;
     }
+    if(HZC.mode==='tr'&&HZC.tr&&!HZR.stop.test(lo)){hzTrAnswer(t);return}
     if(HZC.mode==='quiz'&&HZC.quiz&&!HZR.stop.test(lo)){
       var q=HZC.quiz.qs[HZC.quiz.i],idx=q.opts.findIndex(function(o){return nz(o)===nz(t)||(nz(t).length>2&&nz(o).indexOf(nz(t))>-1)});
       if(idx>-1){hzQuizAnswer(idx);return}
@@ -1293,6 +1343,7 @@ var DATA=window.DATA;
     if(HZR.teach.test(lo)||HZR.next.test(lo)){hzTeach();return}
     if(HZR.role.test(lo)){hzRoleStart();return}
     if(HZR.quiz.test(lo)){hzQuizStart();return}
+    if(/орчуул|translat|перев|訳/.test(lo)){hzTrStart();return}
     if(HZR.advice.test(lo)){hzAdvice();return}
     if(HZR.gram.test(lo)){hzBot(HT('gramGo'),'hi');hzChips([{t:HT('q_gram'),a:'go',d:'gram'},{t:HT('q_menu'),a:'menu'}]);return}
     if(HZC.last&&HZR.ex.test(lo)){hzExamples();return}
@@ -1318,10 +1369,13 @@ var DATA=window.DATA;
       case 'quiz':hzQuizStart();break;
       case 'qa':hzQuizAnswer(+d);break;
       case 'role':hzRoleStart();break;
+      case 'tr':hzTrStart();break;
+      case 'trh':if(HZC.tr){var qh=HZC.tr.q[HZC.tr.i],cz=Array.from(qh.z.replace(/[^\u4e00-\u9fff]/g,''));hzBot('💡 '+esc(cz.slice(0,Math.ceil(cz.length/3)).join(''))+'…  <small>('+esc(qh.h)+')</small>','think');hzChips([{t:HT('trSkip'),a:'trs'},{t:HT('q_stop'),a:'stop'}])}break;
+      case 'trs':if(HZC.tr){var qs=HZC.tr.q[HZC.tr.i];hzBot(HT('trNo')+'<div class="exz"><span lang="zh">'+esc(qs.z)+'</span></div>','hi',qs.z);hzTrNext()}break;
       case 'ra':var R=HZC.role;if(R&&R.opts&&R.opts[+d])hzRoleAnswer(!!R.opts[+d].ok,R.opts[+d].z);break;
       case 'advice':hzAdvice();break;
       case 'go':hzGo(d);break;
-      case 'stop':HZC.mode=null;HZC.quiz=null;HZC.role=null;hzBot(HT('stopped'),'hi');hzChips(hzMain());break;
+      case 'stop':HZC.mode=null;HZC.quiz=null;HZC.role=null;HZC.tr=null;hzBot(HT('stopped'),'hi');hzChips(hzMain());break;
     }
   }
   document.addEventListener('click',function(e){
@@ -1334,7 +1388,7 @@ var DATA=window.DATA;
     var c=e.target.closest('[data-hza]');
     if(c&&c.closest('#hzChat')){
       var a=c.dataset.hza,d=c.dataset.hzd;
-      if(a!=='qa'&&a!=='ra'&&a!=='listen'&&a!=='go')hzUser(esc(c.textContent.trim().replace(/^[^\w\u0400-\u04ff\u3000-\u9fff]+\s*/,'')||c.textContent));
+      if(a!=='qa'&&a!=='ra'&&a!=='listen'&&a!=='go'&&a!=='trh')hzUser(esc(c.textContent.trim().replace(/^[^\w\u0400-\u04ff\u3000-\u9fff]+\s*/,'')||c.textContent));
       $('hzcQ').innerHTML='';
       hzAct(a,d,c.textContent);
     }
@@ -1449,7 +1503,7 @@ var DATA=window.DATA;
   });
   /* 🧩 үгийн бүтэц: олон үсэгт үгийг үсэг тус бүрийн утгаар, нэг үсгийг бүрэлдэхүүнээр нь задалж харуулна */
   var RADMAP=null;
-  function shortM(h){var m=hM(h);return m?String(m).split(/[,;，；(（]/)[0].trim().slice(0,16):''}
+  function shortM(h){var m=hM(h)||(HZMN&&String(h).length===1?HZMN[h]:'');return m?String(m).split(/[,;，；(（]/)[0].trim().slice(0,16):''}
   /* түгээмэл радикалын утга (HSK үг биш бүрэлдэхүүн хэсгүүдэд) */
   var RADM={
     mn:{'亻':'хүн','氵':'ус','扌':'гар','艹':'өвс','讠':'үг хэл','口':'ам','女':'эмэгтэй','木':'мод','日':'нар','月':'сар, мах','心':'зүрх','忄':'зүрх','火':'гал','灬':'гал','土':'шороо','足':'хөл','饣':'хоол','钅':'металл','门':'хаалга','宀':'дээвэр','辶':'алхаа, зам','马':'морь','鸟':'шувуу','虫':'хорхой','雨':'бороо','目':'нүд','耳':'чих','手':'гар','山':'уул','石':'чулуу','禾':'тариа','竹':'хулс','米':'будаа','纟':'утас','车':'тэрэг','刂':'хутга','力':'хүч','田':'талбай','水':'ус','犭':'амьтан','衤':'хувцас','礻':'тахил','贝':'хясаа, мөнгө','攵':'цохих','彳':'алхах','刀':'хутга','工':'ажил','大':'том','小':'жижиг','人':'хүн','子':'хүүхэд','白':'цагаан','立':'зогсох','言':'үг','食':'хоол','金':'алт, металл','风':'салхи','页':'хуудас'},
@@ -2617,7 +2671,7 @@ var DATA=window.DATA;
         while(k<cs.length){var done=false;
           for(var n=Math.min(5,cs.length-k);n>=1&&!done;n--){var w=cs.slice(k,k+n).join('');
             if(n>=2&&sh[w]){push(w,sh[w][0],'',sh[w][1],0);k+=n;done=true}
-            else if(n===1&&hz[w]){push(w,hz[w][0],'',enShort(hz[w][1],40),0);k++;done=true}}
+            else if(n===1&&hz[w]){push(w,hz[w][0],(HZMN&&HZMN[w])||'',enShort(hz[w][1],40),0);k++;done=true}}
           if(!done)k++}
       }
       segW(text).forEach(function(x){
@@ -2843,8 +2897,8 @@ var DATA=window.DATA;
     });
   }
   /* ---------- Pleco маягийн ухаалаг карт: ямар ч үг, ямар ч иероглиф ---------- */
-  var HZDATA=null,HZL=null,CDS={};
-  function hzLoad(){return HZL||(HZL=fetch('data/hanzi.json').then(function(r){return r.ok?r.json():{}}).then(function(d){HZDATA=d;return d}).catch(function(){HZDATA={};return HZDATA}))}
+  var HZDATA=null,HZL=null,CDS={},HZMN=null;
+  function hzLoad(){return HZL||(HZL=Promise.all([fetch('data/hanzi.json').then(function(r){return r.ok?r.json():{}}),fetch('data/hanzi-mn.json').then(function(r){return r.ok?r.json():{}}).catch(function(){return {}})]).then(function(a){HZMN=a[1]||{};HZDATA=a[0];return a[0]}).catch(function(){HZDATA={};return HZDATA}))}
   function cdShard(n){var k=(n<10?'0':'')+n;return CDS[k]||(CDS[k]=fetch('data/cd/'+k+'.json').then(function(r){return r.ok?r.json():{}}).catch(function(){return {}}))}
   function cdLoad(w){return cdShard(w.codePointAt(0)%64)}
   function enShort(d,n){return String(d||'').split(/[;,]/)[0].trim().slice(0,n||24)}
@@ -2860,7 +2914,7 @@ var DATA=window.DATA;
       }
       var hit=hskLookup(h),m=hM(h),wd=WDICT[h],e=sh[h],en=null,py='';
       if(hit)py=hP(h,hit.p);else if(wd)py=wd[0];else if(e)py=e[0];else py=chars.map(function(x){return hz[x]?hz[x][0]:''}).join(' ');
-      var mn=m||(wd&&wd[1])||'';
+      var mn=m||(wd&&wd[1])||(chars.length===1&&HZMN&&HZMN[h])||'';
       if(!mn){en=e?(e[1]+(e[3]?' · '+e[2]+': '+e[3]:'')).slice(0,110):(chars.length===1&&hz[h]?hz[h][1]:'')}
       var badge=hit?'HSK '+hit.l:(wd?T('wOutShort'):'');
       var html='<div class="between"><span class="h big" lang="zh">'+esc(h)+'</span>'+(badge?'<span class="badge">'+esc(badge)+'</span>':'')+'</div>'+
