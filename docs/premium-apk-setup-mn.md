@@ -1,101 +1,137 @@
 # Premium PDF номын сан + Android APK — таны хийх алхмууд
 
+_(Таны Windows laptop-ын бодит замуудаар шинэчилсэн хувилбар.)_
+
 Энэ заавар нь laptop дээр хийх зүйлсийг дарааллаар нь тайлбарласан. Код талыг (Worker, reader, скрипт, TWA тохиргоо) аль хэдийн repo-д оруулсан. Танд дутуу байгаа нь **өөрийн акаунт, PDF файл, түлхүүр** — үүнийг л та хийнэ.
 
 Нийт хугацаа: ойролцоогоор 1.5–2 цаг (PDF татах/шахах/оруулах хугацаа интернетийн хурднаас хамаарна).
 
 ---
 
-## 0. Урьдчилсан бэлтгэл (нэг удаа)
+## Таны одоогийн байдал (Windows laptop, Administrator)
 
-| Юу | Яагаад | Шалгах команд |
-|---|---|---|
-| **Git** | repo-г татах | `git --version` |
-| **Node.js 18+ (LTS)** | wrangler, bubblewrap | `node -v` |
-| **Ghostscript** | PDF шахах | `gs --version` |
-| **JDK 17** | APK бүтээх | `java -version` |
-| **Python 3** | HF-ээс татах (заавал биш) | `python --version` |
+| Зүйл | Төлөв |
+|---|---|
+| Git, Node.js | ✅ суусан |
+| Ghostscript 10.08.0 (`gswin64c`), JDK 17 | ✅ суусан, шалгасан |
+| Repo | ✅ `C:\Users\Administrator\Hsk5ji` |
+| PDF-үүд | ✅ `C:\Users\Administrator\Desktop\nom` (49 PDF, library.json-тай нэр бүр таарсан) |
+| R2 bucket `hsk-library` | ✅ үүссэн |
+| Worker deploy | ⏳ `workers.dev` subdomain сонгох дээр байна (1.4) |
+| PDF шахалт, R2 руу оруулах | ⏳ |
+| `library.json` холбох, HF-г private болгох | ⏳ |
+| APK | ⏳ |
 
-Суулгах:
-- Windows: `winget install ArtifexSoftware.GhostScript` ба `winget install EclipseAdoptium.Temurin.17.JDK` (тус тусад нь; Git, Node нь суусан бол алгас). Суулгасны дараа терминалаа хаагаад **дахин нээ** (PATH шинэчлэгдэнэ)
-- macOS: `brew install git node ghostscript openjdk@17`
-- Linux: `sudo apt install git nodejs npm ghostscript openjdk-17-jdk`
+> Бүх команд **cmd**-д (`C:\Users\Administrator\Hsk5ji>`) ажиллана. `.sh` скриптийг **заавал** доорх хэлбэрээр ажиллуул (cmd-д `bash` гэж шууд таниагдахгүй):
+> `"C:\Program Files\Git\bin\bash.exe" tools/<скрипт>.sh ...`
+> Скриптэд өгөх замд **`/`** (forward slash) хэрэглэ: `"C:/Users/Administrator/Desktop/nom"`.
 
-Repo-г laptop дээрээ татна:
-```bash
-git clone https://github.com/Asta-13/hsk5ji
-cd hsk5ji
+Шинэ өөрчлөлт татах: `cd C:\Users\Administrator\Hsk5ji` → `git pull`.
+(`git clone` дахин хийх хэрэггүй: "already exists" гэж гарна.)
+
+---
+
+## 0. Урьдчилсан бэлтгэл — ✅ дууссан
+
+Суусан: Git, Node, Ghostscript, JDK 17. Шалгах:
 ```
-
-> Windows дээр `.sh` скриптүүд ажиллуулахад **Git Bash** (Git-тэй хамт суудаг) ашигла.
+git --version
+node -v
+gswin64c --version        (10.08.0)
+java -version             (17)
+```
+Анхаар: Windows дээр Ghostscript-ийн команд `gs` биш **`gswin64c`**. Ghostscript-ийг https://github.com/ArtifexSoftware/ghostpdl-downloads/releases-ээс `gs10080w64.exe` (**GhostPCL биш**) гэж татаж суулгасан.
 
 ---
 
 ## 1. Cloudflare акаунт + R2 + Worker
 
-### 1.1 Акаунт
-1. https://dash.cloudflare.com руу орж үнэгүй акаунт нээнэ.
-2. Зүүн цэсээс **R2 Object Storage** → **Enable R2** дарна.
-   - R2 нь үнэгүй хэмжээтэй (10 GB хадгалалт, сард 1 сая уншилт, **татах хөлс 0**) боловч идэвхжүүлэхэд **карт хүсэж магадгүй**. Хэмжээнээс хэтрэхгүй бол төлбөр гарахгүй. 1.5 GB таны хувьд хэмжээний дотор.
+### 1.1 Акаунт ✅
+R2 идэвхжсэн. (R2 нь 10 GB хадгалалт, сард 1 сая уншилт үнэгүй, **татах хөлс 0**; 1.5 GB таны хувьд хэмжээний дотор.)
 
-### 1.2 Wrangler (Cloudflare-ийн CLI)
-```bash
+### 1.2 Wrangler нэвтрэх
+```
 npm i -g wrangler
-wrangler login          # хөтөч нээгдэнэ, зөвшөөрнө
-wrangler whoami         # нэвтэрсэн эсэхээ шалгана
+wrangler login
+wrangler whoami
 ```
+`wrangler login` дууссан ч хөтөч `localhost:8976 refused to connect` гэж гарвал: терминал `wrangler login`-оо хүлээж байх ёстой (хаахгүй, Ctrl+C дарахгүй), хөтөч нээгдмэгц **хурдан** "Allow" дар. Заримдаа login амжилттай болсон байдаг — `wrangler whoami` ажиллуулж шалга.
 
-### 1.3 Bucket үүсгэх
-```bash
-wrangler r2 bucket create hsk-library
+Хэрэв дахин амжилтгүй бол **API token** ашигла:
+1. Cloudflare dashboard → профайл → **My Profile → API Tokens → Create Token**
+2. **Edit Cloudflare Workers** template → Account policy-д **Workers R2 Storage → Write** байгааг шалга (дутуу бол нэм). Account Resources: **Include → таны account**.
+3. **Create Token** → token-ыг **нэг л удаа** харуулна, хуулж ав. (Нууц! Чатад бүү илгээ.)
+4. Dashboard-ийн **Account ID**-г хуул.
+5. cmd-д (тухайн цонхонд л хүчинтэй):
 ```
+set CLOUDFLARE_API_TOKEN=<token>
+set CLOUDFLARE_ACCOUNT_ID=<account id>
+wrangler whoami
+```
+Дараагийн бүх wrangler команд, upload-ыг **яг энэ цонхонд** ажиллуул.
+
+### 1.3 Bucket ✅
+`wrangler r2 bucket create hsk-library` — үүссэн ("Created bucket 'hsk-library'").
 
 ### 1.4 Worker-ийг гаргах
-```bash
-cd worker
+```
+cd C:\Users\Administrator\Hsk5ji\worker
 wrangler deploy
 ```
-Төгсгөлд ийм хаяг хэвлэнэ:
-`https://hsk-library.<таны-subdomain>.workers.dev`
-→ **Үүнийг хуулж ав** (4-р алхамд хэрэгтэй).
+Анх удаа **workers.dev subdomain** асууна:
+- Зөвхөн **жижиг латин үсэг (a-z), тоо, `-`**. Кирилл, зай, `_` болохгүй. 3-63 тэмдэгт, `-`-ээр эхлэх/дуусахгүй.
+- Нэг үсэг (`y`) гэх мэт богино нэр "unavailable" эсвэл "invalid" гэж гарна. Урт, өвөрмөц нэр сонго. Жишээ: `hsk5ji-mn`, `asta13-hsk`, `byambaa-hsk-lib`.
+- Нэг л удаа сонгоно, дараа нь сольж болохгүй.
 
-Анх удаа гаргахад Cloudflare `workers.dev` subdomain сонгуулна — дурын нэр өгч болно.
+Амжилттай бол ийм хаяг хэвлэнэ: `https://hsk-library.<таны-subdomain>.workers.dev` → **хуулж ав** (4-р алхамд хэрэгтэй).
 
-### 1.5 `wrangler.toml` шалгах
-`worker/wrangler.toml` доторх:
-- `ALLOWED_ORIGIN = "https://asta-13.github.io"` — сайтын домэйн. Өөр домэйн (жишээ нь өөрийн домэйн) нэмбэл таслалаар тусгаарлан нэмнэ: `"https://asta-13.github.io,https://hsk.mn"`. Өөрчилсний дараа дахин `wrangler deploy`.
-- `FREE_KEYS` — нэвтрэлтгүй, үнэгүй нээгдэх файл. Одоо `1. 初级综合 1_part1_21-132.pdf`. Нэр нь R2 дээрх нэртэй **үсэг үсгээрээ ижил** байх ёстой. Хэд хэдэн файл бол `|`-ээр тусгаарла.
+### 1.5 `wrangler.toml` — ALLOWED_ORIGIN, FREE_KEYS
+`worker/wrangler.toml`:
+- `ALLOWED_ORIGIN = "https://asta-13.github.io"` — **Worker-ийн хаяг биш**, харин "ямар **сайт** энэ Worker-ийн PDF-ийг уншиж болох вэ" гэсэн жагсаалт (CORS). Одоогийн сайт `asta-13.github.io/hsk5ji` тул яг одоогийнхоороо үлдээ. Хэрэв дараа нь өөрийн домэйн (жишээ нь `hsk.mn`) авч сайтаа тэнд холбовол таслалаар нэм: `"https://asta-13.github.io,https://hsk.mn"`, дараа нь `wrangler deploy` дахин. Worker-ийн `workers.dev` хаяг ингэхэд өөрчлөгдөхгүй.
+- `FREE_KEYS` — нэвтрэлтгүй, үнэгүй нээгдэх файл. Одоо `1. 初级综合 1_part1_21-132.pdf`. R2 дээрх нэртэй үсэг үсгээрээ ижил байх ёстой; олон файл бол `|`-ээр тусгаарла.
 
 ---
 
-## 2. PDF-ээ татах → шахах → R2 руу оруулах
+## 2. PDF шахах → R2 руу оруулах
 
-### 2.1 Hugging Face-ээс татах
-Таны dataset: `Byambaa13/Library`.
-```bash
-pip install -U huggingface_hub
-huggingface-cli download Byambaa13/Library --repo-type dataset --local-dir ./pdfs
+### 2.1 PDF татах — ✅ алгас
+PDF-үүд аль хэдийн `C:\Users\Administrator\Desktop\nom` дотор байгаа. Нэрс library.json-тай таарч байгааг шалгасан:
 ```
-(Хэрэв файлууд өөр дээрээ бий бол энэ алхмыг алгас.)
-
-`tools/source-pdfs/` доторх PDF-үүд OCR-д ашигласан эх хувь. Номын сангийнх нь тэднээс өөр — `data/books/library.json`-ийн `parts[].f` талбарт бичигдсэн нэрүүдээр нь татна.
-
-### 2.2 Шахах
-```bash
-cd ..                                   # repo-ийн root руу
-bash tools/compress_pdfs.sh ./pdfs ./pdfs-small
+node tools/check_library_files.mjs "C:\Users\Administrator\Desktop\nom"
 ```
-Скрипт файл бүрийн өмнөх/дараах хэмжээг хэвлэнэ.
-- Үр дүн хэт бүдэг байвал: `bash tools/compress_pdfs.sh ./pdfs ./pdfs-small 170` (DPI-г нэмнэ, 130 → 170).
-- Нэг файлыг нээж хуудсуудыг нүдээр шалга: текст, иероглиф тод уншигдаж байна уу?
-- Нийт хэмжээг шалга: `du -sh pdfs-small` — 1.5 GB-аас хамаагүй багасах ёстой.
+`library.json: 49 файл | хавтас: 49 PDF` · `✅ Бүх файл байна.` гарсан.
+
+### 2.2 Шахах (Ghostscript)
+Эхлээд **нэг файл дээр турш** (49-ийг шахахаас өмнө):
+```
+mkdir C:\Users\Administrator\Desktop\test
+copy "C:\Users\Administrator\Desktop\nom\1. 初级综合 1_part1_21-132.pdf" C:\Users\Administrator\Desktop\test
+"C:\Program Files\Git\bin\bash.exe" tools/compress_pdfs.sh "C:/Users/Administrator/Desktop/test" "C:/Users/Administrator/Desktop/test-130"
+"C:\Program Files\Git\bin\bash.exe" tools/compress_pdfs.sh "C:/Users/Administrator/Desktop/test" "C:/Users/Administrator/Desktop/test-170" 170
+"C:\Program Files\Git\bin\bash.exe" tools/compress_pdfs.sh "C:/Users/Administrator/Desktop/test" "C:/Users/Administrator/Desktop/test-200" 200 printer
+```
+Скриптийн аргумент: `IN_DIR OUT_DIR [DPI=130] [preset=ebook|printer]`.
+- Гурван үр дүнг утсан дээр/нүдээр нээж, **иероглиф тод уншигдаж байна уу** гэж харьцуул.
+- Бүдэг байвал **DPI-г нэм** (130 → 170 → 200). Хэмжээ нь нэмэгдэнэ, харин R2-ийн 10 GB-д багтах тул чанарыг сонго.
+- Шахалт нь эх файлаас **тод болгож чадахгүй** — зөвхөн эх чанарын хэдэн хувийг хадгалахаа тогтооно.
+
+Сонгосон тохиргоогоор бүх 49-ийг шах:
+```
+"C:\Program Files\Git\bin\bash.exe" tools/compress_pdfs.sh "C:/Users/Administrator/Desktop/nom" "C:/Users/Administrator/Desktop/nom-small" 170
+```
+10–30 минут явна, терминалаа хаахгүй. Файл бүрийн `өмнө -> дараа` хэмжээг хэвлэнэ.
+Нийт хэмжээ: `dir "C:\Users\Administrator\Desktop\nom-small"` (доод талд нийт).
+
+> Windows-ийн Git Bash дээр `/ebook` гэх аргументыг зам гэж андуурдаг байсныг скриптэд засаад оруулсан. Хэрэв `Invalid value for option -dPDFSETTINGS=C:/Program Files/Git/ebook` гэж гарвал `git pull` хийж скриптээ шинэчил.
 
 ### 2.3 R2 руу оруулах
-```bash
-bash tools/upload_library.sh ./pdfs-small
+Wrangler нэвтэрсэн (эсвэл `CLOUDFLARE_API_TOKEN` тохируулсан) цонхонд:
 ```
-- Файлын нэр **өөрчлөгдөхгүй**, `library.json`-ийн `f` талбартай яг таарна. Нэр өөрчлөгдсөн бол сайт 404 өгнө.
-- Шалгах: `wrangler r2 object list hsk-library`
+"C:\Program Files\Git\bin\bash.exe" tools/upload_library.sh "C:/Users/Administrator/Desktop/nom-small"
+```
+- Файлын нэр **өөрчлөгдөхгүй** (library.json-тай яг таарна).
+- Шалгах: `wrangler r2 object list hsk-library` (49 файл гарах ёстой).
+- Файл бүр том тул хэдэн арван минут явж болно.
 
 ---
 
@@ -227,6 +263,9 @@ bubblewrap fingerprint list
 | Үнэгүй файл 403 | `FREE_KEYS` яг R2-ийн нэртэй таарах ёстой. |
 | Premium олгосноос хойш хоцорч нээгдэнэ | Worker эрхийн шалгалтыг 5 минут кэшлэдэг (`OK_TTL`). Хүлээх эсвэл бага болгоно. |
 | Эхний ачаалал удаан | DPI багасгаж дахин шахах; хуудсыг зургийн (WebP) хэлбэрт шилжүүлэх нь дараагийн сайжруулалт. |
+| `bash` is not recognized (cmd) | `"C:\\Program Files\\Git\\bin\\bash.exe" tools/...` гэж бүтэн замтай дууд |
+| `gswin64c` танигдахгүй | Ghostscript-ийн `bin` хавтсыг PATH-д нэм, терминалаа дахин нээ |
+| `localhost:8976 refused` (wrangler login) | 1.2-ыг үз (API token) |
 | APK дээр хаягийн мөр гарна | 6.3-ыг шалга (assetlinks URL, SHA-256). |
 
 ## 8. Зардлын тойм
