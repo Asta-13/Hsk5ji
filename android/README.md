@@ -24,3 +24,6 @@ APK-г GitHub Releases / өөрийн сайт дээр тавина. Утсан
 ## Бэлэн файлууд
 `android/site-root/` — `asta-13.github.io` репод шууд хуулах файлууд (`index.html`, `.nojekyll`, `.well-known/assetlinks.json`).
 `node android/make_assetlinks.mjs <SHA-256> <зам>` — fingerprint-ээс assetlinks.json үүсгэнэ.
+
+## GitHub Actions-аар бүтээх (VPN/Google-д хандалтгүй үед)
+`.github/workflows/build-apk.yml` — Actions → Build Android APK → Run workflow. Secrets: `ANDROID_KEYSTORE_B64`, `KEYSTORE_PASSWORD`. Дэлгэрэнгүйг `docs/premium-apk-setup-mn.md`-ээс үз.

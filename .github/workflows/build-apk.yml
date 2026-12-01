@@ -1,0 +1,80 @@
+name: Build Android APK
+
+# Гараар ажиллуулна: GitHub → Actions → "Build Android APK" → Run workflow.
+# Шаардлагатай Secrets (Settings → Secrets and variables → Actions):
+#   ANDROID_KEYSTORE_B64 — hsk5ji.keystore-ийн base64
+#   KEYSTORE_PASSWORD    — keystore-ийн нууц үг (key password-тай ижил)
+on:
+  workflow_dispatch:
+    inputs:
+      publish:
+        description: "GitHub Release-д APK хавсаргах (хүн бүр татаж авна)"
+        type: boolean
+        default: true
+
+permissions:
+  contents: write
+
+jobs:
+  apk:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    env:
+      KS_B64: ${{ secrets.ANDROID_KEYSTORE_B64 }}
+      KS_PASS: ${{ secrets.KEYSTORE_PASSWORD }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Secrets шалгах
+        run: |
+          [ -n "$KS_B64" ] || { echo "::error::ANDROID_KEYSTORE_B64 secret алга"; exit 1; }
+          [ -n "$KS_PASS" ] || { echo "::error::KEYSTORE_PASSWORD secret алга"; exit 1; }
+
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "17"
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+
+      - uses: android-actions/setup-android@v3
+
+      - name: Bubblewrap суулгах, тохируулах
+        run: |
+          npm install -g @bubblewrap/cli
+          mkdir -p ~/.bubblewrap
+          printf '{"jdkPath":"%s","androidSdkPath":"%s"}' "$JAVA_HOME" "$ANDROID_HOME" > ~/.bubblewrap/config.json
+          cat ~/.bubblewrap/config.json
+
+      - name: Keystore бэлтгэх
+        working-directory: android
+        run: |
+          echo "$KS_B64" | tr -d '\r\n ' | base64 -d > hsk5ji.keystore
+          keytool -list -v -keystore hsk5ji.keystore -alias hsk5ji -storepass:env KS_PASS | grep -E "SHA256|Alias name|Valid"
+
+      - name: APK бүтээх
+        working-directory: android
+        env:
+          BUBBLEWRAP_KEYSTORE_PASSWORD: ${{ secrets.KEYSTORE_PASSWORD }}
+          BUBBLEWRAP_KEY_PASSWORD: ${{ secrets.KEYSTORE_PASSWORD }}
+        run: |
+          bubblewrap update --skipVersionUpgrade --manifest=./twa-manifest.json
+          bubblewrap build --skipPwaValidation --manifest=./twa-manifest.json
+          ls -la *.apk *.aab
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: hsk5ji-apk
+          path: |
+            android/app-release-signed.apk
+            android/app-release-bundle.aab
+
+      - name: GitHub Release
+        if: ${{ inputs.publish }}
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: apk-${{ github.run_number }}
+          name: HSK Android APK (build ${{ github.run_number }})
+          files: android/app-release-signed.apk
