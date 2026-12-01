@@ -124,7 +124,7 @@ def main() -> None:
         errors.append("js/app.js is missing")
     else:
         app = app_script.read_text(encoding="utf-8")
-        for feature in ("renderAdaptiveFocus", "adaptiveCard", "data-adaptive-action", "adaptiveMissTitle", "srsDue()", "missDue()"):
+        for feature in ("renderAdaptiveFocus", "adaptiveCard", "data-adaptive-action", "adaptiveMissTitle", "srsDue()", "missDue()", "exReviewHtml", "exOptionLabel", "exReviewTitle"):
             if feature not in app:
                 errors.append(f"adaptive learning focus is missing expected feature: {feature}")
 

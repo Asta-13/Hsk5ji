@@ -675,6 +675,13 @@ var DATA=window.DATA;
     exRetry:["Алдсан үгсээ дахин шалгах","Retest the missed words","Повторить слова с ошибками","間違えた単語を再テスト"],
     exAgain:["Шинэ шалгалт","New test","Новый тест","新しいテスト"],
     exHistT:["Сүүлийн дүнгүүд","Recent results","Последние результаты","最近の結果"],
+    exReviewTitle:["🧾 Хариултын дэлгэрэнгүй","🧾 Answer review","🧾 Разбор ответов","🧾 解答の確認"],
+    exReviewCorrect:["Зөв","Correct","Верно","正解"],
+    exReviewWrong:["Буруу","Incorrect","Неверно","不正解"],
+    exReviewUnanswered:["Хариулаагүй","Not answered","Без ответа","未回答"],
+    exReviewSelected:["Таны сонголт","Your answer","Ваш ответ","あなたの回答"],
+    exReviewAnswer:["Зөв хариулт","Correct answer","Правильный ответ","正しい答え"],
+    exReviewWord:["Үг: {h} · {p} · {m}","Word: {h} · {p} · {m}","Слово: {h} · {p} · {m}","単語：{h} · {p} · {m}"],
     exXp:["+{x} XP","+{x} XP","+{x} XP","+{x} XP"],
     tNoSpeak:["Дуудлага энэ төхөөрөмжид ажиллахгүй байна.","Pronunciation is not available on this device.","Произношение недоступно на этом устройстве.","この端末では発音を再生できません。"]
   };
@@ -4031,6 +4038,34 @@ var DATA=window.DATA;
     pPatch({ex:hist,miss:S.profile.miss||{},srs:S.profile.srs||{}});missDirty=false;var xp=ok*5+(EX.mock&&pct>=60?20:0);addXp(xp);
     exResult(pct,xp);
   }
+  function exOptionLabel(q,o){
+    if(!o)return T('exReviewUnanswered');
+    if(q.type==='sl'||q.type==='tr')return o.t||o.m||o.h||'';
+    if(q.type==='mn2zh'||q.type==='listen'||q.type==='cloze')return o.h||'';
+    return mn(o.m||'');
+  }
+  function exReviewHtml(){
+    if(!EX||!EX.qs||!EX.qs.length)return '';
+    var sec={L:'exSecL',R:'exSecR',V:'exSecV'};
+    var rows=EX.qs.map(function(q,i){
+      var correct=q.opts.filter(function(o){return o.h===q.w.h})[0]||q.w;
+      var prompt=q.type==='sl'||q.type==='tr'?q.z:
+        q.type==='cloze'?(q.z||'').replace('＿＿',q.w.h):
+        q.type==='mn2zh'?mn(q.w.m):q.w.h;
+      var chosen=q.pick==null?T('exReviewUnanswered'):exOptionLabel(q,q.opts[q.pick]);
+      var right=exOptionLabel(q,correct),ok=exRight(q);
+      var status=ok?T('exReviewCorrect'):T('exReviewWrong');
+      var promptLang=(q.type==='mn2zh')?'':' lang="zh"';
+      return '<article class="exam-review-item '+(ok?'is-correct':'is-wrong')+'">'+
+        '<div class="exam-review-top"><b>#'+(i+1)+' · '+esc(EX.mock&&q.sec?T(sec[q.sec]):'')+'</b><span>'+esc(status)+'</span></div>'+
+        '<div class="exam-review-prompt"'+promptLang+'>'+esc(prompt||q.w.h)+'</div>'+
+        '<div class="exam-review-answer"><small>'+esc(T('exReviewSelected'))+'</small><span>'+esc(chosen)+'</span></div>'+
+        '<div class="exam-review-answer"><small>'+esc(T('exReviewAnswer'))+'</small><span>'+esc(right)+'</span></div>'+
+        '<div class="exam-review-word" lang="zh">'+esc(T('exReviewWord',{h:q.w.h,p:q.w.p||'',m:q.w.m||''}))+'</div>'+
+      '</article>';
+    }).join('');
+    return '<details class="exam-review"><summary>'+esc(T('exReviewTitle'))+' <span>＋</span></summary><div class="exam-review-list">'+rows+'</div></details>';
+  }
   function exResult(pct,xp){
     if(pct>=80)fxWin(pct===100?'big':'small');
     var n=EX.qs.length,wrong=EX.qs.filter(function(q){return !exRight(q)}).map(function(q){return q.w});
@@ -4046,6 +4081,7 @@ var DATA=window.DATA;
       }).join('')+'</div>';
       h+='<button class="btn small" type="button" data-exam="addwrong" style="align-self:flex-start">'+esc(T('exAddAll'))+'</button><button class="btn" type="button" data-exam="retry">'+esc(T('exRetry'))+'</button>';
     }
+    h+=exReviewHtml();
     h+='<div class="row"><button class="btn'+(wrong.length?' ghost':'')+'" type="button" data-exam="again">'+esc(T('exAgain'))+'</button><button class="btn ghost" type="button" data-exam="menu">'+esc(T('plBack'))+'</button></div>';
     $('exDone').innerHTML=h;exShow('exDone');
   }
