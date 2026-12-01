@@ -24,11 +24,16 @@
   "splashScreenFadeOutDuration": 300,
   "fallbackType": "customtabs",
   "features": {},
-  "alphaDependencies": { "enabled": false },
+  "alphaDependencies": {
+    "enabled": false
+  },
   "isChromeOSOnly": false,
   "isMetaQuest": false,
-  "minSdkVersion": 21,
+  "minSdkVersion": 24,
   "shortcuts": [],
   "generatorApp": "bubblewrap-cli",
-  "signingKey": { "path": "./hsk5ji.keystore", "alias": "hsk5ji" }
+  "signingKey": {
+    "path": "./hsk5ji.keystore",
+    "alias": "hsk5ji"
+  }
 }
