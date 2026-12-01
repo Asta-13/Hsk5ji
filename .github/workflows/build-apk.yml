@@ -46,14 +46,18 @@ jobs:
       - name: Bubblewrap суулгах, Android SDK тохируулах
         run: |
           npm install -g @bubblewrap/cli
-          # Android SDK-г стандарт байрлалд ашиглана; cmdline-tools-г SDK root руу хуулж байрлалыг эвдэхгүй.
-          SDK="$ANDROID_HOME"
-          SDKMANAGER="$SDK/cmdline-tools/latest/bin/sdkmanager"
+          # Bubblewrap-д SDKMANAGER root layout шаардлагатай тул cmdline-tools-г root руу flatten хийж, package-уудыг ижил root-д суулгана.
+          SDK="$HOME/bw-sdk"
+          mkdir -p "$SDK"
+          cp -r "$ANDROID_HOME/cmdline-tools/latest/." "$SDK/"
+          SDKMANAGER="$SDK/bin/sdkmanager"
           test -x "$SDKMANAGER" || { echo "::error::sdkmanager олдсонгүй: $SDKMANAGER"; exit 1; }
           yes | "$SDKMANAGER" --sdk_root="$SDK" --licenses >/dev/null || true
           "$SDKMANAGER" --sdk_root="$SDK" "platforms;android-36" "platform-tools" "build-tools;36.0.0"
-          echo "--- SDK platforms:"; ls "$SDK/platforms"
-          test -d "$SDK/platforms/android-36" || { echo "::error::android-36 install хийгдээгүй"; exit 1; }
+          echo "--- SDK packages/platform contents:"
+          ls -la "$SDK/platforms/android-36"
+          test -f "$SDK/platforms/android-36/android.jar" || { echo "::error::android.jar байхгүй"; exit 1; }
+          test -d "$SDK/build-tools/36.0.0" || { echo "::error::build-tools 36.0.0 байхгүй"; exit 1; }
           mkdir -p ~/.bubblewrap
           printf '{"jdkPath":"%s","androidSdkPath":"%s"}' "$JAVA_HOME" "$SDK" > ~/.bubblewrap/config.json
           echo "ANDROID_HOME=$SDK" >> "$GITHUB_ENV"
