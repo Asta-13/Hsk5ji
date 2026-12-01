@@ -88,3 +88,13 @@ Scope: repository structure, startup loading, cache, mobile/PWA and content reli
 - This is a source-branch change only. The live GitHub Pages site and Android package remain unchanged until the PR is reviewed and merged.
 - Visual checks still required on iPhone Safari (browser and standalone), Android Chrome/TWA, desktop Chrome, and dark mode. Compare the Google Fonts CSS transfer size in DevTools before/after; actual savings depend on browser/font subset negotiation and cache state.
 
+
+
+## Runtime dataset dependency map (2026-12-01)
+
+- Added `docs/data-dependency-map.md` with the current CORE dataset inventory, source call sites, decoded source character counts, and a safe deferral order.
+- The strongest candidate is `EXD` (`data/examples.json`, 145,434 decoded characters): it supports AI teacher examples, build/cloze games, mock exams, and dictation. Its multiple entry points mean it cannot simply be removed from CORE without async gates.
+- `SCN` is also feature-specific (21,133 characters), but smaller. `RAD` is only 1,074 characters; moving it alone would not justify extra complexity. `DCP` is 36,261 characters and paired with decomposition.
+- `LESSONS` also feeds the sentence fallback used by `exSent`; `BKW_RAW` is used by general HSK lookup and translation maps. Keep both in CORE.
+- No runtime loading behavior changed in this pass. The next implementation should defer only EXD, keep its service-worker precache entry, and add loading gates at every feature entry point before changing the startup set.
+- This dependency map is static source analysis; it does not replace online/offline feature testing or cold/warm measurements.
