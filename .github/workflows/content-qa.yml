@@ -54,3 +54,5 @@ jobs:
         run: python tools/qa_frontend.py
       - name: Check shell JavaScript syntax
         run: node --check js/shell-enhancements.js
+      - name: Check learning tools JavaScript syntax
+        run: node --check js/learning-tools.js
