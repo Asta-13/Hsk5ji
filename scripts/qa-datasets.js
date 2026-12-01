@@ -21,11 +21,34 @@ for(let level=1;level<=6;level++){
   if(typeof words[level]!=='string'||!words[level].trim())throw new Error('hsk-words.json missing level '+level);
   const entries=words[level].split(',').filter(Boolean);
   if(entries.length<50)throw new Error('Unexpectedly small vocabulary set for HSK '+level);
-  for(const entry of entries){if(!entry.includes('|'))throw new Error('Malformed vocabulary entry in HSK '+level+': '+entry)}
+  const seenWords=new Set();
+  for(const entry of entries){
+    const parts=entry.split('|');
+    if(parts.length!==2 || parts.some(x=>!x.trim()))throw new Error('Malformed vocabulary entry in HSK '+level+': '+entry);
+    const word=parts[0].trim();
+    if(seenWords.has(word))throw new Error('Duplicate vocabulary word in HSK '+level+': '+word);
+    seenWords.add(word);
+  }
 }
 const translations=JSON.parse(read('data/grammar-translations.json'));
 if(!translations||typeof translations!=='object'||Array.isArray(translations))throw new Error('grammar translations must be an object');
+for(const [key,value] of Object.entries(translations)){
+  if(!value||typeof value!=='object'||!Array.isArray(value.m)||!Array.isArray(value.t)||value.m.length!==3||value.t.length!==3){
+    throw new Error('Malformed grammar translation record: '+key+' (expected m/t arrays of 3)');
+  }
+}
 const mongolianText=JSON.parse(read('data/hsk-mongolian.json'));
 const mongolian=mongolianText.split(/\r?\n/).filter(Boolean);
-for(const [i,line] of mongolian.entries())if(!line.includes('='))throw new Error('hsk-mongolian line '+(i+1)+' lacks = delimiter');
-console.log('Dataset structural QA passed: '+grammarCount+' grammar rows, '+grammarDuplicates+' duplicate grammar keys, '+Object.keys(words).length+' HSK levels, '+Object.keys(translations).length+' grammar translations, '+mongolian.length+' Mongolian dictionary rows.');
+const dictionaryKeys=new Set();
+for(const [i,line] of mongolian.entries()){
+  const parts=line.split('=');
+  if(parts.length!==2||!parts[0].trim()||!parts[1].trim())throw new Error('Malformed hsk-mongolian line '+(i+1));
+  if(dictionaryKeys.has(parts[0].trim()))throw new Error('Duplicate Mongolian dictionary key at line '+(i+1)+': '+parts[0].trim());
+  dictionaryKeys.add(parts[0].trim());
+}
+const examples=JSON.parse(read('data/examples.json'));
+if(!examples||typeof examples!=='object'||Array.isArray(examples))throw new Error('examples.json must be an object');
+for(const [word,pair] of Object.entries(examples)){
+  if(!Array.isArray(pair)||pair.length!==2||pair.some(x=>typeof x!=='string'||!x.trim()))throw new Error('Malformed example for '+word);
+}
+console.log('Dataset structural QA passed: '+grammarCount+' grammar rows, '+grammarDuplicates+' duplicate grammar keys, '+Object.keys(words).length+' HSK levels, '+Object.keys(translations).length+' grammar translations, '+mongolian.length+' Mongolian dictionary rows, '+Object.keys(examples).length+' examples.');
