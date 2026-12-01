@@ -12,6 +12,7 @@ on:
       - 'js/loader.js'
       - 'js/app.js'
       - 'js/shell-enhancements.js'
+      - 'js/learning-tools.js'
       - 'sw.js'
       - 'tools/qa_frontend.py'
       - 'docs/data-dependency-map.md'
