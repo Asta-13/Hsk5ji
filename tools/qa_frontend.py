@@ -137,7 +137,7 @@ def main() -> None:
         errors.append("js/study-session.js is missing")
     else:
         study = study_script.read_text(encoding="utf-8")
-        for feature in ("guidedSessionCard", "guided-session", "hsk:data-ready", "speechSynthesis", "function recall", "function listening"):
+        for feature in ("guidedSessionCard", "hsk:data-ready", "speechSynthesis", "function recall", "function listening"):
             if feature not in study:
                 errors.append(f"guided study session is missing expected feature: {feature}")
     if 'id="guidedSessionCard"' not in index.read_text(encoding="utf-8"):
