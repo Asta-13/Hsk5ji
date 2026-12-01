@@ -69,3 +69,12 @@ Scope: repository structure, startup loading, cache, mobile/PWA and content reli
 3. Start with a low-risk, isolated resource (for example a feature-only dataset) only if all accesses can be guarded and a fallback is provided.
 4. Test guest/auth, each feature, offline launch, language switching, iOS media, and Android TWA against the checklist.
 5. Merge only after CI and manual regression checks pass.
+
+
+## Performance profiling helper (2026-12-01)
+
+- Added `tools/performance-audit.js`, a read-only DevTools helper that summarizes Navigation Timing, Paint Timing, visible resource count, reported transfer/body sizes, service-worker control, and the largest resources.
+- Added `docs/performance-profiling.md` with repeatable cold/warm test steps, interpretation notes, and a test-record table.
+- The helper is intentionally not loaded by `index.html` and does not change production behavior, local storage, service-worker caches, or user progress.
+- Transfer sizes reported by the Performance API may omit cross-origin bytes or show zero for cache hits; cross-check with the DevTools Network panel.
+- No runtime optimization has been applied yet. First collect comparable measurements, then target the actual largest startup costs.
