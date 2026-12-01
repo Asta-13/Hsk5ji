@@ -38,6 +38,39 @@ def fail(message: str) -> None:
     raise SystemExit("FAIL: " + message)
 
 
+def css_brace_depth(css: str) -> tuple[int, bool]:
+    depth = 0
+    quote = ""
+    comment = False
+    i = 0
+    while i < len(css):
+        char = css[i]
+        nxt = css[i + 1] if i + 1 < len(css) else ""
+        if comment:
+            if char == "*" and nxt == "/":
+                comment = False
+                i += 2
+                continue
+        elif quote:
+            if char == "\\":
+                i += 2
+                continue
+            if char == quote:
+                quote = ""
+        elif char == "/" and nxt == "*":
+            comment = True
+            i += 2
+            continue
+        elif char in ("'", '"'):
+            quote = char
+        elif char == "{":
+            depth += 1
+        elif char == "}":
+            depth -= 1
+        i += 1
+    return depth, not quote and not comment
+
+
 def main() -> None:
     index = ROOT / "index.html"
     if not index.is_file():
@@ -81,19 +114,12 @@ def main() -> None:
     css_path = ROOT / "css/style.css"
     try:
         css = css_path.read_text(encoding="utf-8")
-        # Strip comments and quoted strings before checking structural braces.
-        structural = re.sub(r"/\\*.*?\\*/", "", css, flags=re.S)
-        structural = re.sub(r"""'(?:\\\\.|[^'\\\\])*'|"(?:\\\\.|[^"\\\\])*" """.strip(), "", structural)
-        depth = 0
-        for char in structural:
-            if char == "{":
-                depth += 1
-            elif char == "}":
-                depth -= 1
-                if depth < 0:
-                    errors.append("css/style.css has an unexpected closing brace")
-                    break
-        if depth:
+        depth, closed = css_brace_depth(css)
+        if not closed:
+            errors.append("css/style.css has an unclosed comment or string")
+        if depth < 0:
+            errors.append("css/style.css has an unexpected closing brace")
+        elif depth:
             errors.append(f"css/style.css has {depth} unclosed brace(s)")
         if "prefers-reduced-motion:reduce" not in css:
             errors.append("CSS should retain reduced-motion support")
