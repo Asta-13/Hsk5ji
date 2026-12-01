@@ -110,6 +110,15 @@ def main() -> None:
     except (OSError, json.JSONDecodeError) as exc:
         errors.append(f"manifest.json is invalid: {exc}")
 
+    shell_script = ROOT / "js/shell-enhancements.js"
+    if not shell_script.is_file():
+        errors.append("js/shell-enhancements.js is missing")
+    else:
+        shell = shell_script.read_text(encoding="utf-8")
+        for feature in ("menuSearch", "backToTop", "addEventListener('offline'", "addEventListener('online'", "prefers-reduced-motion"):
+            if feature not in shell:
+                errors.append(f"shell enhancement is missing expected feature: {feature}")
+
     css_path = ROOT / "css/style.css"
     try:
         css = css_path.read_text(encoding="utf-8")
@@ -132,7 +141,7 @@ def main() -> None:
             print("ERROR:", error)
         raise SystemExit(1)
 
-    print(f"PASS: checked {len(parser.assets)} local shell assets, manifest, viewport, service worker hook, and CSS structure")
+    print(f"PASS: checked {len(parser.assets)} local shell assets, manifest, viewport, service worker hook, shell enhancements, and CSS structure")
 
 
 if __name__ == "__main__":
