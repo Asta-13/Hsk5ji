@@ -43,3 +43,5 @@ jobs:
         run: python tools/qa_content.py
       - name: Run PWA shell checks
         run: python tools/qa_frontend.py
+      - name: Check shell JavaScript syntax
+        run: node --check js/shell-enhancements.js
