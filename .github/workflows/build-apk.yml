@@ -46,8 +46,14 @@ jobs:
       - name: Bubblewrap суулгах, тохируулах
         run: |
           npm install -g @bubblewrap/cli
+          # Bubblewrap нь SDK-ийн ROOT дээр bin/sdkmanager + lib байхыг шаарддаг (cmdline-tools/latest/ бүтэц таниггүй) → тусдаа SDK хавтас бэлтгэнэ
+          SDK="$HOME/bw-sdk"
+          mkdir -p "$SDK"
+          cp -r "$ANDROID_HOME/cmdline-tools/latest/." "$SDK/"
+          ls "$SDK" "$SDK/bin"
+          yes | "$SDK/bin/sdkmanager" --sdk_root="$SDK" --licenses > /dev/null || true
           mkdir -p ~/.bubblewrap
-          printf '{"jdkPath":"%s","androidSdkPath":"%s"}' "$JAVA_HOME" "$ANDROID_HOME" > ~/.bubblewrap/config.json
+          printf '{"jdkPath":"%s","androidSdkPath":"%s"}' "$JAVA_HOME" "$SDK" > ~/.bubblewrap/config.json
           cat ~/.bubblewrap/config.json
 
       - name: Keystore бэлтгэх
