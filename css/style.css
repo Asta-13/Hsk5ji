@@ -1488,3 +1488,21 @@ input,textarea,select{max-width:100%}
 }
 
 .mgrid .tab.menu-filter-hidden{display:none!important}
+
+@media(min-width:1100px){
+  #p-hsk:not([hidden]) #hskList,
+  #p-gram:not([hidden]) #gmList,
+  #p-words:not([hidden]) #wordList{
+    display:grid;grid-template-columns:repeat(2,minmax(0,1fr));
+    align-items:start;gap:14px
+  }
+  #p-hsk:not([hidden]) #hskList>.btn,
+  #p-words:not([hidden]) #wordList>.btn{grid-column:1/-1}
+  #p-words:not([hidden]){
+    display:grid;grid-template-columns:minmax(0,1fr) minmax(280px,.8fr);
+    align-items:start;gap:20px
+  }
+  #p-words>#addForm{grid-column:1}
+  #p-words>.card:nth-of-type(2){grid-column:2}
+  #p-words>.card:nth-of-type(3){grid-column:1/-1}
+}
