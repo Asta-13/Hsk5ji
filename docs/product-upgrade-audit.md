@@ -51,3 +51,21 @@ Scope: repository structure, startup loading, cache, mobile/PWA and content reli
 - Large monolithic frontend files make regressions harder to diagnose.
 - Existing cache may serve old versions until updates propagate.
 - Content quality needs systematic validation rather than manual spot checks alone.
+
+## Follow-up inspection (2026-12-01)
+
+- The loader currently requests the full CORE map before app.js starts: HSK words, Mongolian translations, grammar, lessons, examples, book vocabulary, scenarios, radicals, and decomposition data.
+- The loader explicitly exposes HSKRAW and DATA globals because the monolithic app.js reads global datasets. Moving any one dataset behind a lazy loader without tracing every read site risks runtime regressions; do not split CORE until dependencies are mapped and tested.
+- English/Russian/Japanese translation JSON files are already deferred unless the saved language preference requires them. Preserve this behavior.
+- The service worker precaches CORE during install and optionally caches the three large translation files. Audio/video extensions bypass the service worker to preserve iOS Range requests. Do not change media handling casually.
+- The service-worker cache version is hsk-v102. Any future change to its precache list or caching semantics should increment VER and be tested online/offline on iOS Safari and Android TWA.
+- The QA workflow completed successfully for the strengthened checker commit (run #2). This verifies structural checks only; it is not a linguistic review or device test.
+- A manual release regression checklist is now available at docs/regression-checklist.md.
+
+## Safe next optimization sequence
+
+1. Instrument startup in a development-only branch to measure request count, transferred bytes, and time-to-ready on cold/warm cache.
+2. Map each CORE dataset's read sites in app.js before considering lazy loading.
+3. Start with a low-risk, isolated resource (for example a feature-only dataset) only if all accesses can be guarded and a fallback is provided.
+4. Test guest/auth, each feature, offline launch, language switching, iOS media, and Android TWA against the checklist.
+5. Merge only after CI and manual regression checks pass.
