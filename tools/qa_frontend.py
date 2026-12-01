@@ -115,7 +115,7 @@ def main() -> None:
         errors.append("js/learning-tools.js is missing")
     else:
         learning = learning_script.read_text(encoding="utf-8")
-        for feature in ("dailyLearningTools", "speechSynthesis", "focus-clock", "hsk:data-ready"):
+        for feature in ("dailyLearningTools", "speechSynthesis", "focus-clock", "hsk:data-ready", "sentence-practice", "EXD"):
             if feature not in learning:
                 errors.append(f"learning tools are missing expected feature: {feature}")
 
