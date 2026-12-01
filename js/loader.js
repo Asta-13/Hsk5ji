@@ -25,8 +25,6 @@
 
   function getJSON(f){return fetch(f).then(function(r){
     if(!r.ok)throw new Error(f+' → '+r.status);return r.json()})}
-  function getText(f){return fetch(f).then(function(r){
-    if(!r.ok)throw new Error(f+' → '+r.status);return r.text()})}
   function loadScript(src,ms){return new Promise(function(res){
     var s=document.createElement('script'),t=setTimeout(res,ms||15000);
     s.src=src;s.onload=s.onerror=function(){clearTimeout(t);res()};
@@ -73,7 +71,6 @@
 
   var jobs=[
     track(loadSet(CORE)),
-    track(getText('js/app.js')),
     track(loadScript(SUPABASE))
   ];
   if(needI18N)jobs.push(track(loadSet(I18N).then(exposeI18N)));

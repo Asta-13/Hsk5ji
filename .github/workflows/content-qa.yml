@@ -1,0 +1,47 @@
+name: PWA and Content QA
+on:
+  pull_request:
+    paths:
+      - 'data/*.json'
+      - 'tools/qa_content.py'
+      - 'index.html'
+      - 'manifest.json'
+      - 'css/style.css'
+      - 'js/loader.js'
+      - 'js/app.js'
+      - 'js/shell-enhancements.js'
+      - 'sw.js'
+      - 'tools/qa_frontend.py'
+      - 'docs/data-dependency-map.md'
+      - 'docs/regression-checklist.md'
+      - '.github/workflows/content-qa.yml'
+  push:
+    branches: [main]
+    paths:
+      - 'data/*.json'
+      - 'tools/qa_content.py'
+      - 'docs/regression-checklist.md'
+      - 'index.html'
+      - 'manifest.json'
+      - 'css/style.css'
+      - 'js/loader.js'
+      - 'js/app.js'
+      - 'js/shell-enhancements.js'
+      - 'sw.js'
+      - 'tools/qa_frontend.py'
+      - 'docs/data-dependency-map.md'
+      - '.github/workflows/content-qa.yml'
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Run content sanity checks
+        run: python tools/qa_content.py
+      - name: Run PWA shell checks
+        run: python tools/qa_frontend.py
+      - name: Check shell JavaScript syntax
+        run: node --check js/shell-enhancements.js
