@@ -133,6 +133,10 @@ def main() -> None:
             errors.append("CSS should retain reduced-motion support")
         if "safe-area-inset-bottom" not in css:
             errors.append("CSS should retain bottom safe-area support")
+        if ".menu-filter-hidden" not in css:
+            errors.append("CSS should support searchable menu filtering without changing hidden attributes")
+        if "@media(min-width:1100px)" not in css:
+            errors.append("CSS should include wide-screen content layouts")
     except OSError as exc:
         errors.append(f"cannot read css/style.css: {exc}")
 
