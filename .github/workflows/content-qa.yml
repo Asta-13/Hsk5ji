@@ -23,7 +23,10 @@ on:
     paths:
       - 'data/*.json'
       - 'tools/qa_content.py'
+      - 'tools/qa_mongolian.py'
+      - 'tools/qa_frontend.py'
       - 'docs/regression-checklist.md'
+      - 'docs/mongolian-content-audit.md'
       - 'index.html'
       - 'manifest.json'
       - 'css/style.css'
