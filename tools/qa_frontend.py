@@ -131,6 +131,18 @@ def main() -> None:
     if 'id="adaptiveCard"' not in index.read_text(encoding="utf-8"):
         errors.append("Today view is missing the adaptive focus card mount")
 
+
+    study_script = ROOT / "js/study-session.js"
+    if not study_script.is_file():
+        errors.append("js/study-session.js is missing")
+    else:
+        study = study_script.read_text(encoding="utf-8")
+        for feature in ("guidedSessionCard", "guided-session", "hsk:data-ready", "speechSynthesis", "function recall", "function listening"):
+            if feature not in study:
+                errors.append(f"guided study session is missing expected feature: {feature}")
+    if 'id="guidedSessionCard"' not in index.read_text(encoding="utf-8"):
+        errors.append("Today view is missing the guided study session mount")
+
     shell_script = ROOT / "js/shell-enhancements.js"
     if not shell_script.is_file():
         errors.append("js/shell-enhancements.js is missing")
