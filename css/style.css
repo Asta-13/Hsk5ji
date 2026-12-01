@@ -10,8 +10,8 @@ body{margin:0}
   --font-display:"Noto Serif","Noto Serif SC",Georgia,serif;
   --ink:#14225A; --spring:cubic-bezier(.3,1.5,.5,1);
   --bub:#FFFFFF; --bubfg:#131A24; --bubbd:#131A24;
-  --font-han:"Noto Serif SC","Songti SC","STSong",serif;
-  --font-body:"Noto Sans","Noto Sans JP",system-ui,-apple-system,"Segoe UI","Hiragino Sans",sans-serif;
+  --font-han:"Noto Serif CJK SC","Source Han Serif SC","Songti SC","STSong","SimSun",serif;
+  --font-body:"Noto Sans",system-ui,-apple-system,"Segoe UI","Hiragino Sans","Yu Gothic UI","Microsoft YaHei UI",sans-serif;
 }
 @media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
   --bg:#0F141C; --surface:#18202C; --fg:#E7ECF3; --muted:#9AA6B6; --line:#2A3445;
@@ -388,8 +388,8 @@ body{margin:0}
   --font-display:"Noto Serif","Noto Serif SC",Georgia,serif;
   --ink:#14225A; --spring:cubic-bezier(.3,1.5,.5,1);
   --bub:#FFFFFF; --bubfg:#131A24; --bubbd:#131A24;
-  --font-han:"Noto Serif SC","Songti SC","STSong",serif;
-  --font-body:"Noto Sans","Noto Sans JP",system-ui,-apple-system,"Segoe UI","Hiragino Sans",sans-serif;
+  --font-han:"Noto Serif CJK SC","Source Han Serif SC","Songti SC","STSong","SimSun",serif;
+  --font-body:"Noto Sans",system-ui,-apple-system,"Segoe UI","Hiragino Sans","Yu Gothic UI","Microsoft YaHei UI",sans-serif;
 }
 @media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
   --bg:#0F141C; --surface:#18202C; --fg:#E7ECF3; --muted:#9AA6B6; --line:#2A3445;
