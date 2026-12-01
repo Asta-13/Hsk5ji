@@ -55,6 +55,9 @@ jobs:
           mkdir -p ~/.bubblewrap
           printf '{"jdkPath":"%s","androidSdkPath":"%s"}' "$JAVA_HOME" "$SDK" > ~/.bubblewrap/config.json
           cat ~/.bubblewrap/config.json
+          # Gradle нэг л SDK зам харах ёстой: хоёр хувьсагчийг ижил болгоно (өмнө нь /usr/local/lib/android/sdk байсан → зөрчил)
+          echo "ANDROID_HOME=$SDK" >> "$GITHUB_ENV"
+          echo "ANDROID_SDK_ROOT=$SDK" >> "$GITHUB_ENV"
 
       - name: Keystore бэлтгэх
         working-directory: android
