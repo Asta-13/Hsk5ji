@@ -4,12 +4,12 @@ Laptop дээр (Node 18+, JDK 17 хэрэгтэй; Bubblewrap Android SDK-г ө
 ```bash
 npm i -g @bubblewrap/cli
 cd android
-bubblewrap init --manifest=https://asta-13.github.io/hsk5ji/manifest.json   # асуултад twa-manifest.json-ийн утгыг ашигла
+bubblewrap init --manifest=https://asta-13.github.io/Hsk5ji/manifest.json   # асуултад twa-manifest.json-ийн утгыг ашигла
 bubblewrap build        # → app-release-signed.apk  (keystore-ийг НУУЦЛАН хадгал, алдвал шинэчлэл гаргах боломжгүй)
 bubblewrap fingerprint list   # SHA-256-г хуулж ав
 ```
 ## Digital Asset Links (заавал — үгүй бол апп дээр хаягийн мөр гарна)
-TWA нь **домэйны root**-д `/.well-known/assetlinks.json` шаарддаг. `asta-13.github.io/hsk5ji` нь project site тул
+TWA нь **домэйны root**-д `/.well-known/assetlinks.json` шаарддаг. `asta-13.github.io/Hsk5ji` нь project site тул
 root нь `asta-13.github.io` нэртэй тусдаа репо дээр байх ёстой:
 1. GitHub дээр `asta-13.github.io` нэртэй репо үүсгэнэ (Pages идэвхжүүл)
 2. `.well-known/assetlinks.json`-д `assetlinks.template.json`-г SHA-256-аа тавьж хуулна

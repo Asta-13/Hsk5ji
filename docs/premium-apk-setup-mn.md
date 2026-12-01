@@ -87,7 +87,7 @@ wrangler deploy
 
 ### 1.5 `wrangler.toml` — ALLOWED_ORIGIN, FREE_KEYS
 `worker/wrangler.toml`:
-- `ALLOWED_ORIGIN = "https://asta-13.github.io"` — **Worker-ийн хаяг биш**, харин "ямар **сайт** энэ Worker-ийн PDF-ийг уншиж болох вэ" гэсэн жагсаалт (CORS). Одоогийн сайт `asta-13.github.io/hsk5ji` тул яг одоогийнхоороо үлдээ. Хэрэв дараа нь өөрийн домэйн (жишээ нь `hsk.mn`) авч сайтаа тэнд холбовол таслалаар нэм: `"https://asta-13.github.io,https://hsk.mn"`, дараа нь `wrangler deploy` дахин. Worker-ийн `workers.dev` хаяг ингэхэд өөрчлөгдөхгүй.
+- `ALLOWED_ORIGIN = "https://asta-13.github.io"` — **Worker-ийн хаяг биш**, харин "ямар **сайт** энэ Worker-ийн PDF-ийг уншиж болох вэ" гэсэн жагсаалт (CORS). Одоогийн сайт `asta-13.github.io/Hsk5ji` тул яг одоогийнхоороо үлдээ. Хэрэв дараа нь өөрийн домэйн (жишээ нь `hsk.mn`) авч сайтаа тэнд холбовол таслалаар нэм: `"https://asta-13.github.io,https://hsk.mn"`, дараа нь `wrangler deploy` дахин. Worker-ийн `workers.dev` хаяг ингэхэд өөрчлөгдөхгүй.
 - `FREE_KEYS` — нэвтрэлтгүй, үнэгүй нээгдэх файл. Одоо `1. 初级综合 1_part1_21-132.pdf`. R2 дээрх нэртэй үсэг үсгээрээ ижил байх ёстой; олон файл бол `|`-ээр тусгаарла.
 
 ---
@@ -203,7 +203,7 @@ GitHub Pages ~1–2 минутад шинэчлэгдэнэ.
 ## 6. Android APK (TWA)
 
 ### 6.1 `asta-13.github.io` репо (assetlinks-д хэрэгтэй)
-TWA аппыг "жинхэнэ апп шиг" (хаягийн мөргүй) харуулахын тулд Google нь `https://asta-13.github.io/.well-known/assetlinks.json` файлыг шалгана. Энэ нь домэйны **root** — `asta-13.github.io/hsk5ji`-ийн дотор биш.
+TWA аппыг "жинхэнэ апп шиг" (хаягийн мөргүй) харуулахын тулд Google нь `https://asta-13.github.io/.well-known/assetlinks.json` файлыг шалгана. Энэ нь домэйны **root** — `asta-13.github.io/Hsk5ji`-ийн дотор биш.
 
 1. GitHub дээр **`asta-13.github.io`** нэртэй public репо үүсгэнэ → Settings → Pages → Branch: `main` / root.
 2. Дотор нь `.well-known/assetlinks.json` файл тавина (агуулгыг 6.3-т).
@@ -216,7 +216,7 @@ TWA аппыг "жинхэнэ апп шиг" (хаягийн мөргүй) ха
 ```bash
 npm i -g @bubblewrap/cli
 cd android
-bubblewrap init --manifest=https://asta-13.github.io/hsk5ji/manifest.json
+bubblewrap init --manifest=https://asta-13.github.io/Hsk5ji/manifest.json
 ```
 - Bubblewrap анх удаа JDK болон Android SDK-н замыг асууна. JDK: суулгасан 17-ын зам. Android SDK: "Yes, install" гэвэл өөрөө татна.
 - `twa-manifest.json`-ийн утгуудыг (`packageId: mn.hsk5ji.app`, нэр, өнгө) асуултад давтан оруулна.
