@@ -56,3 +56,5 @@ jobs:
         run: node --check js/shell-enhancements.js
       - name: Check learning tools JavaScript syntax
         run: node --check js/learning-tools.js
+      - name: Check main application JavaScript syntax
+        run: node --check js/app.js
