@@ -143,6 +143,17 @@ def main() -> None:
     if 'id="guidedSessionCard"' not in index.read_text(encoding="utf-8"):
         errors.append("Today view is missing the guided study session mount")
 
+    lab_script = ROOT / "js/learning-lab.js"
+    if not lab_script.is_file():
+        errors.append("js/learning-lab.js is missing")
+    else:
+        lab = lab_script.read_text(encoding="utf-8")
+        for feature in ("learningLab", "function analytics", "function timer", "GRAM_RAW", "hsk-lab-stats"):
+            if feature not in lab:
+                errors.append(f"learning lab is missing expected feature: {feature}")
+    if 'js/learning-lab.js' not in index.read_text(encoding="utf-8"):
+        errors.append("index.html does not load learning-lab.js")
+
     shell_script = ROOT / "js/shell-enhancements.js"
     if not shell_script.is_file():
         errors.append("js/shell-enhancements.js is missing")
