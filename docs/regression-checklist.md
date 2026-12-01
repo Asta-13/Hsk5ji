@@ -1,0 +1,41 @@
+# HSK5ji regression checklist
+
+Use this checklist before merging changes that affect startup, navigation, data, PWA, or authentication. Record device/browser, commit SHA, and pass/fail.
+
+## Startup and core learning
+- [ ] Open the GitHub Pages URL in a fresh browser session; loading screen disappears.
+- [ ] Open again with network disabled after one successful online visit; app shell and core learning screens still open.
+- [ ] Change language to Mongolian, English, Russian, and Japanese; verify the selected language persists after reload.
+- [ ] Open HSK vocabulary at several levels; verify Hanzi, Pinyin, tone colors, and Mongolian meanings.
+- [ ] Open grammar and examples; confirm content renders and no blank/undefined fields appear.
+- [ ] Reload while a dataset request is blocked or offline; error and retry behavior is understandable.
+
+## Account and persistence
+- [ ] Guest mode and sign-in flow work.
+- [ ] Refresh after changing a learning preference; preference remains.
+- [ ] Verify progress/streak values remain correct after reload and on a second device where sync is expected.
+- [ ] Password reset and sign-out still work.
+
+## Mobile and iPhone PWA
+- [ ] Test iPhone Safari in portrait and landscape at narrow widths.
+- [ ] Add to Home Screen and launch standalone; confirm app title/icon and no browser-only layout assumptions.
+- [ ] Check top/bottom safe areas, fixed navigation, keyboard overlays, dialogs, and scroll position.
+- [ ] Test audio playback and any media seeking; verify service worker does not break Range requests.
+- [ ] Test offline launch, then reconnect and confirm updated content becomes available.
+
+## Android TWA and release safety
+- [ ] Existing Android TWA opens the intended /Hsk5ji/index.html path without browser chrome.
+- [ ] Verify Digital Asset Links and signing fingerprint remain unchanged.
+- [ ] Confirm manifest, package ID, start URL, and icons are not unintentionally altered.
+
+## Performance measurements
+- [ ] Record cold-start and warm-start time on the same device/network.
+- [ ] Record initial network requests and total transferred bytes.
+- [ ] Compare before/after using the same browser, cache state, and connection.
+- [ ] Confirm feature-specific datasets are not downloaded earlier than required after any lazy-loading change.
+
+## Merge gate
+- [ ] GitHub Actions checks pass on the latest PR head SHA.
+- [ ] No console errors or unhandled promise rejections in core flows.
+- [ ] No unreviewed content rewrite or deletion.
+- [ ] PR diff reviewed; production branch unchanged until explicit merge.
