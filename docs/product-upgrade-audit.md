@@ -98,3 +98,18 @@ Scope: repository structure, startup loading, cache, mobile/PWA and content reli
 - `LESSONS` also feeds the sentence fallback used by `exSent`; `BKW_RAW` is used by general HSK lookup and translation maps. Keep both in CORE.
 - No runtime loading behavior changed in this pass. The next implementation should defer only EXD, keep its service-worker precache entry, and add loading gates at every feature entry point before changing the startup set.
 - This dependency map is static source analysis; it does not replace online/offline feature testing or cold/warm measurements.
+
+
+## Advanced shell UX and responsive layout (2026-12-01)
+
+- Added `js/shell-enhancements.js` as a separate, self-contained shell layer; it does not modify authentication, Supabase, learning progress, or core app state.
+- Added searchable menu navigation. Filtering uses a dedicated CSS class rather than toggling the app's `hidden` attributes, so owner-only and other app-controlled hidden tabs cannot be exposed by search.
+- Added localized menu-search, network status, and back-to-top labels for Mongolian, English, Russian, and Japanese. The helper follows language changes from the existing selector.
+- Added an informational online/offline status banner; it does not block app use or claim that uncached resources work offline.
+- Added `/` to focus global search and Ctrl/Cmd+K to open the existing menu. Inputs and textareas are excluded from the slash shortcut.
+- Added a floating back-to-top control that respects `prefers-reduced-motion` and iPhone safe-area insets.
+- Added a two-column desktop layout for the Today dashboard at 960px and above; mobile and tablet retain the existing single-column flow.
+- Extended the regression checklist for keyboard shortcuts, menu filtering, network transitions, desktop layout, and language changes.
+- CI now checks the new script's expected features and runs `node --check` for JavaScript syntax.
+- No changes to the service-worker cache version, Supabase request flow, account state, progress persistence, manifest, Android package ID, or production branch.
+- Latest PR CI run #31 completed successfully, including content QA, PWA shell QA, and JavaScript syntax check. Manual visual/device regression remains outstanding.
