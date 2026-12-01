@@ -1430,3 +1430,59 @@ input,textarea,select{max-width:100%}
   .card,.btn{transition:none!important}
 }
 
+
+
+/* ---------- Advanced shell UX: desktop dashboard, searchable menu, network state ---------- */
+.app-status{
+  display:flex;align-items:center;gap:8px;
+  padding:8px 12px;border:1px solid var(--line);border-radius:12px;
+  background:var(--surface);color:var(--muted);font-size:.82rem;font-weight:700;
+  box-shadow:var(--card-shadow)
+}
+.app-status[data-state="offline"]{background:color-mix(in srgb,var(--bad) 10%,var(--surface));border-color:color-mix(in srgb,var(--bad) 35%,var(--line));color:var(--bad)}
+.app-status[data-state="online"]{background:color-mix(in srgb,var(--ok) 10%,var(--surface));border-color:color-mix(in srgb,var(--ok) 35%,var(--line));color:var(--ok)}
+.menu-search{
+  display:block;width:100%;min-height:46px;margin:0 0 10px;
+  border:1px solid var(--line);border-radius:14px;padding:10px 14px;
+  background:var(--bg);color:var(--fg);font:inherit;font-size:1rem
+}
+.menu-search:focus{outline:0;border-color:var(--accent);box-shadow:0 0 0 3px var(--accent-soft)}
+.menu-empty{margin:12px 2px;padding:18px;border:1px dashed var(--line);border-radius:14px;color:var(--muted);text-align:center;font-size:.9rem}
+.back-to-top{
+  position:fixed;z-index:24;right:max(18px,env(safe-area-inset-right,0px));
+  bottom:calc(88px + env(safe-area-inset-bottom,0px));
+  width:46px;height:46px;border:1px solid var(--line);border-radius:50%;
+  background:color-mix(in srgb,var(--surface) 92%,transparent);color:var(--accent);
+  box-shadow:0 8px 24px -12px rgba(0,0,0,.55);font-size:1.35rem;font-weight:800;
+  cursor:pointer;backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);
+  transition:opacity .18s ease,transform .18s ease
+}
+.back-to-top[hidden]{display:none}
+.back-to-top:active{transform:translateY(2px)}
+.back-to-top:focus-visible{outline:3px solid color-mix(in srgb,var(--accent) 45%,transparent);outline-offset:3px}
+@media(min-width:960px){
+  #p-today:not([hidden]){
+    display:grid;grid-template-columns:minmax(0,1.2fr) minmax(300px,.8fr);
+    align-items:stretch;gap:20px
+  }
+  #p-today>#notice,#p-today>#guestCard,#p-today>#recov,#p-today>#onb,
+  #p-today>#lvPick,#p-today>#heroCard,#p-today>#dueCard,#p-today>#taskCard,
+  #p-today>#instCard,#p-today>#lrnCard,#p-today>#worldCard,#p-today>#aboutCard{
+    grid-column:1/-1
+  }
+  #p-today>#dayCard,#p-today>#phaseCard{grid-column:auto;min-width:0}
+  #p-today>#dayCard{align-self:stretch}
+  #p-today>#phaseCard{align-self:stretch}
+  #p-today>#phaseCard .phase-now{flex:1;display:flex;flex-direction:column;justify-content:center}
+  #p-today>#heroCard{padding:22px}
+  #p-today>#heroCard .stats{gap:12px}
+  .mpanel.mdrop{max-width:760px}
+}
+@media(max-width:520px){
+  .app-status{font-size:.76rem;padding:7px 10px}
+  .back-to-top{right:max(12px,env(safe-area-inset-right,0px));width:42px;height:42px}
+  .menu-search{min-height:44px}
+}
+@media(prefers-reduced-motion:reduce){
+  .back-to-top{transition:none}
+}
