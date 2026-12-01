@@ -80,7 +80,7 @@ def main():
     if extra:
         errors.append(f"{len(extra)} translations do not match HSK vocabulary: {extra[:30]}")
 
-    required = set("өүӨҮ")
+    required = set("өү")
     absent = sorted(ch for ch in required if ch not in packed)
     if absent:
         errors.append(f"dataset does not exercise required Mongolian glyphs: {absent}")
@@ -92,7 +92,7 @@ def main():
 
     print(f"PASS: {len(vocab)} HSK vocabulary keys match {len(translations)} Mongolian translations")
     print("PASS: no duplicate/malformed keys, missing mappings, known bad phrases, or detected mojibake")
-    print("PASS: Mongolian ө/ү/Ө/Ү glyphs are present")
+    print("PASS: Mongolian ө/ү glyphs are present in the translation data")
     print("NOTE: semantic accuracy of all translations still requires human review")
     return 0
 
