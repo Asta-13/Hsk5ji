@@ -1,9 +1,16 @@
-name: Content QA
+name: PWA and Content QA
 on:
   pull_request:
     paths:
       - 'data/*.json'
       - 'tools/qa_content.py'
+      - 'index.html'
+      - 'manifest.json'
+      - 'css/style.css'
+      - 'js/loader.js'
+      - 'js/app.js'
+      - 'sw.js'
+      - 'tools/qa_frontend.py'
       - '.github/workflows/content-qa.yml'
   push:
     branches: [main]
@@ -21,3 +28,5 @@ jobs:
           python-version: '3.12'
       - name: Run content sanity checks
         run: python tools/qa_content.py
+      - name: Run PWA shell checks
+        run: python tools/qa_frontend.py
