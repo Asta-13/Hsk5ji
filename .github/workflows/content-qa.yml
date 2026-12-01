@@ -13,6 +13,8 @@ on:
       - 'js/app.js'
       - 'js/shell-enhancements.js'
       - 'js/learning-tools.js'
+      - 'js/study-session.js'
+      - 'js/learning-lab.js'
       - 'sw.js'
       - 'tools/qa_frontend.py'
       - 'docs/data-dependency-map.md'
@@ -56,5 +58,9 @@ jobs:
         run: node --check js/shell-enhancements.js
       - name: Check learning tools JavaScript syntax
         run: node --check js/learning-tools.js
+      - name: Check guided study session JavaScript syntax
+        run: node --check js/study-session.js
+      - name: Check Learning Lab JavaScript syntax
+        run: node --check js/learning-lab.js
       - name: Check main application JavaScript syntax
         run: node --check js/app.js
