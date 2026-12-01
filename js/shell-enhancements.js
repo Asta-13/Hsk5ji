@@ -61,9 +61,11 @@
     function filterMenu(){
       var q=menuInput.value.trim().toLocaleLowerCase();
       var shown=0;
-      $$('.tab[data-t]',menuGrid).forEach(function(tab){
-        var match=!q||(tab.textContent||'').toLocaleLowerCase().indexOf(q)>-1;
-        tab.hidden=!match;
+      $('.tab[data-t]',menuGrid).forEach(function(tab){
+        /* Never override the app's own hidden state (for example owner-only admin tab). */
+        var available=!tab.hidden;
+        var match=available&&(!q||(tab.textContent||'').toLocaleLowerCase().indexOf(q)>-1);
+        tab.classList.toggle('menu-filter-hidden',!match);
         if(match)shown++;
       });
       noResults.hidden=shown>0;
