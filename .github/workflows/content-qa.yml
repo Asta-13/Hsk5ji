@@ -12,6 +12,7 @@ on:
       - 'js/loader.js'
       - 'js/app.js'
       - 'js/shell-enhancements.js'
+      - 'js/learning-tools.js'
       - 'sw.js'
       - 'tools/qa_frontend.py'
       - 'docs/data-dependency-map.md'
@@ -53,3 +54,5 @@ jobs:
         run: python tools/qa_frontend.py
       - name: Check shell JavaScript syntax
         run: node --check js/shell-enhancements.js
+      - name: Check learning tools JavaScript syntax
+        run: node --check js/learning-tools.js

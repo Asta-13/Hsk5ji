@@ -241,3 +241,30 @@ input:focus-visible,textarea:focus-visible,select:focus-visible{
 
 /* Mongolian Cyrillic: keep it on a Cyrillic-capable sans stack, separate from Han display fonts. */
 :lang(mn) .big.mn,:lang(mn) .mean,:lang(mn) .sb-tr{font-family:var(--font-mn);font-synthesis:weight;letter-spacing:normal}
+
+/* Daily vocabulary and optional focus timer */
+.learning-tools{display:grid;grid-template-columns:minmax(0,1fr);gap:12px}
+.daily-word,.focus-tool{min-width:0;border:1px solid var(--line,rgba(128,145,170,.2));border-radius:18px;padding:17px;background:linear-gradient(145deg,rgba(25,51,78,.72),rgba(12,25,42,.9));box-shadow:var(--card-shadow,0 8px 24px rgba(0,0,0,.12))}
+.learning-kicker{font-size:.78rem;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--seal,#6ddcf2)}
+.daily-hanzi{font-family:"Noto Sans",system-ui,sans-serif;font-size:clamp(2.3rem,7vw,3.4rem);font-weight:800;line-height:1.2;margin-top:8px}
+.daily-pinyin{font-size:1rem;color:var(--seal,#6ddcf2);font-weight:700;margin-top:4px}
+.daily-meaning{font-family:var(--font-mn,system-ui,sans-serif);font-size:1.12rem;font-weight:700;margin:9px 0 5px;line-height:1.55}
+.daily-hint,.focus-status{font-size:.84rem;color:var(--muted,inherit);opacity:.8;margin:6px 0 12px}
+.daily-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.daily-actions .btn{min-height:40px}
+.focus-tool summary{cursor:pointer;font-weight:800;list-style:none}
+.focus-tool summary::-webkit-details-marker{display:none}
+.focus-tool summary:after{content:"＋";float:right;opacity:.7}
+.focus-tool[open] summary:after{content:"−"}
+.focus-clock{font-size:clamp(2rem,8vw,2.8rem);font-variant-numeric:tabular-nums;font-weight:800;letter-spacing:.04em;text-align:center;margin:14px 0}
+.focus-track{height:7px;border-radius:99px;overflow:hidden;background:rgba(128,145,170,.2)}
+.focus-track i{display:block;height:100%;width:0;background:linear-gradient(90deg,#42d6e8,#6c8cff);transition:width .2s linear}
+@media(min-width:760px){.learning-tools{grid-template-columns:minmax(0,1.25fr) minmax(250px,.75fr)}}
+@media(prefers-reduced-motion:reduce){.focus-track i{transition:none}}
+
+.sentence-practice{margin-top:15px;padding-top:13px;border-top:1px solid var(--line,rgba(128,145,170,.2))}
+.sentence-practice h3{font-size:.98rem;margin:0 0 9px}
+.practice-example{font-size:.92rem;line-height:1.6;padding:10px;border-radius:10px;background:rgba(84,230,255,.07);overflow-wrap:anywhere}
+.practice-answer{display:block;width:100%;min-height:76px;resize:vertical;margin:10px 0;padding:11px;border:1px solid var(--line,rgba(128,145,170,.25));border-radius:12px;background:rgba(4,12,24,.5);color:var(--fg,#e8f2ff);font:inherit;line-height:1.5}
+.practice-answer:focus-visible{outline:2px solid var(--seal,#6ddcf2);outline-offset:2px}
+.practice-feedback{min-height:1.4em;font-size:.86rem;line-height:1.5;margin:8px 0 0;color:var(--seal,#6ddcf2)}

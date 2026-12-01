@@ -77,6 +77,7 @@
 
   Promise.all(jobs).then(function(r){
     window.HSKRAW=DATA.HSKRAW;   /* апп эдгээрийг глобалаар уншдаг */
+    window.dispatchEvent(new Event('hsk:data-ready'));
     window.addEventListener('error',function(ev){            /* эхлэхэд унавал хоосон биш, алдааг харуулна */
       if(!booted)fail(ev.error||ev.message)});
     var s=document.createElement('script');      /* CSP-д 'unsafe-inline' хэрэггүй болгохын тулд src-ээр ачаална */

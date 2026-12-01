@@ -1,0 +1,26 @@
+# Learning tools release notes
+
+## Added in this release
+- Word of the day: deterministically selects a translated word from the learner's current HSK level; displays Hanzi, pinyin, and Mongolian meaning.
+- Pronunciation button: uses the browser's Chinese speech synthesis when available and degrades gracefully when unavailable.
+- HSK vocabulary shortcut: opens the existing HSK vocabulary tab.
+- Optional 25-minute focus timer: start, pause, resume, reset, and visible progress; completion is shown in the page without push notifications.
+
+## Compatibility and data safety
+- Uses existing CORE datasets already loaded by the app.
+- Adds a one-time `hsk:data-ready` browser event after the loader has populated `window.DATA`.
+- Does not read or write learner progress, auth state, Supabase records, or existing local-storage keys.
+- The word selection changes daily and is deterministic for a given date and HSK level.
+- Service worker cache version is incremented and the new script is included in the offline app shell.
+
+## Existing functionality audit
+The application already includes a substantial study plan, weekly progress chart, streak counter, flashcard modes, and an SRS scheduler (1, 3, 7, 14, 30, 60 day intervals). This release builds on those rather than creating competing progress stores or duplicating review logic.
+
+## Validation boundary
+Static asset/manifest/CSS checks and JavaScript syntax checks run in CI. Browser/device visual and speech-engine behavior still require manual verification on desktop Chrome, Android Chrome/TWA, and iOS Safari.
+
+## Free offline sentence practice
+- Uses the bundled Mongolian/Chinese examples data; no API key, external AI service, or paid endpoint is needed.
+- Learners can reveal the stored example, write their own Chinese sentence, and run a transparent local check that the target word appears.
+- This is a basic word-presence check, not an AI grammar assessment. No sentence is uploaded or stored.
+- The daily vocabulary card waits for the app to render the learner's selected HSK level before choosing a word.
