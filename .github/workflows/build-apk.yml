@@ -40,6 +40,8 @@ jobs:
           node-version: 20
 
       - uses: android-actions/setup-android@v3
+        with:
+          packages: ''   # default 'tools platform-tools' нь шинэ cmdline-tools дээр алдаа өгдөг; build-tools-ийг Bubblewrap өөрөө суулгана
 
       - name: Bubblewrap суулгах, тохируулах
         run: |
