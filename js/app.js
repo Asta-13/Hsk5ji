@@ -391,6 +391,21 @@ var DATA=window.DATA;
     mToday:["Өнөөдрийн үгс","Today's words","Слова за сегодня","今日の単語"],
     mSrs:["Мэддэг үгсийн давтлага","Known-word review","Повтор выученных","覚えた語の復習"],
     srsBtn:["🧠 Мэддэг үгсээ давтах: {n}","🧠 Review known words: {n}","🧠 Повторить выученные: {n}","🧠 覚えた語を復習：{n}"],
+    adaptiveTitle:["🧭 Өнөөдрийн ухаалаг чиглэл","🧭 Today's smart focus","🧭 Умный план на сегодня","🧭 今日のおすすめ学習"],
+    adaptiveMissTitle:["Алдсан үгсээ эхэлж бататгая","Start with your missed words","Начните с ошибок","間違えた単語から復習"],
+    adaptiveMissBody:["Сүүлийн дасгалуудад алдсан үгсийг давтах нь одоо хамгийн үр дүнтэй.","Reviewing words you recently missed is the best next step.","Сейчас полезнее всего повторить слова, в которых вы ошибались.","最近間違えた単語を復習するのが次の一歩です。"],
+    adaptiveSrsTitle:["Мэддэг үгсээ мартахгүй бататга","Reinforce words you already know","Закрепите знакомые слова","知っている単語を定着させよう"],
+    adaptiveSrsBody:["SRS хуваарийн дагуу давтах цаг болсон үгс байна.","Some words are due under your existing SRS schedule.","По вашему расписанию SRS уже пора повторить слова.","SRSの予定に従って復習する単語があります。"],
+    adaptiveDueTitle:["Өөрийн үгийн сангаа давт","Review your personal vocabulary","Повторите свой словарь","マイ単語帳を復習"],
+    adaptiveDueBody:["Өөрийн нэмсэн үгсийн давтах хугацаа болсон байна.","Your saved vocabulary has words ready for review.","В вашем личном словаре есть слова для повторения.","保存した単語の復習時期です。"],
+    adaptiveClearTitle:["Сайн байна — одоохондоо хоцорсон давтлага алга","You're clear — no overdue reviews","Отлично — просроченных повторений нет","順調です — 期限超過の復習はありません"],
+    adaptiveClearBody:["Одоо HSK түвшнийхээ үгийн санг үргэлжлүүлэн судлаарай.","Keep building vocabulary at your current HSK level.","Продолжайте изучать лексику своего уровня HSK.","今のHSKレベルの単語学習を続けましょう。"],
+    adaptiveCounts:["Алдсан {m} · SRS {s} · Хувийн сан {d}","Mistakes {m} · SRS {s} · My words {d}","Ошибки {m} · SRS {s} · Мои слова {d}","間違い {m} · SRS {s} · マイ単語 {d}"],
+    adaptiveWords:["Анхаарах үгс","Words to focus on","Слова для внимания","重点単語"],
+    adaptiveMissAction:["Алдсан үгээ давтах","Review missed words","Повторить ошибки","間違いを復習"],
+    adaptiveSrsAction:["SRS давтлага эхлүүлэх","Start SRS review","Начать повтор SRS","SRS復習を開始"],
+    adaptiveDueAction:["Өөрийн үгсээ давтах","Review my words","Повторить мои слова","マイ単語を復習"],
+    adaptiveClearAction:["HSK үгийн сан руу орох","Open HSK vocabulary","Открыть словарь HSK","HSK単語帳を開く"],
     mDue:["Давтах цаг болсон","Due for review","Пора повторить","復習の時間"],
     tkRemind:["⏰ Дуусаагүй даалгавар: {n}","⏰ Unfinished tasks: {n}","⏰ Невыполненные задания: {n}","⏰ 未完了の課題：{n}"],
     tkLate:["хугацаа хэтэрсэн: {n}","overdue: {n}","просрочено: {n}","期限切れ：{n}"],
@@ -893,6 +908,42 @@ var DATA=window.DATA;
     else try{d.textContent=dt.toLocaleDateString({en:'en-US',ru:'ru-RU',ja:'ja-JP'}[lang]||'en-US',{weekday:'long',month:'long',day:'numeric'})}catch(e){d.textContent=TODAY}
     var n=+($('stStreak').textContent)||0;f.textContent='🔥 '+n+' '+T('daysUnit');f.className='flamepill'+(n>0?' lit':'');
   }
+  /* ---------- Adaptive learning focus: reuses existing mistakes, SRS and personal-word queues ---------- */
+  function renderAdaptiveFocus(dueN,mdN,srsN){
+    var el=$('adaptiveCard');if(!el)return;
+    if(!hasProfile()){el.hidden=true;return}
+    var kind='clear',title=T('adaptiveClearTitle'),body=T('adaptiveClearBody'),items=[],mm=S.profile.miss||{};
+    if(mdN>0){
+      kind='miss';title=T('adaptiveMissTitle');body=T('adaptiveMissBody');
+      items=missDue().sort(function(a,b){var x=mm[b]||{},y=mm[a]||{};return (x.n||0)-(y.n||0)||String(x.t||'').localeCompare(String(y.t||''))}).slice(0,3).map(function(h){
+        var hit=hskLookup(h)||{},m=mm[h]||{};
+        return {h:h,p:hP(h,hit.p||m.p||''),m:hM(h)||m.m||'',n:m.n||1};
+      });
+    }else if(srsN>0){
+      kind='srs';title=T('adaptiveSrsTitle');body=T('adaptiveSrsBody');
+      items=srsDue().slice(0,3).map(function(h){var hit=hskLookup(h)||{};return {h:h,p:hP(h,hit.p||''),m:hM(h)||''}});
+    }else if(dueN>0){
+      kind='due';title=T('adaptiveDueTitle');body=T('adaptiveDueBody');
+      items=wordsArr().filter(function(w){return w.due&&w.due<=TODAY}).sort(function(a,b){return String(a.due).localeCompare(String(b.due))}).slice(0,3).map(function(w){return {h:w.h,p:w.p||'',m:w.m||''}});
+    }
+    var action=kind==='miss'?'adaptiveMissAction':kind==='srs'?'adaptiveSrsAction':kind==='due'?'adaptiveDueAction':'adaptiveClearAction';
+    var list=items.length?'<div class="adaptive-words"><div class="adaptive-words-label">'+esc(T('adaptiveWords'))+'</div><div class="adaptive-word-list">'+items.map(function(w){
+      return '<span class="adaptive-word"><b lang="zh">'+esc(w.h)+'</b><small>'+esc(w.p||'')+'</small><em>'+esc(w.m||'')+'</em>'+(w.n>1?'<i>×'+w.n+'</i>':'')+'</span>';
+    }).join('')+'</div></div>':'';
+    el.hidden=false;
+    el.innerHTML='<div class="adaptive-head"><div><div class="adaptive-kicker">'+esc(T('adaptiveTitle'))+'</div><h3>'+esc(title)+'</h3></div><span class="adaptive-orbit" aria-hidden="true">✦</span></div>'+
+      '<p class="adaptive-description">'+esc(body)+'</p>'+
+      '<div class="adaptive-counts">'+esc(T('adaptiveCounts',{m:mdN,s:srsN,d:dueN}))+'</div>'+list+
+      '<button class="btn adaptive-action" type="button" data-adaptive-action="'+kind+'">'+esc(T(action))+' <span aria-hidden="true">→</span></button>';
+  }
+  $('adaptiveCard').addEventListener('click',function(e){
+    var b=e.target.closest('[data-adaptive-action]');if(!b)return;
+    var a=b.dataset.adaptiveAction;
+    if(a==='miss')$('missDueBtn').click();
+    else if(a==='srs')$('srsBtn').click();
+    else if(a==='due')$('dueBtn').click();
+    else showTab('hsk');
+  });
   function renderToday(){
     updateRemind();
     var p=S.profile,lv=lvOf();
@@ -913,6 +964,7 @@ var DATA=window.DATA;
     var srsN=hasProfile()?srsDue().length:0;
     $('dueCard').hidden=!(dueN||mdN||srsN);$('dueBtn').hidden=!dueN;$('missDueBtn').hidden=!mdN;$('srsBtn').hidden=!srsN;if(srsN)$('srsBtn').textContent=T('srsBtn',{n:srsN});
     if(dueN)$('dueBtn').textContent=T('dueBtn',{n:dueN});if(mdN)$('missDueBtn').textContent=T('missDueBtn',{n:mdN});
+    renderAdaptiveFocus(dueN,mdN,srsN);
     $('todayLabel').textContent=fmt(today);
     var ps=phasesFor(),idx=-1;ps.forEach(function(x,i){if(today>=x.a&&today<=x.b)idx=i});
     $('phaseNow').innerHTML=idx>=0?'<b>'+esc(phTitle(ps[idx]))+'</b>'+esc(phSub(ps[idx]))+' ('+fmt(ps[idx].a)+' – '+fmt(ps[idx].b)+')'

@@ -119,6 +119,18 @@ def main() -> None:
             if feature not in learning:
                 errors.append(f"learning tools are missing expected feature: {feature}")
 
+    app_script = ROOT / "js/app.js"
+    if not app_script.is_file():
+        errors.append("js/app.js is missing")
+    else:
+        app = app_script.read_text(encoding="utf-8")
+        for feature in ("renderAdaptiveFocus", "adaptiveCard", "data-adaptive-action", "adaptiveMissTitle", "srsDue()", "missDue()"):
+            if feature not in app:
+                errors.append(f"adaptive learning focus is missing expected feature: {feature}")
+
+    if 'id="adaptiveCard"' not in index.read_text(encoding="utf-8"):
+        errors.append("Today view is missing the adaptive focus card mount")
+
     shell_script = ROOT / "js/shell-enhancements.js"
     if not shell_script.is_file():
         errors.append("js/shell-enhancements.js is missing")
