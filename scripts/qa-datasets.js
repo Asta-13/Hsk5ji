@@ -4,7 +4,8 @@ const fs = require('node:fs');
 const path = require('node:path');
 const root = process.cwd();
 function read(p){return fs.readFileSync(path.join(root,p),'utf8')}
-const grammar = read('data/grammar.json').replace(/^\uFEFF/,'').split(/\r?\n/).filter(Boolean);
+const grammarText = JSON.parse(read('data/grammar.json'));
+const grammar = grammarText.replace(/^\uFEFF/,'').split(/\r?\n/).filter(Boolean);
 let grammarCount=0, grammarDuplicates=0; const grammarKeys=new Set();
 for (const [i,line] of grammar.entries()){
   const fields=line.split('|');
@@ -24,6 +25,7 @@ for(let level=1;level<=6;level++){
 }
 const translations=JSON.parse(read('data/grammar-translations.json'));
 if(!translations||typeof translations!=='object'||Array.isArray(translations))throw new Error('grammar translations must be an object');
-const mongolian=read('data/hsk-mongolian.json').split(/\r?\n/).filter(Boolean);
+const mongolianText=JSON.parse(read('data/hsk-mongolian.json'));
+const mongolian=mongolianText.split(/\r?\n/).filter(Boolean);
 for(const [i,line] of mongolian.entries())if(!line.includes('='))throw new Error('hsk-mongolian line '+(i+1)+' lacks = delimiter');
 console.log('Dataset structural QA passed: '+grammarCount+' grammar rows, '+grammarDuplicates+' duplicate grammar keys, '+Object.keys(words).length+' HSK levels, '+Object.keys(translations).length+' grammar translations, '+mongolian.length+' Mongolian dictionary rows.');
