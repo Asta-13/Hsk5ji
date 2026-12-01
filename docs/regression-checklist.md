@@ -35,7 +35,8 @@ Use this checklist before merging changes that affect startup, navigation, data,
 - [ ] Confirm feature-specific datasets are not downloaded earlier than required after any lazy-loading change.
 
 ## Merge gate
-- [ ] GitHub Actions checks pass on the latest PR head SHA.
+- [ ] GitHub Actions content and PWA shell checks pass on the latest PR head SHA.
+- [ ] Static shell QA confirms local assets, manifest icons, standalone metadata, viewport safe-area support, and CSS structure.
 - [ ] No console errors or unhandled promise rejections in core flows.
 - [ ] No unreviewed content rewrite or deletion.
 - [ ] PR diff reviewed; production branch unchanged until explicit merge.
