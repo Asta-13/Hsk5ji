@@ -9,8 +9,10 @@ on:
       - 'css/style.css'
       - 'js/loader.js'
       - 'js/app.js'
+      - 'js/shell-enhancements.js'
       - 'sw.js'
       - 'tools/qa_frontend.py'
+      - 'docs/data-dependency-map.md'
       - 'docs/regression-checklist.md'
       - '.github/workflows/content-qa.yml'
   push:
@@ -24,8 +26,10 @@ on:
       - 'css/style.css'
       - 'js/loader.js'
       - 'js/app.js'
+      - 'js/shell-enhancements.js'
       - 'sw.js'
       - 'tools/qa_frontend.py'
+      - 'docs/data-dependency-map.md'
       - '.github/workflows/content-qa.yml'
 jobs:
   validate:
