@@ -54,6 +54,7 @@ jobs:
           yes | "$SDK/bin/sdkmanager" --sdk_root="$SDK" --licenses > /dev/null || true
           # Gradle compileSdk 36 шаарддаг → platform-ийг урьдчилж суулгана
           "$SDK/bin/sdkmanager" --sdk_root="$SDK" "platforms;android-36" "platform-tools"
+          echo "--- суусан platform-ууд:"; ls "$SDK/platforms"
           mkdir -p ~/.bubblewrap
           printf '{"jdkPath":"%s","androidSdkPath":"%s"}' "$JAVA_HOME" "$SDK" > ~/.bubblewrap/config.json
           cat ~/.bubblewrap/config.json
