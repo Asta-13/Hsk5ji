@@ -6,7 +6,7 @@ on:
       - 'tools/qa_content.py'
       - 'index.html'
       - 'manifest.json'
-      - 'css/style.css'
+      - 'css/style.css'\n      - 'css/neo-ui.css'
       - 'js/loader.js'
       - 'js/app.js'
       - 'js/shell-enhancements.js'
