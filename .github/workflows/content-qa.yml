@@ -4,6 +4,7 @@ on:
     paths:
       - 'data/*.json'
       - 'tools/qa_content.py'
+      - 'tools/qa_mongolian.py'
       - 'index.html'
       - 'manifest.json'
       - 'css/style.css'
@@ -15,13 +16,17 @@ on:
       - 'tools/qa_frontend.py'
       - 'docs/data-dependency-map.md'
       - 'docs/regression-checklist.md'
+      - 'docs/mongolian-content-audit.md'
       - '.github/workflows/content-qa.yml'
   push:
     branches: [main]
     paths:
       - 'data/*.json'
       - 'tools/qa_content.py'
+      - 'tools/qa_mongolian.py'
+      - 'tools/qa_frontend.py'
       - 'docs/regression-checklist.md'
+      - 'docs/mongolian-content-audit.md'
       - 'index.html'
       - 'manifest.json'
       - 'css/style.css'
@@ -42,6 +47,8 @@ jobs:
           python-version: '3.12'
       - name: Run content sanity checks
         run: python tools/qa_content.py
+      - name: Validate Mongolian vocabulary coverage and encoding
+        run: python tools/qa_mongolian.py
       - name: Run PWA shell checks
         run: python tools/qa_frontend.py
       - name: Check shell JavaScript syntax

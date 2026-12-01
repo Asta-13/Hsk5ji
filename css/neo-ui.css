@@ -16,7 +16,8 @@
   --t0:#9aacc4;--t1:#ff8b9d;--t2:#51e0a0;--t3:#54dfff;--t4:#c5a0ff;
   --bub:#14243b;--bubfg:#e8f2ff;--bubbd:rgba(84,230,255,.38);
   --font-display:"Noto Serif","Georgia","Times New Roman",serif;
-  --font-body:"Noto Sans","Inter","Segoe UI","Arial",sans-serif;
+  --font-body:"Noto Sans",system-ui,-apple-system,"Segoe UI","Arial",sans-serif;
+  --font-mn:"Noto Sans",system-ui,-apple-system,"Segoe UI","Arial",sans-serif;
   --font-han:"Noto Serif CJK SC","Source Han Serif SC","Songti SC","STSong","SimSun","Microsoft YaHei","PingFang SC","Noto Sans CJK SC",sans-serif;
   --card-shadow:0 18px 48px -28px rgba(0,0,0,.9),inset 0 1px 0 rgba(255,255,255,.025);
   --card-radius:22px;
@@ -237,3 +238,6 @@ input:focus-visible,textarea:focus-visible,select:focus-visible{
   html{scroll-behavior:auto}
   *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
 }
+
+/* Mongolian Cyrillic: keep it on a Cyrillic-capable sans stack, separate from Han display fonts. */
+:lang(mn) .big.mn,:lang(mn) .mean,:lang(mn) .sb-tr{font-family:var(--font-mn);font-synthesis:weight;letter-spacing:normal}
