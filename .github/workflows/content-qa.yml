@@ -4,6 +4,7 @@ on:
     paths:
       - 'data/*.json'
       - 'tools/qa_content.py'
+      - 'tools/qa_mongolian.py'
       - 'index.html'
       - 'manifest.json'
       - 'css/style.css'
@@ -15,6 +16,7 @@ on:
       - 'tools/qa_frontend.py'
       - 'docs/data-dependency-map.md'
       - 'docs/regression-checklist.md'
+      - 'docs/mongolian-content-audit.md'
       - '.github/workflows/content-qa.yml'
   push:
     branches: [main]
