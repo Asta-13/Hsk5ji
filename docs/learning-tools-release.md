@@ -18,3 +18,9 @@ The application already includes a substantial study plan, weekly progress chart
 
 ## Validation boundary
 Static asset/manifest/CSS checks and JavaScript syntax checks run in CI. Browser/device visual and speech-engine behavior still require manual verification on desktop Chrome, Android Chrome/TWA, and iOS Safari.
+
+## Free offline sentence practice
+- Uses the bundled Mongolian/Chinese examples data; no API key, external AI service, or paid endpoint is needed.
+- Learners can reveal the stored example, write their own Chinese sentence, and run a transparent local check that the target word appears.
+- This is a basic word-presence check, not an AI grammar assessment. No sentence is uploaded or stored.
+- The daily vocabulary card waits for the app to render the learner's selected HSK level before choosing a word.
