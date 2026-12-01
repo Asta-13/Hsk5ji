@@ -915,7 +915,7 @@ var DATA=window.DATA;
     var kind='clear',title=T('adaptiveClearTitle'),body=T('adaptiveClearBody'),items=[],mm=S.profile.miss||{};
     if(mdN>0){
       kind='miss';title=T('adaptiveMissTitle');body=T('adaptiveMissBody');
-      items=missDue().sort(function(a,b){return (mm[b].n||0)-(mm[a].n||0)||String(mm[b].t||'').localeCompare(String(mm[a].t||''))}).slice(0,3).map(function(h){
+      items=missDue().sort(function(a,b){var x=mm[b]||{},y=mm[a]||{};return (x.n||0)-(y.n||0)||String(x.t||'').localeCompare(String(y.t||''))}).slice(0,3).map(function(h){
         var hit=hskLookup(h)||{},m=mm[h]||{};
         return {h:h,p:hP(h,hit.p||m.p||''),m:hM(h)||m.m||'',n:m.n||1};
       });
