@@ -39,3 +39,12 @@ Static asset/manifest/CSS checks and JavaScript syntax checks run in CI. Browser
 - Mock-exam items retain their listening, reading, or vocabulary section labels.
 - This is a transparent answer key and vocabulary explanation; it does not claim to provide full grammar explanations or reproduce an official HSK exam.
 - No learner response history format or backend schema is changed.
+
+
+## Guided daily active-recall and listening session
+- Adds an optional guided 8-question session to Today: type five Hanzi from Mongolian meanings, then answer three listening-choice questions.
+- Uses the learner's currently displayed HSK level and bundled vocabulary/translation data; no paid API or additional backend is required.
+- Chinese audio uses browser SpeechSynthesis when available. If the device has no Chinese voice, the choices remain usable and the limitation is shown.
+- Displays temporary recall/listening scores and elapsed time. Results are not saved to the learner profile, and no new SRS or progress store is created.
+- Interface labels support Mongolian, English, Russian, and Japanese.
+- Manual browser/TWA checks are still required for device speech support, keyboard behavior, and responsive layout.
