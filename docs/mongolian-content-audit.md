@@ -15,6 +15,7 @@
 ## Font handling
 - Added a dedicated Mongolian Cyrillic font stack based on Noto Sans with native system fallbacks.
 - Applied it to large Mongolian flashcard meanings and other Mongolian text classes without overriding Hanzi-specific language styling.
+- The data test checks lowercase ө/ү where present; uppercase Ө/Ү are included in the standalone font specimen for visual testing because they do not occur in this vocabulary set.
 - Expanded Noto Sans and Noto Serif weight requests to reduce synthetic-weight inconsistencies.
 
 ## Automated checks
