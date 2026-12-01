@@ -10,7 +10,7 @@
     ru:{practice:'Практика предложений · офлайн',example:'Показать пример',noExample:'Для этого слова нет примера.',write:'Составьте китайское предложение с сегодняшним словом…',check:'Проверить',empty:'Сначала напишите предложение.',needWord:'Добавьте в предложение это слово: ',short:'Слово есть. Попробуйте составить более полное предложение.',good:'Отлично! Вы использовали сегодняшнее слово. Сравните пример, чтобы проверить грамматику.',daily:'Слово дня',hint:'Выучите одно слово своего уровня HSK и составьте собственный пример.',hide:'Скрыть значение',show:'Показать значение',listen:'Слушать',open:'Словарь HSK',focus:'Таймер фокуса',focusHint:'Сосредоточьтесь на 25 минут, затем сделайте короткий перерыв.',start:'Начать',pause:'Пауза',resume:'Продолжить',reset:'Сбросить',done:'Отлично! Время занятия завершено.',ready:'Готово',missing:'Не удалось загрузить слово дня.'},
     ja:{practice:'文の練習 · 無料オフライン',example:'例文を見る',noExample:'この単語の例文はありません。',write:'今日の単語を使って中国語の文を書いてください…',check:'確認',empty:'先に文を書いてください。',needWord:'この単語を文に入れてください: ',short:'単語が入っています。もう少し長い文を作ってみましょう。',good:'よくできました！今日の単語を使えました。例文と比べて文法を確認しましょう。',daily:'今日の単語',hint:'今のHSKレベルから一語を学び、自分で例文を作りましょう。',hide:'意味を隠す',show:'意味を見る',listen:'発音を聞く',open:'HSK単語',focus:'集中タイマー',focusHint:'25分集中してから短い休憩を取りましょう。',start:'開始',pause:'一時停止',resume:'再開',reset:'リセット',done:'お疲れさま！集中セッションが完了しました。',ready:'準備完了',missing:'今日の単語を読み込めませんでした。'}
   };
-  function lang(){return copy[document.documentElement.lang]||copy.mn}
+  function lang(){var v='mn';try{v=localStorage.getItem('hsk-lang')||document.documentElement.lang||'mn'}catch(e){}return copy[v]||copy.mn}
   function safeText(el,value){if(el)el.textContent=value}
   function dayKey(){var d=new Date();return d.getFullYear()*10000+(d.getMonth()+1)*100+d.getDate()}
   function getLevel(){var t=$('lvTitle'),m=t&&t.textContent.match(/HSK\s*([1-6])/i);return m?m[1]:'1'}
@@ -42,7 +42,7 @@
     listen.addEventListener('click',function(){if(!('speechSynthesis'in window)||!('SpeechSynthesisUtterance'in window)){safeText(hint,'Энэ төхөөрөмжид дуу хоолой дэмжигдэхгүй байна.');return}try{window.speechSynthesis.cancel();var u=new SpeechSynthesisUtterance(word.h);u.lang='zh-CN';u.rate=.85;window.speechSynthesis.speak(u)}catch(e){safeText(hint,L.missing)}});
     var reveal=document.createElement('button');reveal.type='button';reveal.className='btn small';safeText(reveal,L.hide);
     reveal.setAttribute('aria-pressed','true');reveal.addEventListener('click',function(){var hidden=meaning.hidden;meaning.hidden=!hidden;reveal.setAttribute('aria-pressed',String(!hidden));safeText(reveal,hidden?L.hide:L.show)});
-    var open=document.createElement('button');open.type='button';open.className='btn ghost small';safeText(open,L.open);open.addEventListener('click',function(){location.hash='hsk'});
+    var open=document.createElement('button');open.type='button';open.className='btn ghost small';safeText(open,L.open);open.addEventListener('click',function(){var tab=document.querySelector('.tab[data-t="hsk"]');if(tab)tab.click()});
     actions.appendChild(listen);actions.appendChild(reveal);actions.appendChild(open);
     daily.appendChild(label);daily.appendChild(han);daily.appendChild(py);daily.appendChild(meaning);daily.appendChild(hint);daily.appendChild(actions);
     /* Fully offline sentence practice: use the bundled example, then write a sentence with today's word. */
