@@ -1486,3 +1486,5 @@ input,textarea,select{max-width:100%}
 @media(prefers-reduced-motion:reduce){
   .back-to-top{transition:none}
 }
+
+.mgrid .tab.menu-filter-hidden{display:none!important}
