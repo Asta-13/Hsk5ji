@@ -17,6 +17,13 @@ on:
     paths:
       - 'data/*.json'
       - 'tools/qa_content.py'
+      - 'index.html'
+      - 'manifest.json'
+      - 'css/style.css'
+      - 'js/loader.js'
+      - 'js/app.js'
+      - 'sw.js'
+      - 'tools/qa_frontend.py'
       - '.github/workflows/content-qa.yml'
 jobs:
   validate:
