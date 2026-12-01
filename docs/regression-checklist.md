@@ -19,7 +19,7 @@ Use this checklist before merging changes that affect startup, navigation, data,
 - [ ] On desktop (960px+), inspect the Today dashboard two-column layout; on narrow screens it returns to one column.
 - [ ] Confirm menu search, status message, and back-to-top labels follow the selected app language.
 
-## Account and persistence
+## Visual design and typography\n- [ ] Confirm Mongolian Cyrillic text renders without missing glyphs in headings, buttons, cards, and form controls.\n- [ ] Confirm Chinese Hanzi, Pinyin, and Mongolian meaning each use readable, distinct font styles.\n- [ ] Inspect dark default palette for readable contrast; check light palette if `data-theme=light` is enabled.\n- [ ] Check that no text, badges, buttons, or card content is clipped at 320px, 375px, 768px, and desktop widths.\n- [ ] Verify new Neo UI stylesheet loads on a fresh install and after service-worker update; test offline after one successful visit.\n\n## Account and persistence
 - [ ] Guest mode and sign-in flow work.
 - [ ] Refresh after changing a learning preference; preference remains.
 - [ ] Verify progress/streak values remain correct after reload and on a second device where sync is expected.

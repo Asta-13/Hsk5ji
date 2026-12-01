@@ -7,6 +7,7 @@ on:
       - 'index.html'
       - 'manifest.json'
       - 'css/style.css'
+      - 'css/neo-ui.css'
       - 'js/loader.js'
       - 'js/app.js'
       - 'js/shell-enhancements.js'

@@ -113,3 +113,15 @@ Scope: repository structure, startup loading, cache, mobile/PWA and content reli
 - CI now checks the new script's expected features and runs `node --check` for JavaScript syntax.
 - No changes to the service-worker cache version, Supabase request flow, account state, progress persistence, manifest, Android package ID, or production branch.
 - Latest PR CI run #31 completed successfully, including content QA, PWA shell QA, and JavaScript syntax check. Manual visual/device regression remains outstanding.
+
+
+## Neo futuristic redesign (2026-12-01)
+
+- Added `css/neo-ui.css` as a separate visual-system layer after the existing application stylesheet. Existing learning markup and app event handlers remain intact.
+- Reworked the shell into a dark, high-contrast navy interface with cyan/violet accents, subtle grid lighting, glass navigation, consistent card surfaces, responsive spacing, and clearer control states.
+- Replaced the fragile Hanzi font fallback chain with a broader platform-aware CJK stack including Microsoft YaHei, PingFang SC, and Noto Sans CJK SC, while keeping separate body, display, and Hanzi font roles.
+- Added an explicit `:root[data-theme="light"]` palette for a light theme if the app or user sets it; the default new visual direction is dark.
+- Improved desktop width and dashboard/word-panel composition while preserving the existing mobile navigation, iPhone safe-area offsets, and Android TWA markup.
+- Added the new stylesheet to the service-worker precache and incremented its cache version to `hsk-v103` so returning PWA users can receive the updated design.
+- CI now checks the new stylesheet, font fallback stack, balanced CSS braces, and service-worker precache/version.
+- This redesign is isolated on `upgrade/neo-futuristic-redesign`; production is not changed until review and merge. Real-device rendering checks are still required.
