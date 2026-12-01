@@ -32,3 +32,10 @@ Static asset/manifest/CSS checks and JavaScript syntax checks run in CI. Browser
 - It reuses the existing profile fields and review functions; it creates no second SRS, no duplicate mistake store, and no new learner-data schema.
 - The recommendation is a transparent rules-based prioritizer, not an AI tutor or a claim of semantic/grammar evaluation.
 - PWA cache version is incremented so returning users receive the updated app shell.
+
+## HSK practice answer review
+- Test results now include an expandable, question-by-question answer review for both word tests and mock exams.
+- Each item shows the prompt, the learner's selected answer (or unanswered state), the correct answer, and the target Hanzi, pinyin, and Mongolian meaning.
+- Mock-exam items retain their listening, reading, or vocabulary section labels.
+- This is a transparent answer key and vocabulary explanation; it does not claim to provide full grammar explanations or reproduce an official HSK exam.
+- No learner response history format or backend schema is changed.
