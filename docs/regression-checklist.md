@@ -10,6 +10,15 @@ Use this checklist before merging changes that affect startup, navigation, data,
 - [ ] Open grammar and examples; confirm content renders and no blank/undefined fields appear.
 - [ ] Reload while a dataset request is blocked or offline; error and retry behavior is understandable.
 
+## Navigation and shell UX
+- [ ] Search the menu by Mongolian, English, Russian, and Japanese tab labels; clear search and verify all permitted tabs return.
+- [ ] Use `/` outside a form to focus global search; verify it does not interfere with typing in inputs or textareas.
+- [ ] Use Ctrl/Cmd+K to open the menu; Escape and the close control behave as expected.
+- [ ] Scroll down and use the back-to-top control; confirm it stays above the bottom quick bar and respects reduced motion.
+- [ ] Toggle network offline/online; status message appears, then clears on reconnection without blocking app use.
+- [ ] On desktop (960px+), inspect the Today dashboard two-column layout; on narrow screens it returns to one column.
+- [ ] Confirm menu search, status message, and back-to-top labels follow the selected app language.
+
 ## Account and persistence
 - [ ] Guest mode and sign-in flow work.
 - [ ] Refresh after changing a learning preference; preference remains.
