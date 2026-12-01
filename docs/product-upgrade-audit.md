@@ -78,3 +78,13 @@ Scope: repository structure, startup loading, cache, mobile/PWA and content reli
 - The helper is intentionally not loaded by `index.html` and does not change production behavior, local storage, service-worker caches, or user progress.
 - Transfer sizes reported by the Performance API may omit cross-origin bytes or show zero for cache hits; cross-check with the DevTools Network panel.
 - No runtime optimization has been applied yet. First collect comparable measurements, then target the actual largest startup costs.
+
+## Visual and mobile polish (2026-12-01)
+
+- Added a restrained responsive design layer: more consistent card rhythm, subtle elevation, a highlighted daily-study hero, clearer focus states, and touch-friendly interaction feedback.
+- Adjusted sticky header positioning and bottom quick-bar positioning to respect iPhone safe-area insets.
+- Preserved the existing dark-mode variables, app navigation, content markup, and Android TWA metadata.
+- Reduced the Google Fonts stylesheet from five families to three by removing Noto Serif SC and Noto Sans JP web-font downloads. Added system CJK font fallbacks so Chinese/Japanese text still renders using available platform fonts.
+- This is a source-branch change only. The live GitHub Pages site and Android package remain unchanged until the PR is reviewed and merged.
+- Visual checks still required on iPhone Safari (browser and standalone), Android Chrome/TWA, desktop Chrome, and dark mode. Compare the Google Fonts CSS transfer size in DevTools before/after; actual savings depend on browser/font subset negotiation and cache state.
+
