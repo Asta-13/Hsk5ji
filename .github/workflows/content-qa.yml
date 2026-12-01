@@ -11,6 +11,7 @@ on:
       - 'js/app.js'
       - 'sw.js'
       - 'tools/qa_frontend.py'
+      - 'docs/regression-checklist.md'
       - '.github/workflows/content-qa.yml'
   push:
     branches: [main]
