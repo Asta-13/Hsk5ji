@@ -24,3 +24,11 @@ Static asset/manifest/CSS checks and JavaScript syntax checks run in CI. Browser
 - Learners can reveal the stored example, write their own Chinese sentence, and run a transparent local check that the target word appears.
 - This is a basic word-presence check, not an AI grammar assessment. No sentence is uploaded or stored.
 - The daily vocabulary card waits for the app to render the learner's selected HSK level before choosing a word.
+
+## Adaptive daily focus
+- The Today view now prioritizes the learner's existing due mistake queue, then known-word SRS reviews, then personally added vocabulary reviews.
+- It shows up to three words from the highest-priority queue and offers a one-tap shortcut into the existing practice flow.
+- When no review is overdue, it recommends continuing in the learner's current HSK vocabulary level.
+- It reuses the existing profile fields and review functions; it creates no second SRS, no duplicate mistake store, and no new learner-data schema.
+- The recommendation is a transparent rules-based prioritizer, not an AI tutor or a claim of semantic/grammar evaluation.
+- PWA cache version is incremented so returning users receive the updated app shell.
