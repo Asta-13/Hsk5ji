@@ -98,6 +98,14 @@
     window.scrollTo({top:0,behavior:reduce?'auto':'smooth'});
   });
   updateTop();
+  var langSelect=$('#lang');
+  if(langSelect)langSelect.addEventListener('change',function(){
+    W=words[this.value]||words.mn;
+    if(menuInput){menuInput.placeholder=W.menu;menuInput.setAttribute('aria-label',W.menu)}
+    if(noResults)noResults.textContent=W.empty;
+    topBtn.setAttribute('aria-label',W.top);topBtn.title=W.top;
+    if(status&&status.dataset.state==='offline')showStatus('● '+W.offline,'offline',true);
+  });
 
   /* Keyboard shortcuts: / focuses global search, Ctrl/Cmd+K opens the existing menu. */
   document.addEventListener('keydown',function(e){
