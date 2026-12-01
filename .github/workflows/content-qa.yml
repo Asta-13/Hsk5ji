@@ -18,6 +18,7 @@ on:
     paths:
       - 'data/*.json'
       - 'tools/qa_content.py'
+      - 'docs/regression-checklist.md'
       - 'index.html'
       - 'manifest.json'
       - 'css/style.css'
