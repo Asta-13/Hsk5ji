@@ -24,6 +24,13 @@ def envelope(path, fps=FPS):
     m = max(out) if out else 1
     return [min(1.0, v / (m * 0.6)) if m > 0 else 0 for v in out]
 COL = {'A': '#f472b6', 'B': '#38bdf8'}
+ROLE_SHORT = {'Шинэ оюутан':'ШИНЭ ОЮУТАН','Шинэ найз':'ШИНЭ ТАНИЛ','Найз охин':'НАЙЗ','Найз залуу':'НАЙЗ','Оюутан охин':'ОЮУТАН','Оюутан залуу':'ОЮУТАН','Худалдан авагч':'ХУДАЛДАН АВАГЧ','Худалдагч':'ХУДАЛДАГЧ','Зорчигч':'ЗОРЧИГЧ','Жолооч':'ЖОЛООЧ','Эмч':'ЭМЧ','Өвчтөн':'ӨВЧТӨН','Багш':'БАГШ','Сурагч':'СУРАГЧ','Зөөгч':'ЗӨӨГЧ','Үйлчлүүлэгч':'ҮЙЛЧЛҮҮЛЭГЧ'}
+def role_label(value):
+    value = value.strip()
+    if value in ROLE_SHORT: return ROLE_SHORT[value]
+    value = value.split('(')[0].strip()
+    if len(value) > 16: value = value[:15] + '…'
+    return value.upper()
 
 
 THEMES = [
@@ -97,7 +104,7 @@ def teacher_character(im, t, mood="cheer"):
 def frame(sc, upto, path, t=0, th='home', mo=0.0):
     im, d = bg(); set_bg(d, th)
     if M.BADGE: M.badge(d, *M.BADGE)   # set_bg дэвсгэрийг дарж зурдаг тул дахин зурна
-    center(d, 'ХАРИЛЦАН ЯРИА', 95, cfont(52), '#93c5fd')
+    center(d, 'ХЯТАД ХЭЛ · БОДИТ ЯРИА', 95, cfont(48), '#93c5fd')
     f = cfont(44); hk = f"HSK {sc['level']}"; w = d.textlength(hk, font=f)
     d.rounded_rectangle([(W - w) / 2 - 30, 170, (W + w) / 2 + 30, 240], 35, fill='#facc15'); d.text(((W - w) / 2, 177), hk, font=f, fill='#1e293b')
     center(d, sc['title_zh'], 275, font(76), 'white')
@@ -115,26 +122,40 @@ def frame(sc, upto, path, t=0, th='home', mo=0.0):
     who, zh, mn = cur
     role = sc['role_a'] if who == 'A' else sc['role_b']
     y = max(y + 10, 590)
-    d.text((90, y), role, font=cfont(44), fill=COL[who]); y += 70
-    fz = font(78 if len(zh) <= 10 else 64); zl = wrap(d, zh, fz, W - 240)
+    # Ярьж буй дүрийн нэрийг товч, уншихад амар pill хэлбэрээр харуулна.
+    label = role_label(role); rw = d.textlength(label, font=cfont(34))
+    pulse = int(4 + 3 * (0.5 + 0.5 * __import__('math').sin(t * 0.22)))
+    d.rounded_rectangle([82, y, 112 + rw, y + 54], 26, fill=COL[who])
+    d.ellipse([98, y + 17, 118, y + 37], fill='#ffffff')
+    d.text((132, y + 8), label, font=cfont(34), fill='#ffffff'); y += 72
+    fz = font(76 if len(zh) <= 10 else 62); zl = wrap(d, zh, fz, W - 240)
     from pypinyin import pinyin, Style
     py = ' '.join(x[0] for x in pinyin(zh, style=Style.TONE) if x[0].isalpha())
-    fp = cfont(40); pl = wrap(d, py, fp, W - 240)[:2]
-    fm = cfont(48); ml = wrap(d, mn, fm, W - 240)[:4]
-    hh = len(zl) * (104 if len(zh) <= 10 else 86) + len(pl) * 54 + len(ml) * 66 + 110
-    d.rounded_rectangle([60, y, W - 60, y + hh], 50, fill='white', outline=COL[who], width=10)
-    yy = y + 36
-    for l in zl: d.text((120, yy), l, font=fz, fill='#0f172a'); yy += (104 if len(zh) <= 10 else 86)
-    for l in pl: d.text((120, yy), l, font=fp, fill='#2563eb'); yy += 54
-    yy += 16
-    for l in ml: d.text((120, yy), l, font=fm, fill='#475569'); yy += 66
-    # Stickman дүрүүдийг ашиглахгүй; тогтмол Ханзи багшийн дүрийг оруулна.
+    fp = cfont(38); pl = wrap(d, py, fp, W - 240)[:2]
+    fm = cfont(45); ml = wrap(d, mn, fm, W - 260)[:4]
+    zh_h = 98 if len(zh) <= 10 else 82
+    hh = len(zl) * zh_h + len(pl) * 50 + len(ml) * 62 + 126
+    # Ярианы карт зөөлөн амьсгалж буй мэт дээш-доош хөдөлнө.
+    bob = int(3 * __import__('math').sin(t * 0.12))
+    y += bob
+    d.rounded_rectangle([58, y, W - 58, y + hh], 42, fill='#ffffff', outline=COL[who], width=7)
+    d.rounded_rectangle([76, y + 18, 94, y + hh - 18], 9, fill=COL[who])
+    yy = y + 34
+    for l in zl: d.text((118, yy), l, font=fz, fill='#101827'); yy += zh_h
+    for l in pl: d.text((118, yy), l, font=fp, fill='#2563eb'); yy += 50
+    yy += 12
+    # Монгол орчуулгыг тусдаа зөөлөн өнгийн хэсэгт ялгаж уншигдахуйц болгоно.
+    d.rounded_rectangle([92, yy - 4, W - 92, yy + len(ml) * 62 + 12], 22, fill='#eff6ff')
+    for l in ml: d.text((118, yy + 2), l, font=fm, fill='#26364b'); yy += 62
+    # Ханзи багшийн эргэн тойронд идэвхтэй ярианы зөөлөн гэрэлт хүрээ.
+    halo = 8 + pulse
+    d.ellipse([W - 270 - halo, 1348 - halo, W - 30 + halo, 1585 + halo], outline=COL[who], width=4)
     teacher_character(im,t,"cheer" if who=="A" else "think")
     # ахиц
     n = len(L); bw = (W - 240) / n
     for i in range(n):
         d.rounded_rectangle([120 + i * bw, 1640, 120 + (i + 1) * bw - 8, 1656], 8, fill='#facc15' if i <= upto else '#475569')
-    center(d, 'Өдөр бүр хамт хятад хэл сурцгаая', 1700, cfont(44), '#bfdbfe'); center(d, SITE, 1775, cfont(42), '#facc15')
+    center(d, 'СОНС · ОЙЛГО · ДАГАЖ ХЭЛ', 1700, cfont(42), '#bfdbfe'); center(d, SITE, 1775, cfont(42), '#facc15')
     im.save(path)
 
 def card(sc, kind, path):
