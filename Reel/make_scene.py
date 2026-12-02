@@ -83,38 +83,16 @@ def set_bg(d, th):
         rect(120, 960, 360, 1180, '#bfdbfe', 14); d.line([(240, 960), (240, 1180)], fill='white', width=8)
         rect(640, 1250, 1010, 1420, '#a78bfa', 36); rect(640, 1180, 1010, 1290, '#8b5cf6', 36)
 
-def stick(d, cx, feet, who, speaking, t, mo=0.0):
-    col = '#f472b6' if who == 'A' else '#38bdf8'
-    bob = (6 if (t // 2) % 2 else 0) if speaking and mo > 0.15 else 0
-    top = feet - 330 - bob
-    hy = top + 48
-    lw = 15; ink = '#0f172a'
-    # legs
-    d.line([(cx, feet - 140), (cx - 45, feet)], fill=ink, width=lw); d.line([(cx, feet - 140), (cx + 45, feet)], fill=ink, width=lw)
-    # body
-    d.line([(cx, hy + 46), (cx, feet - 140)], fill=col, width=lw + 4)
-    # arms
-    sh = hy + 80
-    d.line([(cx, sh), (cx - 60, sh + 90)], fill=col, width=lw)
-    if speaking:
-        up = -70 if (t // 3) % 2 else -30
-        d.line([(cx, sh), (cx + 70, sh + up)], fill=col, width=lw)
-    else:
-        d.line([(cx, sh), (cx + 60, sh + 90)], fill=col, width=lw)
-    # head
-    d.ellipse([cx - 48, hy - 48, cx + 48, hy + 48], fill='#fef3c7', outline=ink, width=6)
-    if t % 37 == 5:  # цой цохилт
-        d.line([cx - 24, hy - 6, cx - 8, hy - 6], fill=ink, width=5); d.line([cx + 8, hy - 6, cx + 24, hy - 6], fill=ink, width=5)
-    else:
-        d.ellipse([cx - 22, hy - 12, cx - 10, hy], fill=ink); d.ellipse([cx + 10, hy - 12, cx + 22, hy], fill=ink)
-    if speaking and mo > 0.12:
-        r = int(8 + 18 * mo); d.ellipse([cx - 10 - r // 2, hy + 14, cx + 10 + r // 2, hy + 14 + r + 6], fill='#be123c')
-    else: d.arc([cx - 20, hy + 8, cx + 20, hy + 34], 20, 160, fill=ink, width=5)
-    if who == 'A':  # ponytail + bow
-        d.ellipse([cx + 36, hy - 40, cx + 80, hy + 10], fill='#7c2d12'); d.pieslice([cx - 48, hy - 50, cx + 48, hy + 30], 180, 360, fill='#7c2d12')
-        d.polygon([(cx, hy - 52), (cx - 24, hy - 72), (cx - 24, hy - 38)], fill='#f472b6'); d.polygon([(cx, hy - 52), (cx + 24, hy - 72), (cx + 24, hy - 38)], fill='#f472b6')
-    else:  # cap
-        d.pieslice([cx - 50, hy - 56, cx + 50, hy + 24], 180, 360, fill='#0369a1'); d.rectangle([cx - 52, hy - 22, cx + 70, hy - 14], fill='#0369a1')
+TEACHER_CACHE = {}
+def teacher_character(im, t, mood="cheer"):
+    """Ханзи багшийн PNG дүрийг бүх ярианы кадрт жигд байрлуулна."""
+    if mood not in TEACHER_CACHE:
+        p=os.path.join(M.HERE,"teacher",mood+".png")
+        TEACHER_CACHE[mood]=Image.open(p).convert("RGBA").resize((210,206),Image.Resampling.LANCZOS)
+    sprite=TEACHER_CACHE[mood]
+    bob=int(5*__import__("math").sin(t*0.18))
+    im.paste(sprite,(W-250,1360+bob),sprite)
+
 
 def frame(sc, upto, path, t=0, th='home', mo=0.0):
     im, d = bg(); set_bg(d, th)
@@ -150,11 +128,8 @@ def frame(sc, upto, path, t=0, th='home', mo=0.0):
     for l in pl: d.text((120, yy), l, font=fp, fill='#2563eb'); yy += 54
     yy += 16
     for l in ml: d.text((120, yy), l, font=fm, fill='#475569'); yy += 66
-    # дүрүүд
-    FEET = 1600; xs = {'A': 290, 'B': 790}
-    for w2 in ('A', 'B'): stick(d, xs[w2], FEET, w2, w2 == who, t, mo if w2 == who else 0)
-    if y + hh < 1230:
-        cxs = xs[who]; d.polygon([(cxs - 30, y + hh - 4), (cxs + 30, y + hh - 4), (cxs, min(y + hh + 70, 1240))], fill='white')
+    # Stickman дүрүүдийг ашиглахгүй; тогтмол Ханзи багшийн дүрийг оруулна.
+    teacher_character(im,t,"cheer" if who=="A" else "think")
     # ахиц
     n = len(L); bw = (W - 240) / n
     for i in range(n):
@@ -202,15 +177,14 @@ def main():
     with tempfile.TemporaryDirectory() as tmp:
         segs = []
         def still(kind, wav_text, mood, tail):
-            """Ханзи багш ярьж буй карт: wav_text-ийг монголоор уншина, tail сек үлдээнэ."""
+            """Монгол voice-over хийхгүй: дүрсний hook/outro-г зөвхөн хадмалтай, богино нам гүм хэсгээр гаргана."""
             M.TEACHER_MOOD = mood
             img = os.path.join(tmp, kind + '.png'); card(sc, kind, img)
-            v = say(wav_text, M.MN_VOICE, M.MN_RATE, tmp, 90 + len(segs), a.silent)
-            aud = os.path.join(tmp, kind + '.wav'); pad = os.path.join(tmp, kind + '_pad.wav'); silence(pad, tail); join([v, pad], 0, aud)
+            aud = os.path.join(tmp, kind + '.wav'); silence(aud, max(1.2,tail+2.2))
             d = probe(aud); mp4 = os.path.join(tmp, kind + '.mp4')
             subprocess.run(['ffmpeg', '-y', '-loglevel', 'error', '-loop', '1', '-framerate', '30', '-i', img, '-i', aud, '-t', f'{d:.2f}', '-vf', M.CVF] + M.VQ + M.AQ + ['-shortest', mp4], check=True)
             segs.append(mp4)
-        still('hook', 'Сайн уу, би Ханзи багш. Өнөөдрийн яриаг хамт сонсъё.', 'hi', 0.6)
+        still('hook', '', 'hi', 0.6)
         # Эхлээд бүх дууг үүсгэнэ: сервис доголдвол зураг зурахаас өмнө түргэн зогсоно.
         wavs = [say(zh, VOICE[who], '-6%', tmp, i, a.silent) for i, (who, zh, mn) in enumerate(sc['lines'])]
         if M.TTS_FAIL and not a.silent: sys.exit('Дуу үүсгэж чадсангүй: ' + ', '.join(M.TTS_FAIL))
