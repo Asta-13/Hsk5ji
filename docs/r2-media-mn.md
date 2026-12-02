@@ -1,31 +1,57 @@
-# Видео/дууг Cloudflare R2 руу гаргах (repo жижгэрүүлэх)
+# Cloudflare R2 media storage
 
-**Яагаад:** `video/*.mp4` (38MB) нь git-д орсон, `daily-story` өдөр бүр ~3MB нэмж байна. Repo томорч, clone/deploy удааширна.
-**Зорилго:** Supabase-ийн үнэгүй хэмжээг ашиглахгүй. R2 нь 10GB үнэгүй, татах трафикт төлбөргүй.
+Public media bucket: `hsk-media`
 
-## Алхам 1. Public bucket үүсгэх (нэг удаа, laptop дээр)
+Public base URL:
+`https://pub-1ae429bce1a042c0bd81524ad2671773.r2.dev`
+
+Object keys preserve their repository folders:
+- `video/name.mp4` → `https://pub-1ae429bce1a042c0bd81524ad2671773.r2.dev/video/name.mp4`
+- `media/name.mp3` → `https://pub-1ae429bce1a042c0bd81524ad2671773.r2.dev/media/name.mp3`
+
+## One-time setup
+
+1. Create the R2 bucket named `hsk-media`.
+2. Enable public access for the bucket's `r2.dev` domain.
+3. Create a Cloudflare API token with **Object Read & Write** permission scoped to this bucket.
+4. In GitHub → Settings → Secrets and variables → Actions, add:
+   - `CLOUDFLARE_API_TOKEN`
+   - `CLOUDFLARE_ACCOUNT_ID`
+
+Do not put either secret in source code, JSON, or commits.
+
+## Migrate current media
+
+After both GitHub Actions secrets are configured:
+
+1. Open GitHub → Actions → **Migrate existing media to Cloudflare R2**.
+2. Choose **Run workflow** on `main`.
+3. The action uploads every existing `video/*.mp4` and supported `media/*` audio/video file.
+4. It verifies each public object with an HTTP byte-range request.
+5. Only after all checks pass, it changes local media references to R2 URLs and removes the uploaded binary files from Git.
+
+If upload or verification fails, the action stops before deleting the source files from Git.
+
+## Automatic new story videos
+
+`daily-story.yml` renders new videos, uploads them to `hsk-media/video/`, verifies them, then commits only `data/stories.json`. The MP4 files are not committed to Git.
+
+## Automatic new audio/video media
+
+Add new source files to `media/` and push them to `main`. The Transcribe media workflow creates subtitles, uploads the binary file to `hsk-media/media/`, verifies the object, then commits the JSON subtitles and removes the binary from Git.
+
+## Local manual upload
+
+Install Wrangler and authenticate:
+
 ```bash
-npm i -g wrangler && wrangler login
-wrangler r2 bucket create hsk-media
+npm install --global wrangler@4
+wrangler login
+bash tools/upload_media_r2.sh
 ```
-Cloudflare Dashboard › R2 › `hsk-media` › Settings › **Public access** → `r2.dev` subdomain-ийг идэвхжүүл.
-Гарсан URL: `https://pub-xxxxxxxx.r2.dev` (энийг надад өг). Custom domain байвал илүү тогтвортой.
 
-## Алхам 2. Одоо байгаа файлуудыг оруулах
-```bash
-bash tools/upload_media_r2.sh        # video/*.mp4 + media/*.mp3 → hsk-media
-```
-Шалгах: `https://pub-xxxxxxxx.r2.dev/qin-unify.mp4` хөтөч дээр тоглох ёстой.
+The upload script keeps the `video/` and `media/` object-key prefixes.
 
-## Алхам 3. GitHub Secrets (workflow шинэ видеог R2 руу оруулахад)
-Cloudflare › My Profile › API Tokens › **Account R2 Token (Object Read & Write, зөвхөн hsk-media)**. GitHub › Settings › Secrets:
-`CLOUDFLARE_API_TOKEN`, `CLOUDFLARE_ACCOUNT_ID`.
+## Important security note
 
-## Алхам 4 (Claude хийнэ, URL-ийг өгсний дараа)
-- `data/stories.json`-ийн `src`-ийг R2 URL болгох; `index.html` CSP-д `media-src`-д R2 домэйн нэмэх.
-- `daily-story.yml`: видеог R2 руу `wrangler r2 object put`, `git add`-аас `video`-г хасах.
-- Шинэ видео нэмэгдэхгүй, `video/*.mp4`-ийг `main`-ээс устгах (түүх хэвээр).
-
-## Бусад том файл
-- `tools/source-pdfs/` (36MB): сайтад ашиглагдахгүй, зөвхөн OCR. Laptop дээрээ хадгалаад repo-оос хасна. Нөөцлөхийг хүсвэл ЗӨВХӨН хувийн bucket (`hsk-sources`) ашигла, `hsk-library`-д бүү хий (Premium Worker-ээр нээгдэх эрсдэлтэй).
-- `data/books/*.webp` (19MB): Premium контент. Дараа нь `hsk-library` + Worker (Premium шалгалттай) руу зөөнө. Энэ нь #3-ыг хамт шийднэ.
+`hsk-media` is public. Use it only for public learning media. Do not upload premium books, private source PDFs, user data, or restricted content here. Keep premium assets in a private bucket behind an authorization Worker.
