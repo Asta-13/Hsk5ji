@@ -51,43 +51,18 @@ def gradient():
 
 BASE = gradient()
 
-def mascot(draw, t, mood="happy"):
-    """Stickman is drawn anew on every video frame: bounce, waving arm, stepping feet."""
-    x, y = 586, 1010
-    bounce = math.sin(t*5.2)*8
-    wave = math.sin(t*7.5)*0.48
-    step = math.sin(t*5.2)*13
-    y -= bounce
-    ink = "#f8fafc"
-    # soft ground shadow
-    draw.ellipse((x-62, 1172, x+68, 1187), fill="#101c35")
-    # legs and animated feet
-    draw.line((x-10,y+70,x-31+step,y+151), fill=ink, width=9)
-    draw.line((x+10,y+70,x+32-step,y+151), fill=ink, width=9)
-    draw.line((x-31+step,y+151,x-57+step,y+154), fill=GOLD, width=9)
-    draw.line((x+32-step,y+151,x+58-step,y+154), fill=GOLD, width=9)
-    # body
-    draw.line((x,y-30,x,y+75), fill=CYAN, width=15)
-    # left arm relaxed, right arm waving from shoulder
-    draw.line((x,y-12,x-45,y+24,x-62,y+1), fill=ink, width=8)
-    elbow=(x+39,y+13)
-    wrist=(x+65+int(12*math.sin(t*7.5)),y-54+int(19*math.sin(t*7.5)))
-    draw.line((x,y-12,elbow[0],elbow[1],wrist[0],wrist[1]), fill=ink, width=8)
-    draw.ellipse((wrist[0]-7,wrist[1]-7,wrist[0]+7,wrist[1]+7), fill="#ffe0bd")
-    # head and expression
-    draw.ellipse((x-34,y-111,x+34,y-43), fill="#ffe7c7", outline=ink, width=5)
-    draw.ellipse((x-13,y-85,x-7,y-79), fill="#172033")
-    draw.ellipse((x+8,y-85,x+14,y-79), fill="#172033")
-    if mood == "think":
-        draw.arc((x-10,y-74,x+14,y-58), 190, 330, fill="#172033", width=3)
-    else:
-        draw.arc((x-12,y-76,x+14,y-55), 10, 165, fill="#172033", width=3)
-    # speech bubble
-    bx, by = 455, 817
-    draw.rounded_rectangle((bx,by,bx+205,by+58), radius=18, fill="#fff8e8", outline=GOLD, width=3)
-    draw.polygon(((bx+145,by+55),(bx+164,by+73),(bx+172,by+55)), fill="#fff8e8")
-    msg = "想一想！" if mood == "think" else "加油！"
-    draw.text((bx+20,by+9),msg,font=fzh(25),fill="#17345b")
+TEACHER_CACHE = {}
+
+def teacher(im, t, mood="hi"):
+    """Аппын өөрийн Ханзи багш (汉字老师) PNG дүрийг видеонд буцаан байрлуулна."""
+    if mood not in TEACHER_CACHE:
+        p=os.path.join(os.path.dirname(__file__),"teacher",mood+".png")
+        TEACHER_CACHE[mood]=Image.open(p).convert("RGBA")
+    sprite=TEACHER_CACHE[mood]
+    sprite=sprite.resize((118,116),Image.Resampling.LANCZOS)
+    bob=int(4*math.sin(t*3.2))
+    # Баруун доод буланд: ханз, пиньинь, орчуулгатай давхцахгүй
+    im.paste(sprite,(W-145,965+bob),sprite)
 
 
 def scene_frame(kind, t, duration, lv, index=0, total=10, word=None, reveal=True, quiz_words=None):
@@ -107,7 +82,7 @@ def scene_frame(kind, t, duration, lv, index=0, total=10, word=None, reveal=True
         d.rounded_rectangle((78,480,642,760),radius=32,fill=CARD,outline="#42618e",width=3)
         centered(d,"СОНС • ОЙЛГО • ТОГТОО",555,fmn(33),GOLD)
         centered(d,"Хятад дуудлага + Монгол хадмал",630,fmn(25),WHITE)
-        mascot(d,t,"happy")
+        teacher(im,t,"hi")
     elif kind == "word":
         han, py, mn = word
         # one card, one clear reading order; no ten-row clutter
@@ -123,7 +98,7 @@ def scene_frame(kind, t, duration, lv, index=0, total=10, word=None, reveal=True
         lines=M.wrap(d,re.sub(r'\s*\(.*?\)','',mn).strip(),fmn(34),520)[:2]
         start=755-(len(lines)-1)*23
         for n,line in enumerate(lines): centered(d,line,start+n*54,fit(d,line,fmn(34),520,22),WHITE)
-        mascot(d,t,"happy")
+        teacher(im,t,"cheer")
     elif kind in ("quiz","answer"):
         chosen=quiz_words or []
         centered(d,"СҮҮЛИЙН 3 ҮГЭЭ САНААРАЙ",270,fmn(32),WHITE)
@@ -136,7 +111,7 @@ def scene_frame(kind, t, duration, lv, index=0, total=10, word=None, reveal=True
                 centered(d,re.sub(r'\s*\(.*?\)','',mn).strip()[:30],y+108,fit(d,mn,fmn(22),520,16),GREEN)
             else:
                 centered(d,"?",y+108,fmn(28),GOLD)
-        mascot(d,t,"think" if kind=="quiz" else "happy")
+        teacher(im,t,"think" if kind=="quiz" else "cheer")
     else:
         centered(d,"10 ҮГЭЭС ХЭДИЙГ НЬ",350,fmn(42),WHITE)
         centered(d,"ТОГТООСОН БЭ?",420,fmn(52),GOLD)
@@ -144,7 +119,7 @@ def scene_frame(kind, t, duration, lv, index=0, total=10, word=None, reveal=True
         centered(d,"0 — 10",635,fmn(58),WHITE)
         centered(d,"Комментод оноогоо бичээрэй",850,fmn(28),MUTED)
         centered(d,"ХАДГАЛААД ДАХИН ДАВТААРАЙ",930,fmn(24),GOLD)
-        mascot(d,t,"happy")
+        teacher(im,t,"cheer")
     # subtle moving accent dots; motion is encoded in rendered frames
     for k in range(5):
         xx=50+k*155
@@ -184,15 +159,34 @@ def main():
     if SR.too_soon(st,'group',a.min_gap):
         print('Алгасав');SR.skip_out();return
     words,_=M.load();seq=M.ordered(words);SR.init(st,seq)
-    _,simple=SR.split_words(seq,st)
-    group=SR.next_group(simple,a.level or st['level'],size=10)
-    if not group:
-        print('Энгийн үг дууссан');SR.skip_out();return
-    lv,ws=group;num=SR.num(st,'group');M.BADGE=('group',num)
-    if len(ws)!=10:
-        print(f'10 үг бүрдээгүй ({len(ws)}). Бүтэн багц бэлэн болмогц дахин оролдоно.')
-        SR.skip_out();return
-    print('Шинэ дизайн · HSK',lv,'·',*[w[0] for w in ws],flush=True)
+    # Бүх HSK жагсаалтыг дарааллаар нь шавхахгүй: зөвхөн гараар сонгосон өдөр тутмын хэрэгтэй үгс.
+    featured=json.load(open(os.path.join(os.path.dirname(__file__),"featured_words.json"),encoding="utf8"))["words"]
+    catalog={w[0]:(lv,w) for lv,w in seq}
+    curated=[catalog[h] for h in featured if h in catalog]
+    missing=[h for h in featured if h not in catalog]
+    if missing: print("Анхаар: dataset-д олдоогүй үгс:",",".join(missing),flush=True)
+    done=SR.done(st,"featured_group")
+    remaining=[(lv,w) for lv,w in curated if w[0] not in done]
+    if a.level: remaining=[x for x in remaining if x[0]==a.level]
+    if not remaining:
+        print("Сонгосон хэрэгтэй үгс дууссан");SR.skip_out();return
+    # Нэг видеонд 10 үг; HSK түвшингээр нь дараалалтай бүлэглэнэ.
+    first_lv=remaining[0][0]
+    batch=[w for lv,w in remaining if lv==first_lv][:10]
+    if len(batch)<10:
+        next_levels=sorted({lv for lv,w in remaining if lv>first_lv})
+        for lv in next_levels:
+            take=[w for level,w in remaining if level==lv][:10-len(batch)]
+            batch.extend(take)
+            if len(batch)==10: break
+    ws=batch
+    lv=min(catalog[h][0] for h in [w[0] for w in ws])
+    lv_max=max(catalog[h][0] for h in [w[0] for w in ws])
+    level_label=f"HSK {lv}" if lv==lv_max else f"HSK {lv}–{lv_max}"
+    num=SR.num(st,"group");M.BADGE=("group",num)
+    if len(ws)<10:
+        print(f"Үлдсэн сонгосон үг {len(ws)} — сүүлийн багц тул үүсгэж байна.")
+    print("Хэрэгтэй үгс ·",level_label,"·",*[w[0] for w in ws],flush=True)
     os.makedirs(OUT,exist_ok=True)
     segments=[]
     with tempfile.TemporaryDirectory(prefix="hsk10_") as tmp:
@@ -225,15 +219,15 @@ def main():
         meaning=re.sub(r"\\s*\\(.*?\\)","",m).strip()
         caption_lines.append(f"{i+1}) {h} [{p}] — {meaning}")
     lines="\n".join(caption_lines)
-    caption=(f"📚 Өнөөдрийн 10 шинэ үг · HSK {lv} · №{num}\n\n{lines}\n\n"
+    caption=(f"📚 Өнөөдрийн хэрэгтэй үгс · {level_label} · №{num}\n\n{lines}\n\n"
         "🎯 Хэдийг нь мэдэж байсан бэ? Оноогоо комментод бичээрэй!\n"
         "💾 Хадгалаад дахин давтаарай · 📩 Найздаа илгээгээрэй\n\n"
-        f"🔗 Үнэгүй сурах сайт: {M.SITE}\n\n#хятадхэл #HSK{lv} #learnchinese #монгол")
+        f"🔗 Үнэгүй сурах сайт: {M.SITE}\n\n#хятадхэл #HSK #learnchinese #монгол")
     open(out[:-4]+".txt","w",encoding="utf8").write(caption)
     if not a.silent or os.environ.get("REEL_TEST_STATE")=="1":
         for h,_,_ in ws:SR.mark(st,"word",h)
         SR.finish(st,"group");SR.save(st)
-    print("Бэлэн:",out,round(probe(out),1),"сек")
+    for h,_,_ in ws: SR.mark(st,"featured_group",h)\n    SR.finish(st,"group");SR.save(st)\n    print("Бэлэн:",out,round(probe(out),1),"сек")
 
 
 if __name__=="__main__":main()
