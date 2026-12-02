@@ -128,8 +128,10 @@ def main():
             print('  хадмал олдсонгүй — хадмалгүй (зөвхөн тоглуулагч) нэмлээ. Дууны үгийг media/<нэр>.txt-д бичвэл цагт тааруулна.', flush=True)
             auto = 2
         title = os.path.splitext(os.path.basename(f))[0].replace('_', ' ').replace('-', ' ')
+        r2 = os.environ.get('R2_PUBLIC_URL', '').rstrip('/')
+        src = r2 + '/' + rel if r2 else rel
         items[fid] = {'id': fid, 'kind': 'song' if f.lower().endswith(('.mp3', '.m4a', '.wav', '.ogg')) else 'video',
-                      'level': guess_level(lines, D), 'title': title, 'titleZh': '', 'srcType': 'file', 'src': rel, 'auto': auto, 'lines': lines}
+                      'level': guess_level(lines, D), 'title': title, 'titleZh': '', 'srcType': 'file', 'src': src, 'auto': auto, 'lines': lines}
         print('  %d мөр, HSK ~%d' % (len(lines), items[fid]['level']), flush=True)
     json.dump({'items': list(items.values())}, open(OUT, 'w', encoding='utf8'), ensure_ascii=False, indent=1)
 
