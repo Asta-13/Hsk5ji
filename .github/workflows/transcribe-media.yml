@@ -45,14 +45,52 @@ jobs:
       - name: Transcribe new files
         env:
           WHISPER_MODEL: ${{ github.event.inputs.model || 'small' }}
+          R2_PUBLIC_URL: https://pub-1ae429bce1a042c0bd81524ad2671773.r2.dev
         run: python Reel/transcribe_media.py
 
-      - name: Commit result
+      - name: Install Wrangler
+        run: npm install --global wrangler@4
+
+      - name: Upload media to R2 and verify public access
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          R2_PUBLIC_URL: https://pub-1ae429bce1a042c0bd81524ad2671773.r2.dev
         run: |
+          set -euo pipefail
+          shopt -s nullglob
+          files=(media/*.mp3 media/*.mp4 media/*.m4a media/*.wav media/*.ogg media/*.webm)
+          if (("${#files[@]}" == 0)); then
+            echo "Шинэ media файл байхгүй."
+            exit 0
+          fi
+          : "${CLOUDFLARE_API_TOKEN:?GitHub Secret CLOUDFLARE_API_TOKEN дутуу}"
+          : "${CLOUDFLARE_ACCOUNT_ID:?GitHub Secret CLOUDFLARE_ACCOUNT_ID дутуу}"
+          for f in "${files[@]}"; do
+            case "$f" in
+              *.mp3) ct="audio/mpeg" ;;
+              *.mp4) ct="video/mp4" ;;
+              *.m4a) ct="audio/mp4" ;;
+              *.wav) ct="audio/wav" ;;
+              *.ogg) ct="audio/ogg" ;;
+              *.webm) ct="video/webm" ;;
+            esac
+            echo "R2 upload: $f"
+            wrangler r2 object put "hsk-media/$f" --file "$f" --content-type "$ct" --cache-control "public, max-age=31536000, immutable" --remote
+            curl --fail --silent --show-error --retry 5 --retry-all-errors -H "Range: bytes=0-0" "$R2_PUBLIC_URL/$f" -o /dev/null
+          done
+
+      - name: Commit subtitles and remove uploaded binaries from Git
+        run: |
+          set -euo pipefail
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add data/media-auto.json
+          shopt -s nullglob
+          for f in media/*.mp3 media/*.mp4 media/*.m4a media/*.wav media/*.ogg media/*.webm; do
+            [ -f "$f" ] && git rm -f -- "$f"
+          done
           git diff --cached --quiet && { echo "Өөрчлөлт алга"; exit 0; }
-          git commit -m "Auto subtitles for media files"
+          git commit -m "Store media on R2 and keep subtitles in Git"
           git pull --rebase origin main
           git push origin HEAD:main
