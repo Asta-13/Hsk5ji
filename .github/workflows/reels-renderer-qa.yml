@@ -26,7 +26,12 @@ jobs:
           assert 'def teacher(im, t' in s
           assert 'stickman' not in s.lower()
           featured = __import__('json').loads(Path('Reel/featured_words.json').read_text(encoding='utf8'))['words']
-          assert len(featured) >= 100 and len(featured) == len(set(featured))
+          assert len(featured) == 2000 and len(featured) == len(set(featured))
+          config = __import__('json').loads(Path('Reel/featured_words.json').read_text(encoding='utf8'))
+          assert config['target_videos'] == 200 and config['words_per_video'] == 10
+          assert config['level_counts'] == {'1': 119, '2': 300, '3': 350, '4': 400, '5': 400, '6': 431}
+          assert 'campaign.get("generated",0)>=200' in s
+          assert 'campaign.get("daily_count",0)>=5' in s
           raw = __import__('json').loads(Path('data/hsk-words.json').read_text(encoding='utf8'))
           available = {item.split('|')[0] for level in raw.values() for item in level.split(',')}
           assert set(featured) <= available
