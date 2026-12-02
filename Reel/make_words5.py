@@ -71,7 +71,7 @@ def challenge(path, lv, ws, reveal=False):
 
 def cta(path, lv):
     im, d = bg(); header(d, lv, 'Өнөөдрийн шинэ үгс')
-    center(d, '10 ҮГ — ЧИ ЧАДЛАА! 🎯', 560, cfont(68), '#fde68a')
+    center(d, '10 ҮГ — ЧИ ЧАДЛАА!', 560, cfont(68), '#fde68a')
     center(d, 'Хэдийг нь зөв таасан бэ?', 760, cfont(54), '#bfdbfe')
     center(d, 'Комментдоо 0–10 гэж бичээрэй', 880, cfont(48), 'white')
     center(d, 'Хадгалаад маргааш дахин шалгаарай', 1080, cfont(48), '#facc15')
