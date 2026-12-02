@@ -13,9 +13,14 @@ on:
   workflow_dispatch:
     inputs:
       max:
-        description: 'Хамгийн ихдээ хэдэн шинэ видео үүсгэх'
+        description: 'Хамгийн ихдээ хэдэн шинэ видео үүсгэх (1–5)'
         required: false
         default: '1'
+      publish_instagram:
+        description: 'Зөвхөн энэ удаагийн видеог Instagram-д нийтлэхийг зөвшөөрөх'
+        type: boolean
+        required: false
+        default: false
 
 permissions:
   contents: read
@@ -41,6 +46,13 @@ jobs:
           sudo apt-get -o Acquire::Retries=3 install -y -qq --no-install-recommends ffmpeg fonts-noto-cjk fonts-noto-cjk-extra fonts-dejavu-core
           pip install -q --retries 5 --timeout 30 -r Reel/requirements.txt pypinyin playwright
           python -m playwright install --with-deps chromium
+
+      - name: Validate render limit
+        env:
+          MAX: ${{ github.event.inputs.max || '1' }}
+        run: |
+          set -euo pipefail
+          [[ "$MAX" =~ ^[1-5]$ ]] || { echo 'MAX нь 1–5 хооронд байх ёстой'; exit 1; }
 
       - name: Render new story videos
         env:
@@ -86,6 +98,7 @@ jobs:
           git push origin HEAD:main
 
       - name: Post to Instagram
+        if: github.event_name == 'workflow_dispatch' && inputs.publish_instagram == true
         continue-on-error: true
         timeout-minutes: 20
         env:

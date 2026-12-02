@@ -221,36 +221,6 @@ def teacher(im):
     t = _TCH[m]
     if t: im.paste(t, (16, 262), t)
 
-_STICKMAN_FRAME = 0
-
-def stickman(d):
-    """Frame-synchronised mascot with a gentle bounce and a waving arm."""
-    global _STICKMAN_FRAME
-    phase = _STICKMAN_FRAME / 5.0
-    _STICKMAN_FRAME += 1
-    bounce, wave = math.sin(phase) * 10, math.sin(phase * 2.2) * 24
-    x, y = 890, int(1190 + bounce)
-    ink, accent = '#f8fafc', '#facc15'
-    d.ellipse([x-82, y+245-bounce, x+92, y+274-bounce], fill='#172554')
-    d.ellipse([x-54, y-132, x+54, y-24], fill='#fff7ed', outline=ink, width=9)
-    d.ellipse([x-22, y-91, x-10, y-79], fill='#0f172a')
-    d.ellipse([x+12, y-91, x+24, y-79], fill='#0f172a')
-    d.arc([x-19, y-83, x+21, y-48], 5, 165, fill='#0f172a', width=6)
-    d.rounded_rectangle([x-48, y-18, x+48, y+125], 28, fill='#38bdf8', outline=ink, width=8)
-    d.line([x, y+5, x, y+106], fill='#e0f2fe', width=5)
-    d.line([x-40, y+8, x-104, y-42, x-126, y-96], fill=ink, width=13, joint='curve')
-    d.ellipse([x-140, y-112, x-116, y-88], fill='#fff7ed', outline=ink, width=5)
-    wrist_x, wrist_y = x+120, int(y-102-wave*.45)
-    elbow_x, elbow_y = x+100, int(y-44-wave*.2)
-    d.line([x+40, y+8, elbow_x, elbow_y, wrist_x, wrist_y], fill=ink, width=13, joint='curve')
-    d.ellipse([wrist_x-12, wrist_y-12, wrist_x+12, wrist_y+12], fill='#fff7ed', outline=ink, width=5)
-    d.line([x-22, y+120, x-46, y+218], fill=ink, width=15)
-    d.line([x+22, y+120, x+48, y+218], fill=ink, width=15)
-    d.line([x-46, y+218, x-82, y+222], fill=accent, width=17)
-    d.line([x+48, y+218, x+84, y+222], fill=accent, width=17)
-    d.rounded_rectangle([x-220, y-255, x+110, y-166], 28, fill='#f8fafc', outline=accent, width=7)
-    d.polygon([(x+30,y-166),(x+65,y-135),(x+73,y-166)], fill='#f8fafc')
-    d.text((x-190, y-242), '一起加油！', font=cfont(39), fill='#1e3a8a')
 
 def bg():
     """Градиент дэвсгэр. REEL_DITHER>0 үед маш бага тогтмол «үр» нэмж градиентын зэрэглэлийг (banding) зөөлрүүлнэ."""
@@ -265,7 +235,6 @@ def bg():
     im = _BG.copy(); d = ImageDraw.Draw(im)
     if BADGE: badge(d, *BADGE)
     teacher(im)
-    stickman(d)
     return im, d
 
 def center(d, text, y, f, fill='white'):

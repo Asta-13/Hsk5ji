@@ -17,6 +17,11 @@ on:
         description: 'true бол автомат горим (gap шалгана)'
         required: false
         default: 'false'
+      publish_instagram:
+        description: 'Зөвхөн энэ удаагийн видеог Instagram-д нийтлэхийг зөвшөөрөх'
+        type: boolean
+        required: false
+        default: false
 
 permissions:
   contents: read
@@ -96,6 +101,26 @@ jobs:
           cd Reel
           python3 make_scene.py "${args[@]}"
 
+      - name: Validate rendered video
+        if: steps.gap.outputs.skip != 'true' && steps.make.outputs.skipped != 'true'
+        run: |
+          set -euo pipefail
+          python3 - <<'PY'
+          import glob, json, os, subprocess, sys
+          files=sorted(glob.glob('reels-out/*.mp4'), key=os.path.getmtime, reverse=True)
+          if not files: raise SystemExit('QA: rendered MP4 олдсонгүй')
+          p=files[0]
+          d=json.loads(subprocess.check_output(['ffprobe','-v','error','-show_streams','-show_format','-of','json',p]))
+          v=next((x for x in d['streams'] if x.get('codec_type')=='video'),None)
+          a=next((x for x in d['streams'] if x.get('codec_type')=='audio'),None)
+          sec=float(d.get('format',{}).get('duration',0))
+          assert v and (v.get('width'),v.get('height'))==(1080,1920), 'Буруу видео хэмжээ'
+          assert a, 'Хятад ярианы аудио алга'
+          assert 15 <= sec <= 180, f'Буруу хугацаа: {sec}'
+          assert os.path.getsize(p)>100_000, 'Видео файл хэт жижиг'
+          print(f'QA OK: {p} · 1080x1920 · {sec:.1f}s · audio OK')
+          PY
+
       - name: Send to Telegram
         if: steps.gap.outputs.skip != 'true' && steps.make.outputs.skipped != 'true'
         continue-on-error: true
@@ -106,7 +131,7 @@ jobs:
         run: python3 Reel/notify_telegram.py reels-out
 
       - name: Post to Instagram
-        if: steps.gap.outputs.skip != 'true' && steps.make.outputs.skipped != 'true'
+        if: steps.gap.outputs.skip != 'true' && steps.make.outputs.skipped != 'true' && github.event_name == 'workflow_dispatch' && inputs.publish_instagram == true
         continue-on-error: true
         timeout-minutes: 20
         env:
