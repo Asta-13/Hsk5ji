@@ -4,6 +4,8 @@ on:
     branches: [main]
     paths:
       - 'Reel/make_words5.py'
+      - 'Reel/featured_words.json'
+      - 'Reel/teacher/*.png'
       - '.github/workflows/reels-renderer-qa.yml'
   workflow_dispatch:
 jobs:
@@ -16,12 +18,18 @@ jobs:
           python-version: '3.12'
       - name: Compile renderer
         run: python -m py_compile Reel/make_words5.py
-      - name: Check subtitle-only policy and animation renderer
+      - name: Check Hanzilaoshi, curated words and subtitle-only renderer
         run: |
           python - <<'PY'
           from pathlib import Path
           s = Path('Reel/make_words5.py').read_text(encoding='utf8')
-          assert 'def mascot(draw, t' in s
+          assert 'def teacher(im, t' in s
+          assert 'stickman' not in s.lower()
+          featured = __import__('json').loads(Path('Reel/featured_words.json').read_text(encoding='utf8'))['words']
+          assert len(featured) >= 100 and len(featured) == len(set(featured))
+          raw = __import__('json').loads(Path('data/hsk-words.json').read_text(encoding='utf8'))
+          available = {item.split('|')[0] for level in raw.values() for item in level.split(',')}
+          assert set(featured) <= available
           assert 'for i in range(frames)' in s
           assert 'M.ZH_VOICE' in s
           assert 'MN_VOICE' not in s
