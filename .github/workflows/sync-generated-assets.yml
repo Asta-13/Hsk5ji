@@ -11,6 +11,16 @@ on:
       - 'scripts/build-app.mjs'
       - 'scripts/sw-version.mjs'
       - '.github/workflows/sync-generated-assets.yml'
+  pull_request:
+    branches: [main]
+    paths:
+      - 'src/app/**'
+      - 'index.html'
+      - 'css/**'
+      - 'manifest.json'
+      - 'scripts/build-app.mjs'
+      - 'scripts/sw-version.mjs'
+      - '.github/workflows/sync-generated-assets.yml'
   workflow_dispatch:
 
 concurrency:
@@ -35,13 +45,15 @@ jobs:
           node-version: 20
 
       - name: Rebuild and publish generated assets (race-safe)
+        env:
+          TARGET_BRANCH: ${{ github.head_ref || github.ref_name }}
         run: |
           set -euo pipefail
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           for attempt in 1 2 3 4 5; do
-            git fetch origin main
-            git reset --hard origin/main
+            git fetch origin "$TARGET_BRANCH"
+            git reset --hard "origin/$TARGET_BRANCH"
             node scripts/build-app.mjs
             node scripts/sw-version.mjs
             node scripts/build-app.mjs --check
@@ -52,7 +64,7 @@ jobs:
               exit 0
             fi
             git commit -m "Sync generated app bundle and service worker version"
-            if git push origin HEAD:main; then
+            if git push origin "HEAD:$TARGET_BRANCH"; then
               echo "Generated assets published"
               exit 0
             fi
