@@ -16,3 +16,6 @@ android/.gradle/
 android/*.apk
 android/*.aab
 .r2-uploaded.txt
+
+# Generated story videos are uploaded to Cloudflare R2
+/video/*.mp4
