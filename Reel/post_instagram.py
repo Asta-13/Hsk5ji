@@ -8,7 +8,7 @@ GitHub Secrets (Settings → Secrets and variables → Actions):
   IG_USER_ID       — Instagram professional account-ийн ID
 Аль нэг нь байхгүй бол юу ч хийлгүй амжилттай дуусна. Нийтэлсэн файлыг <хавтас>/ig-posted.json-д тэмдэглэж, дахин нийтлэхгүй.
 Token нь `IG…`-ээр эхэлбэл graph.instagram.com, бусад (`EAA…`) бол graph.facebook.com ашиглана (IG_GRAPH_HOST-оор дарж болно)."""
-import json, os, re, sys, time, urllib.error, urllib.parse, urllib.request
+import json, os, re, subprocess, sys, tempfile, time, urllib.error, urllib.parse, urllib.request
 
 TOKEN = os.environ.get('IG_ACCESS_TOKEN', '').strip()
 USER = os.environ.get('IG_USER_ID', '').strip()
@@ -38,6 +38,30 @@ def req(method, url, data=None, headers=None, tries=3, timeout=300):
 def form(**kw): return urllib.parse.urlencode(kw).encode()
 
 
+def upload(uri, path, size):
+    """Meta-ийн баримт бичгийн адил curl-ээр upload хийнэ: header-ийн нэр (`offset`, `file_size`) өөрчлөгдөхгүй.
+    (Python urllib нь `Offset`/`File_size` болгон өөрчилдөг.) Token-ыг argv-д биш, түр header файлд бичнэ."""
+    hdr = tempfile.NamedTemporaryFile('w', suffix='.hdr', delete=False)
+    out_hdr = hdr.name + '.out'
+    try:
+        hdr.write(f'Authorization: OAuth {TOKEN}\noffset: 0\nfile_size: {size}\n'); hdr.close()
+        r = subprocess.run(['curl', '-sS', '-X', 'POST', '-H', f'@{hdr.name}', '--data-binary', f'@{path}', '-D', out_hdr,
+                            '-w', '\n%{http_code}', '--max-time', '600', uri], capture_output=True, text=True)
+        try: heads = open(out_hdr, encoding='utf8', errors='replace').read()
+        except OSError: heads = ''
+    finally:
+        for f in (hdr.name, out_hdr):
+            try: os.unlink(f)
+            except OSError: pass
+    body, _, code = r.stdout.rpartition('\n')
+    body = body.replace(TOKEN, '***')[:600]
+    trace = re.search(r'(?im)^x-fb-trace-id:\s*(\S+)', heads)
+    if r.returncode != 0: raise RuntimeError(f'curl {r.returncode}: {r.stderr.replace(TOKEN, "***")[:200]}')
+    if not code.startswith('2'): raise RuntimeError(f'HTTP {code}: {body}' + (f' (trace {trace.group(1)})' if trace else ''))
+    try: return json.loads(body)
+    except ValueError: return {'success': True}
+
+
 def clean_caption(text):
     text = text.strip()
     tags = re.findall(r'#\w+', text)
@@ -56,9 +80,8 @@ def post(path, caption):
     size = os.path.getsize(path)
     c = req('POST', f'{base}/{USER}/media', form(media_type='REELS', upload_type='resumable', caption=caption, share_to_feed='true', access_token=TOKEN))
     cid, uri = c['id'], c['uri']
-    with open(path, 'rb') as f: blob = f.read()
     try:
-        u = req('POST', uri, blob, {'Authorization': f'OAuth {TOKEN}', 'offset': '0', 'file_size': str(size), 'Content-Type': 'application/octet-stream'})
+        u = upload(uri, path, size)
         if not u.get('success', True): raise RuntimeError(f'upload амжилтгүй: {u}')
     except RuntimeError as e:                      # аль алхамд унасныг тодорхой харуулна (token агуулахгүй)
         try: info = req('GET', f'{base}/{cid}?' + urllib.parse.urlencode({'fields': 'status_code,status', 'access_token': TOKEN}), tries=1)
