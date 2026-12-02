@@ -216,7 +216,7 @@ def main():
             "-af",M.LOUDNORM,"-movflags","+faststart",out],check=True)
     caption_lines=[]
     for i,(h,p,m) in enumerate(ws):
-        meaning=re.sub(r"\\s*\\(.*?\\)","",m).strip()
+        meaning=re.sub(r"\s*\(.*?\)","",m).strip()
         caption_lines.append(f"{i+1}) {h} [{p}] — {meaning}")
     lines="\n".join(caption_lines)
     caption=(f"📚 Өнөөдрийн хэрэгтэй үгс · {level_label} · №{num}\n\n{lines}\n\n"
