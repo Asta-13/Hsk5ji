@@ -1,4 +1,4 @@
-name: Daily words5
+name: Daily 10 words
 
 concurrency:
   group: reel
@@ -6,12 +6,12 @@ concurrency:
 
 on:
   schedule:
-    # Өдөрт 5 «5 шинэ үг» видео: 08–21 цагт (Монгол) цаг бүр оролдоно, 150 мин-ийн gap нь өдөрт 5-д хязгаарлана.
+    # Өдөрт 5 хүртэлх видео × 10 үг = 50 үг: 08–21 цагт (Монгол), 150 минутын gap-тай.
     - cron: '12 0-13 * * *'
   workflow_dispatch:
     inputs:
       level:
-        description: 'HSK түвшин 1-6 (optional)'
+        description: 'HSK түвшин 1-6 (optional; нэг видеонд 10 үг)'
         required: false
       auto:
         description: 'true бол автомат горим (gap шалгана)'
