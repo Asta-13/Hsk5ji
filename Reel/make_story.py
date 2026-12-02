@@ -50,7 +50,8 @@ def main():
             g = os.path.join(tmp, f'g{i}.wav'); M.silence(g, max(0.01, gap)); parts += [g, w]; cur = tl['lines'][i]['t'] + M.probe(w)
         audio = os.path.join(tmp, 'voice.wav'); M.join(parts, 0, audio)
     html = open(os.path.join(HERE, 'stories', 'template.html'), encoding='utf8').read()
-    html = html.replace('__STORY__', json.dumps(story, ensure_ascii=False)).replace('__BURN__', 'true' if a.burn else 'false')
+    teacher_uri = 'file://' + os.path.abspath(os.path.join(HERE, 'teacher', 'cheer.png'))
+    html = html.replace('__STORY__', json.dumps(story, ensure_ascii=False)).replace('__BURN__', 'true' if a.burn else 'false').replace('__TEACHER__', teacher_uri)
     html = html.replace('__TIMELINE__', json.dumps(tl, ensure_ascii=False)).replace('__TOTAL__', f'{total:.2f}')
     hp = os.path.join(tmp, 'story.html'); open(hp, 'w', encoding='utf8').write(html)
     if a.seconds: total = min(total, a.seconds)
@@ -71,6 +72,20 @@ def main():
             if i % 150 == 0: print(f'  {i}/{n}', flush=True)
         ff.stdin.close(); rc = ff.wait(); br.close()
     if rc != 0: sys.exit('ffmpeg алдаа')
+    # Бэлэн файлыг metadata-д бүртгэхээс өмнө формат, хэмжээ, дуу, хугацааг шалгана.
+    probe = subprocess.run(['ffprobe','-v','error','-show_streams','-show_format','-of','json',part],capture_output=True,text=True,check=True)
+    media = json.loads(probe.stdout); streams = media.get('streams',[])
+    video = next((x for x in streams if x.get('codec_type')=='video'),None)
+    audio_stream = next((x for x in streams if x.get('codec_type')=='audio'),None)
+    duration = float(media.get('format',{}).get('duration',0))
+    if not video or (video.get('width'),video.get('height')) != (W,H):
+        sys.exit('Видео QA: 1080x1920 хэмжээ буруу')
+    if duration < 15 or duration > 180:
+        sys.exit(f'Видео QA: хугацаа зөвшөөрөгдөхгүй ({duration:.1f}s)')
+    if a.tts and not audio_stream:
+        sys.exit('Видео QA: Хятад дуудлагын аудио алга')
+    if os.path.getsize(part) < 100_000:
+        sys.exit('Видео QA: файл хэт жижиг')
     os.replace(part, out)
     item = {'id': 'st_' + story['id'], 'kind': 'video', 'level': story['level'], 'title': story['title_mn'], 'titleZh': story['title_zh'], 'srcType': 'file',
             'src': 'video/' + story['id'] + '.mp4', 'story': 1, 'lines': [{'t': l['t'], 'e': l['e'], 'zh': l['zh'], 'mn': l['mn']} for l in tl['lines']]}
