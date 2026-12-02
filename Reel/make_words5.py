@@ -173,7 +173,7 @@ def main():
     curated=[catalog[h] for h in featured if h in catalog]
     missing=[h for h in featured if h not in catalog]
     if missing: print("Анхаар: dataset-д олдоогүй үгс:",",".join(missing),flush=True)
-    done=SR.done(st,"featured_group")
+    done=SR.done(st,"featured_200_campaign")
     remaining=[(lv,w) for lv,w in curated if w[0] not in done]
     if a.level: remaining=[x for x in remaining if x[0]==a.level]
     if not remaining:
@@ -227,13 +227,13 @@ def main():
         meaning=re.sub(r"\s*\(.*?\)","",m).strip()
         caption_lines.append(f"{i+1}) {h} [{p}] — {meaning}")
     lines="\n".join(caption_lines)
-    caption=(f"📚 Өнөөдрийн хэрэгтэй үгс · {level_label} · {campaign.get("generated",0)+1}/200\n\n{lines}\n\n"
+    episode=campaign.get("generated",0)+1\n    caption=(f"📚 Өнөөдрийн хэрэгтэй үгс · {level_label} · {episode}/200\n\n{lines}\n\n"
         "🎯 Хэдийг нь мэдэж байсан бэ? Оноогоо комментод бичээрэй!\n"
         "💾 Хадгалаад дахин давтаарай · 📩 Найздаа илгээгээрэй\n\n"
         f"🔗 Үнэгүй сурах сайт: {M.SITE}\n\n#хятадхэл #HSK #learnchinese #монгол")
     open(out[:-4]+".txt","w",encoding="utf8").write(caption)
     if not a.silent or os.environ.get("REEL_TEST_STATE")=="1":
-        for h,_,_ in ws: SR.mark(st,"featured_group",h)
+        for h,_,_ in ws: SR.mark(st,"featured_200_campaign",h)
         SR.finish(st,"group")
         campaign["generated"]=campaign.get("generated",0)+1
         campaign["daily_count"]=campaign.get("daily_count",0)+1
