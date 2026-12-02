@@ -6,6 +6,7 @@ on:
       - 'Reel/make_words5.py'
       - 'Reel/make_reel.py'
       - 'Reel/make_scene.py'
+      - 'Reel/scenes.json'
       - 'Reel/make_story.py'
       - 'Reel/stories/template.html'
       - '.github/workflows/daily-scene.yml'
@@ -77,4 +78,25 @@ jobs:
               assert data.get('lines') and data.get('scenes'), f'Incomplete story: {p}'
               assert all(x.get('zh') and x.get('mn') and x.get('scene') in data['scenes'] for x in data['lines']), f'Bad subtitle/scene mapping: {p}'
           print('Scene/story renderers and 15 story scripts passed structural QA')
+          PY
+
+      - name: Validate scene translations and animation polish
+        run: |
+          python - <<'PY'
+          from pathlib import Path
+          import json
+          scenes=json.loads(Path('Reel/scenes.json').read_text(encoding='utf8'))
+          assert len(scenes)==40
+          assert all(x.get('title_mn') and x.get('role_a') and x.get('role_b') for x in scenes)
+          assert all(len(x.get('lines',[])) >= 6 for x in scenes)
+          assert all(len(line)==3 and line[0] in ('A','B') and line[1].strip() and line[2].strip() for x in scenes for line in x['lines'])
+          all_mn=' '.join(line[2] for x in scenes for line in x['lines'])
+          assert 'Аагаа ая' not in all_mn and 'надруу' not in all_mn
+          renderer=Path('Reel/make_scene.py').read_text(encoding='utf8')
+          assert 'def role_label(' in renderer and 'ROLE_SHORT' in renderer
+          assert 'teacher_character(im,t' in renderer
+          assert "__import__('math').sin(t * 0.12)" in renderer
+          assert "__import__('math').sin(t * 0.22)" in renderer
+          assert "fill='#eff6ff'" in renderer
+          print(f'{len(scenes)} scenes / {sum(len(x["lines"]) for x in scenes)} lines passed translation and layout checks')
           PY
