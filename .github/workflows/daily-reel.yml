@@ -16,12 +16,6 @@ on:
       level:
         description: 'HSK level 1-6 (optional)'
         required: false
-      mn_voice:
-        description: 'Mongolian voice (optional): mn-MN-YesuiNeural or mn-MN-BataaNeural'
-        required: false
-      mn_rate:
-        description: 'Mongolian speed (optional, e.g. -12% or +0%)'
-        required: false
       auto:
         description: 'true бол автомат горим (gap шалгана). Гадны цагийн trigger (cron-job.org) үүнийг ашиглана'
         required: false
@@ -99,8 +93,6 @@ jobs:
           AUTO: ${{ github.event.inputs.auto }}
           WORD: ${{ github.event.inputs.word }}
           LEVEL: ${{ github.event.inputs.level }}
-          MN_VOICE: ${{ github.event.inputs.mn_voice }}
-          MN_RATE: ${{ github.event.inputs.mn_rate }}
           REEL_OUT: ${{ github.workspace }}/reels-out
         run: |
           set -euo pipefail
@@ -113,8 +105,6 @@ jobs:
             [[ "$LEVEL" =~ ^[1-6]$ ]] || { echo "::error::level 1-6 байх ёстой"; exit 1; }
             args+=(--level "$LEVEL")
           fi
-          case "$MN_VOICE" in ''|mn-MN-YesuiNeural|mn-MN-BataaNeural) ;; *) echo "::error::mn_voice буруу"; exit 1;; esac
-          [[ -z "$MN_RATE" || "$MN_RATE" =~ ^[+-][0-9]{1,2}%$ ]] || { echo "::error::mn_rate буруу (жишээ -12%)"; exit 1; }
           if [ "$EVENT" = "schedule" ] || [ "$AUTO" = "true" ]; then
             args+=(--min-gap "$MIN_GAP_MIN")
           fi
