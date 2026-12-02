@@ -1,0 +1,90 @@
+name: Migrate existing media to Cloudflare R2
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  migrate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+
+      - name: Install Wrangler
+        run: npm install --global wrangler@4
+
+      - name: Upload existing video and audio files; verify each object
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          R2_PUBLIC_URL: https://pub-1ae429bce1a042c0bd81524ad2671773.r2.dev
+        run: |
+          set -euo pipefail
+          : "${CLOUDFLARE_API_TOKEN:?GitHub Secret CLOUDFLARE_API_TOKEN дутуу}"
+          : "${CLOUDFLARE_ACCOUNT_ID:?GitHub Secret CLOUDFLARE_ACCOUNT_ID дутуу}"
+          shopt -s nullglob
+          files=(video/*.mp4 media/*.mp3 media/*.mp4 media/*.m4a media/*.wav media/*.ogg media/*.webm)
+          if (("${#files[@]}" == 0)); then
+            echo "Upload хийх media файл олдсонгүй."
+            exit 1
+          fi
+          for f in "${files[@]}"; do
+            case "$f" in
+              *.mp3) ct="audio/mpeg" ;;
+              *.mp4) ct="video/mp4" ;;
+              *.m4a) ct="audio/mp4" ;;
+              *.wav) ct="audio/wav" ;;
+              *.ogg) ct="audio/ogg" ;;
+              *.webm) ct="video/webm" ;;
+            esac
+            echo "Uploading $f"
+            wrangler r2 object put "hsk-media/$f" --file "$f" --content-type "$ct" --cache-control "public, max-age=31536000, immutable" --remote
+            curl --fail --silent --show-error --retry 5 --retry-all-errors -H "Range: bytes=0-0" "$R2_PUBLIC_URL/$f" -o /dev/null
+          done
+
+      - name: Switch metadata to R2 URLs and remove uploaded binaries from Git
+        env:
+          R2_PUBLIC_URL: https://pub-1ae429bce1a042c0bd81524ad2671773.r2.dev
+        run: |
+          set -euo pipefail
+          python - <<'PY'
+          import json, os
+          from pathlib import Path
+          base = os.environ["R2_PUBLIC_URL"].rstrip("/")
+          for name in ("data/stories.json", "data/media-auto.json", "data/media.json"):
+              path = Path(name)
+              if not path.exists():
+                  continue
+              data = json.loads(path.read_text(encoding="utf-8"))
+              changed = False
+              for item in data.get("items", []):
+                  src = item.get("src", "")
+                  if item.get("srcType") == "file" and src.startswith(("video/", "media/")):
+                      if not Path(src).is_file():
+                          raise SystemExit(f"Missing source file: {src}")
+                      item["src"] = base + "/" + src
+                      changed = True
+              if changed:
+                  path.write_text(json.dumps(data, ensure_ascii=False, indent=1) + "\\n", encoding="utf-8")
+                  print("Updated", name)
+          PY
+          shopt -s nullglob
+          for f in video/*.mp4 media/*.mp3 media/*.mp4 media/*.m4a media/*.wav media/*.ogg media/*.webm; do
+            [ -f "$f" ] && git rm -f -- "$f"
+          done
+          git add data/stories.json data/media-auto.json data/media.json
+
+      - name: Commit migration
+        run: |
+          set -euo pipefail
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git diff --cached --quiet && { echo "Өөрчлөлт алга"; exit 0; }
+          git commit -m "Migrate existing media assets to Cloudflare R2"
+          git pull --rebase origin main
+          git push origin HEAD:main
