@@ -35,25 +35,51 @@ jobs:
         with:
           python-version: '3.12'
 
-      - name: Install
+      - name: Install render dependencies
         run: |
           sudo apt-get -o Acquire::Retries=3 update -qq
           sudo apt-get -o Acquire::Retries=3 install -y -qq --no-install-recommends ffmpeg fonts-noto-cjk fonts-noto-cjk-extra fonts-dejavu-core
           pip install -q --retries 5 --timeout 30 -r Reel/requirements.txt pypinyin playwright
           python -m playwright install --with-deps chromium
 
-      - name: Render new story videos (with voice)
+      - name: Render new story videos
         env:
           MAX: ${{ github.event.inputs.max || '1' }}
+          R2_PUBLIC_URL: https://pub-1ae429bce1a042c0bd81524ad2671773.r2.dev
         run: python Reel/render_stories.py --max "$MAX" --tts --ig-out ig-out
 
-      - name: Commit result
+      - name: Install Wrangler
+        run: npm install --global wrangler@4
+
+      - name: Upload generated videos to R2 and verify public access
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          R2_PUBLIC_URL: https://pub-1ae429bce1a042c0bd81524ad2671773.r2.dev
+        run: |
+          set -euo pipefail
+          shopt -s nullglob
+          files=(video/*.mp4)
+          if (("${#files[@]}" == 0)); then
+            echo "Шинэ видео байхгүй."
+            exit 0
+          fi
+          : "${CLOUDFLARE_API_TOKEN:?GitHub Secret CLOUDFLARE_API_TOKEN дутуу}"
+          : "${CLOUDFLARE_ACCOUNT_ID:?GitHub Secret CLOUDFLARE_ACCOUNT_ID дутуу}"
+          for f in "${files[@]}"; do
+            key="$f"
+            echo "R2 upload: $key"
+            wrangler r2 object put "hsk-media/$key" --file "$f" --content-type "video/mp4" --cache-control "public, max-age=31536000, immutable" --remote
+            curl --fail --silent --show-error --retry 5 --retry-all-errors -H "Range: bytes=0-0" "$R2_PUBLIC_URL/$key" -o /dev/null
+          done
+
+      - name: Commit story metadata only
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add video data/stories.json
-          git diff --cached --quiet && { echo "Шинэ видео алга"; exit 0; }
-          git commit -m "New story video(s)"
+          git add data/stories.json
+          git diff --cached --quiet && { echo "Шинэ түүх алга"; exit 0; }
+          git commit -m "Add new story metadata (media on R2)"
           git pull --rebase origin main
           git push origin HEAD:main
 
