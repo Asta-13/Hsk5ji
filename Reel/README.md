@@ -58,3 +58,12 @@ Actions → улаан run → улаан алхамын лог. Дуу үүсг
 
 **Гараар засах:** `word_overrides.json` — `simple` (энгийн үг болгох), `needed` (нэг үсэгт ч тусдаа видео болгох), `skip` (хийхгүй), `pinyin_fix` (эх өгөгдлийн буруу пиньинь). `python3 Reel/series.py status` — хэдэн үг үлдсэнийг харуулна.
 Гараар `--word`/`--index` өгвөл дугаар, төлөв өөрчлөгдөхгүй.
+
+
+## 2026 шинэчлэл: орчуулга + stickman
+
+- Монгол TTS/voiceover бүх Reel генераторт төвлөрсөн байдлаар унтраасан (`MN_VOICE=off`). Монгол орчуулга видеоны дэлгэц, subtitle болон caption дээр хэвээр байна.
+- Хятад хэлний TTS хэвээр үлдэнэ.
+- Word/grammar/news/scene зэрэг картан Reel-д reusable comic stickman mascot нэмсэн.
+- Story animation template-д хөвөх хөдөлгөөнтэй, гараа далладаг stickman нэмсэн.
+- Сайтын media player дээр custom play/pause, 10 секунд ухрах/урагшлах, seek, speed (0.75×–2×), fullscreen болон subtitle sync нэмсэн.
