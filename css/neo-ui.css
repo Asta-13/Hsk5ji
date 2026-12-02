@@ -200,7 +200,7 @@ input:focus-visible,textarea:focus-visible,select:focus-visible{
     display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:18px;align-items:stretch
   }
   #p-today>#heroCard{grid-column:1/-1}
-  #p-today>#notice,#p-today>#guestCard,#p-today>#recov,#p-today>#onb,#p-today>#lvPick,#p-today>#dueCard,#p-today>#taskCard,#p-today>#instCard,#p-today>#lrnCard,#p-today>#worldCard,#p-today>#aboutCard{grid-column:1/-1}
+  #p-today>#notice,#p-today>#guestCard,#p-today>#recov,#p-today>#onb,#p-today>#lvPick,#p-today>#adaptiveCard,#p-today>#guidedSessionCard,#p-today>#learningLab,#p-today>#dueCard,#p-today>#taskCard,#p-today>#instCard,#p-today>#lrnCard,#p-today>#worldCard,#p-today>#aboutCard{grid-column:1/-1}
   #p-today>#dayCard,#p-today>#phaseCard{grid-column:span 6}
   #p-today>#dueCard:not([hidden]),#p-today>#taskCard:not([hidden]),#p-today>#instCard:not([hidden]),#p-today>#lrnCard:not([hidden]){grid-column:span 6}
   #p-words:not([hidden]){display:grid;grid-template-columns:minmax(0,1fr) minmax(300px,.78fr);gap:20px;align-items:start}
