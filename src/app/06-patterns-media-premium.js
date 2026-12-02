@@ -127,9 +127,19 @@
   function ytId(u){var m=/(?:youtu\.be\/|v=|embed\/|shorts\/)([\w-]{11})/.exec(u||'');return m?m[1]:(/^[\w-]{11}$/.test(u||'')?u:'')}
   function mediaPlayer(it){
     if(it.srcType==='youtube'&&ytId(it.src))return '<div class="mplay"><iframe src="https://www.youtube-nocookie.com/embed/'+esc(ytId(it.src))+'" title="'+esc(it.title)+'" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allow="encrypted-media; picture-in-picture" allowfullscreen></iframe></div>';
-    if(it.srcType==='file'&&/^(media|video)\/[^\/\\<>"'?#]+$/.test(it.src||'')){
-      var au=/\.(mp3|m4a|wav|ogg)$/i.test(it.src);
-      return '<'+(au?'audio class="maud"':'video class="mvid"')+' id="mVid" controls playsinline preload="metadata" src="'+esc(encodeURI(it.src))+'"></'+(au?'audio':'video')+'>';
+    if(it.srcType==='file'){
+      var raw=String(it.src||''),src='';
+      if(/^(media|video)\/[^\/\\<>"'?#]+$/.test(raw))src=encodeURI(raw);
+      else{
+        try{
+          var u=new URL(raw);
+          if(u.protocol==='https:'&&u.hostname==='pub-1ae429bce1a042c0bd81524ad2671773.r2.dev'&&/^\/(media|video)\/[^\/\\<>"'?#]+$/.test(u.pathname)&&!u.search&&!u.hash)src=u.href;
+        }catch(e){}
+      }
+      if(src){
+        var au=/\.(mp3|m4a|wav|ogg)$/i.test(src);
+        return '<'+(au?'audio class="maud"':'video class="mvid"')+' id="mVid" controls playsinline preload="metadata" src="'+esc(src)+'"></'+(au?'audio':'video')+'>';
+      }
     }
     return '';
   }
