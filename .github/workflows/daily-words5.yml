@@ -17,6 +17,11 @@ on:
         description: 'true бол автомат горим (gap шалгана)'
         required: false
         default: 'false'
+      publish_instagram:
+        description: 'Instagram руу нийтлэх (гараар ажиллуулахад)'
+        type: boolean
+        required: false
+        default: true
 
 permissions:
   contents: read
@@ -110,7 +115,7 @@ jobs:
         run: python3 Reel/notify_telegram.py reels-out
 
       - name: Post to Instagram
-        if: steps.gap.outputs.skip != 'true' && steps.make.outputs.skipped != 'true'
+        if: steps.gap.outputs.skip != 'true' && steps.make.outputs.skipped != 'true' && (github.event_name != 'workflow_dispatch' || inputs.publish_instagram == true)
         continue-on-error: true
         timeout-minutes: 20
         env:
