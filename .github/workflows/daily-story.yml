@@ -46,6 +46,8 @@ jobs:
         env:
           MAX: ${{ github.event.inputs.max || '1' }}
           R2_PUBLIC_URL: https://pub-1ae429bce1a042c0bd81524ad2671773.r2.dev
+          MN_VOICE: 'off' # Монгол орчуулга зөвхөн хадмал; --tts нь Хятад эх дуудлага
+          ZH_VOICE: zh-CN-XiaoxiaoNeural
         run: python Reel/render_stories.py --max "$MAX" --tts --ig-out ig-out
 
       - name: Install Wrangler
