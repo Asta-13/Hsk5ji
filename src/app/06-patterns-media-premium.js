@@ -138,7 +138,9 @@
       }
       if(src){
         var au=/\.(mp3|m4a|wav|ogg)$/i.test(src);
-        return '<'+(au?'audio class="maud"':'video class="mvid"')+' id="mVid" controls playsinline preload="metadata" src="'+esc(src)+'"></'+(au?'audio':'video')+'>';
+        return au
+          ? '<div class="mplayer-pro audio-player"><audio class="maud" id="mVid" preload="metadata" src="'+esc(src)+'"></audio><div class="mp-controls"><button type="button" class="mp-btn" data-mp-play aria-label="Play">▶</button><span class="mp-time" data-mp-time>0:00 / 0:00</span><input class="mp-seek" data-mp-seek type="range" min="0" max="1000" value="0" aria-label="Seek"><button type="button" class="mp-btn" data-mp-speed>1×</button></div></div>'
+          : '<div class="mplayer-pro" id="mPlayer"><video class="mvid" id="mVid" playsinline preload="metadata" src="'+esc(src)+'"></video><div class="mp-controls"><button type="button" class="mp-btn" data-mp-play aria-label="Play">▶</button><button type="button" class="mp-btn" data-mp-back aria-label="Back 10 seconds">−10</button><button type="button" class="mp-btn" data-mp-forward aria-label="Forward 10 seconds">+10</button><span class="mp-time" data-mp-time>0:00 / 0:00</span><input class="mp-seek" data-mp-seek type="range" min="0" max="1000" value="0" aria-label="Seek"><button type="button" class="mp-btn" data-mp-speed>1×</button><button type="button" class="mp-btn" data-mp-full aria-label="Fullscreen">⛶</button></div></div>';
       }
     }
     return '';
@@ -431,7 +433,21 @@
       (ws.length>=4?'<button class="btn" type="button" id="mQuizBtn">'+esc(T('mQuiz'))+'</button>':'')+'<div id="mQuiz"></div></div>';
     var gz=(it.lines||[]).map(function(l){return l.zh}).join('\n');
     if(gz.trim()){$('mBody').insertAdjacentHTML('beforeend','<div class="card"><h3>📖 '+esc(T('glTitle'))+'</h3><div class="list" id="mGl"><div class="hint">…</div></div></div>');glossFor(gz).then(function(h){var g=$('mGl');if(g)g.innerHTML=h})}
-    var v=$('mVid');
+    var v=$('mVid'), player=$('mPlayer');
+    if(v&&player){
+      var play=player.querySelector('[data-mp-play]'), seek=player.querySelector('[data-mp-seek]'), time=player.querySelector('[data-mp-time]'), speed=player.querySelector('[data-mp-speed]');
+      var speeds=[1,1.25,1.5,2,0.75], speedIndex=0, fmt=function(n){if(!isFinite(n))return '0:00';var m=Math.floor(n/60),ss=Math.floor(n%60);return m+':'+(ss<10?'0':'')+ss};
+      function syncPlayer(){if(time)time.textContent=fmt(v.currentTime)+' / '+fmt(v.duration);if(seek&&isFinite(v.duration)&&v.duration>0)seek.value=Math.round(v.currentTime/v.duration*1000);if(play)play.textContent=v.paused?'▶':'Ⅱ'}
+      if(play)play.addEventListener('click',function(){if(v.paused)v.play().catch(function(){toast('Видео тоглуулах боломжгүй байна')});else v.pause()});
+      if(seek)seek.addEventListener('input',function(){if(isFinite(v.duration))v.currentTime=(+seek.value/1000)*v.duration});
+      if(speed)speed.addEventListener('click',function(){speedIndex=(speedIndex+1)%speeds.length;v.playbackRate=speeds[speedIndex];speed.textContent=speeds[speedIndex]+'×'});
+      var back=player.querySelector('[data-mp-back]'),forward=player.querySelector('[data-mp-forward]'),full=player.querySelector('[data-mp-full]');
+      if(back)back.addEventListener('click',function(){v.currentTime=Math.max(0,v.currentTime-10)});
+      if(forward)forward.addEventListener('click',function(){v.currentTime=Math.min(v.duration||v.currentTime+10,v.currentTime+10)});
+      if(full)full.addEventListener('click',function(){var p=player;if(p.requestFullscreen)p.requestFullscreen();else if(v.webkitEnterFullscreen)v.webkitEnterFullscreen()});
+      v.addEventListener('timeupdate',syncPlayer);v.addEventListener('loadedmetadata',syncPlayer);v.addEventListener('play',syncPlayer);v.addEventListener('pause',syncPlayer);v.addEventListener('ended',syncPlayer);
+      v.addEventListener('click',function(){if(v.paused)v.play().catch(function(){});else v.pause()});
+    }
     if(v&&(it.lines||[]).some(function(l){return l.t!=null}))v.addEventListener('timeupdate',function(){
       var cur=-1;(it.lines||[]).forEach(function(l,i){if(l.t!=null&&l.t<=v.currentTime)cur=i});
       document.querySelectorAll('.mline').forEach(function(e){e.classList.toggle('on',+e.dataset.li===cur)});
