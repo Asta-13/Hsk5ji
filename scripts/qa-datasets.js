@@ -38,12 +38,12 @@ for(const [key,value] of Object.entries(translations)){
   }
 }
 const mongolianText=JSON.parse(read('data/hsk-mongolian.json'));
-const mongolian=mongolianText.split(/\r?\n/).filter(Boolean);
+const mongolian=mongolianText.split('|').map(x=>x.trim()).filter(Boolean);
 const dictionaryKeys=new Set();
-for(const [i,line] of mongolian.entries()){
-  const parts=line.split('=');
-  if(parts.length!==2||!parts[0].trim()||!parts[1].trim())throw new Error('Malformed hsk-mongolian line '+(i+1));
-  if(dictionaryKeys.has(parts[0].trim()))throw new Error('Duplicate Mongolian dictionary key at line '+(i+1)+': '+parts[0].trim());
+for(const [i,entry] of mongolian.entries()){
+  const parts=entry.split('=');
+  if(parts.length!==2||!parts[0].trim()||!parts[1].trim())throw new Error('Malformed hsk-mongolian entry '+(i+1)+': '+entry);
+  if(dictionaryKeys.has(parts[0].trim()))throw new Error('Duplicate Mongolian dictionary key at entry '+(i+1)+': '+parts[0].trim());
   dictionaryKeys.add(parts[0].trim());
 }
 const examples=JSON.parse(read('data/examples.json'));
