@@ -33,7 +33,7 @@ KINDS = {
 }
 ORDER = ('word', 'group', 'grammar', 'scene')
 OLD_STATE = {'word': 'state.json', 'grammar': 'grammar-state.json', 'scene': 'scene-state.json'}
-GROUP_SIZE = 5
+GROUP_SIZE = 10
 SIMPLE_MAX_LEN = 99         # бүх үг «энгийн» → 5-аар нэг видеонд (олон үсэгт үг ч орно)
 
 
