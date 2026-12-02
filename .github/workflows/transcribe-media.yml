@@ -40,7 +40,7 @@ jobs:
           key: whisper-${{ github.event.inputs.model || 'small' }}
 
       - name: Install
-        run: pip install faster-whisper opencc-python-reimplemented
+        run: pip install faster-whisper "av<19" opencc-python-reimplemented
 
       - name: Transcribe new files
         env:
