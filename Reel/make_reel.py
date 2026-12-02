@@ -30,9 +30,9 @@ SITE = 'asta-13.github.io/Hsk5ji'
 import series as SR
 BADGE = None   # (төрөл, дугаар): тохируулбал bg() бүрийн баруун дээд буланд «#35» тэмдэг зурна
 ZH_VOICE = os.environ.get('ZH_VOICE', 'zh-CN-XiaoxiaoNeural')   # өөр: zh-CN-XiaoyiNeural, zh-CN-YunxiNeural
-MN_VOICE = os.environ.get('MN_VOICE') or 'mn-MN-YesuiNeural'      # эрэгтэй: mn-MN-BataaNeural
-MN_RATE = os.environ.get('MN_RATE') or '-8%'      # монгол хоолойн хурд (жишээ -12%, +0%)
-MN_PITCH = os.environ.get('MN_PITCH') or '+0Hz'   # өнгө (жишээ -3Hz, +3Hz)
+MN_VOICE = 'off'  # Монгол TTS бүрэн унтраасан: орчуулга зөвхөн дэлгэц дээр
+MN_RATE = '+0%'    # legacy compatibility; MN_VOICE='off' үед ашиглахгүй
+MN_PITCH = '+0Hz'
 
 FONT_CANDS = [
     '/usr/share/fonts/opentype/noto/NotoSansCJK-Bold.ttc',
@@ -169,6 +169,11 @@ TTS_DEAD = False      # нэг өгүүлбэр бүх оролдлогоор б
 def say(text, voice, rate, tmp, idx, silent):
     global TTS_DEAD
     wav = os.path.join(tmp, f'c{idx}.wav')
+    # Монгол тайлбарын дуу хоолойг бүх генераторт төвлөрсөн байдлаар хориглоно.
+    # Монгол орчуулга видеоны кадр/хадмал дээр хэвээр үлдэнэ.
+    if voice == 'off' or str(voice).startswith('mn-'):
+        silence(wav, max(1.8, len(text) * 0.22))
+        return wav
     if not silent and not TTS_DEAD:
         mp3 = os.path.join(tmp, f'c{idx}.mp3')
         plan = [(voice, 0), (voice, 2), (alt_voice(voice), 4)]
@@ -216,6 +221,35 @@ def teacher(im):
     t = _TCH[m]
     if t: im.paste(t, (16, 262), t)
 
+def stickman(d):
+    """Reusable comic stickman mascot: clean vector-like drawing, expressive pose, safe lower-right placement."""
+    x, y = 890, 1190
+    ink, accent = '#f8fafc', '#facc15'
+    # shadow / ground
+    d.ellipse([x-82, y+245, x+92, y+274], fill='#172554')
+    # head and face
+    d.ellipse([x-54, y-132, x+54, y-24], fill='#fff7ed', outline=ink, width=9)
+    d.ellipse([x-22, y-91, x-10, y-79], fill='#0f172a')
+    d.ellipse([x+12, y-91, x+24, y-79], fill='#0f172a')
+    d.arc([x-19, y-83, x+21, y-48], 5, 165, fill='#0f172a', width=6)
+    # hoodie body
+    d.rounded_rectangle([x-48, y-18, x+48, y+125], 28, fill='#38bdf8', outline=ink, width=8)
+    d.line([x, y+5, x, y+106], fill='#e0f2fe', width=5)
+    # expressive arms
+    d.line([x-40, y+8, x-104, y-42, x-126, y-96], fill=ink, width=13, joint='curve')
+    d.ellipse([x-140, y-112, x-116, y-88], fill='#fff7ed', outline=ink, width=5)
+    d.line([x+40, y+8, x+100, y-44, x+120, y-102], fill=ink, width=13, joint='curve')
+    d.ellipse([x+108, y-116, x+132, y-92], fill='#fff7ed', outline=ink, width=5)
+    # legs and shoes
+    d.line([x-22, y+120, x-46, y+218], fill=ink, width=15)
+    d.line([x+22, y+120, x+48, y+218], fill=ink, width=15)
+    d.line([x-46, y+218, x-82, y+222], fill=accent, width=17)
+    d.line([x+48, y+218, x+84, y+222], fill=accent, width=17)
+    # comic bubble
+    d.rounded_rectangle([x-220, y-255, x+110, y-166], 28, fill='#f8fafc', outline=accent, width=7)
+    d.polygon([(x+30,y-166),(x+65,y-135),(x+73,y-166)], fill='#f8fafc')
+    d.text((x-190, y-242), '加油！', font=cfont(43), fill='#1e3a8a')
+
 def bg():
     """Градиент дэвсгэр. REEL_DITHER>0 үед маш бага тогтмол «үр» нэмж градиентын зэрэглэлийг (banding) зөөлрүүлнэ."""
     global _BG
@@ -229,6 +263,7 @@ def bg():
     im = _BG.copy(); d = ImageDraw.Draw(im)
     if BADGE: badge(d, *BADGE)
     teacher(im)
+    stickman(d)
     return im, d
 
 def center(d, text, y, f, fill='white'):
