@@ -7,7 +7,7 @@
    "title": "Цинь Ши Хуан Хятадыг нэгтгэсэн нь",
    "titleZh": "秦始皇统一中国",
    "srcType": "file",
-   "src": "video/qin-unify.mp4",
+   "src": "https://pub-1ae429bce1a042c0bd81524ad2671773.r2.dev/video/qin-unify.mp4",
    "story": 1,
    "lines": [
     {
@@ -61,7 +61,7 @@
    "title": "Кэцзюй: эртний шалгалтын тогтолцоо",
    "titleZh": "科举：古代的考试",
    "srcType": "file",
-   "src": "video/keju.mp4",
+   "src": "https://pub-1ae429bce1a042c0bd81524ad2671773.r2.dev/video/keju.mp4",
    "story": 1,
    "lines": [
     {
@@ -115,7 +115,7 @@
    "title": "Хятадын дөрвөн их шинэ бүтээл",
    "titleZh": "中国的四大发明",
    "srcType": "file",
-   "src": "video/four-inventions.mp4",
+   "src": "https://pub-1ae429bce1a042c0bd81524ad2671773.r2.dev/video/four-inventions.mp4",
    "story": 1,
    "lines": [
     {
@@ -169,7 +169,7 @@
    "title": "Торгоны зам",
    "titleZh": "丝绸之路",
    "srcType": "file",
-   "src": "video/silk-road.mp4",
+   "src": "https://pub-1ae429bce1a042c0bd81524ad2671773.r2.dev/video/silk-road.mp4",
    "story": 1,
    "lines": [
     {
@@ -223,7 +223,7 @@
    "title": "Жэн Хэгийн далайн аялал",
    "titleZh": "郑和下西洋",
    "srcType": "file",
-   "src": "video/zheng-he.mp4",
+   "src": "https://pub-1ae429bce1a042c0bd81524ad2671773.r2.dev/video/zheng-he.mp4",
    "story": 1,
    "lines": [
     {
@@ -277,7 +277,7 @@
    "title": "Цагаан хэрэм",
    "titleZh": "长城",
    "srcType": "file",
-   "src": "video/great-wall.mp4",
+   "src": "https://pub-1ae429bce1a042c0bd81524ad2671773.r2.dev/video/great-wall.mp4",
    "story": 1,
    "lines": [
     {
@@ -331,7 +331,7 @@
    "title": "Шавар цэргийн арми",
    "titleZh": "兵马俑",
    "srcType": "file",
-   "src": "video/terracotta.mp4",
+   "src": "https://pub-1ae429bce1a042c0bd81524ad2671773.r2.dev/video/terracotta.mp4",
    "story": 1,
    "lines": [
     {
@@ -385,7 +385,7 @@
    "title": "Иероглифийн түүх",
    "titleZh": "汉字的故事",
    "srcType": "file",
-   "src": "video/characters.mp4",
+   "src": "https://pub-1ae429bce1a042c0bd81524ad2671773.r2.dev/video/characters.mp4",
    "story": 1,
    "lines": [
     {
@@ -439,7 +439,7 @@
    "title": "Гаокао — их сургуулийн элсэлтийн шалгалт",
    "titleZh": "高考",
    "srcType": "file",
-   "src": "video/gaokao.mp4",
+   "src": "https://pub-1ae429bce1a042c0bd81524ad2671773.r2.dev/video/gaokao.mp4",
    "story": 1,
    "lines": [
     {
@@ -493,7 +493,7 @@
    "title": "Күнз (Конфуци)",
    "titleZh": "孔子",
    "srcType": "file",
-   "src": "video/confucius.mp4",
+   "src": "https://pub-1ae429bce1a042c0bd81524ad2671773.r2.dev/video/confucius.mp4",
    "story": 1,
    "lines": [
     {
@@ -547,7 +547,7 @@
    "title": "Гугун (Хориотой хот)",
    "titleZh": "故宫",
    "srcType": "file",
-   "src": "video/forbidden-city.mp4",
+   "src": "https://pub-1ae429bce1a042c0bd81524ad2671773.r2.dev/video/forbidden-city.mp4",
    "story": 1,
    "lines": [
     {
@@ -601,7 +601,7 @@
    "title": "Тан улсын Чанъань",
    "titleZh": "唐朝的长安",
    "srcType": "file",
-   "src": "video/chang-an.mp4",
+   "src": "https://pub-1ae429bce1a042c0bd81524ad2671773.r2.dev/video/chang-an.mp4",
    "story": 1,
    "lines": [
     {
@@ -655,7 +655,7 @@
    "title": "Хятадын гүрнүүд",
    "titleZh": "中国的朝代",
    "srcType": "file",
-   "src": "video/dynasties.mp4",
+   "src": "https://pub-1ae429bce1a042c0bd81524ad2671773.r2.dev/video/dynasties.mp4",
    "story": 1,
    "lines": [
     {
@@ -709,7 +709,7 @@
    "title": "Хятадын төрийн далбаа",
    "titleZh": "中国的国旗",
    "srcType": "file",
-   "src": "video/flag.mp4",
+   "src": "https://pub-1ae429bce1a042c0bd81524ad2671773.r2.dev/video/flag.mp4",
    "story": 1,
    "lines": [
     {
