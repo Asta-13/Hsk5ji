@@ -18,10 +18,10 @@ on:
         required: false
         default: 'false'
       publish_instagram:
-        description: 'Зөвхөн энэ удаагийн видеог Instagram-д нийтлэхийг зөвшөөрөх'
+        description: 'Instagram руу нийтлэх (гараар ажиллуулахад; автомат үед үргэлж нийтэлнэ)'
         type: boolean
         required: false
-        default: false
+        default: true
 
 permissions:
   contents: read
@@ -131,7 +131,7 @@ jobs:
         run: python3 Reel/notify_telegram.py reels-out
 
       - name: Post to Instagram
-        if: steps.gap.outputs.skip != 'true' && steps.make.outputs.skipped != 'true' && github.event_name == 'workflow_dispatch' && inputs.publish_instagram == true
+        if: steps.gap.outputs.skip != 'true' && steps.make.outputs.skipped != 'true' && (github.event_name != 'workflow_dispatch' || inputs.publish_instagram == true)
         continue-on-error: true
         timeout-minutes: 20
         env:

@@ -70,7 +70,7 @@ jobs:
           assert "Видео QA:" in story and "codec_type" in story
           assert "inputs.publish_instagram == true" in scene_wf
           assert "inputs.publish_instagram == true" in story_wf
-          assert "default: false" in scene_wf and "default: false" in story_wf
+          assert "github.event_name != 'workflow_dispatch' || inputs.publish_instagram == true" in scene_wf and "github.event_name != 'workflow_dispatch' || inputs.publish_instagram == true" in story_wf
           assert "ffprobe" in scene_wf and "1080,1920" in scene_wf
           assert "MAX" in story_wf and "1–5" in story_wf
           for p in Path('Reel/stories').glob('*.json'):

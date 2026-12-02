@@ -4,7 +4,7 @@ GitHub Actions өдөрт **8 видео** үүсгэж Instagram (@hanzilaoshi)
 
 | Төрөл | Өдөрт | Workflow |
 |---|---|---|
-| 5 шинэ үг (words5) | 5 | `daily-words5.yml` |
+| 10 шинэ үг (words5) | 5 | `daily-words5.yml` |
 | Түүх (story) | 1 | `daily-story.yml` |
 | Дүрэм (grammar) | 1 | `daily-grammar.yml` |
 | Яриа (scene) | 1 | `daily-scene.yml` |
@@ -14,11 +14,13 @@ GitHub Actions өдөрт **8 видео** үүсгэж Instagram (@hanzilaoshi)
 
 ## Instagram тохиргоо (нэг удаа)
 GitHub → Settings → Secrets and variables → Actions → New repository secret:
-- `IG_ACCESS_TOKEN` — Instagram access token (`instagram_business_content_publish` эрхтэй)
-- `IG_USER_ID` — Instagram professional account ID
+- `IG_ACCESS_TOKEN` — Instagram access token (`instagram_content_publish` эрхтэй). Meta Business Settings → System users → token (Never) эсвэл `IG…` token
+- `IG_USER_ID` — Instagram professional account ID (Facebook Page ID биш)
+
+Instagram руу нийтэлдэг 3 workflow: `daily-words5`, `daily-scene`, `daily-story`. Автомат (schedule) үед үргэлж нийтэлнэ, гараар ажиллуулахад `publish_instagram` checkbox (анхдагч ✅).
 
 Secret байхгүй бол нийтлэх алхам алгасагдана. Туршихдаа: `python3 Reel/post_instagram.py <хавтас> --dry-run`.
-Long-lived token 60 хоногт дуусдаг тул шинэчилнэ.
+System user token (Never) дуусдаггүй. User token (60 хоног) бол хугацаа дуусахаас өмнө шинэчилнэ.
 
 ## Файлууд хаана байх вэ
 `reels` салбар → `days/ӨӨӨӨ-СС-ӨӨ/` (Улаанбаатарын өдөр) дотор тухайн өдрийн бүх видео + `.txt` тайлбар,
