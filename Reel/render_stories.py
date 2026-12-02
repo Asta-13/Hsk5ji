@@ -1,4 +1,4 @@
-"""stories/*.json дундаас хараахан хийгдээгүй түүхийг (video/<id>.mp4 байхгүй) хамгийн ихдээ N ширхэг үүсгэж, data/stories.json-д бүртгэнэ.
+"""stories/*.json дундаас бүртгэгдээгүй түүхийг хамгийн ихдээ N ширхэг үүсгэж, data/stories.json-д бүртгэнэ.
   python Reel/render_stories.py --max 1 --tts
 Өдөр бүр 1-ийг гаргавал апп дахь Лент өдөр бүр шинэжинэ."""
 import argparse, glob, json, os, subprocess, sys, shutil, tempfile
@@ -12,7 +12,7 @@ files = sorted(glob.glob(os.path.join(ROOT, 'Reel', 'stories', '*.json')), key=l
 n = 0
 for f in files:
     sid = json.load(open(f, encoding='utf8'))['id']
-    if 'st_' + sid in done and os.path.exists(os.path.join(ROOT, 'video', sid + '.mp4')): continue
+    if 'st_' + sid in done: continue
     if n >= a.max: break
     tmp = tempfile.mkdtemp(prefix='stout_')
     cmd = [sys.executable, os.path.join(ROOT, 'Reel', 'make_story.py'), f, '--out', tmp, '--crf', a.crf] + (['--tts'] if a.tts else [])
