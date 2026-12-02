@@ -202,6 +202,7 @@ def main():
             han,py,mn=w
             slow=say(han,M.ZH_VOICE,'-28%',tmp,100+i*3,a.silent)
             normal=say(han,M.ZH_VOICE,'+0%',tmp,101+i*3,a.silent)
+            if M.TTS_FAIL and not a.silent: sys.exit('Хятад дуудлага үүссэнгүй: '+', '.join(M.TTS_FAIL))
             pause=os.path.join(tmp,f"pause_{i}.wav");silence(pause,1.25)
             aud=make_audio(tmp,f"word_{i}",[slow,normal,pause],0.25)
             segments.append(render_segment(tmp,f"word_{i}","word",aud,lv,index=i,word=w,total=10))
