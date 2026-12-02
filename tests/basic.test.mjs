@@ -1,0 +1,53 @@
+// node --test tests/
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { readFileSync } from 'node:fs';
+import { execFileSync } from 'node:child_process';
+import vm from 'node:vm';
+
+const read = (p) => readFileSync(new URL('../' + p, import.meta.url), 'utf8');
+
+test('JS файлууд синтакс алдаагүй', () => {
+  for (const f of ['js/app.js', 'js/loader.js', 'js/hanzi.js', 'sw.js']) {
+    assert.doesNotThrow(() => new vm.Script(read(f), { filename: f }), f);
+  }
+});
+
+test('esc() HTML тэмдэгтүүдийг escape хийнэ', () => {
+  const m = read('js/app.js').match(/function esc\(s\)\{[^\n]*\}/);
+  assert.ok(m, 'esc() олдсонгүй');
+  const esc = new vm.Script('(' + m[0].replace('function esc', 'function') + ')').runInNewContext();
+  assert.equal(esc('<img src=x onerror="a()">'), '&lt;img src=x onerror=&quot;a()&quot;&gt;');
+  assert.equal(esc(null), '');
+  assert.equal(esc("O'Neil & Co"), 'O&#39;Neil &amp; Co');
+});
+
+test('чат дахь nick нь esc() хийгдэж байна (XSS regression)', () => {
+  const s = read('js/app.js');
+  assert.doesNotMatch(s, /hzBot\(HT\('st_(hi|thanks)',\{n:nick\}\)/);
+  assert.doesNotMatch(s, /hzBot\(nick\?T\(g,\{n:nick\}\)/);
+});
+
+test('data/hsk-words.json: HSK 1-6 түвшин, "үг|пиньинь" хэлбэр', () => {
+  const d = JSON.parse(read('data/hsk-words.json'));
+  for (const lv of ['1', '2', '3', '4', '5']) assert.ok(d[lv], 'HSK ' + lv);
+  for (const lv of Object.keys(d)) {
+    const items = d[lv].split(',');
+    assert.ok(items.length > 50, `HSK ${lv} хэт цөөн үгтэй`);
+    for (const it of items.slice(0, 200)) assert.match(it, /^.+\|.+$/, `HSK ${lv}: ${it}`);
+  }
+});
+
+test('data/book-words.json: мөр бүр 8 талбартай, үг/пиньинь хоосон биш', () => {
+  const rows = JSON.parse(read('data/book-words.json')).w;
+  assert.ok(rows.length > 1000);
+  for (const r of rows) {
+    assert.equal(r.length, 8, JSON.stringify(r));
+    assert.ok(r[0] && r[1], JSON.stringify(r));
+  }
+});
+
+test('sw.js VER кодын хэштэй таарч байна', () => {
+  assert.doesNotThrow(() =>
+    execFileSync('node', ['scripts/sw-version.mjs', '--check'], { cwd: new URL('..', import.meta.url), stdio: 'pipe' }));
+});

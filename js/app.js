@@ -1172,7 +1172,7 @@ var DATA=window.DATA;
     if(window.Hanzi&&!$('hzcAv').firstChild)Hanzi.mount($('hzcAv'),'hi');
     if(!$('hzcLog').children.length){
       var p=S.profile||{},nick=hasProfile()?(p.nick||''):'',h=new Date().getHours(),g=h<5?'hzNight':h<11?'hzMorn':h<17?'hzDay':h<22?'hzEve':'hzNight';
-      hzBot(nick?T(g,{n:nick}):HT('hiGuest'),'hi');
+      hzBot(nick?T(g,{n:esc(nick)}):HT('hiGuest'),'hi');
       var due=0;try{due=wordsArr().filter(function(w){return w.due&&w.due<=TODAY}).length+srsDue().length}catch(e){}
       var st=0;try{st=streakNow()}catch(e){}
       hzBot(due?HT('greetDue',{n:due}):st>=2?HT('greetStreak',{n:st}):HT('hello2'),due?'think':'cheer');
@@ -1409,8 +1409,8 @@ var DATA=window.DATA;
     if(HZC.last&&HZR.again.test(lo)){hzAct('listen');return}
     if(HZC.last&&HZR.add.test(lo)){hzAdd();return}
     var nick=(hasProfile()&&S.profile.nick)||'';
-    if(HZR.hi.test(lo)){hzBot(HT('st_hi',{n:nick}),'cheer');hzChips(hzMain());return}
-    if(HZR.thanks.test(lo)){hzBot(HT('st_thanks',{n:nick}),'cheer');hzChips(hzMain());return}
+    if(HZR.hi.test(lo)){hzBot(HT('st_hi',{n:esc(nick)}),'cheer');hzChips(hzMain());return}
+    if(HZR.thanks.test(lo)){hzBot(HT('st_thanks',{n:esc(nick)}),'cheer');hzChips(hzMain());return}
     if(HZR.how.test(lo)){hzBot(HT('st_how'),'cheer');hzChips(hzMain());return}
     if(HZR.who.test(lo)){hzBot(HT('st_who'),'hi');hzChips(hzMain());return}
     if(HZR.bye.test(lo)){hzBot(HT('st_bye'),'hi');hzChips(hzMain());return}

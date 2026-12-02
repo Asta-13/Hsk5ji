@@ -1,0 +1,36 @@
+// sw.js дахь VER-ийг сайтын кодын (index.html, css/, js/, manifest) хэшээс автоматаар тооцно.
+//   node scripts/sw-version.mjs          → sw.js-ийн VER-ийг шинэчилнэ
+//   node scripts/sw-version.mjs --check  → VER хуучирсан бол exit 1 (CI-д ашиглана)
+import { createHash } from 'node:crypto';
+import { readFileSync, writeFileSync, readdirSync, statSync } from 'node:fs';
+import { join, dirname } from 'node:path';
+import { fileURLToPath } from 'node:url';
+
+const root = join(dirname(fileURLToPath(import.meta.url)), '..');
+const files = [];
+function walk(rel) {
+  for (const n of readdirSync(join(root, rel)).sort()) {
+    const r = join(rel, n);
+    if (statSync(join(root, r)).isDirectory()) walk(r);
+    else files.push(r);
+  }
+}
+['css', 'js'].forEach(walk);
+files.push('index.html', 'manifest.json');
+
+const h = createHash('sha256');
+for (const f of files.sort()) h.update(f + '\0').update(readFileSync(join(root, f))).update('\0');
+const ver = 'hsk-' + h.digest('hex').slice(0, 8);
+
+const swPath = join(root, 'sw.js');
+const sw = readFileSync(swPath, 'utf8');
+const m = sw.match(/var VER='([^']*)'/);
+if (!m) { console.error("sw.js: var VER='...' олдсонгүй"); process.exit(2); }
+
+if (m[1] === ver) { console.log('VER хэвийн: ' + ver); process.exit(0); }
+if (process.argv.includes('--check')) {
+  console.error(`sw.js VER хуучирсан (${m[1]}). Ажиллуул: node scripts/sw-version.mjs  → ${ver}`);
+  process.exit(1);
+}
+writeFileSync(swPath, sw.replace(m[0], `var VER='${ver}'`));
+console.log(`VER: ${m[1]} → ${ver}`);

@@ -6,7 +6,7 @@ GitHub Pages + Supabase дээр ажилладаг PWA (vanilla JS).
 | Зам | Юу вэ |
 |---|---|
 | `index.html`, `css/`, `js/` | Сайтын код (`js/app.js` үндсэн, `js/loader.js` өгөгдөл ачаалдаг) |
-| `sw.js` | Service worker. Файл өөрчлөх бүртээ `VER`-ийг нэмэгдүүл |
+| `sw.js` | Service worker. Код өөрчилсний дараа `node scripts/sw-version.mjs` ажиллуул (VER хэшээс автоматаар) |
 | `data/hsk-words.json` | HSK 1-6 үгс; `hsk-mongolian.json`, `hsk-translations.json` орчуулга |
 | `data/book-words.json` | Сурах бичгийн нэмэлт 1836 үг (初/中/高) — **гараар засахгүй**, доорх скриптээр үүснэ |
 | `data/books/library.json` | PDF номын сан (Hugging Face `Byambaa13/Library`) |
@@ -14,6 +14,7 @@ GitHub Pages + Supabase дээр ажилладаг PWA (vanilla JS).
 | `Reel/`, `media/`, `video/`, `.github/workflows/` | Instagram bot, медиа, автомат ажлууд |
 
 ## tools/
+- `tests/basic.test.mjs` — `node --test tests/basic.test.mjs` (CI: Tests workflow)
 - `import_book_words.py` — ном (PDF)-оос OCR-ээр шинэ үг гаргана (laptop дээр; Tesseract хэрэгтэй).
 - `book-data/` — гаргасан үгсийн эх сурвалж (ном/хэсэг бүрээр JSON). Орчуулга засах бол энд.
 - `build_book_words.py` — `book-data/` → `data/book-words.json` (HSK-д байгааг давхарлахгүй).
@@ -24,7 +25,7 @@ GitHub Pages + Supabase дээр ажилладаг PWA (vanilla JS).
 ## Үг засах/нэмэх урсгал
 1. `tools/book-data/<ном>/lesson-XX.json` засна
 2. `python tools/build_book_words.py`
-3. `sw.js` дахь `VER` нэмээд commit/push
+3. `node scripts/sw-version.mjs` ажиллуулж `sw.js`-ийн `VER`-ийг шинэчлээд commit/push (CI шалгана)
 
 ## Хувилбар · Холбоо барих
 Today доод талын «Холбоо барих · Хувилбар» карт. Админ нэвтэрсэн үед тэнд шууд имэйл, хувилбар, тайлбарыг засна (Supabase `site` хүснэгт, id=`about`).
