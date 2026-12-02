@@ -1,24 +1,39 @@
 #!/usr/bin/env bash
-# Видео (video/*.mp4) болон дууг (media/*.mp3) Cloudflare R2-ийн ИЙ (public) bucket руу оруулна.
-# Supabase Storage-д огт хүрэхгүй. Premium PDF-ийн `hsk-library` bucket-ээс тусдаа (`hsk-media`).
-# Хэрэглээ (laptop дээр, repo-ийн root-оос):  bash tools/upload_media_r2.sh [bucket=hsk-media]
-# Тасарвал дахин ажиллуулахад аль хэдийн орсон файлыг алгасна (.r2-uploaded.txt).
-set -uo pipefail
+# Upload public learning media to the dedicated Cloudflare R2 bucket.
+# Object keys preserve their paths: video/name.mp4 and media/name.mp3.
+set -euo pipefail
 export MSYS_NO_PATHCONV=1 MSYS2_ARG_CONV_EXCL="*"
-BUCKET="${1:-hsk-media}"; LOG=".r2-uploaded.txt"; touch "$LOG"
-command -v wrangler >/dev/null || { echo "wrangler байхгүй: npm i -g wrangler && wrangler login"; exit 1; }
-fail=0; n=0
-for f in video/*.mp4 media/*.mp3; do
-  [ -f "$f" ] || continue
-  key="$(basename "$f")"
-  case "$f" in *.mp4) ct=video/mp4;; *.mp3) ct=audio/mpeg;; esac
-  if grep -Fxq "$key" "$LOG"; then echo "skip (аль хэдийн): $key"; continue; fi
+
+BUCKET="${1:-hsk-media}"
+LOG=".r2-uploaded.txt"
+BASE="${R2_PUBLIC_URL:-https://pub-1ae429bce1a042c0bd81524ad2671773.r2.dev}"
+touch "$LOG"
+command -v wrangler >/dev/null || { echo "wrangler байхгүй: npm i -g wrangler@4 && wrangler login"; exit 1; }
+
+shopt -s nullglob
+files=(video/*.mp4 media/*.mp3 media/*.mp4 media/*.m4a media/*.wav media/*.ogg media/*.webm)
+if (("${#files[@]}" == 0)); then echo "Upload хийх файл алга."; exit 0; fi
+
+fail=0; uploaded=0
+for f in "${files[@]}"; do
+  key="$f"
+  case "$f" in
+    *.mp3) ct="audio/mpeg" ;;
+    *.mp4) ct="video/mp4" ;;
+    *.m4a) ct="audio/mp4" ;;
+    *.wav) ct="audio/wav" ;;
+    *.ogg) ct="audio/ogg" ;;
+    *.webm) ct="video/webm" ;;
+  esac
+  if grep -Fxq "$key" "$LOG"; then echo "skip: $key"; continue; fi
   ok=0
   for try in 1 2 3 4 5; do
-    if wrangler r2 object put "$BUCKET/$key" --file "$f" --content-type "$ct" \
-         --cache-control "public, max-age=31536000, immutable" --remote; then ok=1; break; fi
-    echo "!! дахин оролдоно ($try/5): $key"; sleep 8
+    if wrangler r2 object put "$BUCKET/$key" --file "$f" --content-type "$ct" --cache-control "public, max-age=31536000, immutable" --remote; then
+      if curl --fail --silent --show-error --retry 3 --retry-all-errors -H "Range: bytes=0-0" "$BASE/$key" -o /dev/null; then ok=1; break; fi
+    fi
+    echo "дахин оролдоно ($try/5): $key"; sleep 8
   done
-  if [ $ok = 1 ]; then echo "$key" >> "$LOG"; n=$((n+1)); else echo "ALDAA: $key"; fail=1; fi
+  if [ "$ok" = 1 ]; then echo "$key" >> "$LOG"; uploaded=$((uploaded+1)); else echo "ALDAA: $key"; fail=1; fi
 done
-echo "Оруулсан: $n файл. Алдаатай: $fail"; exit $fail
+echo "Оруулсан: $uploaded файл. Алдаа: $fail"
+exit "$fail"
