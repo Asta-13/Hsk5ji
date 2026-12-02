@@ -66,7 +66,7 @@ jobs:
           assert 'wav_text' in scene and 'silence(aud' in scene
           assert '__TEACHER__' in template and ".replace('__TEACHER__', teacher_uri)" in story
           assert 'id="mascot"' in template and '<svg' not in template
-          assert "video QA:" in story and "codec_type" in story
+          assert "Видео QA:" in story and "codec_type" in story
           assert "inputs.publish_instagram == true" in scene_wf
           assert "inputs.publish_instagram == true" in story_wf
           assert "default: false" in scene_wf and "default: false" in story_wf
