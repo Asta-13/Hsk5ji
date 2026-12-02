@@ -227,7 +227,8 @@ def main():
         meaning=re.sub(r"\s*\(.*?\)","",m).strip()
         caption_lines.append(f"{i+1}) {h} [{p}] — {meaning}")
     lines="\n".join(caption_lines)
-    episode=campaign.get("generated",0)+1\n    caption=(f"📚 Өнөөдрийн хэрэгтэй үгс · {level_label} · {episode}/200\n\n{lines}\n\n"
+    episode=campaign.get("generated",0)+1
+    caption=(f"📚 Өнөөдрийн хэрэгтэй үгс · {level_label} · {episode}/200\n\n{lines}\n\n"
         "🎯 Хэдийг нь мэдэж байсан бэ? Оноогоо комментод бичээрэй!\n"
         "💾 Хадгалаад дахин давтаарай · 📩 Найздаа илгээгээрэй\n\n"
         f"🔗 Үнэгүй сурах сайт: {M.SITE}\n\n#хятадхэл #HSK #learnchinese #монгол")
