@@ -1505,3 +1505,22 @@ input,textarea,select{max-width:100%}
   #p-words>.card:nth-of-type(2){grid-column:2}
   #p-words>.card:nth-of-type(3){grid-column:1/-1}
 }
+
+/* Reel feed v2: playback affordance, readable subtitles and mobile-safe touch targets */
+.mfeed{height:clamp(420px,calc(100dvh - 270px),820px);max-width:520px;border:1px solid rgba(255,255,255,.12);scrollbar-width:none}
+.mfeed::-webkit-scrollbar{display:none}
+.mslide{isolation:isolate;overflow:hidden;touch-action:pan-y}
+.mfv{background:#05070c;object-fit:contain;touch-action:manipulation}
+.mslide:after{content:"";position:absolute;inset:35% 0 0;z-index:1;pointer-events:none;background:linear-gradient(180deg,transparent,rgba(0,0,0,.12) 28%,rgba(0,0,0,.76))}
+.mfcap{z-index:2;left:14px;right:76px;bottom:30px;display:flex;flex-direction:column;align-items:center;gap:8px;pointer-events:auto}
+.mfz{max-width:100%;padding:8px 14px 10px;border:1px solid rgba(255,255,255,.16);border-radius:14px;background:rgba(3,7,18,.78);font-size:clamp(1.15rem,4.5vw,1.65rem);font-weight:800;line-height:1.75;box-shadow:0 8px 26px rgba(0,0,0,.22);backdrop-filter:blur(8px)}
+.mfm{max-width:100%;padding:7px 13px;border-radius:12px;background:rgba(3,7,18,.78);font-size:clamp(.95rem,3.5vw,1.12rem);font-weight:700;line-height:1.5;text-shadow:none;box-shadow:0 6px 20px rgba(0,0,0,.2)}
+.mfside{z-index:4;bottom:142px;gap:14px}
+.mfside button{width:50px;height:50px;border:1px solid rgba(255,255,255,.18);box-shadow:0 5px 18px rgba(0,0,0,.22);backdrop-filter:blur(8px);transition:transform .15s,background .15s}
+.mfside button:active,.mfcenter:active{transform:scale(.92)}
+.mfcenter{position:absolute;z-index:3;left:50%;top:48%;transform:translate(-50%,-50%);width:76px;height:76px;border:1px solid rgba(255,255,255,.45);border-radius:50%;background:rgba(5,10,20,.58);color:#fff;font-size:1.8rem;display:grid;place-items:center;backdrop-filter:blur(10px);box-shadow:0 10px 30px rgba(0,0,0,.28);cursor:pointer;opacity:.92;transition:opacity .2s,transform .15s}
+.mslide.playing .mfcenter{opacity:0;pointer-events:none}
+.mfbar{z-index:4;height:4px}
+.mfbar i{transition:width .08s linear}
+.mftop{z-index:3;padding:8px 10px;border-radius:10px;background:rgba(0,0,0,.35);backdrop-filter:blur(6px)}
+@media(max-width:520px){.mfeed{height:calc(100dvh - 260px);min-height:380px;border-radius:12px}.mfside{right:6px;bottom:132px;gap:10px}.mfside button{width:44px;height:44px}.mfcap{left:8px;right:58px;bottom:22px}.mfcenter{width:66px;height:66px}}
