@@ -225,9 +225,9 @@ def main():
         f"🔗 Үнэгүй сурах сайт: {M.SITE}\n\n#хятадхэл #HSK #learnchinese #монгол")
     open(out[:-4]+".txt","w",encoding="utf8").write(caption)
     if not a.silent or os.environ.get("REEL_TEST_STATE")=="1":
-        for h,_,_ in ws:SR.mark(st,"word",h)
+        for h,_,_ in ws: SR.mark(st,"featured_group",h)
         SR.finish(st,"group");SR.save(st)
-    for h,_,_ in ws: SR.mark(st,"featured_group",h)\n    SR.finish(st,"group");SR.save(st)\n    print("Бэлэн:",out,round(probe(out),1),"сек")
+    print("Бэлэн:",out,round(probe(out),1),"сек")
 
 
 if __name__=="__main__":main()
