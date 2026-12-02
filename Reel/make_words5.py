@@ -1,138 +1,239 @@
 #!/usr/bin/env python3
-"""«10 шинэ үг» reel (9:16 mp4): энгийн үгсийг 10-аар нэг видеонд цуглуулна.
-Жишээ өгүүлбэргүй — зөвхөн хятад үсэг + пиньинь + монгол орчуулга; үг бүрийг удаан, хэвийн хоёр удаа уншина.
-Хэрэгтэй (олон үсэгт) үгс тусдаа `make_reel.py`-ээр жишээ өгүүлбэртэй гарна. Хуваалтыг `series.py` тодорхойлно.
-Хэрэглээ: python3 Reel/make_words5.py [--silent] [--min-gap МИНУТ] [--level N]"""
-import argparse, os, re, subprocess, sys, tempfile
+"""Daily 10 words — clean animated vertical lesson renderer.
+One word per screen, readable Mongolian subtitles, Chinese pronunciation only,
+and a genuinely animated stickman rendered frame-by-frame.
+"""
+import argparse, math, os, re, subprocess, sys, tempfile
+from PIL import Image, ImageDraw
 import make_reel as M
 import series as SR
-from make_reel import W, H, PAD, FOOT_Y, cfont, font, bg, center, say, join, probe, silence, header, footer, SITE, ZH_VOICE, MN_VOICE, MN_RATE
+from make_reel import say, join, probe, silence
 
 OUT = M.OUT
-ROW_TOP, ROW_H = 370, 132
-COL = '#a78bfa'
+W, H = 720, 1280
+FPS = 12
+BG_TOP = (12, 22, 48)
+BG_BOTTOM = (27, 42, 78)
+WHITE = "#f8fafc"
+MUTED = "#b9c7df"
+GOLD = "#ffd166"
+CYAN = "#69d7e8"
+CARD = "#172b50"
+CARD2 = "#20395f"
+GREEN = "#8be0b0"
 
 
-def short(mn, n=34):
-    t = re.split(r'[;,]', mn)[0]
-    t = re.sub(r'\s*\(.*?\)', '', t).strip() or mn
-    return t[:n]
+def fzh(size):
+    return M.font(size)
+
+def fmn(size):
+    return M.cfont(size)
+
+def fit(draw, text, font, maxw, min_size=18, chinese=False):
+    size = font.size
+    maker = fzh if chinese else fmn
+    while size > min_size and draw.textlength(text, font=font) > maxw:
+        size -= 2
+        font = maker(size)
+    return font
+
+def centered(draw, text, y, font, fill=WHITE):
+    draw.text(((W - draw.textlength(text, font=font))/2, y), text, font=font, fill=fill)
+
+def gradient():
+    im = Image.new("RGB", (W,H))
+    px = im.load()
+    for y in range(H):
+        t = y/(H-1)
+        col = tuple(int(BG_TOP[i]*(1-t)+BG_BOTTOM[i]*t) for i in range(3))
+        for x in range(W): px[x,y] = col
+    return im
+
+BASE = gradient()
+
+def mascot(draw, t, mood="happy"):
+    """Stickman is drawn anew on every video frame: bounce, waving arm, stepping feet."""
+    x, y = 586, 1010
+    bounce = math.sin(t*5.2)*8
+    wave = math.sin(t*7.5)*0.48
+    step = math.sin(t*5.2)*13
+    y -= bounce
+    ink = "#f8fafc"
+    # soft ground shadow
+    draw.ellipse((x-62, 1172, x+68, 1187), fill="#101c35")
+    # legs and animated feet
+    draw.line((x-10,y+70,x-31+step,y+151), fill=ink, width=9)
+    draw.line((x+10,y+70,x+32-step,y+151), fill=ink, width=9)
+    draw.line((x-31+step,y+151,x-57+step,y+154), fill=GOLD, width=9)
+    draw.line((x+32-step,y+151,x+58-step,y+154), fill=GOLD, width=9)
+    # body
+    draw.line((x,y-30,x,y+75), fill=CYAN, width=15)
+    # left arm relaxed, right arm waving from shoulder
+    draw.line((x,y-12,x-45,y+24,x-62,y+1), fill=ink, width=8)
+    elbow=(x+39,y+13)
+    wrist=(x+65+int(12*math.sin(t*7.5)),y-54+int(19*math.sin(t*7.5)))
+    draw.line((x,y-12,elbow[0],elbow[1],wrist[0],wrist[1]), fill=ink, width=8)
+    draw.ellipse((wrist[0]-7,wrist[1]-7,wrist[0]+7,wrist[1]+7), fill="#ffe0bd")
+    # head and expression
+    draw.ellipse((x-34,y-111,x+34,y-43), fill="#ffe7c7", outline=ink, width=5)
+    draw.ellipse((x-13,y-85,x-7,y-79), fill="#172033")
+    draw.ellipse((x+8,y-85,x+14,y-79), fill="#172033")
+    if mood == "think":
+        draw.arc((x-10,y-74,x+14,y-58), 190, 330, fill="#172033", width=3)
+    else:
+        draw.arc((x-12,y-76,x+14,y-55), 10, 165, fill="#172033", width=3)
+    # speech bubble
+    bx, by = 455, 817
+    draw.rounded_rectangle((bx,by,bx+205,by+58), radius=18, fill="#fff8e8", outline=GOLD, width=3)
+    draw.polygon(((bx+145,by+55),(bx+164,by+73),(bx+172,by+55)), fill="#fff8e8")
+    msg = "想一想！" if mood == "think" else "加油！"
+    draw.text((bx+20,by+9),msg,font=fzh(25),fill="#17345b")
 
 
-def trunc(d, text, f, maxw):
-    while len(text) > 3 and d.textlength(text, font=f) > maxw: text = text[:-2].rstrip() + '…'
-    return text
+def scene_frame(kind, t, duration, lv, index=0, total=10, word=None, reveal=True, quiz_words=None):
+    im = BASE.copy()
+    d = ImageDraw.Draw(im)
+    # consistent header and progress
+    d.rounded_rectangle((36,42,684,112), radius=22, fill="#20395f", outline="#38547e", width=2)
+    d.text((58,58),f"HSK {lv}",font=fmn(27),fill=GOLD)
+    label = {"intro":"ӨДРИЙН 10 ҮГ","word":"ШИНЭ ҮГ","quiz":"ӨӨРИЙГӨӨ ШАЛГА","answer":"ЗӨВ ХАРИУ","outro":"ӨНӨӨДРИЙН СОРИЛ"}[kind]
+    d.text((250,61),label,font=fmn(24),fill=WHITE)
+    d.rounded_rectangle((38,133,682,143), radius=5, fill="#40516e")
+    prog = min(1,max(0,(index + (t/max(duration,.01)))/max(total,1)))
+    d.rounded_rectangle((38,133,38+644*prog,143), radius=5, fill=GOLD)
+    if kind == "intro":
+        centered(d,"10 ШИНЭ ҮГ",270,fmn(66),WHITE)
+        centered(d,"Хятад хэлээ өнөөдөр ахиулъя",365,fmn(30),MUTED)
+        d.rounded_rectangle((78,480,642,760),radius=32,fill=CARD,outline="#42618e",width=3)
+        centered(d,"СОНС • ОЙЛГО • ТОГТОО",555,fmn(33),GOLD)
+        centered(d,"Хятад дуудлага + Монгол хадмал",630,fmn(25),WHITE)
+        mascot(d,t,"happy")
+    elif kind == "word":
+        han, py, mn = word
+        # one card, one clear reading order; no ten-row clutter
+        d.rounded_rectangle((48,235,672,910),radius=38,fill=CARD,outline="#42618e",width=3)
+        centered(d,f"{index+1:02d} / 10",275,fmn(25),CYAN)
+        hf=fit(d,han,fzh(132),540,48,True)
+        centered(d,han,385,hf,WHITE)
+        pf=fit(d,py,fmn(38),540,22)
+        centered(d,py,565,pf,GOLD)
+        d.line((120,650,600,650),fill="#405779",width=2)
+        centered(d,"МОНГОЛ УТГА",690,fmn(22),CYAN)
+        # wrap translation into a maximum of 2 clean lines
+        lines=M.wrap(d,re.sub(r'\s*\(.*?\)','',mn).strip(),fmn(34),520)[:2]
+        start=755-(len(lines)-1)*23
+        for n,line in enumerate(lines): centered(d,line,start+n*54,fit(d,line,fmn(34),520,22),WHITE)
+        mascot(d,t,"happy")
+    elif kind in ("quiz","answer"):
+        chosen=quiz_words or []
+        centered(d,"СҮҮЛИЙН 3 ҮГЭЭ САНААРАЙ",270,fmn(32),WHITE)
+        for i,(han,py,mn) in enumerate(chosen):
+            y=390+i*190
+            d.rounded_rectangle((58,y,662,y+145),radius=26,fill=CARD,outline="#42618e",width=2)
+            centered(d,han,y+14,fit(d,han,fzh(55),530,30,True),GOLD)
+            centered(d,py,y+78,fit(d,py,fmn(24),520,18),MUTED)
+            if kind=="answer":
+                centered(d,re.sub(r'\s*\(.*?\)','',mn).strip()[:30],y+108,fit(d,mn,fmn(22),520,16),GREEN)
+            else:
+                centered(d,"?",y+108,fmn(28),GOLD)
+        mascot(d,t,"think" if kind=="quiz" else "happy")
+    else:
+        centered(d,"10 ҮГЭЭС ХЭДИЙГ НЬ",350,fmn(42),WHITE)
+        centered(d,"ТОГТООСОН БЭ?",420,fmn(52),GOLD)
+        d.rounded_rectangle((90,580,630,790),radius=32,fill=CARD,outline="#42618e",width=3)
+        centered(d,"0 — 10",635,fmn(58),WHITE)
+        centered(d,"Комментод оноогоо бичээрэй",850,fmn(28),MUTED)
+        centered(d,"ХАДГАЛААД ДАХИН ДАВТААРАЙ",930,fmn(24),GOLD)
+        mascot(d,t,"happy")
+    # subtle moving accent dots; motion is encoded in rendered frames
+    for k in range(5):
+        xx=50+k*155
+        yy=190+int(5*math.sin(t*2+k))
+        d.ellipse((xx,yy,xx+5,yy+5),fill="#5e7fa9")
+    return im
 
 
-def panel(path, lv, ws, upto, cur):
-    """ws: [(хятад, пиньинь, монгол)]; upto: хэдэн мөр харагдах; cur: яг одоо дуугарч буй мөр (-1 = аль нь ч биш)"""
-    im, d = bg(); header(d, lv, 'Өнөөдрийн шинэ үгс')
-    for i, (han, py, mn) in enumerate(ws):
-        if i >= upto: break
-        on = i == cur; top = ROW_TOP + i * ROW_H
-        d.rounded_rectangle([PAD - 30, top, W - PAD + 30, top + ROW_H - 18], 40, fill='white' if on else '#1e3a8a', outline=COL, width=8 if on else 4)
-        hs = 68 if len(han) == 1 else 56 if len(han) == 2 else 42
-        hw = d.textlength(han, font=font(hs)); d.text((PAD + 90 - hw / 2, top + (ROW_H - 18 - hs * 1.2) / 2), han, font=font(hs), fill='#0f172a' if on else 'white')
-        x = PAD + 190; maxw = W - PAD + 10 - x
-        pf = M.fit(d, py, cfont, 44, maxw, 30)
-        d.text((x, top + 8), py, font=pf, fill='#2563eb' if on else '#fde68a')
-        mf = M.fit(d, short(mn), cfont, 34, maxw, 27)
-        d.text((x, top + 70), trunc(d, short(mn), mf, maxw), font=mf, fill='#475569' if on else '#bae6fd')
-    footer(d); im.save(path)
+def render_segment(tmp, name, kind, wav, lv, index=0, word=None, reveal=True, quiz_words=None, total=10):
+    dur=max(1.0,probe(wav)+0.55)
+    frames=int(math.ceil(dur*FPS))
+    fd=os.path.join(tmp,name);os.makedirs(fd,exist_ok=True)
+    for i in range(frames):
+        im=scene_frame(kind,i/FPS,dur,lv,index,total,word,reveal,quiz_words)
+        im.save(os.path.join(fd,f"f{i:05d}.png"),optimize=False)
+    out=os.path.join(tmp,name+".mp4")
+    subprocess.run(["ffmpeg","-y","-loglevel","error","-framerate",str(FPS),"-i",os.path.join(fd,"f%05d.png"),"-i",wav,
+        "-t",f"{dur:.2f}","-vf","scale=1080:1920:flags=lanczos,format=yuv420p",
+        "-c:v","libx264","-preset","veryfast","-crf","20","-r","30","-c:a","aac","-b:a","160k","-ar","44100","-shortest",out],check=True)
+    return out
 
 
-def hook(path, lv, ws):
-    im, d = bg(); header(d, lv, '')
-    center(d, 'ӨНӨӨДӨР 10 ҮГ', 390, cfont(88), 'white')
-    center(d, '60 секундэд тогтоож чадах уу?', 500, cfont(48), '#fde68a')
-    f = font(66); left, right = 145, W // 2 + 35
-    for i, (han, _, _) in enumerate(ws):
-        col, row = (left if i < 5 else right), (i if i < 5 else i - 5)
-        d.rounded_rectangle([col - 32, 620 + row * 145, col + 390, 720 + row * 145], 28, fill='#1e3a8a', outline=COL, width=4)
-        d.text((col, 628 + row * 145), han, font=f, fill='#fde68a')
-    center(d, 'Дуусахад 3 үгийн challenge!', 1430, cfont(48), '#bfdbfe')
-    footer(d); im.save(path)
-
-
-def challenge(path, lv, ws, reveal=False):
-    im, d = bg(); header(d, lv, 'БОНУС CHALLENGE')
-    center(d, '3 ҮГИЙН ШАЛГАЛТ', 390, cfont(76), '#fde68a')
-    center(d, 'Монгол утгыг нь санаарай!' if not reveal else 'ЗӨВ ХАРИУ', 510, cfont(52), 'white')
-    chosen = ws[-3:]
-    for i, (han, py, mn) in enumerate(chosen):
-        y = 650 + i * 270
-        d.rounded_rectangle([PAD - 20, y, W - PAD + 20, y + 205], 34, fill='#1e3a8a', outline=COL, width=5)
-        center(d, han, y + 25, font(86), '#fde68a')
-        center(d, py, y + 118, cfont(36), '#bfdbfe')
-        if reveal: center(d, short(mn, 28), y + 165, cfont(36), '#86efac')
-        else: center(d, '???', y + 165, cfont(42), '#facc15')
-    footer(d); im.save(path)
-
-
-def cta(path, lv):
-    im, d = bg(); header(d, lv, 'Өнөөдрийн шинэ үгс')
-    center(d, '10 ҮГ — ЧИ ЧАДЛАА!', 560, cfont(68), '#fde68a')
-    center(d, 'Хэдийг нь зөв таасан бэ?', 760, cfont(54), '#bfdbfe')
-    center(d, 'Комментдоо 0–10 гэж бичээрэй', 880, cfont(48), 'white')
-    center(d, 'Хадгалаад маргааш дахин шалгаарай', 1080, cfont(48), '#facc15')
-    center(d, 'Өдөр бүр 10 шинэ үг', 1240, cfont(50), 'white')
-    footer(d); im.save(path)
+def make_audio(tmp, name, parts, gap=0.35):
+    gp=os.path.join(tmp,name+"_gap.wav");silence(gp,gap)
+    out=os.path.join(tmp,name+".wav");join(parts,gap,out)
+    return out
 
 
 def main():
-    ap = argparse.ArgumentParser()
-    ap.add_argument('--silent', action='store_true'); ap.add_argument('--min-gap', type=int, default=0); ap.add_argument('--level', type=int)
-    a = ap.parse_args(); M.start_watchdog()
-    st = SR.load()
-    if SR.too_soon(st, 'group', a.min_gap):
-        print('Алгасав'); SR.skip_out(); return
-    words, _ = M.load(); seq = M.ordered(words)
-    SR.init(st, seq)
-    _, simple = SR.split_words(seq, st)
-    g = SR.next_group(simple, a.level or st['level'], size=10)
-    if not g:
-        print('Энгийн үг дууссан'); SR.skip_out(); return
-    lv, ws = g; num = SR.num(st, 'group'); M.BADGE = ('group', num)
-    print('10 үгтэй багц:', [w[0] for w in ws], '(HSK', lv, ')', '#' + str(num))
-    os.makedirs(OUT, exist_ok=True)
-    with tempfile.TemporaryDirectory() as tmp:
-        P = lambda n: os.path.join(tmp, n)
-        c = lambda t, v, r, i: say(t, v, r, tmp, i, a.silent)
-        intro = c('Өнөөдөр арван шинэ үг хамт сурцгаая.', MN_VOICE, MN_RATE, 1)
-        zs = [c(w[0], ZH_VOICE, '-30%', 10 + i) for i, w in enumerate(ws)]
-        zn = [c(w[0], ZH_VOICE, '+0%', 20 + i) for i, w in enumerate(ws)]
-        ms = [c(short(w[2], 40), MN_VOICE, MN_RATE, 30 + i) for i, w in enumerate(ws)]
-        if M.TTS_FAIL and not a.silent: sys.exit('Дуу үүсгэж чадсангүй: ' + ', '.join(M.TTS_FAIL))
-        gap = P('g.wav'); silence(gap, 0.45); segs = []
-        M.TEACHER_MOOD = 'hi'; hook(P('h0.png'), lv, ws); ai = P('ai.wav'); join([intro], 0, ai)
-        segs.append(M.segment(tmp, 'hook', [P('h0.png')], ai))
-        for i in range(len(ws)):
-            aud = P(f'a{i}.wav'); join([zs[i], gap, zn[i], gap, ms[i]], 0, aud)
-            M.TEACHER_MOOD = 'think'; panel(P(f'p{i}.png'), lv, ws, i + 1, i)               # нэг зураг, аудио дуустал барина (давхар зурахгүй)
-            segs.append(M.segment(tmp, f's{i}', [P(f'p{i}.png')], aud))
-        # Давталт: 10 үгийг хурдан дараалан сонсож, тогтооно.
-        g2 = P('g2.wav'); silence(g2, 0.4); parts = []
-        for i, z in enumerate(zn): parts += [z] + ([g2] if i < len(zn) - 1 else [])
-        rep = P('rep.wav'); join(parts, 0, rep)
-        M.TEACHER_MOOD = 'cheer'; panel(P('r.png'), lv, ws, len(ws), -1)
-        segs.append(M.segment(tmp, 'rep', [P('r.png')], rep))
-        # Богино quiz: сүүлийн 3 үгийн утгыг эхлээд нууж, дараа нь хариуг дэлгэнэ.
-        M.TEACHER_MOOD = 'think'; challenge(P('quiz.png'), lv, ws, False); qz = P('quiz.wav'); silence(qz, 4); segs.append(M.segment(tmp, 'quiz', [P('quiz.png')], qz))
-        M.TEACHER_MOOD = 'cheer'; challenge(P('answer.png'), lv, ws, True); ans = P('answer.wav'); silence(ans, 4); segs.append(M.segment(tmp, 'answer', [P('answer.png')], ans))
-        M.TEACHER_MOOD = 'cheer'; cta(P('cta.png'), lv); ac = P('ac.wav'); silence(ac, 4); segs.append(M.segment(tmp, 'cta', [P('cta.png')], ac))
-        lst = P('l.txt'); open(lst, 'w').write(''.join(f"file '{s}'\n" for s in segs))
-        out = os.path.join(OUT, SR.file_name('group', num))
-        subprocess.run(['ffmpeg', '-y', '-loglevel', 'error', '-f', 'concat', '-safe', '0', '-i', lst, '-c:v', 'copy', '-af', M.LOUDNORM,
-                        '-c:a', 'aac', '-b:a', '192k', '-ar', '44100', '-movflags', '+faststart', out], check=True)
-    lines = '\n'.join(f'{i + 1}) {h}  [{p}]  —  {short(m, 60)}' for i, (h, p, m) in enumerate(ws))
-    cap = (f'📚 Өнөөдрийн 10 шинэ үг — HSK {lv} · №{num}\n\n{lines}\n\n🎯 Хэдийг нь мэдэж байсан бэ? Комментд тоогоо бичээрэй!\n'
-           f'💾 Хадгалаад дараа давтаарай\n📩 Хятад хэл сурч буй найздаа илгээгээрэй\n\n{SR.series_line({**st, "level": lv}, "group", num)}\n\n'
-           f'🔗 Үнэгүй сурах сайт — профайлын линкээс (bio)\n\n{M.TAGS[0]} #HSK{lv} #хятадүг ' + ' '.join(M.TAGS[2:]))
-    open(out[:-4] + '.txt', 'w', encoding='utf8').write(cap)
-    if not a.silent or os.environ.get('REEL_TEST_STATE') == '1':
-        for h, _, _ in ws: SR.mark(st, 'word', h)           # эдгээр үг заагдсан → шалгалтад орно, дахин гарахгүй
-        SR.finish(st, 'group'); SR.save(st)
-    print('Бэлэн:', out, round(probe(out), 1), 'сек')
+    ap=argparse.ArgumentParser()
+    ap.add_argument('--silent',action='store_true')
+    ap.add_argument('--min-gap',type=int,default=0)
+    ap.add_argument('--level',type=int)
+    a=ap.parse_args()
+    M.start_watchdog()
+    st=SR.load()
+    if SR.too_soon(st,'group',a.min_gap):
+        print('Алгасав');SR.skip_out();return
+    words,_=M.load();seq=M.ordered(words);SR.init(st,seq)
+    _,simple=SR.split_words(seq,st)
+    group=SR.next_group(simple,a.level or st['level'],size=10)
+    if not group:
+        print('Энгийн үг дууссан');SR.skip_out();return
+    lv,ws=group;num=SR.num(st,'group');M.BADGE=('group',num)
+    if len(ws)!=10:
+        print(f'10 үг бүрдээгүй ({len(ws)}). Бүтэн багц бэлэн болмогц дахин оролдоно.')
+        SR.skip_out();return
+    print('Шинэ дизайн · HSK',lv,'·',*[w[0] for w in ws],flush=True)
+    os.makedirs(OUT,exist_ok=True)
+    segments=[]
+    with tempfile.TemporaryDirectory(prefix="hsk10_") as tmp:
+        intro=os.path.join(tmp,"intro.wav");silence(intro,2.2)
+        segments.append(render_segment(tmp,"intro","intro",intro,lv,total=10))
+        for i,w in enumerate(ws):
+            han,py,mn=w
+            slow=say(han,M.ZH_VOICE,'-28%',tmp,100+i*3,a.silent)
+            normal=say(han,M.ZH_VOICE,'+0%',tmp,101+i*3,a.silent)
+            if M.TTS_FAIL and not a.silent: sys.exit('Хятад дуудлага үүссэнгүй: '+', '.join(M.TTS_FAIL))
+            pause=os.path.join(tmp,f"pause_{i}.wav");silence(pause,1.25)
+            aud=make_audio(tmp,f"word_{i}",[slow,normal,pause],0.25)
+            segments.append(render_segment(tmp,f"word_{i}","word",aud,lv,index=i,word=w,total=10))
+        qz=os.path.join(tmp,"quiz.wav");silence(qz,4.0)
+        segments.append(render_segment(tmp,"quiz","quiz",qz,lv,index=9,quiz_words=ws[-3:],total=10))
+        ans=os.path.join(tmp,"answer.wav");silence(ans,3.0)
+        segments.append(render_segment(tmp,"answer","answer",ans,lv,index=9,quiz_words=ws[-3:],total=10))
+        end=os.path.join(tmp,"outro.wav");silence(end,3.0)
+        segments.append(render_segment(tmp,"outro","outro",end,lv,index=10,total=10))
+        listing=os.path.join(tmp,"concat.txt")
+        with open(listing,"w",encoding="utf8") as f:
+            for s in segments:f.write("file '"+s.replace("'","'\\''")+"'\n")
+        out=os.path.join(OUT,SR.file_name("group",num))
+        subprocess.run(["ffmpeg","-y","-loglevel","error","-f","concat","-safe","0","-i",listing,
+            "-c:v","libx264","-preset","medium","-crf",os.environ.get("REEL_CRF","20"),
+            "-pix_fmt","yuv420p","-r","30","-c:a","aac","-b:a","160k","-ar","44100",
+            "-af",M.LOUDNORM,"-movflags","+faststart",out],check=True)
+    caption_lines=[]
+    for i,(h,p,m) in enumerate(ws):
+        meaning=re.sub(r"\\s*\\(.*?\\)","",m).strip()
+        caption_lines.append(f"{i+1}) {h} [{p}] — {meaning}")
+    lines="\n".join(caption_lines)
+    caption=(f"📚 Өнөөдрийн 10 шинэ үг · HSK {lv} · №{num}\n\n{lines}\n\n"
+        "🎯 Хэдийг нь мэдэж байсан бэ? Оноогоо комментод бичээрэй!\n"
+        "💾 Хадгалаад дахин давтаарай · 📩 Найздаа илгээгээрэй\n\n"
+        f"🔗 Үнэгүй сурах сайт: {M.SITE}\n\n#хятадхэл #HSK{lv} #learnchinese #монгол")
+    open(out[:-4]+".txt","w",encoding="utf8").write(caption)
+    if not a.silent or os.environ.get("REEL_TEST_STATE")=="1":
+        for h,_,_ in ws:SR.mark(st,"word",h)
+        SR.finish(st,"group");SR.save(st)
+    print("Бэлэн:",out,round(probe(out),1),"сек")
 
 
-if __name__ == '__main__': main()
+if __name__=="__main__":main()
