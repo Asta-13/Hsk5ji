@@ -12,7 +12,7 @@ import json, os, re, sys, time, urllib.error, urllib.parse, urllib.request
 
 TOKEN = os.environ.get('IG_ACCESS_TOKEN', '').strip()
 USER = os.environ.get('IG_USER_ID', '').strip()
-VER = os.environ.get('IG_API_VERSION', 'v21.0')
+VER = os.environ.get('IG_API_VERSION', 'v27.0')   # upload хаяг (rupload) хувилбартай тул хуучирсан хувилбар дээр унадаг
 HOST = os.environ.get('IG_GRAPH_HOST') or ('graph.instagram.com' if TOKEN.startswith('IG') else 'graph.facebook.com')
 PAT = re.compile(r'^(words5|grammar|scene|story)-.+\.mp4$')
 MAX_CAPTION, MAX_TAGS = 2200, 30
@@ -57,8 +57,14 @@ def post(path, caption):
     c = req('POST', f'{base}/{USER}/media', form(media_type='REELS', upload_type='resumable', caption=caption, share_to_feed='true', access_token=TOKEN))
     cid, uri = c['id'], c['uri']
     with open(path, 'rb') as f: blob = f.read()
-    u = req('POST', uri, blob, {'Authorization': f'OAuth {TOKEN}', 'offset': '0', 'file_size': str(size), 'Content-Type': 'application/octet-stream'})
-    if not u.get('success', True): raise RuntimeError(f'upload амжилтгүй: {u}')
+    try:
+        u = req('POST', uri, blob, {'Authorization': f'OAuth {TOKEN}', 'offset': '0', 'file_size': str(size), 'Content-Type': 'application/octet-stream'})
+        if not u.get('success', True): raise RuntimeError(f'upload амжилтгүй: {u}')
+    except RuntimeError as e:                      # аль алхамд унасныг тодорхой харуулна (token агуулахгүй)
+        try: info = req('GET', f'{base}/{cid}?' + urllib.parse.urlencode({'fields': 'status_code,status', 'access_token': TOKEN}), tries=1)
+        except Exception as e2: info = str(e2)[:200]
+        up = urllib.parse.urlparse(uri)
+        raise RuntimeError(f'[upload {size // 1024} KB → {up.netloc}{up.path.rsplit("/", 1)[0]}] {e} | container: {info}')
     for _ in range(60):                            # ~10 минут хүртэл Instagram видеог боловсруулахыг хүлээнэ
         s = req('GET', f'{base}/{cid}?' + urllib.parse.urlencode({'fields': 'status_code,status', 'access_token': TOKEN}))
         code = s.get('status_code')
@@ -67,7 +73,8 @@ def post(path, caption):
         time.sleep(10)
     else:
         raise RuntimeError('Instagram боловсруулалт хугацаандаа дууссангүй')
-    m = req('POST', f'{base}/{USER}/media_publish', form(creation_id=cid, access_token=TOKEN))
+    try: m = req('POST', f'{base}/{USER}/media_publish', form(creation_id=cid, access_token=TOKEN))
+    except RuntimeError as e: raise RuntimeError(f'[publish] {e}')
     return m['id']
 
 
