@@ -219,7 +219,11 @@ def main():
             "-c:v","libx264","-preset","medium","-crf",os.environ.get("REEL_CRF","20"),
             "-pix_fmt","yuv420p","-r","30","-c:a","aac","-b:a","160k","-ar","44100",
             "-af",M.LOUDNORM,"-movflags","+faststart",out],check=True)
-    lines="\n".join(f"{i+1}) {h} [{p}] — {re.sub(r'\\s*\\(.*?\\)','',m).strip()}" for i,(h,p,m) in enumerate(ws))
+    caption_lines=[]
+    for i,(h,p,m) in enumerate(ws):
+        meaning=re.sub(r"\\s*\\(.*?\\)","",m).strip()
+        caption_lines.append(f"{i+1}) {h} [{p}] — {meaning}")
+    lines="\n".join(caption_lines)
     caption=(f"📚 Өнөөдрийн 10 шинэ үг · HSK {lv} · №{num}\n\n{lines}\n\n"
         "🎯 Хэдийг нь мэдэж байсан бэ? Оноогоо комментод бичээрэй!\n"
         "💾 Хадгалаад дахин давтаарай · 📩 Найздаа илгээгээрэй\n\n"
