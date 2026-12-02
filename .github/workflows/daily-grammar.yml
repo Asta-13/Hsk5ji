@@ -29,6 +29,7 @@ jobs:
       contents: write
     env:
       MIN_GAP_MIN: '1200'
+      MN_VOICE: 'off' # Монгол voice-over байхгүй; орчуулга зөвхөн хадмал
     steps:
       - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
         with:
