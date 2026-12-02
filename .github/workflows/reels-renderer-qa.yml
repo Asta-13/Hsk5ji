@@ -95,8 +95,8 @@ jobs:
           renderer=Path('Reel/make_scene.py').read_text(encoding='utf8')
           assert 'def role_label(' in renderer and 'ROLE_SHORT' in renderer
           assert 'teacher_character(im,t' in renderer
-          assert 'math.sin(t * 0.12)' in renderer
-          assert 'math.sin(t * 0.22)' in renderer
+          assert "__import__('math').sin(t * 0.12)" in renderer
+          assert "__import__('math').sin(t * 0.22)" in renderer
           assert "fill='#eff6ff'" in renderer
           print(f'{len(scenes)} scenes / {sum(len(x["lines"]) for x in scenes)} lines passed translation and layout checks')
           PY
