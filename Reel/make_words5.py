@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Daily 10 words — clean animated vertical lesson renderer.
 One word per screen, readable Mongolian subtitles, Chinese pronunciation only,
-and a genuinely animated stickman rendered frame-by-frame.
+with the original Hanzilaoshi teacher character.
 """
 import argparse, math, os, re, subprocess, sys, tempfile
 from PIL import Image, ImageDraw
