@@ -3,7 +3,7 @@
 One word per screen, readable Mongolian subtitles, Chinese pronunciation only,
 with the original Hanzilaoshi teacher character.
 """
-import argparse, math, os, re, subprocess, sys, tempfile
+import argparse, datetime, json, math, os, re, subprocess, sys, tempfile
 from PIL import Image, ImageDraw
 import make_reel as M
 import series as SR
@@ -156,6 +156,14 @@ def main():
     a=ap.parse_args()
     M.start_watchdog()
     st=SR.load()
+    campaign=st.setdefault("featured_campaign", {"target":200,"generated":0,"daily_date":"","daily_count":0})
+    today=datetime.datetime.now(datetime.timezone(datetime.timedelta(hours=8))).date().isoformat()
+    if campaign.get("generated",0)>=200:
+        print("200 видеоны зорилт биелсэн. Цуврал дууслаа.");SR.skip_out();return
+    if campaign.get("daily_date")!=today:
+        campaign["daily_date"]=today;campaign["daily_count"]=0
+    if campaign.get("daily_count",0)>=5:
+        print("Өнөөдрийн 5 видеоны хязгаар хүрсэн.");SR.skip_out();return
     if SR.too_soon(st,'group',a.min_gap):
         print('Алгасав');SR.skip_out();return
     words,_=M.load();seq=M.ordered(words);SR.init(st,seq)
@@ -219,14 +227,18 @@ def main():
         meaning=re.sub(r"\s*\(.*?\)","",m).strip()
         caption_lines.append(f"{i+1}) {h} [{p}] — {meaning}")
     lines="\n".join(caption_lines)
-    caption=(f"📚 Өнөөдрийн хэрэгтэй үгс · {level_label} · №{num}\n\n{lines}\n\n"
+    caption=(f"📚 Өнөөдрийн хэрэгтэй үгс · {level_label} · {campaign.get("generated",0)+1}/200\n\n{lines}\n\n"
         "🎯 Хэдийг нь мэдэж байсан бэ? Оноогоо комментод бичээрэй!\n"
         "💾 Хадгалаад дахин давтаарай · 📩 Найздаа илгээгээрэй\n\n"
         f"🔗 Үнэгүй сурах сайт: {M.SITE}\n\n#хятадхэл #HSK #learnchinese #монгол")
     open(out[:-4]+".txt","w",encoding="utf8").write(caption)
     if not a.silent or os.environ.get("REEL_TEST_STATE")=="1":
         for h,_,_ in ws: SR.mark(st,"featured_group",h)
-        SR.finish(st,"group");SR.save(st)
+        SR.finish(st,"group")
+        campaign["generated"]=campaign.get("generated",0)+1
+        campaign["daily_count"]=campaign.get("daily_count",0)+1
+        campaign["daily_date"]=today
+        SR.save(st)
     print("Бэлэн:",out,round(probe(out),1),"сек")
 
 
