@@ -30,7 +30,7 @@ SITE = 'asta-13.github.io/Hsk5ji'
 import series as SR
 BADGE = None   # (төрөл, дугаар): тохируулбал bg() бүрийн баруун дээд буланд «#35» тэмдэг зурна
 ZH_VOICE = os.environ.get('ZH_VOICE', 'zh-CN-XiaoxiaoNeural')   # өөр: zh-CN-XiaoyiNeural, zh-CN-YunxiNeural
-MN_VOICE = 'off'  # Монгол TTS бүрэн унтраасан: орчуулга зөвхөн дэлгэц дээр
+MN_VOICE = 'off'  # Монгол TTS бүх генераторт хатуу унтраалттай: зөвхөн дэлгэцийн хадмал
 MN_RATE = '+0%'    # legacy compatibility; MN_VOICE='off' үед ашиглахгүй
 MN_PITCH = '+0Hz'
 
