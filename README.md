@@ -6,6 +6,7 @@ GitHub Pages + Supabase дээр ажилладаг PWA (vanilla JS).
 | Зам | Юу вэ |
 |---|---|
 | `index.html`, `css/`, `js/` | Сайтын код (`js/app.js` үндсэн, `js/loader.js` өгөгдөл ачаалдаг) |
+| `src/app/` | **`js/app.js`-ийн эх код** (11 хэсэг). Үүнийг засаад `node scripts/build-app.mjs` ажиллуулна, `js/app.js`-ийг шууд бүү засаарай |
 | `sw.js` | Service worker. Код өөрчилсний дараа `node scripts/sw-version.mjs` ажиллуул (VER хэшээс автоматаар) |
 | `data/hsk-words.json` | HSK 1-6 үгс; `hsk-mongolian.json`, `hsk-translations.json` орчуулга |
 | `data/book-words.json` | Сурах бичгийн нэмэлт 1836 үг (初/中/高) — **гараар засахгүй**, доорх скриптээр үүснэ |
@@ -23,6 +24,7 @@ GitHub Pages + Supabase дээр ажилладаг PWA (vanilla JS).
 - `make_library.py`, `merge_examples.py` (+ `ex_batch*.txt`) — номын сан, жишээ өгүүлбэр нэгтгэх.
 
 ## Үг засах/нэмэх урсгал
+0. Код засвал: `src/app/*.js` засаад `node scripts/build-app.mjs` ажиллуул
 1. `tools/book-data/<ном>/lesson-XX.json` засна
 2. `python tools/build_book_words.py`
 3. `node scripts/sw-version.mjs` ажиллуулж `sw.js`-ийн `VER`-ийг шинэчлээд commit/push (CI шалгана)

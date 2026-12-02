@@ -51,3 +51,8 @@ test('sw.js VER кодын хэштэй таарч байна', () => {
   assert.doesNotThrow(() =>
     execFileSync('node', ['scripts/sw-version.mjs', '--check'], { cwd: new URL('..', import.meta.url), stdio: 'pipe' }));
 });
+
+test('js/app.js нь src/app/*.js-ээс угсарсан үр дүнтэй байтаар таарна', () => {
+  assert.doesNotThrow(() =>
+    execFileSync('node', ['scripts/build-app.mjs', '--check'], { cwd: new URL('..', import.meta.url), stdio: 'pipe' }));
+});
