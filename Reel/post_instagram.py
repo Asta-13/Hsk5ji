@@ -65,7 +65,7 @@ def upload(uri, path, size):
 def reencode(src, dst):
     """Instagram Reels-ийн зөвлөсөн формат: H.264 High yuv420p 1080x1920 30fps ~4 Mbps, AAC-LC stereo 48 kHz 128k, faststart."""
     subprocess.run(['ffmpeg', '-y', '-loglevel', 'error', '-i', src, '-vf', 'scale=1080:1920:flags=lanczos,format=yuv420p,fps=30',
-                    '-c:v', 'libx264', '-profile:v', 'high', '-level', '4.0', '-preset', 'medium', '-b:v', '4M', '-maxrate', '5M', '-bufsize', '8M',
+                    '-c:v', 'libx264', '-profile:v', 'high', '-level', '4.0', '-preset', 'fast', '-b:v', '4M', '-maxrate', '5M', '-bufsize', '8M',
                     '-g', '60', '-bf', '2', '-c:a', 'aac', '-b:a', '128k', '-ar', '48000', '-ac', '2', '-movflags', '+faststart', dst], check=True)
     return dst
 
@@ -126,12 +126,11 @@ def main():
         cap = clean_caption(open(txt, encoding='utf8').read() if os.path.exists(txt) else f[:-4])
         if dry: print(f'[dry-run] {f} ({os.path.getsize(path) // 1024} KB), caption {len(cap)} тэмдэгт'); continue
         try:
-            try: mid = post(path, cap)
-            except RuntimeError as e:
-                if 'ProcessingFailedError' not in str(e): raise
-                print(f'::warning::{f}: Instagram хүлээж авсангүй → Instagram-ийн зөвлөсөн форматаар дахин кодлоод давтана')
-                with tempfile.TemporaryDirectory() as td:
-                    mid = post(reencode(path, os.path.join(td, f)), cap)
+            with tempfile.TemporaryDirectory() as td:
+                try: src = reencode(path, os.path.join(td, f))   # бүх видеог Instagram-ийн зөвлөсөн форматад оруулна
+                except Exception as e:                          # ffmpeg байхгүй/алдаатай бол эх файлаа илгээнэ
+                    print(f'::warning::{f}: дахин кодлож чадсангүй ({type(e).__name__}) → эх файлыг илгээнэ'); src = path
+                mid = post(src, cap)
             log[f] = {'id': mid, 't': int(time.time())}
             json.dump(log, open(logp, 'w', encoding='utf8'), ensure_ascii=False, indent=1)
             print('Instagram руу нийтэллээ:', f, '→', mid)
