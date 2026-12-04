@@ -7,7 +7,7 @@ concurrency:
 on:
   schedule:
     # Өдөрт 1 яриа: 18–22 цагт (Монгол) оролдоно; 20 цагийн gap нь 1-д хязгаарлана.
-    - cron: '17 10-14 * * *'
+    - cron: '17 8-15 * * *'   # GitHub cron-ы алгасалтыг нөхөх олон оролдлого
   workflow_dispatch:
     inputs:
       index:
