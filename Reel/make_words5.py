@@ -1,144 +1,99 @@
 #!/usr/bin/env python3
-"""Daily 10 words — clean animated vertical lesson renderer.
-One word per screen, readable Mongolian subtitles, Chinese pronunciation only,
-with the original Hanzilaoshi teacher character.
-"""
+"""Daily 10 words — НЭГДСЭН брэнд загвартай (brand.py) цуврал видео.
+Нэг үг = нэг карт: карт «поп» хийж гарч ирнэ → ханз бичигдэх мэт зүүнээс баруун тийш нээгдэнэ → дуудах үед гэрэлтэж цагираг цохилно →
+пиньинь, Монгол утга дараалан гулсаж орно. Төгсгөлд шалгалт (карт дараалан гарна, тоолуур), хариулт (✓ поп).
+Хятад дуудлага + Монгол хадмал (Монгол дуу хоолой байхгүй), Ханзи багш (汉字老师) бүх видеонд ижил байрлалтай."""
 import argparse, datetime, json, math, os, re, subprocess, sys, tempfile
 from PIL import Image, ImageDraw
 import make_reel as M
 import series as SR
+import brand as B
 from make_reel import say, join, probe, silence
 
 OUT = M.OUT
-W, H = 720, 1280
-FPS = 12
-BG_TOP = (12, 22, 48)
-BG_BOTTOM = (27, 42, 78)
-WHITE = "#f8fafc"
-MUTED = "#b9c7df"
-GOLD = "#ffd166"
-CYAN = "#69d7e8"
-CARD = "#172b50"
-CARD2 = "#20395f"
-GREEN = "#8be0b0"
+W, H = B.W, B.H
+FPS = B.FPS
 
 
-def fzh(size):
-    return M.font(size)
-
-def fmn(size):
-    return M.cfont(size)
-
-def fit(draw, text, font, maxw, min_size=18, chinese=False):
-    size = font.size
-    maker = fzh if chinese else fmn
-    while size > min_size and draw.textlength(text, font=font) > maxw:
-        size -= 2
-        font = maker(size)
-    return font
-
-def centered(draw, text, y, font, fill=WHITE):
-    draw.text(((W - draw.textlength(text, font=font))/2, y), text, font=font, fill=fill)
-
-def gradient():
-    im = Image.new("RGB", (W,H))
-    px = im.load()
-    for y in range(H):
-        t = y/(H-1)
-        col = tuple(int(BG_TOP[i]*(1-t)+BG_BOTTOM[i]*t) for i in range(3))
-        for x in range(W): px[x,y] = col
-    return im
-
-BASE = gradient()
-
-TEACHER_CACHE = {}
-
-def teacher(im, t, mood="hi"):
-    """Аппын өөрийн Ханзи багш (汉字老师) PNG дүрийг видеонд буцаан байрлуулна."""
-    if mood not in TEACHER_CACHE:
-        p=os.path.join(os.path.dirname(__file__),"teacher",mood+".png")
-        TEACHER_CACHE[mood]=Image.open(p).convert("RGBA")
-    sprite=TEACHER_CACHE[mood]
-    sprite=sprite.resize((118,116),Image.Resampling.LANCZOS)
-    bob=int(4*math.sin(t*3.2))
-    # Баруун доод буланд: ханз, пиньинь, орчуулгатай давхцахгүй
-    im.paste(sprite,(W-145,965+bob),sprite)
+def teacher(im, t, mood="cheer", talk=0.0, pop=1.0):
+    """Аппын өөрийн Ханзи багш (汉字老师) PNG дүрийг брэндийн нэг байрлалд буцаан байрлуулна."""
+    B.mascot(im, t, mood, talk=talk, pop=pop)
 
 
-def scene_frame(kind, t, duration, lv, index=0, total=10, word=None, reveal=True, quiz_words=None):
-    im = BASE.copy()
-    d = ImageDraw.Draw(im)
-    # consistent header and progress
-    d.rounded_rectangle((36,42,684,112), radius=22, fill="#20395f", outline="#38547e", width=2)
-    d.text((58,58),f"HSK {lv}",font=fmn(27),fill=GOLD)
-    label = {"intro":"ӨДРИЙН 10 ҮГ","word":"ШИНЭ ҮГ","quiz":"ӨӨРИЙГӨӨ ШАЛГА","answer":"ЗӨВ ХАРИУ","outro":"ӨНӨӨДРИЙН СОРИЛ"}[kind]
-    d.text((250,61),label,font=fmn(24),fill=WHITE)
-    d.rounded_rectangle((38,133,682,143), radius=5, fill="#40516e")
-    prog = min(1,max(0,(index + (t/max(duration,.01)))/max(total,1)))
-    d.rounded_rectangle((38,133,38+644*prog,143), radius=5, fill=GOLD)
+def clean(mn_text): return re.sub(r"\s*\(.*?\)", "", mn_text).strip()
+
+
+def hanzi_font(d, han, maxw=820):
+    size = 330 if len(han) == 1 else 260 if len(han) == 2 else 200 if len(han) == 3 else 150
+    return B.fit(d, han, B.zh, size, maxw, 56)
+
+
+def draw_hanzi(im, d, han, t, speaking, reveal):
+    """Ханз зүүнээс баруун тийш «бичигдэх» мэт нээгдэнэ; дуудах үед алтлаг + цагираг цохилно."""
+    f = hanzi_font(d, han); tw = d.textlength(han, font=f); y = 415
+    col = B.GOLD if speaking else B.FG
+    if speaking:
+        pulse = 0.5 + 0.5 * math.sin(t * 9)
+        rx, ry = tw / 2 + 80 + 14 * pulse, f.size * 0.62 + 40 + 10 * pulse
+        d.ellipse((W / 2 - rx, y + f.size * 0.52 - ry, W / 2 + rx, y + f.size * 0.52 + ry), outline=B.mix((16, 29, 58), B.CYAN, 0.55 + 0.35 * pulse), width=5)
+    layer = Image.new("RGBA", (int(tw) + 60, int(f.size * 1.5)), (0, 0, 0, 0))
+    ImageDraw.Draw(layer).text((30, 0), han, font=f, fill=col)
+    wpx = int(layer.width * reveal)
+    if wpx > 2:
+        part = layer.crop((0, 0, wpx, layer.height)); im.paste(part, (int(W / 2 - tw / 2 - 30), y), part)
+
+
+def scene_frame(kind, t, dur, lv, index=0, total=10, word=None, quiz_words=None, win=None):
+    im = B.background(t); d = ImageDraw.Draw(im)
+    num = M.BADGE[1] if M.BADGE else None
+    label = {"intro": "ӨДРИЙН 10 ҮГ", "word": "ШИНЭ ҮГ", "quiz": "ӨӨРИЙГӨӨ ШАЛГА", "answer": "ЗӨВ ХАРИУ", "outro": "ӨНӨӨДРИЙН СОРИЛ"}[kind]
+    prog = 0.0 if kind == "intro" else 1.0 if kind == "outro" else min(1, max(0, (index + t / max(dur, .01)) / max(total, 1)))
+    lvl = f"HSK {lv}"
+    talk = 0.0
     if kind == "intro":
-        centered(d,"10 ШИНЭ ҮГ",270,fmn(66),WHITE)
-        centered(d,"Хятад хэлээ өнөөдөр ахиулъя",365,fmn(30),MUTED)
-        d.rounded_rectangle((78,480,642,760),radius=32,fill=CARD,outline="#42618e",width=3)
-        centered(d,"СОНС • ОЙЛГО • ТОГТОО",555,fmn(33),GOLD)
-        centered(d,"Хятад дуудлага + Монгол хадмал",630,fmn(25),WHITE)
-        teacher(im,t,"hi")
+        B.bumper_intro(im, d, t, "words", "10 ШИНЭ ҮГ", "Хятад хэлээ өнөөдөр ахиулъя", lvl)
     elif kind == "word":
-        han, py, mn = word
-        # one card, one clear reading order; no ten-row clutter
-        d.rounded_rectangle((48,235,672,910),radius=38,fill=CARD,outline="#42618e",width=3)
-        centered(d,f"{index+1:02d} / 10",275,fmn(25),CYAN)
-        hf=fit(d,han,fzh(132),540,48,True)
-        centered(d,han,385,hf,WHITE)
-        pf=fit(d,py,fmn(38),540,22)
-        centered(d,py,565,pf,GOLD)
-        d.line((120,650,600,650),fill="#405779",width=2)
-        centered(d,"МОНГОЛ УТГА",690,fmn(22),CYAN)
-        # wrap translation into a maximum of 2 clean lines
-        lines=M.wrap(d,re.sub(r'\s*\(.*?\)','',mn).strip(),fmn(34),520)[:2]
-        start=755-(len(lines)-1)*23
-        for n,line in enumerate(lines): centered(d,line,start+n*54,fit(d,line,fmn(34),520,22),WHITE)
-        teacher(im,t,"cheer")
-    elif kind in ("quiz","answer"):
-        chosen=quiz_words or []
-        centered(d,"СҮҮЛИЙН 3 ҮГЭЭ САНААРАЙ",270,fmn(32),WHITE)
-        for i,(han,py,mn) in enumerate(chosen):
-            y=390+i*190
-            d.rounded_rectangle((58,y,662,y+145),radius=26,fill=CARD,outline="#42618e",width=2)
-            centered(d,han,y+14,fit(d,han,fzh(55),530,30,True),GOLD)
-            centered(d,py,y+78,fit(d,py,fmn(24),520,18),MUTED)
-            if kind=="answer":
-                centered(d,re.sub(r'\s*\(.*?\)','',mn).strip()[:30],y+108,fit(d,mn,fmn(22),520,16),GREEN)
-            else:
-                centered(d,"?",y+108,fmn(28),GOLD)
-        teacher(im,t,"think" if kind=="quiz" else "cheer")
+        han, py, mean = word
+        B.card(d, (72, 360, 1008, 1250), t, 0.0, radius=52)
+        a, dy = B.enter(t, 0.12); B.pill(d, W / 2, 392 + dy, f"{index + 1:02d} / 10", B.mn(30), "#0b1220", B.fade(B.CYAN, a), padx=30, h=54)
+        speaking = bool(win) and any(x <= t < y for x, y in win)
+        draw_hanzi(im, d, han, t, speaking, B.eo(B.seg(t, 0.2, 0.95)))
+        a, dy = B.enter(t, 0.7); B.center(d, py, 880 + dy, B.fit(d, py, B.mn, 64, 820, 30), B.fade(B.GOLD, a))
+        d.line((150, 975, 930, 975), fill="#34507e", width=3)
+        a, dy = B.enter(t, 1.0); B.center(d, "МОНГОЛ УТГА", 1000 + dy, B.mn(28), B.fade(B.CYAN, a))
+        a, dy = B.enter(t, 1.15); lines = B.wrap(d, clean(mean), B.mn(52), 800)[:2]
+        for n, line in enumerate(lines): B.center(d, line, 1055 + n * 74 + dy, B.fit(d, line, B.mn, 52, 800, 28), B.fade(B.FG, a))
+        talk = (0.5 + 0.5 * math.sin(t * 10)) if speaking else 0.0
+    elif kind in ("quiz", "answer"):
+        a, dy = B.enter(t, 0.0); B.center(d, "СҮҮЛИЙН 3 ҮГЭЭ САНААРАЙ" if kind == "quiz" else "ЗӨВ ХАРИУ ЭНД БАЙНА", 345 + dy, B.mn(40), B.fade(B.FG, a))
+        for i, (han, py, mean) in enumerate(quiz_words or []):
+            y0 = 430 + i * 250; t0 = 0.15 + i * 0.25 if kind == "quiz" else 0.0
+            p = B.card(d, (72, y0, 1008, y0 + 215), t, t0, radius=40)
+            if p > 0.3:
+                B.center(d, han, y0 + 16, B.fit(d, han, B.zh, 92, 760, 40), B.fade(B.GOLD, p))
+                B.center(d, py, y0 + 128, B.fit(d, py, B.mn, 34, 760, 20), B.fade(B.MUTED, p))
+                if kind == "quiz":
+                    bounce = abs(math.sin(t * 4 + i)) * 10; d.text((940, y0 + 70 - bounce), "?", font=B.mn(72), fill=B.fade(B.GOLD, p))
+                else:
+                    ra, rdy = B.enter(t, 0.35 + i * 0.4, 0.35, 20); lab = clean(mean)[:34]
+                    B.center(d, lab, y0 + 168 + rdy, B.fit(d, lab, B.mn, 32, 700, 20), B.fade(B.OK, ra))
+                    k = B.cl(B.back(B.seg(t, 0.35 + i * 0.4, 0.75 + i * 0.4)), 0, 1.15)
+                    if k > 0.05: d.ellipse((124 - 34 * k, y0 + 107 - 34 * k, 124 + 34 * k, y0 + 107 + 34 * k), fill=B.OK); B.center(d, "\u2713", y0 + 107 - 26 * k, B.mn(max(8, int(52 * k))), "#0b1220", 124)
+        if kind == "quiz":
+            d.rounded_rectangle((72, 1185, 1008, 1205), 10, fill="#233b63"); d.rounded_rectangle((72, 1185, 72 + 936 * (1 - B.cl(t / max(dur, .01))), 1205), 10, fill=B.GOLD)
     else:
-        centered(d,"10 ҮГЭЭС ХЭДИЙГ НЬ",350,fmn(42),WHITE)
-        centered(d,"ТОГТООСОН БЭ?",420,fmn(52),GOLD)
-        d.rounded_rectangle((90,580,630,790),radius=32,fill=CARD,outline="#42618e",width=3)
-        centered(d,"0 — 10",635,fmn(58),WHITE)
-        centered(d,"Комментод оноогоо бичээрэй",850,fmn(28),MUTED)
-        centered(d,"ХАДГАЛААД ДАХИН ДАВТААРАЙ",930,fmn(24),GOLD)
-        teacher(im,t,"cheer")
-    # subtle moving accent dots; motion is encoded in rendered frames
-    for k in range(5):
-        xx=50+k*155
-        yy=190+int(5*math.sin(t*2+k))
-        d.ellipse((xx,yy,xx+5,yy+5),fill="#5e7fa9")
+        B.bumper_outro(im, d, t, "10 ҮГЭЭС ХЭДИЙГ НЬ ТОГТООСОН БЭ?", "Комментод оноогоо бичээрэй (0 — 10)", "words")
+    if kind not in ("intro", "outro"):
+        teacher(im, t, "think" if kind == "quiz" else "cheer", talk)
+    B.header(im, d, t, "words", lvl, num, prog, label)
     return im
 
 
-def render_segment(tmp, name, kind, wav, lv, index=0, word=None, reveal=True, quiz_words=None, total=10):
-    dur=max(1.0,probe(wav)+0.55)
-    frames=int(math.ceil(dur*FPS))
-    fd=os.path.join(tmp,name);os.makedirs(fd,exist_ok=True)
-    for i in range(frames):
-        im=scene_frame(kind,i/FPS,dur,lv,index,total,word,reveal,quiz_words)
-        im.save(os.path.join(fd,f"f{i:05d}.png"),optimize=False)
-    out=os.path.join(tmp,name+".mp4")
-    subprocess.run(["ffmpeg","-y","-loglevel","error","-framerate",str(FPS),"-i",os.path.join(fd,"f%05d.png"),"-i",wav,
-        "-t",f"{dur:.2f}","-vf","scale=1080:1920:flags=lanczos,format=yuv420p",
-        "-c:v","libx264","-preset","veryfast","-crf","20","-r","30","-c:a","aac","-b:a","160k","-ar","44100","-shortest",out],check=True)
+def render_segment(tmp, name, kind, wav, lv, index=0, word=None, quiz_words=None, total=10, win=None):
+    dur = max(1.0, probe(wav) + 0.55)
+    frames = int(math.ceil(dur * FPS))
+    out = os.path.join(tmp, name + ".mp4")
+    B.encode(lambda i: scene_frame(kind, i / FPS, dur, lv, index, total, word, quiz_words, win), frames, FPS, wav, out, duration=dur)
     return out
 
 
@@ -207,7 +162,8 @@ def main():
             if M.TTS_FAIL and not a.silent: sys.exit('Хятад дуудлага үүссэнгүй: '+', '.join(M.TTS_FAIL))
             pause=os.path.join(tmp,f"pause_{i}.wav");silence(pause,1.25)
             aud=make_audio(tmp,f"word_{i}",[slow,normal,pause],0.25)
-            segments.append(render_segment(tmp,f"word_{i}","word",aud,lv,index=i,word=w,total=10))
+            ds,dn=probe(slow),probe(normal)
+            segments.append(render_segment(tmp,f"word_{i}","word",aud,lv,index=i,word=w,total=10,win=[(0.0,ds),(ds+0.25,ds+0.25+dn)]))
         qz=os.path.join(tmp,"quiz.wav");silence(qz,4.0)
         segments.append(render_segment(tmp,"quiz","quiz",qz,lv,index=9,quiz_words=ws[-3:],total=10))
         ans=os.path.join(tmp,"answer.wav");silence(ans,3.0)

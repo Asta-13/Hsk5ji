@@ -17,12 +17,16 @@ for f in files:
     tmp = tempfile.mkdtemp(prefix='stout_')
     cmd = [sys.executable, os.path.join(ROOT, 'Reel', 'make_story.py'), f, '--out', tmp, '--crf', a.crf] + (['--tts'] if a.tts else [])
     subprocess.run(cmd, check=True)
-    shutil.copy(os.path.join(tmp, sid + '.mp4'), os.path.join(ROOT, 'video', sid + '.mp4'))
+    VER = 'v2'   # шинэ нэгдсэн брэнд загвар: файлын нэр өөр байж R2-ийн immutable кэшээс хуучин видео гарахгүй
+    shutil.copy(os.path.join(tmp, sid + '.mp4'), os.path.join(ROOT, 'video', f'{sid}-{VER}.mp4'))
     item = json.load(open(os.path.join(tmp, sid + '.item.json'), encoding='utf8'))
+    item['src'] = f'video/{sid}-{VER}.mp4'
     reg['items'] = [x for x in reg['items'] if x['id'] != item['id']] + [item]; n += 1
     if a.ig_out:                                 # Instagram-д нийтлэх хуулбар + тайлбар (post_instagram.py)
         st = json.load(open(f, encoding='utf8')); os.makedirs(a.ig_out, exist_ok=True)
-        shutil.copy(os.path.join(tmp, sid + '.mp4'), os.path.join(a.ig_out, f'story-{sid}.mp4'))
+        tmpb = tempfile.mkdtemp(prefix='stburn_')      # Instagram-д зориулж хадмал (пиньинь + Монгол) шатаасан хувилбар
+        subprocess.run([sys.executable, os.path.join(ROOT, 'Reel', 'make_story.py'), f, '--out', tmpb, '--crf', a.crf, '--burn'] + (['--tts'] if a.tts else []), check=True)
+        shutil.copy(os.path.join(tmpb, sid + '-burn.mp4'), os.path.join(a.ig_out, f'story-{sid}.mp4'))
         body = '\n'.join(f"{l['zh']}\n{l['mn']}" for l in item['lines'][:5])
         cap = (f"🎬 {st['title_mn']} — {st['title_zh']}\n🎓 HSK {st['level']}\n\n{body}\n\n💾 Хадгалаад дараа дахин үзээрэй ❤️ Найздаа илгээгээрэй\n"
                f"👉 Үнэгүй сурах сайт: asta-13.github.io/Hsk5ji\n\n#хятадхэл #HSK{st['level']} #түүх #learnchinese #монгол #中文 #hanzilaoshi")

@@ -25,7 +25,8 @@ def timeline(story, durs):
     for a, b in zip(scenes, scenes[1:]): a['end'] = b['start'] = (a['end'] + b['start']) / 2
     total = t
     if story.get('words'):
-        scenes.append({'id': '__outro', 'start': scenes[-1]['end'], 'end': scenes[-1]['end'] + 5.5}); total = scenes[-1]['end'] + 0.3
+        scenes.append({'id': '__outro', 'start': scenes[-1]['end'], 'end': scenes[-1]['end'] + 5.5})
+    scenes.append({'id': '__cta', 'start': scenes[-1]['end'], 'end': scenes[-1]['end'] + 4.0}); total = scenes[-1]['end'] + 0.3
     return {'lines': lines, 'scenes': scenes}, total
 
 def main():

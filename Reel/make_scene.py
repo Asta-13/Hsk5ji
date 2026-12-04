@@ -5,11 +5,14 @@ import argparse, json, os, struct, subprocess, sys, tempfile, time, wave
 from PIL import Image, ImageDraw
 import make_reel as M
 import series as SR
-from make_reel import W, H, cfont, font, bg, center, wrap, say, join, probe, silence, SITE
+import math
+import brand as B
+from make_reel import say, join, probe, silence, SITE
+W, H = B.W, B.H
 
 OUT = M.OUT
 PAIRS = [('zh-CN-XiaoxiaoNeural', 'zh-CN-YunxiNeural'), ('zh-CN-XiaoyiNeural', 'zh-CN-YunjianNeural'), ('zh-CN-XiaoxiaoNeural', 'zh-CN-YunyangNeural')]
-FPS = 10   # дүрсний давтамж (амны хөдөлгөөн дуутай таарна)
+FPS = B.FPS   # бүх видеонд нэг давтамж (брэнд)
 
 def envelope(path, fps=FPS):
     """Дууны хүч (0..1) кадр тус бүрээр → амны нээлтийг дуутай тааруулна (lip-sync)."""
@@ -23,7 +26,7 @@ def envelope(path, fps=FPS):
         out.append((sum(x * x for x in seg) / max(1, len(seg))) ** 0.5)
     m = max(out) if out else 1
     return [min(1.0, v / (m * 0.6)) if m > 0 else 0 for v in out]
-COL = {'A': '#f472b6', 'B': '#38bdf8'}
+COL = {'A': B.GOLD, 'B': B.CYAN}
 ROLE_SHORT = {'Шинэ оюутан':'ШИНЭ ОЮУТАН','Шинэ найз':'ШИНЭ ТАНИЛ','Найз охин':'НАЙЗ','Найз залуу':'НАЙЗ','Оюутан охин':'ОЮУТАН','Оюутан залуу':'ОЮУТАН','Худалдан авагч':'ХУДАЛДАН АВАГЧ','Худалдагч':'ХУДАЛДАГЧ','Зорчигч':'ЗОРЧИГЧ','Жолооч':'ЖОЛООЧ','Эмч':'ЭМЧ','Өвчтөн':'ӨВЧТӨН','Багш':'БАГШ','Сурагч':'СУРАГЧ','Зөөгч':'ЗӨӨГЧ','Үйлчлүүлэгч':'ҮЙЛЧЛҮҮЛЭГЧ'}
 def role_label(value):
     value = value.strip()
@@ -90,93 +93,95 @@ def set_bg(d, th):
         rect(120, 960, 360, 1180, '#bfdbfe', 14); d.line([(240, 960), (240, 1180)], fill='white', width=8)
         rect(640, 1250, 1010, 1420, '#a78bfa', 36); rect(640, 1180, 1010, 1290, '#8b5cf6', 36)
 
-TEACHER_CACHE = {}
-def teacher_character(im, t, mood="cheer"):
-    """Ханзи багшийн PNG дүрийг бүх ярианы кадрт жигд байрлуулна."""
-    if mood not in TEACHER_CACHE:
-        p=os.path.join(M.HERE,"teacher",mood+".png")
-        TEACHER_CACHE[mood]=Image.open(p).convert("RGBA").resize((210,206),Image.Resampling.LANCZOS)
-    sprite=TEACHER_CACHE[mood]
-    bob=int(5*__import__("math").sin(t*0.18))
-    im.paste(sprite,(W-250,1360+bob),sprite)
+SCENERY = {}
+def scenery(th):
+    """Хуучин pastel дэвсгэр зургийг (set_bg) нэг удаа зурж, брэндийн navy-д уусган харлуулна (кадр бүрт дахин зурахгүй)."""
+    if th not in SCENERY:
+        im = B._static_bg()['g'].copy(); set_bg(ImageDraw.Draw(im), th); SCENERY[th] = B.scenery_tint(im, 0.55)
+    return SCENERY[th]
 
 
-def frame(sc, upto, path, t=0, th='home', mo=0.0):
-    im, d = bg(); set_bg(d, th)
-    if M.BADGE: M.badge(d, *M.BADGE)   # set_bg дэвсгэрийг дарж зурдаг тул дахин зурна
-    center(d, 'ХЯТАД ХЭЛ · БОДИТ ЯРИА', 95, cfont(48), '#93c5fd')
-    f = cfont(44); hk = f"HSK {sc['level']}"; w = d.textlength(hk, font=f)
-    d.rounded_rectangle([(W - w) / 2 - 30, 170, (W + w) / 2 + 30, 240], 35, fill='#facc15'); d.text(((W - w) / 2, 177), hk, font=f, fill='#1e293b')
-    center(d, sc['title_zh'], 275, font(76), 'white')
-    center(d, sc['title_mn'], 375, cfont(42), '#fde68a')
-    L = sc['lines']; cur = L[upto]
-    # одоогийн мөр том, өмнөхүүд жижиг хэлбэрээр дээр нь
-    y = 470
-    prev = L[max(0, upto - 1):upto]
-    for who, zh, mn in prev:
-        fz = font(48); lines = wrap(d, zh, fz, W - 300); hh = len(lines) * 62 + 36
-        x0, x1 = (70, W - 230) if who == 'A' else (230, W - 70)
-        d.rounded_rectangle([x0, y, x1, y + hh], 36, fill='#334e8a')
-        for i, l in enumerate(lines): d.text((x0 + 36, y + 18 + i * 62), l, font=fz, fill='#cbd5e1')
-        y += hh + 24
-    who, zh, mn = cur
-    role = sc['role_a'] if who == 'A' else sc['role_b']
-    y = max(y + 10, 590)
-    # Ярьж буй дүрийн нэрийг товч, уншихад амар pill хэлбэрээр харуулна.
-    label = role_label(role); rw = d.textlength(label, font=cfont(34))
-    pulse = int(4 + 3 * (0.5 + 0.5 * __import__('math').sin(t * 0.22)))
-    d.rounded_rectangle([82, y, 112 + rw, y + 54], 26, fill=COL[who])
-    d.ellipse([98, y + 17, 118, y + 37], fill='#ffffff')
-    d.text((132, y + 8), label, font=cfont(34), fill='#ffffff'); y += 72
-    fz = font(76 if len(zh) <= 10 else 62); zl = wrap(d, zh, fz, W - 240)
+def teacher_character(im, t, mood="cheer", talk=0.0, pop=1.0):
+    """Ханзи багшийн PNG дүрийг брэндийн нэг байрлалд (зүүн доод) байрлуулна; ярихад үсэрнэ."""
+    B.mascot(im, t, mood, talk=talk, pop=pop)
+
+
+def pinyin_of(zh):
     from pypinyin import pinyin, Style
-    py = ' '.join(x[0] for x in pinyin(zh, style=Style.TONE) if x[0].isalpha())
-    fp = cfont(38); pl = wrap(d, py, fp, W - 240)[:2]
-    fm = cfont(45); ml = wrap(d, mn, fm, W - 260)[:4]
-    zh_h = 98 if len(zh) <= 10 else 82
-    hh = len(zl) * zh_h + len(pl) * 50 + len(ml) * 62 + 126
-    # Ярианы карт зөөлөн амьсгалж буй мэт дээш-доош хөдөлнө.
-    bob = int(3 * __import__('math').sin(t * 0.12))
-    y += bob
-    d.rounded_rectangle([58, y, W - 58, y + hh], 42, fill='#ffffff', outline=COL[who], width=7)
-    d.rounded_rectangle([76, y + 18, 94, y + hh - 18], 9, fill=COL[who])
-    yy = y + 34
-    for l in zl: d.text((118, yy), l, font=fz, fill='#101827'); yy += zh_h
-    for l in pl: d.text((118, yy), l, font=fp, fill='#2563eb'); yy += 50
-    yy += 12
-    # Монгол орчуулгыг тусдаа зөөлөн өнгийн хэсэгт ялгаж уншигдахуйц болгоно.
-    d.rounded_rectangle([92, yy - 4, W - 92, yy + len(ml) * 62 + 12], 22, fill='#eff6ff')
-    for l in ml: d.text((118, yy + 2), l, font=fm, fill='#26364b'); yy += 62
-    # Ханзи багшийн эргэн тойронд идэвхтэй ярианы зөөлөн гэрэлт хүрээ.
-    halo = 8 + pulse
-    d.ellipse([W - 270 - halo, 1348 - halo, W - 30 + halo, 1585 + halo], outline=COL[who], width=4)
-    teacher_character(im,t,"cheer" if who=="A" else "think")
-    # ахиц
-    n = len(L); bw = (W - 240) / n
-    for i in range(n):
-        d.rounded_rectangle([120 + i * bw, 1640, 120 + (i + 1) * bw - 8, 1656], 8, fill='#facc15' if i <= upto else '#475569')
-    center(d, 'СОНС · ОЙЛГО · ДАГАЖ ХЭЛ', 1700, cfont(42), '#bfdbfe'); center(d, SITE, 1775, cfont(42), '#facc15')
-    im.save(path)
+    return ' '.join(x[0] for x in pinyin(zh, style=Style.TONE) if x[0].isalpha())
 
-def card(sc, kind, path):
-    im, d = bg()
-    if kind == 'hook':
-        center(d, '🎬'.replace('🎬', 'ХАРИЛЦАН ЯРИА'), 330, cfont(56), '#93c5fd')
-        center(d, f"HSK {sc['level']}", 440, cfont(60), '#facc15')
-        for i, l in enumerate(wrap(d, sc['title_zh'], font(120), W - 160)[:2]): center(d, l, 640 + i * 150, font(120), 'white')
-        for i, l in enumerate(wrap(d, sc['title_mn'], cfont(56), W - 200)[:2]): center(d, l, 1000 + i * 80, cfont(56), '#fde68a')
-        center(d, 'Чи хэдийг нь ойлгов?', 1250, cfont(52), '#bfdbfe')
-    else:
-        center(d, 'Дахин сонсъё', 200, cfont(64), '#93c5fd')
-        y = 470
-        for who, zh, mn in sc['lines'][:6]:
-            col = COL[who]
-            for l in wrap(d, zh, font(54), W - 160)[:1]: d.text((80, y), l, font=font(54), fill='white'); y += 70
-            for l in wrap(d, mn, cfont(36), W - 160)[:2]: d.text((80, y), l, font=cfont(36), fill='#fde68a'); y += 50
-            y += 22
-        center(d, 'Ойлгосон бол комментдоо 1 гэж бичээрэй', 1580, cfont(38), '#facc15')
-        center(d, SITE, 1775, cfont(42), '#facc15')
-    im.save(path)
+
+def draw_karaoke(d, lines, f, x, y, step, done, col_on, col_off):
+    """Хятад мөрийг тэмдэгт тэмдэгтээр будна: `done` хүртэлх тэмдэгт гэрэлтэнэ (дуутай хамт)."""
+    n = 0
+    for l in lines:
+        cx = x
+        for ch in l:
+            d.text((cx, y), ch, font=f, fill=col_on if n < done else col_off); cx += d.textlength(ch, font=f); n += 1
+        y += step
+    return y
+
+
+def frame(sc, upto, t, dur, spoke, th='home', mo=0.0):
+    """t — секунд, spoke — энэ мөрийн дууны хугацаа. Сэдвийн дэвсгэр + яриа «поп» + мөр бүр дуугарах үед гэрэлтэнэ."""
+    L = sc['lines']; n = len(L); who, zh, mn = L[upto]
+    im = B.background(t, scenery(th), 0.5 if t > 0 else 0.5); d = ImageDraw.Draw(im)
+    prog = min(1, (upto + t / max(dur, .01)) / n)
+    B.header(im, d, t, 'scene', f"HSK {sc['level']}", M.BADGE[1] if M.BADGE else None, prog, 'БОДИТ ЯРИА')
+    B.center(d, sc['title_zh'], 335, B.fit(d, sc['title_zh'], B.zh, 62, W - 140, 36), B.FG)
+    B.center(d, sc['title_mn'], 415, B.fit(d, sc['title_mn'], B.mn, 32, W - 160, 20), B.GOLD)
+    col = COL[who]
+    # өмнөх мөр — жижиг, бүдэг, дээр нь
+    if upto > 0:
+        pw, pz, _ = L[upto - 1]; fz = B.fit(d, pz, B.zh, 38, 700, 24); pw_ = d.textlength(pz, font=fz)
+        a, dy = B.enter(t, 0.0, 0.3, 20)
+        x0 = 70 if pw == 'A' else W - 70 - (pw_ + 60); B.card(d, (x0, 490, x0 + pw_ + 60, 560), 9, 0, fill='#142643', line='#2b4a78', radius=30, width=2)
+        d.text((x0 + 30, 505), pz, font=fz, fill=B.mix((16, 29, 58), B.MUTED, 0.9))
+    # ярьж буй дүр
+    label = role_label(sc['role_a'] if who == 'A' else sc['role_b'])
+    a, dy = B.enter(t, 0.0, 0.3, 30)
+    pw = d.textlength(label, font=B.mn(30)) + 70
+    px = 70 + pw / 2 if who == 'A' else W - 70 - pw / 2
+    B.pill(d, px, 590 + dy, label, B.mn(30), '#0b1220', B.fade(col, a), padx=35, h=54)
+    for sz in ((70, 62, 54, 48) if len(zh) <= 10 else (58, 52, 48, 44)):
+        fz = B.zh(sz); zl = B.wrap(d, zh, fz, W - 250)
+        if len(zl) <= 1 or len(zl[-1]) > 2: break
+    py = pinyin_of(zh); fp = B.mn(33); pl = B.wrap(d, py, fp, W - 250)[:2]
+    fm = B.mn(42); ml = B.wrap(d, mn, fm, W - 250)[:3]
+    zst = int(fz.size * 1.3)
+    hh = len(zl) * zst + len(pl) * 46 + len(ml) * 58 + 100
+    x0, x1 = (50, W - 130) if who == 'A' else (130, W - 50)
+    top = 660; bot = top + hh
+    p = B.card(d, (x0, top, x1, bot), t, 0.05, fill='#10203d', line=col, radius=48, width=5)
+    tail_x = x0 + 70 if who == 'A' else x1 - 70   # ярианы «сүүл»
+    if p > 0.9: d.polygon([(tail_x - 24, top - 2), (tail_x + 24, top - 2), (tail_x, top - 40)], fill=col)
+    if p > 0.5:
+        frac = min(1.0, max(0.0, (t - 0.12) / max(spoke * 0.92, .3)))
+        done = int(round(frac * len(zh))); tx = x0 + 48; y = top + 30
+        y = draw_karaoke(d, zl, fz, tx, y, zst, done, col, B.FG)
+        for l in pl: d.text((tx, y), l, font=fp, fill=B.fade(B.CYAN, p)); y += 46
+        y += 14
+        d.rounded_rectangle((tx - 14, y - 6, x1 - 34, y + len(ml) * 58 + 8), 22, fill='#162c52')
+        for l in ml: d.text((tx, y), l, font=fm, fill=B.fade(B.FG, p)); y += 58
+    talk = min(1.0, mo) if t < spoke else 0.0
+    teacher_character(im, t, "cheer" if who == "A" else "think", talk)
+    # ярилцагчдын ахицын цэгүүд (зүүн доод биш — баруун доод аюулгүй бүс)
+    return im
+
+
+def hook_frame(sc, t, dur):
+    im = B.background(t, scenery(theme_of(sc, 0)), 0.35); d = ImageDraw.Draw(im)
+    B.header(im, d, t, 'scene', f"HSK {sc['level']}", M.BADGE[1] if M.BADGE else None, 0.0, 'БОДИТ ЯРИА')
+    B.bumper_intro(im, d, t, 'scene', sc['title_zh'], sc['title_mn'], 'Чи хэдийг нь ойлгов?')
+    return im
+
+
+def end_frame(sc, t, dur):
+    im = B.background(t, scenery(theme_of(sc, 0)), 0.35); d = ImageDraw.Draw(im)
+    B.header(im, d, t, 'scene', f"HSK {sc['level']}", M.BADGE[1] if M.BADGE else None, 1.0, 'ДАХИН СОНС')
+    B.bumper_outro(im, d, t, 'Ойлгосон бол комментдоо 1 гэж бичээрэй', 'Дараагийн ярианд бэлэн үү?', 'scene')
+    return im
+
 
 def main():
     ap = argparse.ArgumentParser()
@@ -198,28 +203,24 @@ def main():
     with tempfile.TemporaryDirectory() as tmp:
         segs = []
         def still(kind, wav_text, mood, tail):
-            """Монгол voice-over хийхгүй: дүрсний hook/outro-г зөвхөн хадмалтай, богино нам гүм хэсгээр гаргана."""
+            """Монгол voice-over хийхгүй: hook/outro-г зөвхөн хадмалтай, богино нам гүм хэсгээр гаргана."""
             M.TEACHER_MOOD = mood
-            img = os.path.join(tmp, kind + '.png'); card(sc, kind, img)
-            aud = os.path.join(tmp, kind + '.wav'); silence(aud, max(1.2,tail+2.2))
-            d = probe(aud); mp4 = os.path.join(tmp, kind + '.mp4')
-            subprocess.run(['ffmpeg', '-y', '-loglevel', 'error', '-loop', '1', '-framerate', '30', '-i', img, '-i', aud, '-t', f'{d:.2f}', '-vf', M.CVF] + M.VQ + M.AQ + ['-shortest', mp4], check=True)
+            aud = os.path.join(tmp, kind + '.wav'); silence(aud, max(1.2, tail + 2.2))
+            d_ = probe(aud); mp4 = os.path.join(tmp, kind + '.mp4'); fn = hook_frame if kind == 'hook' else end_frame
+            B.encode(lambda k: fn(sc, k / FPS, d_), int(d_ * FPS) + 1, FPS, aud, mp4, duration=d_)
             segs.append(mp4)
         still('hook', '', 'hi', 0.6)
         # Эхлээд бүх дууг үүсгэнэ: сервис доголдвол зураг зурахаас өмнө түргэн зогсоно.
         wavs = [say(zh, VOICE[who], '-6%', tmp, i, a.silent) for i, (who, zh, mn) in enumerate(sc['lines'])]
         if M.TTS_FAIL and not a.silent: sys.exit('Дуу үүсгэж чадсангүй: ' + ', '.join(M.TTS_FAIL))
         for i, (who, zh, mn) in enumerate(sc['lines']):
-            w1 = wavs[i]; env = envelope(w1)
+            w1 = wavs[i]; env = envelope(w1, 10)
             pause = os.path.join(tmp, f'p{i}.wav'); silence(pause, 0.45 if i < len(sc['lines']) - 1 else 0.8)
             aud = os.path.join(tmp, f'a{i}.wav'); join([w1, pause], 0, aud)
-            dur = probe(aud); nf = max(2, int(dur * FPS))
-            fd = os.path.join(tmp, f'fr{i}'); os.makedirs(fd)
-            for t in range(nf): frame(sc, i, os.path.join(fd, f'f{t:03d}.png'), t, th, env[t] if t < len(env) else 0)
-            mp4 = os.path.join(tmp, f's{i}.mp4')
-            subprocess.run(['ffmpeg', '-y', '-loglevel', 'error', '-framerate', str(FPS), '-i', os.path.join(fd, 'f%03d.png'), '-i', aud, '-r', '30', '-vf', M.CVF] + M.VQ + M.AQ + ['-shortest', mp4], check=True)
+            dur = probe(aud)
+            mp4 = os.path.join(tmp, f's{i}.mp4'); spoke = probe(w1); frames = max(2, int(dur * FPS))
+            B.encode(lambda k: frame(sc, i, k / FPS, dur, spoke, th, env[int(k / FPS * 10)] if int(k / FPS * 10) < len(env) else 0), frames, FPS, aud, mp4, duration=dur)
             segs.append(mp4)
-            for f in os.listdir(fd): os.remove(os.path.join(fd, f))
         M.TEACHER_MOOD = 'think'     # багш орчуулгыг тайлбарлаж өгнө
         tr = ' '.join(m.rstrip('.!?') + '.' for _, _, m in sc['lines'])
         still('end', 'Орчуулбал. ' + tr + ' Ойлгосон бол комментдоо нэг гэж бичээрэй.', 'cheer', 2.0)

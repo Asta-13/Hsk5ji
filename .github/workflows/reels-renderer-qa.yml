@@ -42,7 +42,7 @@ jobs:
           raw = __import__('json').loads(Path('data/hsk-words.json').read_text(encoding='utf8'))
           available = {item.split('|')[0] for level in raw.values() for item in level.split(',')}
           assert set(featured) <= available
-          assert 'for i in range(frames)' in s
+          assert 'import brand as B' in s and 'B.encode(' in s and 'frames = int(math.ceil(dur * FPS))' in s
           assert 'M.ZH_VOICE' in s
           assert 'MN_VOICE' not in s
           assert 'M.segment(' not in s
@@ -65,6 +65,7 @@ jobs:
           assert 'teacher_character(im' in scene and 'teacher(im)' in reel
           assert 'MN_VOICE' not in scene or "MN_VOICE: 'off'" in scene_wf
           assert 'wav_text' in scene and 'silence(aud' in scene
+          assert 'import brand as B' in scene and 'B.encode(' in scene
           assert '__TEACHER__' in template and ".replace('__TEACHER__', teacher_uri)" in story
           assert 'id="mascot"' in template and '<svg' not in template
           assert "Видео QA:" in story and "codec_type" in story
@@ -95,8 +96,6 @@ jobs:
           renderer=Path('Reel/make_scene.py').read_text(encoding='utf8')
           assert 'def role_label(' in renderer and 'ROLE_SHORT' in renderer
           assert 'teacher_character(im,t' in renderer
-          assert "__import__('math').sin(t * 0.12)" in renderer
-          assert "__import__('math').sin(t * 0.22)" in renderer
-          assert "fill='#eff6ff'" in renderer
+          assert 'draw_karaoke(' in renderer and 'B.card(' in renderer
           print(f'{len(scenes)} scenes / {sum(len(x["lines"]) for x in scenes)} lines passed translation and layout checks')
           PY
