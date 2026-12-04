@@ -62,11 +62,21 @@ def upload(uri, path, size):
     except ValueError: return {'success': True}
 
 
-def reencode(src, dst):
-    """Instagram Reels-ийн зөвлөсөн формат: H.264 High yuv420p 1080x1920 30fps ~4 Mbps, AAC-LC stereo 48 kHz 128k, faststart."""
-    subprocess.run(['ffmpeg', '-y', '-loglevel', 'error', '-i', src, '-vf', 'scale=1080:1920:flags=lanczos,format=yuv420p,fps=30',
-                    '-c:v', 'libx264', '-profile:v', 'high', '-level', '4.0', '-preset', 'fast', '-b:v', '4M', '-maxrate', '5M', '-bufsize', '8M',
-                    '-g', '60', '-bf', '2', '-c:a', 'aac', '-b:a', '128k', '-ar', '48000', '-ac', '2', '-movflags', '+faststart', dst], check=True)
+# Instagram-ийн «Request processing failed» (ProcessingFailedError) гарвал дараагийн, илүү хөнгөн профайлаар дахин оролдоно.
+PROFILES = [
+    dict(name='1080p 4M', size='1080:1920', vb='4M', maxrate='5M', buf='8M', prof='high', level='4.0', fps=30),
+    dict(name='1080p 2.5M main', size='1080:1920', vb='2500k', maxrate='3M', buf='5M', prof='main', level='4.0', fps=30),
+    dict(name='720p 1.5M main', size='720:1280', vb='1500k', maxrate='2M', buf='3M', prof='main', level='3.1', fps=30),
+]
+
+
+def reencode(src, dst, p=PROFILES[0]):
+    """Instagram Reels-ийн зөвлөсөн формат: H.264 yuv420p 9:16 30fps, AAC-LC stereo 48 kHz 128k, faststart, тогтмол GOP."""
+    subprocess.run(['ffmpeg', '-y', '-loglevel', 'error', '-i', src, '-vf', f"scale={p['size']}:flags=lanczos,format=yuv420p,fps={p['fps']}",
+                    '-c:v', 'libx264', '-profile:v', p['prof'], '-level', p['level'], '-preset', 'fast', '-b:v', p['vb'], '-maxrate', p['maxrate'], '-bufsize', p['buf'],
+                    '-g', str(p['fps'] * 2), '-keyint_min', str(p['fps'] * 2), '-sc_threshold', '0', '-bf', '2', '-video_track_timescale', '15360',
+                    '-c:a', 'aac', '-b:a', '128k', '-ar', '48000', '-ac', '2', '-af', 'aresample=async=1:first_pts=0', '-shortest',
+                    '-movflags', '+faststart', '-map_metadata', '-1', dst], check=True)
     return dst
 
 
@@ -126,11 +136,18 @@ def main():
         cap = clean_caption(open(txt, encoding='utf8').read() if os.path.exists(txt) else f[:-4])
         if dry: print(f'[dry-run] {f} ({os.path.getsize(path) // 1024} KB), caption {len(cap)} тэмдэгт'); continue
         try:
-            with tempfile.TemporaryDirectory() as td:
-                try: src = reencode(path, os.path.join(td, f))   # бүх видеог Instagram-ийн зөвлөсөн форматад оруулна
-                except Exception as e:                          # ffmpeg байхгүй/алдаатай бол эх файлаа илгээнэ
-                    print(f'::warning::{f}: дахин кодлож чадсангүй ({type(e).__name__}) → эх файлыг илгээнэ'); src = path
-                mid = post(src, cap)
+            mid, errs = None, []
+            for p in PROFILES + [None]:                       # None = эх файл
+                with tempfile.TemporaryDirectory() as td:
+                    try: src = reencode(path, os.path.join(td, f), p) if p else path
+                    except Exception as e:
+                        print(f'::warning::{f}: дахин кодлож чадсангүй ({type(e).__name__})'); continue
+                    try:
+                        mid = post(src, cap); break
+                    except Exception as e:
+                        nm = p['name'] if p else 'эх файл'; errs.append(f'[{nm}] {e}'); print(f'::warning::{f}: {nm} амжилтгүй → дараагийн профайл: {str(e)[:300]}')
+                        if 'upload' not in str(e) and 'боловсруулалт' not in str(e): break   # token/эрхийн алдаанд дахин оролдох шаардлагагүй
+            if not mid: raise RuntimeError(' || '.join(errs)[:1500])
             log[f] = {'id': mid, 't': int(time.time())}
             json.dump(log, open(logp, 'w', encoding='utf8'), ensure_ascii=False, indent=1)
             print('Instagram руу нийтэллээ:', f, '→', mid)
