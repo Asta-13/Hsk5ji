@@ -62,7 +62,7 @@ def main():
     if audio: cmd += ['-i', audio]
     cmd += ['-vf', 'scale=out_color_matrix=bt709:out_range=tv,format=yuv420p', '-c:v', 'libx264', '-preset', 'veryfast', '-crf', a.crf, '-profile:v', 'high',
             '-colorspace', 'bt709', '-color_primaries', 'bt709', '-color_trc', 'bt709', '-r', str(FPS)]
-    cmd += (['-c:a', 'aac', '-b:a', '192k', '-ar', '44100', '-shortest'] if audio else ['-an']) + ['-movflags', '+faststart', part]
+    cmd += (['-c:a', 'aac', '-b:a', '192k', '-ar', '44100', '-af', 'apad'] if audio else ['-an']) + ['-t', f'{total:.3f}', '-movflags', '+faststart', part]   # аудио дууссаны дараа (CTA) ч видео үргэлжилнэ
     from playwright.sync_api import sync_playwright
     with sync_playwright() as pw:
         br = pw.chromium.launch(); pg = br.new_page(viewport={'width': W, 'height': H}); pg.goto('file://' + hp); pg.wait_for_timeout(400)
