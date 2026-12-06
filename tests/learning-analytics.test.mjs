@@ -25,8 +25,8 @@ test('weekly trend compares the latest seven days with the previous seven', () =
   const result = learningSnapshot({
     '2026-12-06': { w: 6 },
     '2026-12-05': { w: 4 },
-    '2026-11-30': { w: 2 },
-    '2026-11-29': { w: 3 }
+    '2026-11-29': { w: 3 },
+    '2026-11-28': { w: 2 }
   }, {}, '2026-12-06');
   assert.equal(result.recent7, 10);
   assert.equal(result.previous7, 5);
