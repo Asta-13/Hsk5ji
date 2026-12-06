@@ -368,3 +368,24 @@ input:focus-visible,textarea:focus-visible,select:focus-visible{
 .mplayer-pro .mp-time{font-size:12px;font-variant-numeric:tabular-nums;white-space:nowrap;color:#cbd5e1}
 .mplayer-pro .mp-seek{min-width:35px;flex:1;accent-color:#38bdf8;cursor:pointer}
 @media(max-width:520px){.mplayer-pro .mp-controls{gap:5px;padding:9px 7px}.mplayer-pro .mp-btn{min-width:32px;height:34px;padding:0 7px;font-size:12px}.mplayer-pro .mp-time{font-size:10px}}
+
+
+/* Pro learning insights */
+.learning-insights{border-color:rgba(84,230,255,.28);background:linear-gradient(145deg,rgba(16,36,58,.98),rgba(17,24,45,.98))}
+:root[data-theme="light"] .learning-insights{background:linear-gradient(145deg,#f8fdff,#f1f5ff)}
+.insight-head{display:flex;align-items:flex-start;justify-content:space-between;gap:14px}
+.insight-head .hint{margin:4px 0 0}
+.insight-mark{display:grid;place-items:center;flex:none;width:38px;height:38px;border-radius:13px;background:var(--accent-soft);color:var(--accent);font-size:1.25rem}
+.insight-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-top:16px}
+.insight-stat{display:flex;flex-direction:column;gap:4px;min-width:0;padding:13px;border:1px solid var(--line);border-radius:15px;background:rgba(84,230,255,.045)}
+.insight-stat b{font-size:1.45rem;line-height:1.2;font-variant-numeric:tabular-nums;color:var(--accent)}
+.insight-stat span{font-size:.78rem;line-height:1.4;color:var(--muted)}
+.insight-trend{margin-top:12px;padding:10px 12px;border-radius:12px;background:var(--accent-soft);color:var(--fg);font-weight:650;font-size:.9rem}
+.insight-weak{margin-top:16px}
+.insight-weak h3{margin:0 0 9px;font-size:1rem}
+.insight-word{display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:10px;padding:10px 0;border-top:1px solid var(--line)}
+.insight-word b{font-family:var(--font-han);font-size:1.2rem}
+.insight-word span{min-width:0;overflow-wrap:anywhere;color:var(--muted);font-size:.9rem}
+.insight-word small{color:var(--seal);font-size:.75rem;white-space:nowrap}
+.learning-insights .prlock{margin:0;border:0;background:transparent;box-shadow:none;padding:0}
+@media(max-width:560px){.insight-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.insight-stat{padding:11px}.insight-stat b{font-size:1.3rem}}
