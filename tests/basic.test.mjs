@@ -79,3 +79,36 @@ test('js/measure-words.js синтакс алдаагүй, sw.js-д бүртгэ
   assert.match(sw, /data\/measure-words\.json/);
   assert.match(read('index.html'), /id="measureCard"/);
 });
+
+test('data/confusables.json: сонголт бүрт зөв хариулт байна, хоосон зай нэг', () => {
+  const d = JSON.parse(read('data/confusables.json'));
+  const gs = Object.keys(d.groups);
+  assert.ok(gs.length >= 15 && d.items.length >= 40);
+  for (const g of gs) {
+    assert.ok(d.groups[g].t && d.groups[g].mn && d.groups[g].en, g);
+    assert.ok(d.items.some((it) => it[0] === g), 'жишээгүй бүлэг: ' + g);
+  }
+  for (const it of d.items) {
+    const [g, s, opts, ans, mn, en, alt] = it;
+    assert.ok(d.groups[g], g);
+    assert.equal(s.split('＿').length - 1, 1, s);
+    assert.ok(opts.length >= 2 && new Set(opts).size === opts.length, s);
+    assert.ok(opts.includes(ans), s);
+    for (const a of alt || []) assert.ok(opts.includes(a) && a !== ans, s);
+    assert.ok(mn && en, s);
+  }
+});
+
+test('шинэ картуудын JS: синтакс, sw.js бүртгэл, апп-ын глобал data-* handler-тэй зөрчилгүй', () => {
+  const sw = read('sw.js'), html = read('index.html');
+  for (const f of ['measure-words', 'confusables', 'exam-goal']) {
+    const src = read(`js/${f}.js`);
+    assert.doesNotThrow(() => new vm.Script(src, { filename: f }));
+    assert.match(sw, new RegExp(`js/${f}\\.js`));
+    assert.match(html, new RegExp(`js/${f}\\.js`));
+    // app.js нь [data-opt] / [data-clear]-ийг document түвшинд барьдаг тул ашиглахгүй
+    assert.doesNotMatch(src, /data-(opt|clear|next|start)\b/, f);
+  }
+  assert.match(sw, /data\/confusables\.json/);
+  for (const id of ['confusableCard', 'examGoalCard']) assert.match(html, new RegExp(`id="${id}"`));
+});

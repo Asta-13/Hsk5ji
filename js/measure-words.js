@@ -42,14 +42,14 @@
     fetch('data/measure-words.json').then(function(r){if(!r.ok)throw new Error(r.status);return r.json()}).then(function(d){
       if(!d||!d.measures||!d.items||!d.items.length)throw new Error('bad data');
       DATA=d;loading=false;cb(true);
-    }).catch(function(){loading=false;root.innerHTML='<p class="guided-copy">'+esc(tr('err'))+'</p><div class="guided-actions"><button class="btn" type="button" data-intro>'+esc(tr('back'))+'</button></div>';bindIntro()});
+    }).catch(function(){loading=false;root.innerHTML='<p class="guided-copy">'+esc(tr('err'))+'</p><div class="guided-actions"><button class="btn" type="button" data-mw-intro>'+esc(tr('back'))+'</button></div>';bindIntro()});
   }
-  function bindIntro(){var b=root.querySelector('[data-intro]');if(b)b.addEventListener('click',intro)}
+  function bindIntro(){var b=root.querySelector('[data-mw-intro]');if(b)b.addEventListener('click',intro)}
   function intro(){
     state=null;
-    root.innerHTML='<div class="guided-head"><div><div class="guided-kicker">'+esc(tr('k'))+'</div><h3>'+esc(tr('t'))+'</h3></div><span class="guided-mark" lang="zh" aria-hidden="true">量</span></div><p class="guided-copy">'+esc(tr('intro'))+'</p><div class="guided-actions"><button class="btn guided-start" type="button" data-start>'+esc(tr('start'))+' <span aria-hidden="true">→</span></button><button class="btn" type="button" data-sheet>'+esc(tr('sheet'))+'</button></div>';
-    root.querySelector('[data-start]').addEventListener('click',function(){load(begin)});
-    root.querySelector('[data-sheet]').addEventListener('click',function(){load(sheet)});
+    root.innerHTML='<div class="guided-head"><div><div class="guided-kicker">'+esc(tr('k'))+'</div><h3>'+esc(tr('t'))+'</h3></div><span class="guided-mark" lang="zh" aria-hidden="true">量</span></div><p class="guided-copy">'+esc(tr('intro'))+'</p><div class="guided-actions"><button class="btn guided-start" type="button" data-mw-start>'+esc(tr('start'))+' <span aria-hidden="true">→</span></button><button class="btn" type="button" data-mw-sheet>'+esc(tr('sheet'))+'</button></div>';
+    root.querySelector('[data-mw-start]').addEventListener('click',function(){load(begin)});
+    root.querySelector('[data-mw-sheet]').addEventListener('click',function(){load(sheet)});
   }
   function pick(){
     var w=weak(),all=shuffle(DATA.items),hard=all.filter(function(it){return w[it[4]]>0}).slice(0,4),
@@ -69,26 +69,26 @@
     var it=state.q[state.i],ok=[it[4]].concat(it[5]||[]),fb='',n=state.i+1;
     if(state.checked){
       var good=ok.indexOf(state.choice)>-1,ph=phrase(it,it[4]);
-      fb='<div class="guided-feedback '+(good?'good':'bad')+'"><div>'+esc(good?tr('yes'):tr('no'))+' <b lang="zh">'+esc(ph.zh)+'</b> <span>'+esc(ph.py)+'</span> <button class="btn" type="button" data-say aria-label="Audio">🔊</button></div>';
+      fb='<div class="guided-feedback '+(good?'good':'bad')+'"><div>'+esc(good?tr('yes'):tr('no'))+' <b lang="zh">'+esc(ph.zh)+'</b> <span>'+esc(ph.py)+'</span> <button class="btn" type="button" data-mw-say aria-label="Audio">🔊</button></div>';
       if(good&&state.choice!==it[4])fb+='<div>'+esc(tr('also'))+' <b lang="zh">'+esc(phrase(it,state.choice).zh)+'</b>; <b lang="zh">'+esc(ph.zh)+'</b></div>';
       fb+='<div><b lang="zh">'+esc(it[4])+'</b> — '+esc(rule(it[4]))+'</div>';
       if(!good)fb+='<div>'+esc(tr('picked'))+' <b lang="zh">'+esc(state.choice)+'</b> — '+esc(rule(state.choice))+'</div>';
       fb+='</div>';
     }
     root.innerHTML='<div class="guided-progress"><span>'+esc(tr('k'))+'</span><b>'+n+'/'+N+'</b></div><div class="guided-track"><i style="width:'+(n/N*100)+'%"></i></div><p class="guided-copy">'+esc(tr('q'))+'</p><div class="guided-meaning"><span class="guided-hanzi" lang="zh">一 ＿ '+esc(it[0])+'</span><br><span>'+esc(it[1])+' · '+esc(noun(it))+'</span></div><div class="guided-options">'+state.opts.map(function(m,k){
-      return '<button class="guided-option" type="button" data-opt="'+k+'"'+(state.checked?' disabled':'')+'><b lang="zh">'+esc(m)+'</b> <small>'+esc(DATA.measures[m].p)+'</small></button>';
-    }).join('')+'</div>'+fb+(state.checked?'<button class="btn guided-start" type="button" data-next>'+esc(tr('next'))+' →</button>':'');
-    root.querySelectorAll('[data-opt]').forEach(function(b){b.addEventListener('click',function(){
+      return '<button class="guided-option" type="button" data-mw-opt="'+k+'"'+(state.checked?' disabled':'')+'><b lang="zh">'+esc(m)+'</b> <small>'+esc(DATA.measures[m].p)+'</small></button>';
+    }).join('')+'</div>'+fb+(state.checked?'<button class="btn guided-start" type="button" data-mw-next>'+esc(tr('next'))+' →</button>':'');
+    root.querySelectorAll('[data-mw-opt]').forEach(function(b){b.addEventListener('click',function(){
       if(state.checked)return;
-      var m=state.opts[+b.dataset.opt],good=ok.indexOf(m)>-1,w=weak();
+      var m=state.opts[+b.dataset.mwOpt],good=ok.indexOf(m)>-1,w=weak();
       state.checked=true;state.choice=m;
       if(good){state.score++;if(w[it[4]]>0){w[it[4]]--;saveWeak(w)}}
       else{state.miss.push({it:it,m:m});w[it[4]]=(w[it[4]]||0)+1;saveWeak(w)}
       question();
-      var nb=root.querySelector('[data-next]');if(nb)nb.focus();
+      var nb=root.querySelector('[data-mw-next]');if(nb)nb.focus();
     })});
-    var s=root.querySelector('[data-say]');if(s)s.addEventListener('click',function(){speak(phrase(it,it[4]).zh)});
-    var nx=root.querySelector('[data-next]');if(nx)nx.addEventListener('click',function(){
+    var s=root.querySelector('[data-mw-say]');if(s)s.addEventListener('click',function(){speak(phrase(it,it[4]).zh)});
+    var nx=root.querySelector('[data-mw-next]');if(nx)nx.addEventListener('click',function(){
       state.i++;
       if(state.i>=N){finish();return}
       state.checked=false;state.choice=null;state.opts=options(state.q[state.i]);question();
@@ -97,13 +97,13 @@
   function finish(){
     var seen={},list=state.miss.filter(function(x){if(seen[x.it[4]])return false;seen[x.it[4]]=1;return true});
     var rev=list.length?'<p class="guided-copy"><b>'+esc(tr('review'))+'</b></p>'+list.map(function(x){var m=x.it[4];return '<div class="guided-feedback bad"><b lang="zh">'+esc(m)+'</b> '+esc(DATA.measures[m].p)+' — '+esc(rule(m))+'</div>'}).join('')+'<p class="guided-foot">'+esc(tr('foot'))+'</p>':'<div class="guided-feedback good">'+esc(tr('perfect'))+'</div>';
-    root.innerHTML='<div class="guided-kicker">'+esc(tr('done'))+'</div><h3>'+esc(tr('score'))+'</h3><div class="guided-score">'+state.score+'<small>/ '+N+'</small></div>'+rev+'<div class="guided-actions"><button class="btn guided-start" type="button" data-again>'+esc(tr('again'))+'</button><button class="btn" type="button" data-sheet>'+esc(tr('sheet'))+'</button><button class="btn" type="button" data-intro>'+esc(tr('back'))+'</button></div>';
-    root.querySelector('[data-again]').addEventListener('click',begin);
-    root.querySelector('[data-sheet]').addEventListener('click',function(){sheet()});
+    root.innerHTML='<div class="guided-kicker">'+esc(tr('done'))+'</div><h3>'+esc(tr('score'))+'</h3><div class="guided-score">'+state.score+'<small>/ '+N+'</small></div>'+rev+'<div class="guided-actions"><button class="btn guided-start" type="button" data-mw-again>'+esc(tr('again'))+'</button><button class="btn" type="button" data-mw-sheet>'+esc(tr('sheet'))+'</button><button class="btn" type="button" data-mw-intro>'+esc(tr('back'))+'</button></div>';
+    root.querySelector('[data-mw-again]').addEventListener('click',begin);
+    root.querySelector('[data-mw-sheet]').addEventListener('click',function(){sheet()});
     bindIntro();
   }
   function sheet(){
-    var ms=Object.keys(DATA.measures),html='<div class="guided-head"><div><div class="guided-kicker">'+esc(tr('k'))+'</div><h3>'+esc(tr('sheet'))+'</h3></div><button class="btn" type="button" data-intro>'+esc(tr('back'))+'</button></div>';
+    var ms=Object.keys(DATA.measures),html='<div class="guided-head"><div><div class="guided-kicker">'+esc(tr('k'))+'</div><h3>'+esc(tr('sheet'))+'</h3></div><button class="btn" type="button" data-mw-intro>'+esc(tr('back'))+'</button></div>';
     ms.forEach(function(m){
       var ex=DATA.items.filter(function(it){return it[4]===m}).slice(0,4).map(function(it){return '<span lang="zh">'+esc(it[0])+'</span> '+esc(noun(it))}).join(' · ');
       html+='<div class="guided-feedback"><div><b class="guided-hanzi" lang="zh">'+esc(m)+'</b> <span>'+esc(DATA.measures[m].p)+'</span></div><div>'+esc(rule(m))+'</div><div class="guided-foot">'+esc(tr('ex'))+': '+ex+'</div></div>';
