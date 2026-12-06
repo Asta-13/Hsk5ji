@@ -223,7 +223,12 @@
       if(sub)return sb.from('push_subs').update({hour:pushHour(),minute:pushTime().m,freq:pushFreq(),tzo:-new Date().getTimezoneOffset(),lang:lang}).eq('endpoint',sub.endpoint)}).then(pushRender).catch(function(){});
   });
   /* ---------- Premium: эрх · хүсэлт · админ ---------- */
-  function isPrem(){return !PREM.cfg.on||isOwner||!!(PREM.until&&PREM.until>=TODAY)}
+  function premiumDateActive(until,todayISO){
+    if(typeof until!=='string'||!/^\\d{4}-\\d{2}-\\d{2}$/.test(until))return false;
+    var d=new Date(until+'T00:00:00Z');
+    return !isNaN(d.getTime())&&d.toISOString().slice(0,10)===until&&until>=todayISO;
+  }
+  function isPrem(){return !PREM.cfg.on||isOwner||premiumDateActive(PREM.until,TODAY)}
   async function premLoad(){
     if(!sb||!uid)return;
     try{
@@ -239,7 +244,7 @@
       var mx=0;PREM.reqs.forEach(function(x){if(x.status==='approved'&&x.id>mx)mx=x.id});
       var seen=+(lget('hsk-prseen-'+uid)||0);
       if(mx>seen){if(seen||PREM.until)setTimeout(function(){toast(T('prThanks'),'cheer')},900);lset('hsk-prseen-'+uid,String(mx))}
-      var dl=PREM.cfg.on&&PREM.until?Math.round((parseIso(PREM.until)-parseIso(TODAY))/864e5):-1;
+      var dl=PREM.cfg.on&&premiumDateActive(PREM.until,TODAY)?Math.round((parseIso(PREM.until)-parseIso(TODAY))/864e5):-1;
       if(dl>=0&&dl<=5&&lget('hsk-prwarn')!==TODAY){lset('hsk-prwarn',TODAY);setTimeout(function(){toast(T('prSoon',{n:dl}),'think')},3500)}
     }catch(e){}
   }
@@ -249,7 +254,7 @@
     var c=$('premCard');if(!c)return;
     if(!uid||(!PREM.cfg.on&&!isOwner)){c.hidden=true;return}
     c.hidden=false;
-    var has=PREM.until&&PREM.until>=TODAY,pr=PREM.cfg.prices;
+    var has=premiumDateActive(PREM.until,TODAY),pr=PREM.cfg.prices;
     var h='<div class="prhead"><span class="prmas" id="prMas" aria-hidden="true"></span><div class="prht"><h2>'+esc(T('prTitle'))+'</h2><div class="hint">'+esc(T('prSub'))+'</div></div><span class="badge prb'+(has?' on':'')+'">'+(has?esc(T('prUntil',{d:PREM.until})):'Free')+'</span></div>';
     if(has){var dl2=Math.round((parseIso(PREM.until)-parseIso(TODAY))/864e5);h+='<div class="hint">'+esc(T('prLeft',{n:dl2}))+(dl2<=5?' · '+esc(T('prSoon',{n:dl2})):'')+'</div>'}
     if(!PREM.cfg.on)h+='<div class="hint">'+esc(T('prOffNote'))+'</div>';
