@@ -3659,7 +3659,7 @@ var DATA=window.DATA;
     $('plOpts').innerHTML=opts.map(function(o){return '<button class="btn ghost" type="button" data-opt="'+esc(o.h)+'"'+(GM.mode==='listen'?' lang="zh"':'')+'>'+esc(GM.mode==='listen'?o.h:mn(o.m))+'</button>'}).join('');
   }
   /* Сонсголын диктант: зөвхөн ханз тэмдэгтийг харьцуулна. */
-  function dictationNormalize(s){return String(s||'').normalize('NFKC').replace(/[^\\u3400-\\u9fff]/g,'')}
+  function dictationNormalize(s){return String(s||'').normalize('NFKC').replace(/[^\u3400-\u9fff]/g,'')}
   function dictationCheck(){
     var q=GM&&GM.q;if(!q||GM.lock)return;
     var input=$('plDictInput'),answer=dictationNormalize(input&&input.value),target=dictationNormalize(q.h);
