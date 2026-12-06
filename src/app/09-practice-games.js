@@ -406,8 +406,8 @@
     /* Идэвхтэй санах: утгыг хараад ханзыг өөрөө бичнэ. */
     var typeCheck=t.closest('[data-typecheck]');
     if(typeCheck&&g.mode==='type'&&!g.lock){
-      var typed=$('plTypeInput'),answer=typed?typed.value.normalize('NFC').replace(/[\\s，。！？、,.!?]/g,''):'';
-      var expected=String(g.q.h||'').normalize('NFC').replace(/\\s/g,'');
+      var typed=$('plTypeInput'),answer=typed?typed.value.normalize('NFC').replace(/[\s，。！？、,.!?]/g,''):'';
+      var expected=String(g.q.h||'').normalize('NFC').replace(/\s/g,'');
       g.lock=1;
       var ok=!!answer&&answer===expected;
       if(ok){
