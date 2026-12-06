@@ -140,3 +140,10 @@ test('service worker serves cached book and media metadata before background ref
   assert.match(sw, /if\(hit\)\{e\.waitUntil\(update\.catch/);
   assert.match(sw, /data\\\\\/books\\\\\/\.\*\\\\\.json/);
 });
+
+
+test('book reader keeps page images lazy and preloads only adjacent pages', () => {
+  const books = read('src/app/05-hsk-dict-books.js');
+  assert.match(books, /loading="lazy" decoding="async"/);
+  assert.match(books, /\[1,-1\]\.forEach/);
+});
