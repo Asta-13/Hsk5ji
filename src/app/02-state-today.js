@@ -112,6 +112,13 @@
     $('menuBtn').classList.toggle('on',SUBT.indexOf(n)>-1);closeMenu();tbTitleUpdate();
     window.scrollTo(0,0);
     if(n==='cards')renderModes();
+    if(n==='hsk'){
+      if(DATA.EXD)renderHsk();
+      else if(window.ensureData){
+        $('hskList').innerHTML='<div class="hint">Жишээ өгүүлбэр ачаалж байна…</div>';
+        window.ensureData('EXD').then(function(){if(curTab()==='hsk')renderHsk()}).catch(function(){toast('Жишээ өгүүлбэр ачаалж чадсангүй. Дахин оролдоно уу.','oops')});
+      }else renderHsk();
+    }
     if(n==='list')renderLs();
     if(n==='play')renderPlay();
     if(n==='group'){renderGroup();refresh()}

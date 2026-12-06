@@ -4,7 +4,7 @@
   var CORE={
     HSKRAW:'data/hsk-words.json',
     HSKMN_RAW:'data/hsk-mongolian.json', GRAM_RAW:'data/grammar.json',
-    LESSONS:'data/course-lessons.json', EXD:'data/examples.json', BKW_RAW:'data/book-words.json',
+    LESSONS:'data/course-lessons.json', BKW_RAW:'data/book-words.json',
     SCN:'data/scenarios.json', RAD:'data/radicals.json', DCP:'data/decomp.json'
   };
   var I18N={
@@ -31,6 +31,17 @@
     document.head.appendChild(s)})}
   function loadSet(map){var keys=Object.keys(map);
     return Promise.all(keys.map(function(k){return getJSON(map[k]).then(function(v){DATA[k]=v})}))}
+
+  /* Feature datasets load on demand. Concurrent requests share one promise;
+     a failed request is cleared so the learner can retry. */
+  var LAZY={EXD:'data/examples.json'},dataLoads={};
+  window.ensureData=function(key){
+    if(Object.prototype.hasOwnProperty.call(DATA,key)&&DATA[key]!=null)return Promise.resolve(DATA[key]);
+    var path=LAZY[key];if(!path)return Promise.reject(new Error('Unknown feature dataset: '+key));
+    if(dataLoads[key])return dataLoads[key];
+    dataLoads[key]=getJSON(path).then(function(value){DATA[key]=value;return value}).catch(function(err){delete dataLoads[key];throw err});
+    return dataLoads[key];
+  };
   function exposeI18N(){window.HSKI18N_RAW=DATA.HSKI18N_RAW||{};window.GRAMI18N=DATA.GRAMI18N||{};window.__i18nReady=true}
 
   /* хэл солиход шаардлагатай орчуулгыг дараа нь татна */

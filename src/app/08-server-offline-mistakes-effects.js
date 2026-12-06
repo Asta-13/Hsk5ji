@@ -243,6 +243,11 @@
   function gLevels(){var s=plLvSel();if(s)return [s];var lv=(S.profile&&S.profile.level)||2;return lv<=1?[1]:[lv-1,lv]}
   var SPT=null;
   function startGame(mode,custom,back){
+    if(!custom&&(mode==='build'||mode==='cloze')&&!DATA.EXD&&window.ensureData){
+      toast('Жишээ өгүүлбэр ачаалж байна…');
+      window.ensureData('EXD').then(function(){startGame(mode,custom,back)}).catch(function(){toast('Дасгалын өгөгдөл ачаалж чадсангүй. Дахин оролдоно уу.','oops')});
+      return;
+    }
     var P=gPool(),src;
     if(custom)src=shuf(custom).slice(0,10);
     else if(mode==='write'){

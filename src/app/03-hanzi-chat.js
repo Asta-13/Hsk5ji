@@ -170,6 +170,11 @@
 
   /* ── үг заах ── */
   function hzTeach(h,noIntro){
+    if(!DATA.EXD&&window.ensureData){
+      hzBot('Жишээ өгүүлбэр ачаалж байна…','think');
+      window.ensureData('EXD').then(function(){hzTeach(h,noIntro)}).catch(function(){hzBot('Жишээ өгүүлбэрийг ачаалж чадсангүй. Дахин оролдоорой.','oops')});
+      return;
+    }
     h=h||hzPick();
     if(!h){hzBot(HT('noWord'),'think');hzChips(hzMain());return}
     HZC.last=h;if(HZC.seen.indexOf(h)<0)HZC.seen.push(h);
@@ -179,6 +184,11 @@
     hzChips([{t:HT('q_listen'),a:'listen'},{t:HT('q_ex'),a:'ex'},{t:HT('q_add'),a:'add'},{t:HT('q_more'),a:'teach'},{t:HT('q_quiz'),a:'quiz'}]);
   }
   function hzExamples(){
+    if(!DATA.EXD&&window.ensureData){
+      hzBot('Жишээ өгүүлбэр ачаалж байна…','think');
+      window.ensureData('EXD').then(hzExamples).catch(function(){hzBot('Жишээ өгүүлбэрийг ачаалж чадсангүй. Дахин оролдоорой.','oops')});
+      return;
+    }
     var h=HZC.last;if(!h){hzBot(HT('noLast'),'think');hzChips(hzMain());return}
     var r=exFor(h).slice(0,3);
     if(!r.length)hzBot(HT('noEx'),'think');
@@ -236,6 +246,11 @@
     return m[x.length][y.length]/Math.max(x.length,y.length);
   }
   function hzTrStart(){
+    if(!DATA.EXD&&window.ensureData){
+      hzBot('Жишээ өгүүлбэр ачаалж байна…','think');
+      window.ensureData('EXD').then(hzTrStart).catch(function(){hzBot('Жишээ өгүүлбэрийг ачаалж чадсангүй. Дахин оролдоорой.','oops')});
+      return;
+    }
     var lv=hzLv(),all=Object.keys(HSKD||buildD(HSKRAW)),pool=[],seen={};
     all.sort(function(){return Math.random()-.5});
     for(var i=0;i<all.length&&pool.length<5;i++){
