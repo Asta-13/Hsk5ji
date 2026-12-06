@@ -5,24 +5,34 @@
   var $=function(s,r){return (r||document).querySelector(s)};
   var L='mn';try{L=localStorage.getItem('hsk-lang')||document.documentElement.lang||'mn'}catch(e){}
   var C={
-    mn:{more:'🧰 Нэмэлт дасгал, өдрийн үг',beg:'Анхан шат',begD:'Тон, дуудлага, тоо — хүснэгтээс эхэл',about:'Бидний тухай',clear:'Цэвэрлэх'},
-    en:{more:'🧰 Extra practice & word of the day',beg:'Beginner',begD:'Tones, sounds, numbers — start here',about:'About us',clear:'Clear'},
-    ru:{more:'🧰 Доп. практика и слово дня',beg:'Новичкам',begD:'Тоны, звуки, числа — начните здесь',about:'О нас',clear:'Очистить'},
-    ja:{more:'🧰 追加練習・今日の単語',beg:'初級',begD:'声調・発音・数字からスタート',about:'私たちについて',clear:'消去'}
+    mn:{more:'🧰 Нэмэлт дасгал',beg:'Анхан шат',begD:'Тон, дуудлага, тоо — хүснэгтээс эхэл',about:'Бидний тухай',clear:'Цэвэрлэх'},
+    en:{more:'🧰 Extra practice',beg:'Beginner',begD:'Tones, sounds, numbers — start here',about:'About us',clear:'Clear'},
+    ru:{more:'🧰 Доп. практика',beg:'Новичкам',begD:'Тоны, звуки, числа — начните здесь',about:'О нас',clear:'Очистить'},
+    ja:{more:'🧰 追加練習',beg:'初級',begD:'声調・発音・数字からスタート',about:'私たちについて',clear:'消去'}
   };
   var T=C[L]||C.mn;
 
-  /* 1. Today: keep the core cards, tuck secondary ones into one collapsible block. */
-  var today=$('#p-today'),anchor=$('#examGoalCard');
-  if(today&&anchor&&!$('#moreToday')){
-    var box=document.createElement('details');
-    box.id='moreToday';box.className='more-today';
-    var sum=document.createElement('summary');sum.textContent=T.more;box.appendChild(sum);
-    anchor.parentNode.insertBefore(box,anchor);
-    ['measureCard','confusableCard','examGoalCard','worldCard','dayCard','phaseCard'].forEach(function(id){
-      var n=document.getElementById(id);if(n)box.appendChild(n);
-    });
+  /* 1. Today keeps the core cards; secondary cards live in a sheet opened from the menu. */
+  var anchor=$('#examGoalCard'),sheet=$('#extraSheet');
+  if(anchor&&!sheet){
+    sheet=document.createElement('div');sheet.id='extraSheet';sheet.className='msheet';sheet.hidden=true;
+    sheet.innerHTML='<div class="mback" data-xclose="1"></div><div class="mpanel mdrop" role="dialog" aria-modal="true" aria-labelledby="xTtl"><div class="mdhead"><h3 id="xTtl"></h3><button class="btn small ghost" type="button" data-xclose="1" aria-label="×">×</button></div><div id="xBody" class="xbody"></div></div>';
+    document.body.appendChild(sheet);
+    sheet.addEventListener('click',function(e){if(e.target.closest('[data-xclose]'))closeX()});
+    document.addEventListener('keydown',function(e){if(e.key==='Escape'&&!sheet.hidden)closeX()});
   }
+  var xBody=$('#xBody'),EX=['measureCard','confusableCard','examGoalCard','worldCard','dayCard','phaseCard'];
+  if(xBody&&!xBody.children.length)EX.forEach(function(id){var n=document.getElementById(id);if(n)xBody.appendChild(n)});
+  function openX(view){
+    var about=$('#aboutCard');if(!sheet)return;
+    $('#xTtl').textContent=view==='about'?T.about:T.more;
+    if(about&&xBody&&about.parentNode!==xBody)xBody.appendChild(about);
+    Array.prototype.forEach.call(xBody.children,function(c){c.classList.toggle('x-off',view==='about'?c!==about:c===about)});
+    if(view==='about'&&about)about.open=true;
+    var m=$('#menuSheet');if(m&&!m.hidden){var cl=m.querySelector('[data-menuclose]');if(cl)cl.click()}
+    sheet.hidden=false;document.body.classList.add('menuopen');
+  }
+  function closeX(){if(sheet){sheet.hidden=true;document.body.classList.remove('menuopen')}}
 
   /* 2. Menu: own "Beginner" destination (existing pane p-learn, opened by the app's data-golearn handler). */
   var grid=$('#menuSheet .mgrid');
@@ -36,17 +46,15 @@
     if(q)q.addEventListener('input',function(){var v=q.value.trim().toLowerCase();b.hidden=!!v&&b.textContent.toLowerCase().indexOf(v)<0});
   }
 
-  /* 3. Footbar: About-us button -> Today, About card open. */
-  var fb=$('#footbar');
-  if(fb&&!$('#fbAbout')){
-    var a=document.createElement('button');
-    a.type='button';a.id='fbAbout';a.className='fbdraw fbabout';a.setAttribute('aria-label',T.about);a.title=T.about;
-    a.innerHTML='<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/></svg><span>'+T.about+'</span>';
-    fb.insertBefore(a,fb.firstChild);
-    a.addEventListener('click',function(){
-      var t=$('.tab[data-t="today"]');if(t&&!t.disabled)t.click();
-      setTimeout(function(){var d=$('#aboutCard');if(d){d.open=true;d.scrollIntoView({behavior:'smooth',block:'start'})}},120);
-    });
+  /* 3. Menu bottom: Extra practice + About us. */
+  if(grid&&!$('#menuAbout')){
+    var mk=function(id,svg,label,view){
+      var x=document.createElement('button');x.type='button';x.id=id;x.className='tab mi menu-extra';
+      x.innerHTML='<svg viewBox="0 0 24 24">'+svg+'</svg><span class="mit"><b>'+label+'</b></span>';
+      x.addEventListener('click',function(){openX(view)});grid.appendChild(x);
+    };
+    mk('menuExtra','<rect x="4" y="4" width="16" height="16" rx="3"/><path d="M12 8v8M8 12h8"/>',T.more,'extras');
+    mk('menuAbout','<circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/>',T.about,'about');
   }
 
   /* 4. Search: remember the last queries as native suggestions. */
