@@ -158,7 +158,11 @@
   });
   /* гараас хариулах: 1-4 (эсвэл a-d) сонголт, Esc гарах — компьютер дээр хурдан тоглоход */
   document.addEventListener('keydown',function(e){
-    if(!GM||GM.lock||e.ctrlKey||e.metaKey||e.altKey||/INPUT|TEXTAREA|SELECT/.test((e.target||{}).tagName||''))return;
+    if(!GM||GM.lock||e.ctrlKey||e.metaKey||e.altKey)return;
+    if(GM.mode==='type'&&e.key==='Enter'&&(e.target||{}).id==='plTypeInput'){
+      e.preventDefault();var check=document.querySelector('#plOpts [data-typecheck]');if(check)check.click();return;
+    }
+    if(/INPUT|TEXTAREA|SELECT/.test((e.target||{}).tagName||''))return;
     var k=e.key,n=/^[1-4]$/.test(k)?+k-1:'abcd'.indexOf(String(k).toLowerCase());
     if(n<0||String(k).length!==1)return;
     var bs=document.querySelectorAll('#plOpts [data-opt],#plOpts [data-topt]');
@@ -399,6 +403,25 @@
     var pl=t.closest('[data-pl]');
     if(pl){lset('hsk-pl',pl.dataset.pl);renderPlLv();return}
     var g=GM;if(!g)return;
+    /* Идэвхтэй санах: утгыг хараад ханзыг өөрөө бичнэ. */
+    var typeCheck=t.closest('[data-typecheck]');
+    if(typeCheck&&g.mode==='type'&&!g.lock){
+      var typed=$('plTypeInput'),answer=typed?typed.value.normalize('NFC').replace(/[\\s，。！？、,.!?]/g,''):'';
+      var expected=String(g.q.h||'').normalize('NFC').replace(/\\s/g,'');
+      g.lock=1;
+      var ok=!!answer&&answer===expected;
+      if(ok){
+        g.ok++;g.earned+=10;missOk(g.q.h);srsGrade(g.q.h,2);cmb(true);
+        $('plBuilt').style.color='var(--ok)';$('plBuilt').innerHTML=revHtml(g.q);
+        $('plScore').textContent=scoreTxt();
+        setTimeout(function(){if(GM!==g)return;g.lock=0;g.i++;nextQ()},1000);
+      }else{
+        gMiss(g.q);srsGrade(g.q.h,0);cmb(false);
+        $('plBuilt').style.color='var(--bad)';$('plBuilt').innerHTML='✗ '+revHtml(g.q);
+        $('plScore').textContent=scoreTxt();holdNext(g);
+      }
+      return;
+    }
     /* Тон таах */
     var to=t.closest('[data-topt]');
     if(to&&g.mode==='tone'&&!g.lock){
