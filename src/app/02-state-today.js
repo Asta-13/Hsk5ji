@@ -51,6 +51,25 @@
     nPatch('act',date,{w:cnt,m:a.m||0});
   }
   function wordsArr(){return Object.keys(S.words).map(function(k){return S.words[k]})}
+  /* Free, local-first backup: export only learning data, never credentials or auth tokens. */
+  function exportLearningBackup(){
+    try{
+      var payload={app:'HSK5ji',schema:1,exportedAt:new Date().toISOString(),data:{
+        profile:JSON.parse(JSON.stringify(S.profile||{})),
+        words:wordsArr().map(function(w){return cleanW(w)}),
+        activity:JSON.parse(JSON.stringify(S.act||{})),
+        checks:JSON.parse(JSON.stringify(S.chk||{}))
+      }};
+      var blob=new Blob([JSON.stringify(payload,null,2)],{type:'application/json;charset=utf-8'});
+      var url=URL.createObjectURL(blob),a=document.createElement('a');
+      a.href=url;a.download='hsk5ji-backup-'+TODAY+'.json';a.style.display='none';
+      document.body.appendChild(a);a.click();a.remove();
+      setTimeout(function(){URL.revokeObjectURL(url)},1500);
+      toast(T('backupDone'),'cheer');
+    }catch(e){toast(T('backupError'),'oops')}
+  }
+  var backupBtn=$('backupExport');
+  if(backupBtn)backupBtn.addEventListener('click',exportLearningBackup);
 
   /* ---------- plan helpers ---------- */
   function tasksFor(){
