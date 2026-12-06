@@ -81,3 +81,11 @@ test('navigation: grouped menu, URL history, keyboard flow and reduced-motion tr
   assert.match(ui, /\.pane\.nav-enter/);
   assert.match(ui, /prefers-reduced-motion:reduce\)\{\.pane\.nav-enter/);
 });
+
+
+test('navigation group labels support all four app languages', () => {
+  const shell = read('js/shell-enhancements.js');
+  for (const label of ['СУРАХ','ДАСГАЛ','LEARN','PRACTICE','ОБУЧЕНИЕ','ПРАКТИКА','学習','練習']) {
+    assert.ok(shell.includes(label), 'Missing navigation label: ' + label);
+  }
+});
