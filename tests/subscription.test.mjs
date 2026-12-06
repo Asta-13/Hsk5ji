@@ -13,7 +13,8 @@ test('premium expiry date is inclusive', () => {
 
 test('expired, malformed and missing subscriptions fall back to Free', () => {
   for (const row of [null, undefined, {}, { plan: '30', until: '2026-12-05' },
-    { plan: '30', until: 'not-a-date' }, { plan: '', until: '2026-12-20' }]) {
+    { plan: '30', until: 'not-a-date' }, { plan: '30', until: '2026-99-99' },
+    { plan: '', until: '2026-12-20' }]) {
     const state = getSubscriptionState(row, today);
     assert.equal(state.active, false);
     assert.equal(state.tier, 'free');
