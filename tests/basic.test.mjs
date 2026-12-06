@@ -66,3 +66,26 @@ test('Neo UI нь тоглоомын цэс, story уншлага болон ж�
   assert.match(ui, /@media\(max-width:520px\)/);
   assert.match(ui, /@media\(prefers-reduced-motion:reduce\)/);
 });
+
+
+test('navigation: grouped menu, URL history, keyboard flow and reduced-motion transition', () => {
+  const shell = read('js/shell-enhancements.js');
+  const ui = read('css/neo-ui.css');
+  assert.match(shell, /navGroups\s*=\s*\[/);
+  assert.match(shell, /history\[replace\?'replaceState':'pushState'\]/);
+  assert.match(shell, /addEventListener\('popstate',applyRoute\)/);
+  assert.match(shell, /routeTabObserver/);
+  assert.match(shell, /ArrowDown/);
+  assert.match(shell, /Focus stays inside the modal menu/);
+  assert.match(ui, /\.menu-group-title/);
+  assert.match(ui, /\.pane\.nav-enter/);
+  assert.match(ui, /prefers-reduced-motion:reduce\)\{\.pane\.nav-enter/);
+});
+
+
+test('navigation group labels support all four app languages', () => {
+  const shell = read('js/shell-enhancements.js');
+  for (const label of ['СУРАХ','ДАСГАЛ','LEARN','PRACTICE','ОБУЧЕНИЕ','ПРАКТИКА','学習','練習']) {
+    assert.ok(shell.includes(label), 'Missing navigation label: ' + label);
+  }
+});
