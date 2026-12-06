@@ -48,3 +48,12 @@ Static asset/manifest/CSS checks and JavaScript syntax checks run in CI. Browser
 - Displays temporary recall/listening scores and elapsed time. Results are not saved to the learner profile, and no new SRS or progress store is created.
 - Interface labels support Mongolian, English, Russian, and Japanese.
 - Manual browser/TWA checks are still required for device speech support, keyboard behavior, and responsive layout.
+
+## Measure-word (量词) trainer
+- New Today card: 10-question multiple choice ("一 ＿ 书" → 本), covering 26 measure words and 105 common nouns.
+- After every answer it shows the full phrase with pinyin (including the 一 tone change: yì běn, yí gè), a short Mongolian/English rule for the measure word, and an audio button (browser SpeechSynthesis).
+- Where several measure words are natural (e.g. 一杯水 / 一瓶水), the alternatives are accepted and shown instead of being marked wrong. 个 is never offered as a distractor.
+- A cheat sheet lists every measure word with its rule and example nouns.
+- Mistakes are counted in one small local key (`hsk-measure-weak`); weak measure words appear more often in the next session. No profile, SRS, auth or Supabase data is touched.
+- Data lives in `data/measure-words.json` (rows: `[hanzi, pinyin, mongolian, english, measure, [accepted alternatives]]`). Content should get a native-speaker review of the Mongolian wording.
+- Files: `js/measure-words.js`, `data/measure-words.json`, card `#measureCard` in `index.html`, precache entries in `sw.js` (VER bumped).

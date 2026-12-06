@@ -34,6 +34,9 @@ Today доод талын «Холбоо барих · Хувилбар» кар
 Код дахь анхны утга: `APP_VER`, `CONTACT_MAIL` (app.js). Шинэчлэлт гаргахад `sw.js`-ийн `VER`-ийг нэмнэ.
 > Баталгаажуулах захидлыг илгээгч (Supabase Auth) нь Supabase → Authentication → SMTP Settings дээр тохирно (код биш).
 
+## Хэмжих үг (量词)
+Today дээрх «Хэмжих үгийн дасгал» карт. Өгөгдөл: `data/measure-words.json` (`[иероглиф, пиньинь, монгол, англи, хэмжих үг, [зөвшөөрөгдөх бусад]]`), код: `js/measure-words.js`. Үг нэмэхдээ мөр нэмээд `node --test tests/basic.test.mjs`, `node scripts/sw-version.mjs` ажиллуул.
+
 ## Номын сан
 PDF-үүд Hugging Face дээр. Сайт дотор `js/vendor/pdf.min.js` (PDF.js)-ээр хуудас хуудсаар нь унших; алдаа гарвал iframe руу буцна.
 

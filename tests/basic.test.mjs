@@ -56,3 +56,26 @@ test('js/app.js нь src/app/*.js-ээс угсарсан үр дүнтэй ба
   assert.doesNotThrow(() =>
     execFileSync('node', ['scripts/build-app.mjs', '--check'], { cwd: new URL('..', import.meta.url), stdio: 'pipe' }));
 });
+
+test('data/measure-words.json: хэмжих үг бүр тодорхойлогдсон, жишээ бүр бүрэн', () => {
+  const d = JSON.parse(read('data/measure-words.json'));
+  const ms = Object.keys(d.measures);
+  assert.ok(ms.length >= 20 && d.items.length >= 80);
+  for (const m of ms) assert.ok(d.measures[m].p && d.measures[m].mn && d.measures[m].en, m);
+  const seen = new Set();
+  for (const it of d.items) {
+    assert.ok(it.length >= 5 && it.slice(0, 5).every(Boolean), JSON.stringify(it));
+    assert.ok(d.measures[it[4]], 'тодорхойлоогүй хэмжих үг: ' + it[4]);
+    assert.ok(!seen.has(it[0]), 'давхардсан: ' + it[0]);
+    seen.add(it[0]);
+  }
+  for (const m of ms) assert.ok(d.items.some((it) => it[4] === m), 'жишээгүй хэмжих үг: ' + m);
+});
+
+test('js/measure-words.js синтакс алдаагүй, sw.js-д бүртгэлтэй', () => {
+  assert.doesNotThrow(() => new vm.Script(read('js/measure-words.js'), { filename: 'js/measure-words.js' }));
+  const sw = read('sw.js');
+  assert.match(sw, /js\/measure-words\.js/);
+  assert.match(sw, /data\/measure-words\.json/);
+  assert.match(read('index.html'), /id="measureCard"/);
+});
