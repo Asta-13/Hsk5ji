@@ -20,3 +20,15 @@ Production DB-ээс `pg_policy`-оор уншсан. Бүх 15 хүснэгтэ
 - `words` болон `profiles.data` нь бусад нэвтэрсэн хэрэглэгчдэд уншигдана (тэргүүлэгчдийн жагсаалтад хэрэгтэй). Хувийн мэдээлэл (жишээ нь шалгалтын огноо) хадгалахгүй байх нь дээр.
 - Advisor: `claim_premium_trial`, `is_admin`, `join_class` нь `authenticated`-д RPC-ээр дуудагдана. Зориудын.
 - Advisor: **Leaked password protection унтраалттай** → Supabase Dashboard › Authentication › Password security-ээс асаа.
+
+## Index optimization follow-up (2026-12-06)
+
+Applied and verified against the live Supabase project:
+
+- Removed the duplicate `public.words(h)` index `words_h_idx`. Kept `words_h_idx1`, which had recorded index scans; the duplicate had zero scans.
+- Added `public.tasks(class_id)` index `tasks_class_id_idx` to support class task lookups and foreign-key cascade checks.
+- Confirmed the duplicate-index lint finding is cleared.
+- The new tasks index currently has no recorded scans because `public.tasks` contains zero rows; it is retained to support the existing class/task feature as it is used.
+- No user rows or RLS policies were changed.
+
+Remaining performance findings: five tables still have multiple permissive SELECT policies; `push_subs_uid_idx` has no recorded scans. Do not remove that push-subscription index without reviewing the actual query and delete paths first.
