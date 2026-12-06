@@ -412,6 +412,11 @@ var DATA=window.DATA;
     progTitle:["Миний ахиц (долоо хоног тутам)","My progress (weekly)","Мой прогресс (по неделям)","進捗（週ごと）"],
     progNow:["энэ","now","эта","今週"],
     progSum:["Нийт {a} үг · сүүлийн 8 долоо хоногт +{b} · 🔥 {s} өдөр","{a} words total · +{b} in the last 8 weeks · 🔥 {s} days","Всего {a} слов · +{b} за 8 недель · 🔥 {s} дн.","合計{a}語・直近8週で+{b}・🔥{s}日"],
+    backupTitle:["Суралцсан мэдээллээ нөөцлөх","Back up your learning data","Резервная копия учебных данных","学習データのバックアップ"],
+    backupHint:["Үгс, хувийн тохиргоо, давтлагын хуваарь болон ахицын мэдээллээ JSON файл болгон төхөөрөмждөө хадгална. Нөөц файлд нууц үг, нэвтрэх токен орохгүй.","Save your words, preferences, review schedule and progress as a JSON file on this device. Passwords and sign-in tokens are never included.","Сохраните слова, настройки, расписание повторения и прогресс в JSON-файл. Пароли и токены входа не включаются.","単語、設定、復習スケジュール、学習記録をJSONファイルとして保存します。パスワードやログイントークンは含まれません。"],
+    backupExport:["Нөөц файл татах","Download backup","Скачать копию","バックアップを保存"],
+    backupDone:["Нөөц файл бэлэн боллоо.","Backup downloaded.","Резервная копия скачана.","バックアップを保存しました。"],
+    backupError:["Нөөц файл үүсгэж чадсангүй. Дахин оролдоно уу.","Could not create the backup. Please try again.","Не удалось создать копию. Попробуйте ещё раз.","バックアップを作成できませんでした。もう一度お試しください。"],
     anTitle:["Нарийвчилсан суралцах үзүүлэлт","Detailed learning insights","Подробная статистика обучения","学習の詳細分析"],
     anSub:["Сүүлийн 30 хоногийн дадал ба алдааны шинжилгээ","Your last 30 days of study and mistake patterns","Ваши занятия и ошибки за последние 30 дней","直近30日間の学習習慣と間違いの傾向"],
     anDays:["{n}/30 идэвхтэй өдөр","{n}/30 active days","Активных дней: {n}/30","学習日数 {n}/30日"],
@@ -790,6 +795,25 @@ var DATA=window.DATA;
     nPatch('act',date,{w:cnt,m:a.m||0});
   }
   function wordsArr(){return Object.keys(S.words).map(function(k){return S.words[k]})}
+  /* Free, local-first backup: export only learning data, never credentials or auth tokens. */
+  function exportLearningBackup(){
+    try{
+      var payload={app:'HSK5ji',schema:1,exportedAt:new Date().toISOString(),data:{
+        profile:JSON.parse(JSON.stringify(S.profile||{})),
+        words:wordsArr().map(function(w){var x=cleanW(w);x.l=w.l;return x}),
+        activity:JSON.parse(JSON.stringify(S.act||{})),
+        checks:JSON.parse(JSON.stringify(S.chk||{}))
+      }};
+      var blob=new Blob([JSON.stringify(payload,null,2)],{type:'application/json;charset=utf-8'});
+      var url=URL.createObjectURL(blob),a=document.createElement('a');
+      a.href=url;a.download='hsk5ji-backup-'+TODAY+'.json';a.style.display='none';
+      document.body.appendChild(a);a.click();a.remove();
+      setTimeout(function(){URL.revokeObjectURL(url)},1500);
+      toast(T('backupDone'),'cheer');
+    }catch(e){toast(T('backupError'),'oops')}
+  }
+  var backupBtn=$('backupExport');
+  if(backupBtn)backupBtn.addEventListener('click',exportLearningBackup);
 
   /* ---------- plan helpers ---------- */
   function tasksFor(){
