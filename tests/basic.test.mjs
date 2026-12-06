@@ -207,3 +207,13 @@ test('shell-enhancements.js: $ нэг элемент буцаадаг тул .fo
   const src = read('js/shell-enhancements.js');
   assert.doesNotMatch(src, /(^|[^$])\$\([^)]*\)\.(forEach|map|filter|some|every)\b/m);
 });
+
+test('game UI: мэдэгдэл хариултыг таглахгүй, асуултын шилжилт reduced-motion-ийг хүндэтгэнэ', () => {
+  const ui = read('css/neo-ui.css');
+  assert.match(ui, /body:has\(#plGame:not\(\[hidden\]\)\) \.hzbox,\s*body:has\(#storyView:not\(\[hidden\]\)\) \.hzbox\{[^}]*bottom:auto;top:calc\(/);
+  assert.match(ui, /@keyframes plQIn/);
+  // :where() нь .gpop/.gshake-ийн хөдөлгөөнийг дарахгүй байх нөхцөл
+  assert.match(ui, /:where\(#plOpts\)>\*\{animation:plQIn/);
+  assert.doesNotMatch(ui, /(^|[^(])#plOpts>\*\{animation/m);
+  assert.match(ui, /prefers-reduced-motion:reduce\)\{[^}]*:where\(#plPrompt\)>\*[^}]*animation:none/);
+});

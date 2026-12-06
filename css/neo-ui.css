@@ -508,3 +508,38 @@ input:focus-visible,textarea:focus-visible,select:focus-visible{
 .pane.nav-enter{animation:navPaneIn .22s cubic-bezier(.2,.75,.25,1) both}
 @keyframes navPaneIn{from{opacity:.55;transform:translateY(7px)}to{opacity:1;transform:translateY(0)}}
 @media(prefers-reduced-motion:reduce){.pane.nav-enter{animation:none}}
+
+/* ---------- Тоглоом, story: мэдэгдэл (mascot) хариултыг таглахгүй ---------- */
+/* Идэвхтэй тоглоом / story уншлагын үед Ханзи багшийн хөөрөг доод талд биш,
+   гарчгийн доор гарна. Ингэснээр хариултын товч, оролтын талбар, "Гарах" товч харагдсаар байна. */
+body:has(#plGame:not([hidden])) .hzbox,
+body:has(#storyView:not([hidden])) .hzbox{
+  bottom:auto;top:calc(150px + env(safe-area-inset-top,0px));
+  transform-origin:0 0;transform:translateY(-14px) scale(.94);
+  max-width:min(88vw,380px);
+}
+body:has(#plGame:not([hidden])) .hzbox.on,
+body:has(#storyView:not([hidden])) .hzbox.on{transform:none}
+body:has(#plGame:not([hidden])) .hzbox .hzav,
+body:has(#storyView:not([hidden])) .hzbox .hzav{width:46px;height:52px}
+
+/* ---------- Тоглоом: асуулт солигдох үед зөөлөн орж ирнэ ---------- */
+/* Асуулт бүр innerHTML-ээр шинэ элемент болж орж ирдэг тул CSS animation автоматаар ажиллана.
+   :where() нь хүчийг тэглэдэг тул .gpop / .gshake (зөв/буруу хариултын хөдөлгөөн) дарагдахгүй.
+   backwards fill: дууссаны дараа transform үлдэхгүй тул hover/active хэвээр ажиллана. */
+@keyframes plQIn{from{opacity:0;transform:translateY(9px) scale(.985)}to{opacity:1;transform:none}}
+:where(#plPrompt)>*{animation:plQIn .26s cubic-bezier(.2,.75,.25,1) backwards}
+:where(#plOpts)>*{animation:plQIn .28s cubic-bezier(.2,.75,.25,1) backwards}
+:where(#plOpts)>*:nth-child(2){animation-delay:.04s}
+:where(#plOpts)>*:nth-child(3){animation-delay:.08s}
+:where(#plOpts)>*:nth-child(4){animation-delay:.12s}
+:where(#plOpts)>*:nth-child(n+5){animation-delay:.16s}
+
+/* ---------- Today дээрх шинэ картууд: орж ирэх үед зөөлөн ---------- */
+@keyframes cardIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+:where(#measureCard,#confusableCard,#examGoalCard)>*{animation:cardIn .24s cubic-bezier(.2,.75,.25,1) backwards}
+
+@media(prefers-reduced-motion:reduce){
+  :where(#plPrompt)>*,:where(#plOpts)>*,:where(#measureCard,#confusableCard,#examGoalCard)>*{animation:none}
+  body:has(#plGame:not([hidden])) .hzbox,body:has(#storyView:not([hidden])) .hzbox{transition:opacity .01s}
+}
