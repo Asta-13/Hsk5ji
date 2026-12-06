@@ -543,3 +543,24 @@ body:has(#storyView:not([hidden])) .hzbox .hzav{width:46px;height:52px}
   :where(#plPrompt)>*,:where(#plOpts)>*,:where(#measureCard,#confusableCard,#examGoalCard)>*{animation:none}
   body:has(#plGame:not([hidden])) .hzbox,body:has(#storyView:not([hidden])) .hzbox{transition:opacity .01s}
 }
+
+/* Today tidy-up, About button, beginner menu entry, placement quiz */
+.fbabout{background:rgba(129,174,207,.16);box-shadow:none;border:1px solid rgba(129,174,207,.28)}
+.fbabout svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round}
+.more-today{border:1px solid var(--line);border-radius:16px;padding:4px 12px 10px;background:rgba(129,174,207,.05)}
+.more-today>summary{cursor:pointer;font-weight:700;padding:12px 2px;list-style:none;min-height:44px;display:flex;align-items:center}
+.more-today>summary::-webkit-details-marker{display:none}
+.more-today>summary::after{content:"▾";margin-left:auto;transition:transform .2s}
+.more-today[open]>summary::after{transform:rotate(180deg)}
+.more-today>.card{margin-top:10px}
+.tab.mi.menu-beginner{grid-column:1/-1;border-color:rgba(124,214,120,.55);background:linear-gradient(135deg,rgba(124,214,120,.14),rgba(84,230,255,.08))}
+.tab.mi.menu-beginner svg{color:#7cd678}
+.plc{border:1px dashed var(--line);border-radius:14px;padding:12px;display:flex;flex-direction:column;gap:10px}
+.plc .chips{display:flex;flex-wrap:wrap;gap:8px}
+.plc .plcw{font-size:1.9rem;font-weight:800;text-align:center;letter-spacing:.04em}
+.plc .plcprog{height:6px;border-radius:6px;background:rgba(129,174,207,.2);overflow:hidden}
+.plc .plcprog i{display:block;height:100%;background:var(--accent,#54e6ff);transition:width .25s}
+.plc .plcres{font-weight:800;font-size:1.05rem}
+@media (prefers-reduced-motion:reduce){.plc .plcprog i,.more-today>summary::after{transition:none}}
+img.tbzh{background:transparent;object-fit:cover;box-shadow:0 2px 8px rgba(0,0,0,.35)}
+@media (max-width:520px){.fbabout span{display:none}.fbabout{padding:0 12px}}

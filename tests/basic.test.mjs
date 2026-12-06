@@ -1,7 +1,7 @@
 // node --test tests/
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { readFileSync } from 'node:fs';
+import { readFileSync, existsSync } from 'node:fs';
 import { execFileSync } from 'node:child_process';
 import vm from 'node:vm';
 
@@ -101,7 +101,7 @@ test('data/confusables.json: сонголт бүрт зөв хариулт ба�
 
 test('шинэ картуудын JS: синтакс, sw.js бүртгэл, апп-ын глобал data-* handler-тэй зөрчилгүй', () => {
   const sw = read('sw.js'), html = read('index.html');
-  for (const f of ['measure-words', 'confusables', 'exam-goal']) {
+  for (const f of ['measure-words', 'confusables', 'exam-goal', 'today-lite', 'placement']) {
     const src = read(`js/${f}.js`);
     assert.doesNotThrow(() => new vm.Script(src, { filename: f }));
     assert.match(sw, new RegExp(`js/${f}\\.js`));
@@ -216,4 +216,14 @@ test('game UI: мэдэгдэл хариултыг таглахгүй, асуу�
   assert.match(ui, /:where\(#plOpts\)>\*\{animation:plQIn/);
   assert.doesNotMatch(ui, /(^|[^(])#plOpts>\*\{animation/m);
   assert.match(ui, /prefers-reduced-motion:reduce\)\{[^}]*:where\(#plPrompt\)>\*[^}]*animation:none/);
+});
+
+test('PWA икон нь Ханзи багш, apple-touch тусдаа, today-lite/placement бүртгэлтэй', () => {
+  const html = read('index.html'), sw = read('sw.js'), man = JSON.parse(read('manifest.json'));
+  assert.match(html, /rel="apple-touch-icon" href="apple-touch-icon\.png"/);
+  assert.match(sw, /apple-touch-icon\.png/);
+  assert.ok(man.icons.some(i => /maskable/.test(i.purpose || '')));
+  for (const f of ['icon-192.png', 'icon-512.png', 'icon-maskable-512.png', 'apple-touch-icon.png']) assert.ok(existsSync(f), f);
+  assert.match(read('js/today-lite.js'), /data-golearn/);
+  assert.match(read('js/placement.js'), /#obLv \[data-l=/);
 });
