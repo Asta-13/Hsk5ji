@@ -108,3 +108,12 @@ test('story vocabulary save button reflects existing personal words', () => {
   assert.match(games, /saved\?T\('myWords'\):T\('addBtn'\)/);
   assert.match(games, /saved\?'disabled':''/);
 });
+
+
+test('game results offer one-tap practice for missed words', () => {
+  const games = read('src/app/09-practice-games.js');
+  assert.match(games, /data-wrong-practice/);
+  assert.match(games, /WRONG=\(a\|\|\[\]\)\.slice\(0,12\)/);
+  assert.match(games, /startGame\('mean',retry,'play'\)/);
+  assert.match(games, /T\('lsPractice'\)/);
+});
