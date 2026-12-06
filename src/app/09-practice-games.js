@@ -1,3 +1,16 @@
+  /* Сонсголын диктант: зөвхөн ханз тэмдэгтийг харьцуулна. */
+  function dictationNormalize(s){return String(s||'').normalize('NFKC').replace(/[^\\u3400-\\u9fff]/g,'')}
+  function dictationCheck(){
+    var q=GM&&GM.q;if(!q||GM.lock)return;
+    var input=$('plDictInput'),answer=dictationNormalize(input&&input.value),target=dictationNormalize(q.h);
+    if(!answer){if(input)input.focus();return}
+    GM.lock=1;
+    var ok=answer===target;
+    $('plBuilt').style.color=ok?'var(--ok)':'var(--bad)';
+    $('plBuilt').innerHTML=(ok?'✓ ':'✗ ')+revHtml(q);
+    if(ok){GM.ok++;gCorrect(q);cmb(true);$('plScore').textContent=scoreTxt();setTimeout(function(g0){return function(){if(GM!==g0)return;g0.lock=0;g0.i++;nextQ()}}(GM),1200)}
+    else{gMiss(q);srsGrade(q.h,0);cmb(false);$('plScore').textContent=scoreTxt();holdNext(GM)}
+  }
   /* ---------- Бичих дасгал: иероглифыг зураасны дарааллаар, гаргалгүйгээр бичнэ ---------- */
   function wrStop(){try{if(GM&&GM.hw)GM.hw.cancelQuiz()}catch(e){}if(GM)GM.hw=null}
   function wrWrite(){
@@ -67,6 +80,8 @@
     if(e.target.closest('#plBack')){micStop();wrStop();GM=null;$('plGame').hidden=true;$('plMenu').hidden=false;showTab('today');return}
     if(e.target.closest('#plQuit')){micStop();wrStop();clearInterval(SPT);var qw=GM&&GM.wrong;GM=null;missFlush();if(qw&&qw.length)showWrong(qw);$('plGame').hidden=true;$('plMenu').hidden=false;return}
     if(!GM)return;
+    b=e.target.closest('[data-dictplay]');if(b&&GM.mode==='dictation'){try{speak(GM.q.h)}catch(x){}return}
+    b=e.target.closest('[data-dictcheck]');if(b&&GM.mode==='dictation'){dictationCheck();return}
     b=e.target.closest('[data-wskip]');if(b&&GM.mode==='write'){wrStop();GM.lock=0;GM.i++;nextQ();return}
     b=e.target.closest('[data-whint]');if(b&&GM.mode==='write'){if(GM.hw&&!GM.hinted){GM.hinted=true;GM.wm+=2;try{GM.hw.showOutline()}catch(x){}}return}
     b=e.target.closest('[data-micskip]');if(b&&GM.mode==='speak'){micStop();GM.lock=0;GM.i++;nextQ();return}
@@ -159,6 +174,9 @@
   /* гараас хариулах: 1-4 (эсвэл a-d) сонголт, Esc гарах — компьютер дээр хурдан тоглоход */
   document.addEventListener('keydown',function(e){
     if(!GM||GM.lock||e.ctrlKey||e.metaKey||e.altKey)return;
+    if(GM.mode==='dictation'&&e.key==='Enter'&&(e.target||{}).id==='plDictInput'){
+      e.preventDefault();var dictBtn=document.querySelector('#plOpts [data-dictcheck]');if(dictBtn)dictBtn.click();return;
+    }
     if(GM.mode==='type'&&e.key==='Enter'&&(e.target||{}).id==='plTypeInput'){
       e.preventDefault();var check=document.querySelector('#plOpts [data-typecheck]');if(check)check.click();return;
     }
