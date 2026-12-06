@@ -412,6 +412,20 @@ var DATA=window.DATA;
     progTitle:["Миний ахиц (долоо хоног тутам)","My progress (weekly)","Мой прогресс (по неделям)","進捗（週ごと）"],
     progNow:["энэ","now","эта","今週"],
     progSum:["Нийт {a} үг · сүүлийн 8 долоо хоногт +{b} · 🔥 {s} өдөр","{a} words total · +{b} in the last 8 weeks · 🔥 {s} days","Всего {a} слов · +{b} за 8 недель · 🔥 {s} дн.","合計{a}語・直近8週で+{b}・🔥{s}日"],
+    anTitle:["Нарийвчилсан суралцах үзүүлэлт","Detailed learning insights","Подробная статистика обучения","学習の詳細分析"],
+    anSub:["Сүүлийн 30 хоногийн дадал ба алдааны шинжилгээ","Your last 30 days of study and mistake patterns","Ваши занятия и ошибки за последние 30 дней","直近30日間の学習習慣と間違いの傾向"],
+    anDays:["{n}/30 идэвхтэй өдөр","{n}/30 active days","Активных дней: {n}/30","学習日数 {n}/30日"],
+    anWords:["{n} үг нэмсэн","{n} words added","Добавлено слов: {n}","追加した単語 {n}語"],
+    anAvg:["Идэвхтэй өдөрт дунджаар {n} үг","{n} words per active day","В среднем {n} слов за активный день","学習日あたり平均 {n}語"],
+    anBest:["Хамгийн идэвхтэй өдөр: {n} үг","Best day: {n} words","Лучший день: {n} слов","最多の日：{n}語"],
+    anTrendUp:["Өмнөх 7 хоногоос {n}% өссөн","Up {n}% vs. the previous 7 days","На {n}% больше, чем за предыдущие 7 дней","前の7日間より{n}%増加"],
+    anTrendDown:["Өмнөх 7 хоногоос {n}% буурсан","Down {n}% vs. the previous 7 days","На {n}% меньше, чем за предыдущие 7 дней","前の7日間より{n}%減少"],
+    anTrendFlat:["Өмнөх 7 хоногтой ижил түвшин","About the same as the previous 7 days","Примерно как за предыдущие 7 дней","前の7日間とほぼ同じ"],
+    anTrendNew:["Энэ 7 хоногт шинэ идэвх эхэлсэн","New activity this week","На этой неделе появилась активность","今週から学習を再開"],
+    anWeakTitle:["Давтаж анхаарах үгс","Words to revisit","Слова для повторения","復習したい単語"],
+    anNoMistakes:["Одоогоор давтагдсан алдааны мэдээлэл алга. Сайн байна!","No repeated mistakes recorded yet. Nice work!","Повторяющихся ошибок пока нет. Отлично!","繰り返しの間違いはまだありません。いい調子です！"],
+    anMissTimes:["{n} удаа алдсан","Missed {n} times","Ошибок: {n}","間違い {n}回"],
+    anEmpty:["Өдөр тутмын идэвх бүртгэгдмэгц энд таны ахиц харагдана.","Your insights will appear here as you build a daily study habit.","Здесь появится статистика по мере занятий.","学習を続けると、ここに分析が表示されます。"],
     tourTitle:["Долоо хоногийн тэмцээн","Weekly tournament","Недельный турнир","週間トーナメント"],
     tourLeft:["{d} хоног үлдлээ","{d} days left","осталось дней: {d}","残り{d}日"],
     tourRule:["Даваа–Ням гараг. 1-р байр +100, 2-р +60, 3-р +30 XP. 7 хоног дараалан орвол +50 XP.","Mon–Sun. 1st +100, 2nd +60, 3rd +30 XP. A 7-day streak gives +50 XP.","Пн–Вс. 1-е место +100, 2-е +60, 3-е +30 XP. Серия 7 дней даёт +50 XP.","月〜日。1位+100、2位+60、3位+30 XP。7日連続で+50 XP。"],
@@ -908,12 +922,47 @@ var DATA=window.DATA;
     }
     el.hidden=!n;if(n)el.textContent=T('tkRemind',{n:n})+(late?' · '+T('tkLate',{n:late}):'');
   }
+  function learningSnapshot(activity,misses,todayISO){
+    var base=new Date(todayISO+'T00:00:00Z'),active=0,words=0,best=0,recent=0,previous=0;
+    for(var i=0;i<30;i++){
+      var key=new Date(base.getTime()-i*86400000).toISOString().slice(0,10),a=activity&&activity[key]||{};
+      var w=Math.max(0,Number(a.w)||0);
+      if(w>0||(Number(a.m)||0)>0)active++;
+      words+=w;if(w>best)best=w;
+      if(i<7)recent+=w;else if(i<14)previous+=w;
+    }
+    var weak=Object.keys(misses||{}).map(function(h){var m=misses[h]||{};return {h:h,n:Math.max(0,Number(m.n)||0)}})
+      .filter(function(x){return x.h&&x.n>0}).sort(function(a,b){return b.n-a.n||a.h.localeCompare(b.h)}).slice(0,3);
+    return {activeDays:active,words:words,average:active?Math.round(words/active*10)/10:0,bestDay:best,recent7:recent,previous7:previous,
+      change:previous?Math.round((recent-previous)*100/previous):null,weak:weak};
+  }
   function renderProg(){
     var c=$('progCard');if(!c)return;if(!hasProfile()){c.hidden=true;return}c.hidden=false;
     var ws=[],mx=1,tot=0;
     for(var k=7;k>=0;k--){var sum=0;for(var d=0;d<7;d++){var a=S.act&&S.act[iso(plus(today,-(k*7+d)))];if(a)sum+=a.w||0}ws.push(sum);tot+=sum;if(sum>mx)mx=sum}
     $('progBars').innerHTML=ws.map(function(v,i){return '<div><b>'+(v||'')+'</b><i style="height:'+Math.round(v*80/mx)+'px"></i><span>'+(i===7?T('progNow'):'-'+(7-i))+'</span></div>'}).join('');
     $('progSum').textContent=T('progSum',{a:wordsArr().length,b:tot,s:streakNow()});
+  }
+  function renderAnalytics(){
+    var el=$('analyticsCard');if(!el)return;
+    if(!hasProfile()){el.hidden=true;return}
+    el.hidden=false;
+    if(typeof isPrem!=='function'||!isPrem()){
+      el.innerHTML=premLock().replace('<div class="card prlock">','<div class="prlock">');
+      return;
+    }
+    var x=learningSnapshot(S.act,S.profile.miss,TODAY),trend=x.change===null?T(x.recent7?'anTrendNew':'anTrendFlat'):x.change>0?T('anTrendUp',{n:x.change}):x.change<0?T('anTrendDown',{n:Math.abs(x.change)}):T('anTrendFlat');
+    var weak=x.weak.length?x.weak.map(function(w){
+      var hit=hskLookup(w.h)||{},meaning=hM(w.h)||hit.m||'';
+      return '<div class="insight-word"><b lang="zh">'+esc(w.h)+'</b><span>'+esc(meaning)+'</span><small>'+esc(T('anMissTimes',{n:w.n}))+'</small></div>';
+    }).join(''):'<p class="hint">'+esc(T('anNoMistakes'))+'</p>';
+    el.innerHTML='<div class="insight-head"><div><div class="label">PRO · '+esc(T('anTitle'))+'</div><p class="hint">'+esc(T('anSub'))+'</p></div><span class="insight-mark" aria-hidden="true">✦</span></div>'+
+      '<div class="insight-grid">'+
+      '<div class="insight-stat"><b>'+x.activeDays+'/30</b><span>'+esc(T('anDays',{n:x.activeDays}))+'</span></div>'+
+      '<div class="insight-stat"><b>'+x.words+'</b><span>'+esc(T('anWords',{n:x.words}))+'</span></div>'+
+      '<div class="insight-stat"><b>'+x.average+'</b><span>'+esc(T('anAvg',{n:x.average}))+'</span></div>'+
+      '<div class="insight-stat"><b>'+x.bestDay+'</b><span>'+esc(T('anBest',{n:x.bestDay}))+'</span></div></div>'+
+      '<div class="insight-trend">'+esc(trend)+'</div><div class="insight-weak"><h3>'+esc(T('anWeakTitle'))+'</h3>'+weak+'</div>';
   }
   function todayTopRender(){
     var d=$('dateTx'),f=$('flameTx');if(!d||!f)return;
@@ -2466,7 +2515,7 @@ var DATA=window.DATA;
   $('gmConn').addEventListener('click',function(){gConn=!gConn;this.setAttribute('aria-pressed',gConn?'true':'false');renderGram()});
   $('gmQ').addEventListener('input',function(){var v=this.value.trim();clearTimeout(gT);gT=setTimeout(function(){gQ=v;renderGram()},120)});
   function renderAll(){
-    renderOnb();renderToday();renderProg();renderList();renderHsk();renderGram();if($('p-book')&&!$('p-book').hidden&&BK.idx)renderBook();renderPlay();renderLs();renderCls();renderClasses();renderLearn();renderMe();
+    renderOnb();renderToday();renderProg();renderAnalytics();renderList();renderHsk();renderGram();if($('p-book')&&!$('p-book').hidden&&BK.idx)renderBook();renderPlay();renderLs();renderCls();renderClasses();renderLearn();renderMe();
     $('storeNote').textContent=T(mode==='db'?'storeDb':'storeLocal');
     fillSelect('fL',false,+($('fL').value||lvOf()));fillSelect('cLv',true,F.lv);
     tabs.forEach(function(b){if(b.dataset.t==='admin')b.hidden=!isOwner;else b.disabled=!hasProfile()&&!isGuest()&&b.dataset.t!=='today'});$('menuBtn').disabled=!hasProfile()&&!isGuest();
