@@ -124,3 +124,26 @@ test('missed-word retry is hidden when a game has no mistakes', () => {
   assert.match(games, /if\(!WRONG\.length\)\{el\.hidden=true;return\}/);
   assert.match(games, /WRONG\.map\(function\(q\)/);
 });
+
+
+test('media first-open: static catalogs load in parallel and cloud media does not block them', () => {
+  const media = read('src/app/06-patterns-media-premium.js');
+  assert.match(media, /Promise\.all\(fl\.map/);
+  assert.match(media, /remoteLoading/);
+  assert.match(media, /Cloud media is non-blocking/);
+  assert.match(media, /MED\.items=out/);
+});
+
+test('service worker serves cached book and media metadata before background refresh', () => {
+  const sw = read('sw.js');
+  assert.match(sw, /var update=fetch\(r,\{cache:'no-store'\}\)/);
+  assert.match(sw, /if\(hit\)\{e\.waitUntil\(update\.catch/);
+  assert.ok(sw.includes('books') && sw.includes('media-auto') && sw.includes('var update=fetch'));
+});
+
+
+test('book reader keeps page images lazy and preloads only adjacent pages', () => {
+  const books = read('src/app/05-hsk-dict-books.js');
+  assert.match(books, /loading="lazy" decoding="async"/);
+  assert.match(books, /\[1,-1\]\.forEach/);
+});

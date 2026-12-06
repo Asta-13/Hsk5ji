@@ -2,7 +2,7 @@
    Кэшээс шууд нээгдэнэ (хурдан), ард нь шинэчлэлийг татна → шинэ хувилбар дараагийн нээлтээр гарна.
    Supabase API дуудлагыг хэзээ ч кэшлэхгүй. Бүх зүйлийг шууд шинэчлэхийг хүсвэл VER-ийг нэмж өгнө.
    Татахдаа браузерын HTTP кэшийг тойрч (no-cache / reload) шалгана: GitHub Pages 10 мин кэшлэдэг тул index.html шинэ, app.js хуучин гэсэн үл тохирол гарахаас сэргийлнэ. */
-var VER='hsk-55385745',CORE=['./','./index.html','./manifest.json','./icon-192.png','./icon-512.png',
+var VER='hsk-f949eccf',CORE=['./','./index.html','./manifest.json','./icon-192.png','./icon-512.png',
   './css/style.css','./css/neo-ui.css','./js/loader.js','./js/hanzi.js','./js/hw-lite.js','./js/vendor/supabase.min.js','./js/vendor/hanzi-writer.min.js','./js/app.js','./js/learning-tools.js','./js/study-session.js','./js/learning-lab.js','./js/sw-register.js','./data/hsk-words.json','./data/book-words.json','./data/hsk-mongolian.json','./data/grammar.json','./data/course-lessons.json','./data/scenarios.json','./data/talk.json','./data/radicals.json','./data/decomp.json'];
 var OPT=['./data/hsk-translations.json','./data/grammar-translations.json','./data/course-translations.json'];
 /* Орчуулгын том файлуудыг offline-д зориулж ард нь (алдаа гарвал үл тоон) кэшлэнэ */
@@ -19,9 +19,14 @@ self.addEventListener('fetch',function(e){
   /* толь (CC-CEDICT хэсгүүд, иероглифийн өгөгдөл): өөрчлөгддөггүй тул кэшээс эхлээд, нэг л удаа татна */
   if(/\/data\/(cd\/\d+|hanzi(-mn)?|decomp)\.json$/.test(u.pathname)){
     e.respondWith(caches.open('hsk-dict').then(function(c){return c.match(r).then(function(m){return m||fetch(r).then(function(res){if(res&&res.status===200)c.put(r,res.clone()).catch(function(){});return res})})}));return}
-  /* media жагсаалт: эхлээд сүлжээнээс (шинэ файл шууд харагдана), офлайн бол кэшээс */
-  if(/\/data\/(media|media-auto|stories|world|world-dict|news)\.json$/.test(u.pathname)||/\/data\/books\//.test(u.pathname)){
-    e.respondWith(fetch(r,{cache:'no-store'}).then(function(res){var cp=res.clone();caches.open(VER).then(function(c){c.put(r,cp)}).catch(function(){});return res}).catch(function(){return caches.match(r)}));return}
+  /* Ном/media metadata: кэш байвал шууд харуулж, шинэ хувилбарыг ард нь татна.
+     Анхны нээлтэд сүлжээнээс татна; дараагийн нээлтүүд network latency-г хүлээхгүй. */
+  if(/\/data\/(media|media-auto|stories|world|world-dict|news)\.json$/.test(u.pathname)||/\/data\/books\/.*\.json$/.test(u.pathname)){
+    e.respondWith(caches.open(VER).then(function(c){return c.match(r).then(function(hit){
+      var update=fetch(r,{cache:'no-store'}).then(function(res){if(res&&res.status===200)c.put(r,res.clone()).catch(function(){});return res});
+      if(hit){e.waitUntil(update.catch(function(){}));return hit}
+      return update.catch(function(){return caches.match(r)});
+    })}));return}
   e.respondWith(caches.open(VER).then(function(c){
     return c.match(r).then(function(m){
       var net=fetch(r,{cache:'no-cache'}).then(function(res){
