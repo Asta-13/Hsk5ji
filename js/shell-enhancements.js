@@ -58,6 +58,35 @@
     noResults.textContent=W.empty;
     noResults.hidden=true;
     menuGrid.insertAdjacentElement('afterend',noResults);
+
+    /* Organize the existing destinations into a simple learning journey.
+       Buttons remain direct descendants so the app's existing tab/permission logic is preserved. */
+    var navGroups=[
+      {id:'learn',tabs:['today','words','hsk','gram','book']},
+      {id:'practice',tabs:['cards','play']},
+      {id:'review',tabs:['list','media']},
+      {id:'progress',tabs:['group','me','admin']}
+    ];
+    var navLabels={
+      mn:{learn:'СУРАХ',practice:'ДАСГАЛ',review:'ДАВТАХ · СОНСОХ',progress:'АХИЦ · ПРОФАЙЛ'},
+      en:{learn:'LEARN',practice:'PRACTICE',review:'REVIEW · LISTEN',progress:'PROGRESS · PROFILE'},
+      ru:{learn:'ОБУЧЕНИЕ',practice:'ПРАКТИКА',review:'ПОВТОРЕНИЕ · АУДИО',progress:'ПРОГРЕСС · ПРОФИЛЬ'},
+      ja:{learn:'学習',practice:'練習',review:'復習・リスニング',progress:'進捗・プロフィール'}
+    };
+    var headings={};
+    function organizeMenu(){
+      navGroups.forEach(function(group){
+        var h=headings[group.id];
+        if(!h){h=document.createElement('div');h.className='menu-group-title';h.dataset.navHeading=group.id;headings[group.id]=h}
+        h.textContent=(navLabels[lang]||navLabels.mn)[group.id];
+        menuGrid.appendChild(h);
+        group.tabs.forEach(function(id){
+          var tab=$('.tab[data-t="'+id+'"]',menuGrid);
+          if(tab)menuGrid.appendChild(tab);
+        });
+      });
+    }
+    organizeMenu();
     function filterMenu(){
       var q=menuInput.value.trim().toLocaleLowerCase();
       var shown=0;
@@ -67,6 +96,11 @@
         var match=available&&(!q||(tab.textContent||'').toLocaleLowerCase().indexOf(q)>-1);
         tab.classList.toggle('menu-filter-hidden',!match);
         if(match)shown++;
+      });
+      navGroups.forEach(function(group){
+        var heading=headings[group.id];
+        var visible=group.tabs.some(function(id){var tab=$('.tab[data-t="'+id+'"]',menuGrid);return tab&&!tab.hidden&&!tab.classList.contains('menu-filter-hidden')});
+        if(heading)heading.hidden=!visible;
       });
       noResults.hidden=shown>0;
     }
@@ -102,7 +136,7 @@
   updateTop();
   var langSelect=$('#lang');
   if(langSelect)langSelect.addEventListener('change',function(){
-    W=words[this.value]||words.mn;
+    lang=this.value;W=words[lang]||words.mn;organizeMenu();
     if(menuInput){menuInput.placeholder=W.menu;menuInput.setAttribute('aria-label',W.menu)}
     if(noResults)noResults.textContent=W.empty;
     topBtn.setAttribute('aria-label',W.top);topBtn.title=W.top;
@@ -124,5 +158,83 @@
       var search=$('#gsQ');
       if(search){e.preventDefault();search.focus()}
     }
+
+  /* URL-backed tab navigation: browser Back/Forward now follows in-app navigation. */
+  var routeTabs=['today','words','hsk','gram','book','play','learn','cards','list','group','me','admin','media'];
+  var restoringRoute=false;
+  function tabButton(id){return $('.tab[data-t="'+id+'"]')}
+  function routeId(){var id=(location.hash||'').replace(/^#/,'').split(/[?&]/)[0];return routeTabs.indexOf(id)>-1?id:''}
+  function writeRoute(id,replace){
+    if(!id||routeTabs.indexOf(id)<0)return;
+    var url=location.pathname+location.search+'#'+id;
+    try{history[replace?'replaceState':'pushState']({hskTab:id},'',url)}catch(e){}
+  }
+  function applyRoute(){
+    var id=routeId(),tab=id&&tabButton(id);
+    if(!tab||tab.hidden)return;
+    restoringRoute=true;
+    if(tab.getAttribute('aria-selected')!=='true')tab.click();
+    restoringRoute=false;
+  }
+  document.addEventListener('click',function(e){
+    var tab=e.target.closest('.tab[data-t]');
+    if(!tab||restoringRoute||tab.hidden)return;
+    var id=tab.dataset.t;
+    if(routeTabs.indexOf(id)>-1&&routeId()!==id)writeRoute(id,false);
+  });
+  window.addEventListener('popstate',applyRoute);
+  window.addEventListener('hashchange',applyRoute);
+  /* Wait until the boot overlay disappears so app.js has registered its tab handlers. */
+  var bootNode=$('#boot');
+  if(bootNode){
+    var bootObserver=new MutationObserver(function(){
+      if(!$('#boot')){bootObserver.disconnect();applyRoute()}
+    });
+    bootObserver.observe(document.body,{childList:true});
+    window.setTimeout(function(){if($('#boot'))return;bootObserver.disconnect();applyRoute()},14000);
+  }else if(document.readyState==='loading'){
+    document.addEventListener('DOMContentLoaded',applyRoute,{once:true});
+  }else applyRoute();
+
+  /* Keyboard navigation inside the menu grid. */
+  if(menuGrid)menuGrid.addEventListener('keydown',function(e){
+    var current=e.target.closest('.tab[data-t]');
+    if(!current||['ArrowDown','ArrowUp','Home','End'].indexOf(e.key)<0)return;
+    var items=$$('.tab[data-t]',menuGrid).filter(function(x){return !x.hidden&&!x.classList.contains('menu-filter-hidden')});
+    var at=items.indexOf(current);if(at<0||!items.length)return;
+    e.preventDefault();
+    var next=e.key==='Home'?0:e.key==='End'?items.length-1:e.key==='ArrowDown'?(at+1)%items.length:(at-1+items.length)%items.length;
+    items[next].focus();
+  });
+  /* Focus stays inside the modal menu while it is open. */
+  document.addEventListener('keydown',function(e){
+    if(e.key!=='Tab'||!menu||menu.hidden)return;
+    var panel=$('.mpanel',menu);
+    var focusable=$$('button:not([disabled]),input:not([disabled]),select:not([disabled]),[tabindex]:not([tabindex="-1"])',panel)
+      .filter(function(x){return !x.hidden&&x.getClientRects().length});
+    if(!focusable.length)return;
+    var first=focusable[0],last=focusable[focusable.length-1];
+    if(e.shiftKey&&document.activeElement===first){e.preventDefault();last.focus()}
+    else if(!e.shiftKey&&document.activeElement===last){e.preventDefault();first.focus()}
+  });
+
+  /* Short, low-cost pane transition; hidden panels remain untouched. */
+  var panes=$$('.wrap>.pane');
+  if(typeof MutationObserver!=='undefined'&&panes.length){
+    var paneObserver=new MutationObserver(function(records){
+      records.forEach(function(record){
+        if(record.attributeName!=='hidden')return;
+        var pane=record.target;
+        if(!pane.hidden){
+          pane.classList.remove('nav-enter');
+          window.requestAnimationFrame(function(){
+            pane.classList.add('nav-enter');
+            window.setTimeout(function(){pane.classList.remove('nav-enter')},260);
+          });
+        }
+      });
+    });
+    panes.forEach(function(pane){paneObserver.observe(pane,{attributes:true,attributeFilter:['hidden']})});
+  }
   });
 })();
