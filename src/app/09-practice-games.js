@@ -267,8 +267,13 @@
   function gMiss(q){missAdd(q);if(GM&&q&&q.h){var a=GM.wrong=GM.wrong||[];if(!a.some(function(x){return x.h===q.h}))a.push(q)}}
   /* Тоглоом бүрийн зөв хариултыг SRS-д ижил түвшнээр бүртгэнэ. */
   function gCorrect(q){if(!q||!q.h)return;missOk(q.h);srsGrade(q.h,2)}
-  function showWrong(a){var el=$('plWrong');if(!el)return;if(!a||!a.length){el.hidden=true;return}
-    el.innerHTML='<b>'+esc(T('plWrongT'))+'</b>'+a.slice(0,12).map(function(q){return '<div class="pw"><span lang="zh" class="pwh">'+esc(q.h||q.z||'')+'</span><span class="pwp">'+esc(q.p||'')+'</span><span class="pwm">'+esc(mn(q.m)||'')+'</span></div>'}).join('');el.hidden=false}
+  var WRONG=[];
+  function showWrong(a){var el=$('plWrong');if(!el)return;WRONG=(a||[]).slice(0,12);if(!WRONG.length){el.hidden=true;return}
+    el.innerHTML='<b>'+esc(T('plWrongT'))+'</b>'+WRONG.map(function(q){return '<div class="pw"><span lang="zh" class="pwh">'+esc(q.h||q.z||'')+'</span><span class="pwp">'+esc(q.p||'')+'</span><span class="pwm">'+esc(mn(q.m)||'')+'</span></div>'}).join('')+'<button class="btn small" type="button" data-wrong-practice="1">'+esc(T('lsPractice'))+'</button>';el.hidden=false}
+  document.addEventListener('click',function(e){
+    var b=e.target.closest('[data-wrong-practice]');if(!b||!WRONG.length)return;
+    var retry=WRONG.slice();showTab('play');startGame('mean',retry,'play');
+  });
   function scoreTxt(){return '✓ '+GM.ok+((GM.combo||0)>=3?' · 🔥 '+GM.combo:'')}
   function cmb(ok){if(GM)GM.combo=ok?(GM.combo||0)+1:0}
 
