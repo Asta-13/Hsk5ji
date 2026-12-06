@@ -56,3 +56,13 @@ test('js/app.js нь src/app/*.js-ээс угсарсан үр дүнтэй ба
   assert.doesNotThrow(() =>
     execFileSync('node', ['scripts/build-app.mjs', '--check'], { cwd: new URL('..', import.meta.url), stdio: 'pipe' }));
 });
+
+
+test('Neo UI нь тоглоомын цэс, story уншлага болон жижиг дэлгэцийн зохион байгуулалттай', () => {
+  const ui = read('css/neo-ui.css');
+  assert.match(ui, /#plMenu\s*\{[\s\S]*grid-template-columns/);
+  assert.match(ui, /#plMenu>\[data-game\]/);
+  assert.match(ui, /\.story-list\s*\{/);
+  assert.match(ui, /@media\(max-width:520px\)/);
+  assert.match(ui, /@media\(prefers-reduced-motion:reduce\)/);
+});

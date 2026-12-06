@@ -389,3 +389,98 @@ input:focus-visible,textarea:focus-visible,select:focus-visible{
 .insight-word small{color:var(--seal);font-size:.75rem;white-space:nowrap}
 .learning-insights .prlock{margin:0;border:0;background:transparent;box-shadow:none;padding:0}
 @media(max-width:560px){.insight-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.insight-stat{padding:11px}.insight-stat b{font-size:1.3rem}}
+
+
+/* ---------- Learning-first dashboard and responsive study navigation ---------- */
+/* Keep the existing visual language, but make the main actions easier to scan. */
+#plMenu{
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  align-items:stretch;
+  gap:12px;
+}
+#plMenu>.hint,#plMenu>.plwrong,#plMenu>.label,#plMenu>#plLv,
+#plMenu>[data-exam="open"]{grid-column:1/-1}
+#plMenu>.label{margin-top:4px}
+#plMenu>.btn{
+  width:100%;min-width:0;min-height:58px;
+  display:flex;align-items:center;justify-content:flex-start;
+  text-align:left;white-space:normal;overflow-wrap:anywhere;
+  padding:12px 14px;line-height:1.35;
+}
+#plMenu>[data-talk],#plMenu>[data-story-open]{
+  min-height:68px;align-items:center;
+  background:linear-gradient(135deg,rgba(84,230,255,.16),rgba(126,111,255,.15));
+  border-color:rgba(84,230,255,.34);color:var(--fg);
+}
+#plMenu>[data-game]{
+  background:rgba(84,230,255,.055);
+  border:1px solid rgba(129,174,207,.2);
+  color:var(--fg);box-shadow:none;
+}
+#plMenu>[data-game]:hover{
+  border-color:rgba(84,230,255,.55);
+  background:rgba(84,230,255,.11);
+}
+#plMenu>[data-exam="open"]{justify-content:center}
+#plMenu>#fxTog{grid-column:1/-1;justify-content:center;min-height:44px}
+#plMenu #plLv{gap:7px}
+#plMenu #plLv .chip{flex:1 1 auto;text-align:center}
+#plMenu #plRes{padding:10px 12px;border-radius:12px;background:var(--accent-soft);font-weight:650}
+#plMenu .plwrong{max-height:220px;overflow:auto}
+#plGame,#storyView,#exSetup,#exRun,#exDone{scroll-margin-top:84px}
+#plGame #plPrompt{padding:clamp(18px,5vw,34px) 12px;line-height:1.45;overflow-wrap:anywhere}
+#plGame #plOpts{gap:10px}
+#plGame #plOpts>.btn{min-height:52px;white-space:normal;line-height:1.45}
+.story-list{grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:12px}
+.story-card{min-height:112px;display:flex;flex-direction:column;justify-content:center;gap:5px;
+  background:linear-gradient(145deg,rgba(84,230,255,.075),rgba(126,111,255,.055));
+  transition:transform .16s ease,border-color .16s ease,background .16s ease}
+.story-card:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+@media(hover:hover) and (pointer:fine){.story-card:hover{transform:translateY(-2px);border-color:var(--accent)}}
+
+/* Consistent reading rhythm and more forgiving controls on touch screens. */
+.pane>.card h2{max-width:34ch}
+.card .between{flex-wrap:wrap}
+.card .row>.btn{flex:0 1 auto}
+.card :is(input,select,textarea){min-height:46px}
+.card textarea{min-height:120px}
+.card .chips{gap:7px}
+.card .chip{max-width:100%;overflow-wrap:anywhere}
+#wordList>.w{min-height:76px}
+#p-words #wordList{gap:10px}
+#p-learn #lrnList{gap:12px}
+#p-hsk #hskList,#p-gram #gmList{gap:12px}
+#p-hsk #hskList>.btn,#p-gram #gmList>.btn{min-height:58px;text-align:left;white-space:normal}
+.menu-search{margin-bottom:14px}
+.menu-search:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.mpanel{max-height:min(88dvh,900px);overflow-y:auto;overscroll-behavior:contain}
+.mgrid .tab.mi{min-width:0}
+.tab.mi .mit{min-width:0;overflow-wrap:anywhere}
+#backToTop{width:44px;height:44px}
+@media(min-width:760px){
+  #plMenu{grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+  #plMenu>[data-talk],#plMenu>[data-story-open]{grid-column:span 1}
+  #plMenu>[data-game]{min-height:64px}
+  #plMenu>[data-exam="open"],#plMenu>#fxTog{grid-column:1/-1}
+  #p-play:not([hidden]){max-width:100%;margin-inline:auto}
+  #p-play>#plMenu,#p-play>#plGame,#p-play>#storyView,#p-play>#exSetup,#p-play>#exRun,#p-play>#exDone{width:100%}
+}
+@media(max-width:520px){
+  #plMenu{gap:9px}
+  #plMenu>.btn{min-height:54px;padding:10px 11px;font-size:.88rem}
+  #plMenu>[data-talk],#plMenu>[data-story-open]{min-height:64px;font-size:.84rem}
+  #plMenu #plLv .chip{flex-basis:28%;padding:7px 9px}
+  #plGame #plPrompt{font-size:clamp(1.8rem,9vw,2.4rem)!important}
+  .story-line{padding:11px}
+  .story-cn{font-size:1.18rem}
+}
+@media(max-width:360px){
+  #plMenu{grid-template-columns:1fr}
+  #plMenu>.hint,#plMenu>.plwrong,#plMenu>.label,#plMenu>#plLv,
+  #plMenu>[data-exam="open"],#plMenu>#fxTog{grid-column:1}
+  #plMenu>[data-talk],#plMenu>[data-story-open]{min-height:54px}
+}
+@media(prefers-reduced-motion:reduce){
+  .story-card{transition:none}
+}
