@@ -3850,7 +3850,7 @@ var DATA=window.DATA;
   function storyRender(){
     var s=STORY.data;
     var lines=s.lines.map(function(x,i){return '<div class="story-line"><div class="story-cn" lang="zh">'+esc(x.z)+'</div>'+(STORY.showPy?'<div class="story-py">'+esc(x.p)+'</div>':'')+(STORY.showMn?'<div class="story-mn">'+esc(x.m)+'</div>':'')+'<div class="story-actions"><button class="btn small ghost" type="button" data-story-speak="'+i+'">🔊</button></div></div>'}).join('');
-    var vocab=s.vocab.map(function(v){var done=STORY.known[v.h];return '<div><button type="button" data-story-speak-word="'+esc(v.h)+'"><b lang="zh">'+esc(v.h)+'</b><br><small>'+esc(v.p)+' · '+esc(v.m)+'</small></button><div class="story-actions"><button class="btn small ghost" type="button" data-story-known="'+esc(v.h)+'" '+(done?'disabled':'')+'>'+esc(T('storyKnown'))+'</button><button class="btn small ghost" type="button" data-story-review="'+esc(v.h)+'">'+esc(T('storyReview'))+'</button></div></div>'}).join('');
+    var vocab=s.vocab.map(function(v){var done=STORY.known[v.h],saved=wordsArr().some(function(w){return w.h===v.h});return '<div><button type="button" data-story-speak-word="'+esc(v.h)+'"><b lang="zh">'+esc(v.h)+'</b><br><small>'+esc(v.p)+' · '+esc(v.m)+'</small></button><div class="story-actions"><button class="btn small ghost" type="button" data-story-save="'+esc(v.h)+'" '+(saved?'disabled':'')+'>'+esc(saved?T('myWords'):T('addBtn'))+'</button><button class="btn small ghost" type="button" data-story-known="'+esc(v.h)+'" '+(done?'disabled':'')+'>'+esc(T('storyKnown'))+'</button><button class="btn small ghost" type="button" data-story-review="'+esc(v.h)+'">'+esc(T('storyReview'))+'</button></div></div>'}).join('');
     $('storyContent').innerHTML='<button class="chip" type="button" data-story-list="1">← '+esc(T('storyList'))+'</button><div class="story-meta">HSK '+s.level+'</div><h3>'+esc(storyText(s.title))+'</h3><p class="hint">'+esc(storyText(s.intro))+'</p><div class="story-actions"><button class="chip" type="button" data-story-py="1" aria-pressed="'+STORY.showPy+'">'+esc(T('storyPinyin'))+'</button><button class="chip" type="button" data-story-mn="1" aria-pressed="'+STORY.showMn+'">'+esc(T('storyMeaning'))+'</button><button class="btn small" type="button" data-story-audio="1">🔊 '+esc(T('storyRead'))+'</button></div>'+lines+'<h3>'+esc(T('storyWords'))+'</h3><div class="story-vocab">'+vocab+'</div><h3>'+esc(T('storyQuiz'))+'</h3><div id="storyQuizBox"></div>';
     storyQuizRender();
   }
@@ -3869,6 +3869,13 @@ var DATA=window.DATA;
     if(g.correct>old){STORYPROGRESS[s.id]=g.correct;storySave()}
     if(hasProfile()&&g.correct>0)addXp(xp);
     $('storyQuizBox').innerHTML='<h3>'+esc(T('storyDone'))+'</h3><p class="story-good">'+esc(T('storyResult',{a:g.correct,b:n,x:hasProfile()?xp:0}))+'</p><div class="story-actions"><button class="btn" type="button" data-story-again="'+esc(s.id)+'">'+esc(T('storyAgain'))+'</button><button class="btn ghost" type="button" data-story-list="1">'+esc(T('storyList'))+'</button></div>';
+  }
+  function storySaveWord(h){
+    if(!STORY)return;var v=STORY.data.vocab.filter(function(x){return x.h===h})[0];if(!v)return;
+    if(wordsArr().some(function(w){return w.h===h})){storyRender();toast(T('tDupMine'),'think');return}
+    var hit=hskLookup(h),level=hit?hit.l:STORY.data.level;
+    addWord(v.h,v.p,v.m,'',TODAY,level);syncSummary(TODAY);missOk(h);missFlush();
+    renderAll();storyRender();toast(T('tAdded'),'cheer');
   }
   function storyVocabulary(h,known){
     if(!STORY)return;var v=STORY.data.vocab.filter(function(x){return x.h===h})[0];if(!v)return;
@@ -3889,6 +3896,7 @@ var DATA=window.DATA;
     if((b=e.target.closest('[data-story-audio]'))){var seq=STORY.data.lines.map(function(x){return x.z}),n=0;(function play(){if(n>=seq.length)return;speak(seq[n++],function(){setTimeout(play,350)})})();return}
     if((b=e.target.closest('[data-story-speak]'))){speak(STORY.data.lines[+b.dataset.storySpeak].z);return}
     if((b=e.target.closest('[data-story-speak-word]'))){speak(b.dataset.storySpeakWord);return}
+    if((b=e.target.closest('[data-story-save]'))){storySaveWord(b.dataset.storySave);return}
     if((b=e.target.closest('[data-story-known]'))){storyVocabulary(b.dataset.storyKnown,true);return}
     if((b=e.target.closest('[data-story-review]'))){storyVocabulary(b.dataset.storyReview,false);return}
     if((b=e.target.closest('[data-story-answer]'))){storyAnswer(+b.dataset.storyAnswer);return}
