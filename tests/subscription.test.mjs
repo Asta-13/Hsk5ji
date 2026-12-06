@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { canUseFeature, getFeatureAccess, getSubscriptionState } from '../src/platform/entitlements.js';
+import { canUseFeature, getFeatureAccess, getSubscriptionState } from '../src/platform/entitlements.mjs';
 
 const today = new Date('2026-12-06T12:00:00.000Z');
 
