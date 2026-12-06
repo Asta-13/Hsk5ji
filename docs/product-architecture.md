@@ -57,4 +57,4 @@ Client-side entitlement checks are for rendering and navigation only. Supabase R
 
 ## Initial domain module
 
-`src/platform/entitlements.js` provides pure, testable subscription state and UI feature checks. It is not a security boundary and is not wired to the UI until the current auth/profile lifecycle is fully mapped.
+`src/platform/entitlements.mjs` provides pure, testable subscription state and UI feature checks. It is not a security boundary and is not wired to the UI until the current auth/profile lifecycle is fully mapped.
