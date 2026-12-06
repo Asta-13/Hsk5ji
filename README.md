@@ -14,6 +14,9 @@ GitHub Pages + Supabase дээр ажилладаг PWA (vanilla JS).
 | `tools/` | Туслах скриптүүд (сайтад ачаалагдахгүй) |
 | `Reel/`, `media/`, `video/`, `.github/workflows/` | Instagram bot, медиа, автомат ажлууд |
 
+## Сурах аргууд
+- **听写 (Audio dictation):** үгийг зөвхөн аудиогоор сонсоод ханзыг өөрөө бичнэ. Дахин сонсох, Enter-ээр шалгах, зөв хариултаар SRS ахиулах, алдаатай үгийг давталтад оруулах боломжтой.
+
 ## tools/
 - `tests/basic.test.mjs` — `node --test tests/basic.test.mjs` (CI: Tests workflow)
 - `import_book_words.py` — ном (PDF)-оос OCR-ээр шинэ үг гаргана (laptop дээр; Tesseract хэрэгтэй).

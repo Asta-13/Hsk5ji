@@ -39,6 +39,11 @@ var DATA=window.DATA;
     typePlaceholder:["Хятад ханзаар бич…","Type the Chinese characters…","Введи иероглифы…","漢字を入力…"],
     typeCheck:["Шалгах","Check","Проверить","答え合わせ"],
     gListen:["🎧 Сонсоод таах","🎧 Listen and guess","🎧 Слушай и угадывай","🎧 聞いて当てよう"],
+    gDictation:["✍️ Сонсоод ханз бичих (听写)","✍️ Audio dictation (听写)","✍️ Диктант: запиши иероглифы (听写)","✍️ 聞き取り・漢字入力（听写）"],
+    dictListen:["Сонсож байгаад ханзаа бичээрэй","Listen, then type the Hanzi","Прослушай и введи иероглифы","聞いてから漢字を入力してください"],
+    dictPlaceholder:["Сонссон ханзаа бич…","Type what you heard…","Введи услышанные иероглифы…","聞こえた漢字を入力…"],
+    dictCheck:["Хариу шалгах","Check answer","Проверить ответ","答え合わせ"],
+    dictReplay:["Дахин сонсох","Replay audio","Повторить аудио","もう一度聞く"],
     gBuild:["🧩 Өгүүлбэр угсрах","🧩 Build the sentence","🧩 Составь предложение","🧩 文を組み立てよう"],
     plQuit:["Гарах","Quit","Выйти","終了"],
     plBack:["Буцах","Back","Назад","戻る"],
@@ -3620,6 +3625,14 @@ var DATA=window.DATA;
       $('plOpts').innerHTML='<div id="wBox" style="display:flex;justify-content:center;min-height:240px"></div><div class="row" style="justify-content:center"><button class="btn ghost" type="button" data-speak="'+esc(q.h)+'">🔊</button><button class="btn ghost" type="button" data-whint="1">💡</button><button class="btn ghost" type="button" data-wskip="1">'+esc(T('micSkip'))+'</button></div>';
       wrWrite();return;
     }
+    if(GM.mode==='dictation'){
+      GM.q=q;GM.lock=0;
+      $('plPrompt').innerHTML='<div class="sb-tr">🎧 '+esc(T('dictListen'))+'</div>';
+      $('plOpts').innerHTML='<div class="row" style="justify-content:center;gap:8px;flex-wrap:wrap"><button class="btn ghost" type="button" data-dictplay="1">🔊 '+esc(T('dictReplay'))+'</button><input id="plDictInput" type="text" lang="zh" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="'+esc(T('dictPlaceholder'))+'" aria-label="'+esc(T('dictPlaceholder'))+'" style="max-width:280px;text-align:center;font-family:var(--font-han);font-size:1.2rem"><button class="btn" type="button" data-dictcheck="1">'+esc(T('dictCheck'))+'</button></div>';
+      try{speak(q.h)}catch(e){}
+      try{$('plDictInput').focus({preventScroll:true})}catch(e){}
+      return;
+    }
     if(GM.mode==='type'){
       GM.q=q;GM.lock=0;
       $('plPrompt').innerHTML='<div class="sb-tr">'+esc(mn(q.m))+'</div>';
@@ -3644,6 +3657,19 @@ var DATA=window.DATA;
     $('plPrompt').innerHTML=GM.mode==='listen'?'<button class="btn" type="button" data-speak="'+esc(q.h)+'">🔊</button>':'<span lang="zh">'+esc(q.h)+'</span>';
     if(GM.mode==='listen')speak(q.h);
     $('plOpts').innerHTML=opts.map(function(o){return '<button class="btn ghost" type="button" data-opt="'+esc(o.h)+'"'+(GM.mode==='listen'?' lang="zh"':'')+'>'+esc(GM.mode==='listen'?o.h:mn(o.m))+'</button>'}).join('');
+  }
+  /* Сонсголын диктант: зөвхөн ханз тэмдэгтийг харьцуулна. */
+  function dictationNormalize(s){return String(s||'').normalize('NFKC').replace(/[^\u3400-\u9fff]/g,'')}
+  function dictationCheck(){
+    var q=GM&&GM.q;if(!q||GM.lock)return;
+    var input=$('plDictInput'),answer=dictationNormalize(input&&input.value),target=dictationNormalize(q.h);
+    if(!answer){if(input)input.focus();return}
+    GM.lock=1;
+    var ok=answer===target;
+    $('plBuilt').style.color=ok?'var(--ok)':'var(--bad)';
+    $('plBuilt').innerHTML=(ok?'✓ ':'✗ ')+revHtml(q);
+    if(ok){GM.ok++;gCorrect(q);cmb(true);$('plScore').textContent=scoreTxt();setTimeout(function(g0){return function(){if(GM!==g0)return;g0.lock=0;g0.i++;nextQ()}}(GM),1200)}
+    else{gMiss(q);srsGrade(q.h,0);cmb(false);$('plScore').textContent=scoreTxt();holdNext(GM)}
   }
   /* ---------- Бичих дасгал: иероглифыг зураасны дарааллаар, гаргалгүйгээр бичнэ ---------- */
   function wrStop(){try{if(GM&&GM.hw)GM.hw.cancelQuiz()}catch(e){}if(GM)GM.hw=null}
@@ -3714,6 +3740,8 @@ var DATA=window.DATA;
     if(e.target.closest('#plBack')){micStop();wrStop();GM=null;$('plGame').hidden=true;$('plMenu').hidden=false;showTab('today');return}
     if(e.target.closest('#plQuit')){micStop();wrStop();clearInterval(SPT);var qw=GM&&GM.wrong;GM=null;missFlush();if(qw&&qw.length)showWrong(qw);$('plGame').hidden=true;$('plMenu').hidden=false;return}
     if(!GM)return;
+    b=e.target.closest('[data-dictplay]');if(b&&GM.mode==='dictation'){try{speak(GM.q.h)}catch(x){}return}
+    b=e.target.closest('[data-dictcheck]');if(b&&GM.mode==='dictation'){dictationCheck();return}
     b=e.target.closest('[data-wskip]');if(b&&GM.mode==='write'){wrStop();GM.lock=0;GM.i++;nextQ();return}
     b=e.target.closest('[data-whint]');if(b&&GM.mode==='write'){if(GM.hw&&!GM.hinted){GM.hinted=true;GM.wm+=2;try{GM.hw.showOutline()}catch(x){}}return}
     b=e.target.closest('[data-micskip]');if(b&&GM.mode==='speak'){micStop();GM.lock=0;GM.i++;nextQ();return}
@@ -3806,6 +3834,9 @@ var DATA=window.DATA;
   /* гараас хариулах: 1-4 (эсвэл a-d) сонголт, Esc гарах — компьютер дээр хурдан тоглоход */
   document.addEventListener('keydown',function(e){
     if(!GM||GM.lock||e.ctrlKey||e.metaKey||e.altKey)return;
+    if(GM.mode==='dictation'&&e.key==='Enter'&&(e.target||{}).id==='plDictInput'){
+      e.preventDefault();var dictBtn=document.querySelector('#plOpts [data-dictcheck]');if(dictBtn)dictBtn.click();return;
+    }
     if(GM.mode==='type'&&e.key==='Enter'&&(e.target||{}).id==='plTypeInput'){
       e.preventDefault();var check=document.querySelector('#plOpts [data-typecheck]');if(check)check.click();return;
     }
