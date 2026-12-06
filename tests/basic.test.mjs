@@ -138,7 +138,7 @@ test('service worker serves cached book and media metadata before background ref
   const sw = read('sw.js');
   assert.match(sw, /var update=fetch\(r,\{cache:'no-store'\}\)/);
   assert.match(sw, /if\(hit\)\{e\.waitUntil\(update\.catch/);
-  assert.match(sw, /data\\\\\/books\\\\\/\.\*\\\\\.json/);
+  assert.match(sw, /data\\/books\\/\.\*\\\.json/);
 });
 
 
