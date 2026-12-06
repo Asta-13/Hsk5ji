@@ -117,3 +117,10 @@ test('game results offer one-tap practice for missed words', () => {
   assert.match(games, /startGame\('mean',retry,'play'\)/);
   assert.match(games, /T\('lsPractice'\)/);
 });
+
+
+test('missed-word retry is hidden when a game has no mistakes', () => {
+  const games = read('src/app/09-practice-games.js');
+  assert.match(games, /if\(!WRONG\.length\)\{el\.hidden=true;return\}/);
+  assert.match(games, /WRONG\.map\(function\(q\)/);
+});
