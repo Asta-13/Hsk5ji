@@ -3536,9 +3536,29 @@ var DATA=window.DATA;
       $('dayBody').innerHTML='<div class="w" style="background:var(--surface)"><span class="h" lang="zh">'+esc(a[0])+'</span><span><span class="p">'+esc(hP(a[0],a[1]))+'</span><br><span class="m">'+esc(hM(a[0]))+'</span></span><span><button class="btn small ghost" type="button" data-speak="'+esc(a[0])+'">🔊</button> <button class="btn small ghost" type="button" data-write="'+esc(a[0])+'">✍</button></span></div>'}
   }
   function gPool(){
-    var o=[];wordsArr().forEach(function(w){if(w.m)o.push({h:w.h,p:w.p,m:w.m})});var mine=o.length;
-    gLevels().forEach(function(l){(HR()[l]||'').split(',').forEach(function(it){var a=it.split('|'),m=hM(a[0]);if(m)o.push({h:a[0],p:hP(a[0],a[1]),m:m,l:l})})});
-    return {all:o,mine:o.slice(0,mine)};
+    var by={},mine=[];
+    wordsArr().forEach(function(w){
+      if(!w.h||!w.m||by[w.h])return;
+      var x={h:w.h,p:w.p||'',m:w.m,l:w.l||((hskLookup(w.h)||{}).l)||0,mine:1};
+      by[w.h]=x;mine.push(x);
+    });
+    gLevels().forEach(function(l){(HR()[l]||'').split(',').forEach(function(it){
+      var a=it.split('|'),h=a[0],m=hM(h);if(h&&m&&!by[h])by[h]={h:h,p:hP(h,a[1]),m:m,l:l};
+    })});
+    return {all:Object.keys(by).map(function(h){return by[h]}),mine:mine};
+  }
+  /* Алдаа болон давтах хугацаа болсон үгсийг тоглоомын эхэнд илүү олон гаргана. */
+  function gSelect(pool,limit){
+    var miss=hasProfile()?(S.profile.miss||{}):{},due={},fav=hasProfile()?(S.profile.fav||{}):{},srs={};
+    if(hasProfile()){
+      missDue().forEach(function(h){due[h]=100+Math.min(20,(miss[h]&&miss[h].n)||0)});
+      srsDue().forEach(function(h){due[h]=Math.max(due[h]||0,70)});
+      Object.keys(fav).forEach(function(h){due[h]=Math.max(due[h]||0,35)});
+    }
+    return pool.filter(function(w,i,a){return w&&w.h&&w.m&&a.findIndex(function(x){return x&&x.h===w.h})===i})
+      .map(function(w){return {w:w,rank:due[w.h]||0,noise:Math.random()}})
+      .sort(function(a,b){return b.rank-a.rank||b.noise-a.noise})
+      .slice(0,Math.max(0,limit||pool.length)).map(function(x){return x.w});
   }
   /* тоглоомын түвшин: «Авто» = миний түвшин ба нэг түвшин доош, эсвэл гараар сонгосон HSK түвшин */
   function plLvSel(){var v=0;try{v=+lget('hsk-pl')||0}catch(e){}return v>=1&&v<=6?v:0}
@@ -3559,12 +3579,12 @@ var DATA=window.DATA;
     else if(mode==='sprint')src=shuf(P.all).slice(0,300);
     else if(mode==='build')src=sbPool();
     else if(mode==='cloze')src=clPool();
-    else if(mode==='tone')src=tnPool(P);
+    else if(mode==='tone')src=tnPool({all:gSelect(P.all,P.all.length),mine:P.mine});
     else if(mode==='match'){var mw=mcPool(P);src=mw.length>=12?[mw.slice(0,6),mw.slice(6,12)]:[]}
-    else src=shuf(P.mine.length>=5?P.mine:P.all).slice(0,10);
+    else src=gSelect(P.mine.length>=5?P.mine:P.all,10);
     if(!src.length){toast(T('gEmpty'),'oops');return}
     $('plWrong')&&($('plWrong').hidden=true);
-    GM={mode:mode,src:src,i:0,ok:0,all:P.all,back:back||''};
+    GM={mode:mode,src:src,i:0,ok:0,all:P.all,total:mode==='match'?src.reduce(function(n,r){return n+r.length},0):src.length,back:back||''};
     if(mode==='sprint'){GM.end=Date.now()+60000;clearInterval(SPT);SPT=setInterval(function(){if(!GM||GM.mode!=='sprint'){clearInterval(SPT);return}var l=Math.max(0,Math.ceil((GM.end-Date.now())/1000));$('plScore').textContent='⏱ '+l+' · ✓ '+GM.ok;$('plProg').style.width=Math.min(100,Math.round((60-l)*100/60))+'%';if(l<=0){clearInterval(SPT);endGame()}},250)}
     $('plMenu').hidden=true;$('plGame').hidden=false;nextQ();
   }
@@ -3574,8 +3594,9 @@ var DATA=window.DATA;
       if(hasProfile()){if(nb)pPatch({sb:sc});if(S.profile)S.profile.sb=Math.max(pb,sc);addXp(xps)}
       if(nb&&sc>0)fxWin('big');$('plRes').textContent=T('sprintRes',{a:sc,b:Math.max(pb,sc),x:xps})+(nb&&sc>0?' 🏆':'');$('plGame').hidden=true;$('plMenu').hidden=false;GM=null;missFlush();showWrong(wr);return;
     }
-    var xp=GM.ok*(GM.mode==='build'||GM.mode==='write'?15:10)+(GM.ok===GM.src.length?10:0);addXp(xp);if(GM.ok===GM.src.length&&GM.src.length>=3)fxWin('small');if(GM.task)taskResult(GM.task,GM.ok,GM.src.length);
-    $('plRes').textContent=T('plRes',{a:GM.ok,b:GM.src.length,x:xp});$('plGame').hidden=true;$('plMenu').hidden=false;var bk=GM.back,wr2=GM.wrong;GM=null;missFlush();showWrong(wr2);if(bk){showTab(bk);toast($('plRes').textContent)}
+    var total=GM.total||GM.src.length,complete=GM.ok===total;
+    var xp=GM.ok*(GM.mode==='build'||GM.mode==='write'?15:10)+(complete?10:0);addXp(xp);if(complete&&total>=3)fxWin('small');if(GM.task)taskResult(GM.task,GM.ok,total);
+    $('plRes').textContent=T('plRes',{a:GM.ok,b:total,x:xp});$('plGame').hidden=true;$('plMenu').hidden=false;var bk=GM.back,wr2=GM.wrong;GM=null;missFlush();showWrong(wr2);if(bk){showTab(bk);toast($('plRes').textContent)}
   }
   function nextQ(){
     if(GM.i>=GM.src.length){endGame();return}
@@ -3988,7 +4009,7 @@ var DATA=window.DATA;
   /* ---------- 🃏 Хос олох (санах ойн тоглоом) ---------- */
   function mcPool(P){
     var base=P.mine.length>=12?P.mine:P.all,seenH={},seenM={},out=[];
-    shuf(base).forEach(function(w){
+    gSelect(base,base.length).forEach(function(w){
       var m=mn(w.m);
       if(out.length>=12||!w.h||!m||seenH[w.h]||seenM[m]||m.length>28)return;
       seenH[w.h]=1;seenM[m]=1;out.push(w);
@@ -4040,10 +4061,10 @@ var DATA=window.DATA;
         m.moves++;
         var a=m.cards[m.open[0]],b=m.cards[m.open[1]];
         if(a.id===b.id&&a.t!==b.t){
-          a.ok=b.ok=true;a.open=b.open=false;m.open=[];m.done++;fxTone([659,880]);
-          mcRender();
+          a.ok=b.ok=true;a.open=b.open=false;m.open=[];m.done++;g.ok++;cmb(true);
+          missOk(a.w.h);srsGrade(a.w.h,2);fxTone([659,880]);
+          mcRender();$('plScore').textContent=scoreTxt();
           if(m.done===m.cards.length/2){
-            g.ok++;$('plScore').textContent=scoreTxt();
             setTimeout(function(){if(GM!==g)return;g.i++;nextQ()},1000);
           }
         }else{
