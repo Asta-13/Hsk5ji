@@ -74,6 +74,7 @@ test('navigation: grouped menu, URL history, keyboard flow and reduced-motion tr
   assert.match(shell, /navGroups\s*=\s*\[/);
   assert.match(shell, /history\[replace\?'replaceState':'pushState'\]/);
   assert.match(shell, /addEventListener\('popstate',applyRoute\)/);
+  assert.match(shell, /routeTabObserver/);
   assert.match(shell, /ArrowDown/);
   assert.match(shell, /Focus stays inside the modal menu/);
   assert.match(ui, /\.menu-group-title/);
