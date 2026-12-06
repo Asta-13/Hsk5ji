@@ -196,7 +196,7 @@
     if(!STORY)return;var v=STORY.data.vocab.filter(function(x){return x.h===h})[0];if(!v)return;
     if(wordsArr().some(function(w){return w.h===h})){storyRender();toast(T('tDupMine'),'think');return}
     var hit=hskLookup(h),level=hit?hit.l:STORY.data.level;
-    addWord(v.h,v.p,v.m,'',TODAY,level);syncSummary(TODAY);missOk(h);missFlush();
+    addWord(v.h,v.p,v.m,'',TODAY,level);syncSummary(TODAY);missFlush();
     renderAll();storyRender();toast(T('tAdded'),'cheer');
   }
   function storyVocabulary(h,known){
