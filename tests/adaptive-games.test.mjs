@@ -18,7 +18,7 @@ function select(pool, misses = {}, srs = [], favorites = []) {
   return new vm.Script('(' + match[0].replace('function gSelect', 'function') + ')').runInNewContext(context)(pool, pool.length);
 }
 
-test('adaptive game selection prioritizes due mistakes, then due SRS words', () => {
+test('adaptive game selection prioritizes due mistakes before due SRS words', () => {
   const pool = [{ h: '普通', m: 'энгийн' }, { h: '学习', m: 'сурах' }, { h: '认真', m: 'нухацтай' }];
   const ordered = select(pool, { '认真': { n: 3 } }, ['学习']);
   assert.deepEqual(Array.from(ordered, x => x.h), ['认真', '学习', '普通']);
