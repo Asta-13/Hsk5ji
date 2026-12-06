@@ -282,7 +282,7 @@
     else src=gSelect(P.mine.length>=5?P.mine:P.all,10);
     if(!src.length){toast(T('gEmpty'),'oops');return}
     $('plWrong')&&($('plWrong').hidden=true);
-    GM={mode:mode,src:src,i:0,ok:0,all:P.all,total:mode==='match'?src.reduce(function(n,r){return n+r.length},0):src.length,back:back||''};
+    GM={mode:mode,src:src,i:0,ok:0,earned:0,all:P.all,total:mode==='match'?src.reduce(function(n,r){return n+r.length},0):src.length,back:back||''};
     if(mode==='sprint'){GM.end=Date.now()+60000;clearInterval(SPT);SPT=setInterval(function(){if(!GM||GM.mode!=='sprint'){clearInterval(SPT);return}var l=Math.max(0,Math.ceil((GM.end-Date.now())/1000));$('plScore').textContent='⏱ '+l+' · ✓ '+GM.ok;$('plProg').style.width=Math.min(100,Math.round((60-l)*100/60))+'%';if(l<=0){clearInterval(SPT);endGame()}},250)}
     $('plMenu').hidden=true;$('plGame').hidden=false;nextQ();
   }
@@ -293,7 +293,7 @@
       if(nb&&sc>0)fxWin('big');$('plRes').textContent=T('sprintRes',{a:sc,b:Math.max(pb,sc),x:xps})+(nb&&sc>0?' 🏆':'');$('plGame').hidden=true;$('plMenu').hidden=false;GM=null;missFlush();showWrong(wr);return;
     }
     var total=GM.total||GM.src.length,complete=GM.ok===total;
-    var xp=GM.ok*(GM.mode==='build'||GM.mode==='write'?15:10)+(complete?10:0);addXp(xp);if(complete&&total>=3)fxWin('small');if(GM.task)taskResult(GM.task,GM.ok,total);
+    var xp=GM.mode==='type'?(GM.earned||0)+(complete?10:0):GM.ok*(GM.mode==='build'||GM.mode==='write'?15:10)+(complete?10:0);addXp(xp);if(complete&&total>=3)fxWin('small');if(GM.task)taskResult(GM.task,GM.ok,total);
     $('plRes').textContent=T('plRes',{a:GM.ok,b:total,x:xp});$('plGame').hidden=true;$('plMenu').hidden=false;var bk=GM.back,wr2=GM.wrong;GM=null;missFlush();showWrong(wr2);if(bk){showTab(bk);toast($('plRes').textContent)}
   }
   function nextQ(){
@@ -314,6 +314,13 @@
       $('plPrompt').innerHTML='<div style="font-size:1.3rem;font-weight:800">'+esc(q.p||'')+'</div><div style="font-size:1rem;font-weight:500;margin-top:2px">'+esc(mn(q.m))+'</div>';
       $('plOpts').innerHTML='<div id="wBox" style="display:flex;justify-content:center;min-height:240px"></div><div class="row" style="justify-content:center"><button class="btn ghost" type="button" data-speak="'+esc(q.h)+'">🔊</button><button class="btn ghost" type="button" data-whint="1">💡</button><button class="btn ghost" type="button" data-wskip="1">'+esc(T('micSkip'))+'</button></div>';
       wrWrite();return;
+    }
+    if(GM.mode==='type'){
+      GM.q=q;GM.lock=0;
+      $('plPrompt').innerHTML='<div class="sb-tr">'+esc(mn(q.m))+'</div>';
+      $('plOpts').innerHTML='<div class="row" style="justify-content:center;gap:8px"><input id="plTypeInput" type="text" lang="zh" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="'+esc(T('typePlaceholder'))+'" aria-label="'+esc(T('typePlaceholder'))+'" style="max-width:280px;text-align:center;font-family:var(--font-han);font-size:1.2rem"><button class="btn" type="button" data-typecheck="1">'+esc(T('typeCheck'))+'</button></div>';
+      try{$('plTypeInput').focus({preventScroll:true})}catch(e){}
+      return;
     }
     if(GM.mode==='speak'){
       GM.q=q;GM.tries=0;
