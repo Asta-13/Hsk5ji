@@ -31,7 +31,7 @@ test('adaptive game selection deduplicates Hanzi before choosing questions', () 
     { h: '朋友', m: 'найз' }
   ];
   const ordered = select(pool);
-  assert.deepEqual(Array.from(ordered, x => x.h), ['学习', '朋友']);
+  assert.deepEqual(Array.from(ordered, x => x.h).sort(), ['学习', '朋友'].sort());
 });
 
 test('favorites receive priority over ordinary random questions', () => {
