@@ -837,6 +837,13 @@ var DATA=window.DATA;
     $('menuBtn').classList.toggle('on',SUBT.indexOf(n)>-1);closeMenu();tbTitleUpdate();
     window.scrollTo(0,0);
     if(n==='cards')renderModes();
+    if(n==='hsk'){
+      if(DATA.EXD)renderHsk();
+      else if(window.ensureData){
+        $('hskList').innerHTML='<div class="hint">Жишээ өгүүлбэр ачаалж байна…</div>';
+        window.ensureData('EXD').then(function(){if(curTab()==='hsk')renderHsk()}).catch(function(){toast('Жишээ өгүүлбэр ачаалж чадсангүй. Дахин оролдоно уу.','oops')});
+      }else renderHsk();
+    }
     if(n==='list')renderLs();
     if(n==='play')renderPlay();
     if(n==='group'){renderGroup();refresh()}
@@ -1183,6 +1190,11 @@ var DATA=window.DATA;
 
   /* ── үг заах ── */
   function hzTeach(h,noIntro){
+    if(!DATA.EXD&&window.ensureData){
+      hzBot('Жишээ өгүүлбэр ачаалж байна…','think');
+      window.ensureData('EXD').then(function(){hzTeach(h,noIntro)}).catch(function(){hzBot('Жишээ өгүүлбэрийг ачаалж чадсангүй. Дахин оролдоорой.','oops')});
+      return;
+    }
     h=h||hzPick();
     if(!h){hzBot(HT('noWord'),'think');hzChips(hzMain());return}
     HZC.last=h;if(HZC.seen.indexOf(h)<0)HZC.seen.push(h);
@@ -1192,6 +1204,11 @@ var DATA=window.DATA;
     hzChips([{t:HT('q_listen'),a:'listen'},{t:HT('q_ex'),a:'ex'},{t:HT('q_add'),a:'add'},{t:HT('q_more'),a:'teach'},{t:HT('q_quiz'),a:'quiz'}]);
   }
   function hzExamples(){
+    if(!DATA.EXD&&window.ensureData){
+      hzBot('Жишээ өгүүлбэр ачаалж байна…','think');
+      window.ensureData('EXD').then(hzExamples).catch(function(){hzBot('Жишээ өгүүлбэрийг ачаалж чадсангүй. Дахин оролдоорой.','oops')});
+      return;
+    }
     var h=HZC.last;if(!h){hzBot(HT('noLast'),'think');hzChips(hzMain());return}
     var r=exFor(h).slice(0,3);
     if(!r.length)hzBot(HT('noEx'),'think');
@@ -1249,6 +1266,11 @@ var DATA=window.DATA;
     return m[x.length][y.length]/Math.max(x.length,y.length);
   }
   function hzTrStart(){
+    if(!DATA.EXD&&window.ensureData){
+      hzBot('Жишээ өгүүлбэр ачаалж байна…','think');
+      window.ensureData('EXD').then(hzTrStart).catch(function(){hzBot('Жишээ өгүүлбэрийг ачаалж чадсангүй. Дахин оролдоорой.','oops')});
+      return;
+    }
     var lv=hzLv(),all=Object.keys(HSKD||buildD(HSKRAW)),pool=[],seen={};
     all.sort(function(){return Math.random()-.5});
     for(var i=0;i<all.length&&pool.length<5;i++){
@@ -1950,7 +1972,7 @@ var DATA=window.DATA;
     var X=(window.DATA&&DATA.EXD)||{},seen={},o=[];
     Object.keys(X).forEach(function(h){var s=X[h];if(s&&s[0]&&!seen[s[0]]){seen[s[0]]=1;o.push({z:s[0],m:s[1]||''})}});
     try{gramList().forEach(function(g){if(g.z&&!seen[g.z]){seen[g.z]=1;o.push({z:g.z,m:g.t||''})}})}catch(e){}
-    if(o.length)EXI=o;return o;
+    if(o.length&&DATA.EXD)EXI=o;return o;
   }
   /* up to 3 example sentences for a word: its own first, then short ones from the whole corpus that contain it */
   function exFor(h){
@@ -3445,6 +3467,11 @@ var DATA=window.DATA;
   function gLevels(){var s=plLvSel();if(s)return [s];var lv=(S.profile&&S.profile.level)||2;return lv<=1?[1]:[lv-1,lv]}
   var SPT=null;
   function startGame(mode,custom,back){
+    if(!custom&&(mode==='build'||mode==='cloze')&&!DATA.EXD&&window.ensureData){
+      toast('Жишээ өгүүлбэр ачаалж байна…');
+      window.ensureData('EXD').then(function(){startGame(mode,custom,back)}).catch(function(){toast('Дасгалын өгөгдөл ачаалж чадсангүй. Дахин оролдоно уу.','oops')});
+      return;
+    }
     var P=gPool(),src;
     if(custom)src=shuf(custom).slice(0,10);
     else if(mode==='write'){
@@ -4031,7 +4058,13 @@ var DATA=window.DATA;
     $('exHist').innerHTML=h.length?'<b>'+esc(T('exHistT'))+'</b><br>'+h.map(function(r){return (r.m?'🧪 ':'')+esc(fmt(parseIso(r.d)))+' · HSK '+r.lv+' · '+r.ok+'/'+r.n+' ('+Math.round(r.ok*100/r.n)+'%) · '+exTime(r.s)}).join('<br>'):'';
   }
   function exStart(fixed){
-    var mock=exSel.mode==='mock'&&!fixed,qs=mock?mockBuild(exSel.lv,exSel.n):exBuild(exSel.lv,fixed,exSel.n);
+    var mock=exSel.mode==='mock'&&!fixed;
+    if(mock&&!DATA.EXD&&window.ensureData){
+      toast('Жишээ өгүүлбэр ачаалж байна…');
+      window.ensureData('EXD').then(function(){exStart(fixed)}).catch(function(){toast('Шалгалтын өгөгдөл ачаалж чадсангүй. Дахин оролдоно уу.','oops')});
+      return;
+    }
+    var qs=mock?mockBuild(exSel.lv,exSel.n):exBuild(exSel.lv,fixed,exSel.n);
     if(qs.length<(mock?6:2)){toast(T('tWords'),'oops');return}
     EX={lv:exSel.lv,qs:qs,i:0,t0:Date.now(),running:true,lock:0,mock:mock,limit:mock?qs.length*45:0};
     exShow('exRun');clearInterval(exTimer);
@@ -4386,14 +4419,13 @@ var DATA=window.DATA;
    [['yī','一','нэг'],['yí','姨','ээжийн эгч'],['yǐ','以','-аар'],['yì','意','санаа']]
   ];
   var RAD=DATA.RAD;
-  var EXD=DATA.EXD;
   var SCN=DATA.SCN;
   var SC_L={mn:['🎬 Харилцан яриа','🔤 Үг/өгүүлбэр'],en:['🎬 Dialogue','🔤 Words/sentences'],ru:['🎬 Диалог','🔤 Слова/предложения'],ja:['🎬 会話','🔤 単語・文']};
   var DK=null;
   function dkNorm(t){return String(t||'').replace(/[\s　-〿＀-￯.,!?;:'"()\-—…·]/g,'')}
   function dkPool(lv){
     var pool=hskPool(),L={};pool.forEach(function(x){L[x.h]=x.l});
-    var out=[],seen={};Object.keys(EXD).forEach(function(h){var l=L[h];if(!l||l>lv)return;var z=EXD[h][0];if(!seen[z]){seen[z]=1;out.push({z:z,m:EXD[h][1]})}});
+    var X=(window.DATA&&DATA.EXD)||{},out=[],seen={};Object.keys(X).forEach(function(h){var l=L[h];if(!l||l>lv)return;var z=X[h][0];if(!seen[z]){seen[z]=1;out.push({z:z,m:X[h][1]})}});
     return out;
   }
   function dkMake(){
@@ -4437,7 +4469,15 @@ var DATA=window.DATA;
     var b=e.target.closest('[data-dklv]');if(b){DK=DK||{};DK.lv=+b.dataset.dklv;dkRender();return}
     b=e.target.closest('[data-dkmode]');if(b){DK=DK||{};DK.mode=b.dataset.dkmode;dkRender();return}
     b=e.target.closest('[data-dkn]');if(b){DK=DK||{};DK.len=+b.dataset.dkn;dkRender();return}
-    if(e.target.closest('[data-dkstart]')){DK=DK||{};DK.lv=DK.lv||Math.min(lvOf(),4);DK.len=DK.len||3;DK.val='';dkMake();dkRender();setTimeout(function(){dkSay('n')},200);return}
+    if(e.target.closest('[data-dkstart]')){
+      DK=DK||{};DK.lv=DK.lv||Math.min(lvOf(),4);DK.len=DK.len||3;DK.val='';
+      if(DK.mode!=='s'&&!DATA.EXD&&window.ensureData){
+        toast('Жишээ өгүүлбэр ачаалж байна…');
+        window.ensureData('EXD').then(function(){dkMake();dkRender();setTimeout(function(){dkSay('n')},200)}).catch(function(){toast('Дасгалын өгөгдөл ачаалж чадсангүй. Дахин оролдоно уу.','oops')});
+        return;
+      }
+      dkMake();dkRender();setTimeout(function(){dkSay('n')},200);return;
+    }
     b=e.target.closest('[data-dkplay]');if(b){if(DK&&DK.text)dkSay(b.dataset.dkplay);return}
     if(e.target.closest('[data-dkcheck]')&&DK&&DK.items){
       var v=$('dkIn').value;DK.val=v;var u=dkNorm(v),t=dkNorm(DK.text),r=dkLcs(t,u);
