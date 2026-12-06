@@ -98,5 +98,6 @@ test('story vocabulary can be saved into the personal word list and SRS', () => 
   assert.match(games, /addWord\(v\.h,v\.p,v\.m,'',TODAY,level\)/);
   assert.match(games, /syncSummary\(TODAY\)/);
   assert.match(games, /wordsArr\(\)\.some\(function\(w\)\{return w\.h===h\}\)/);
-  assert.match(games, /data-story-save\]\)\)\{storySaveWord/);
+  assert.match(games, /data-story-save/);
+  assert.match(games, /closest\('\[data-story-save\]'\)\)\)\{storySaveWord/);
 });
