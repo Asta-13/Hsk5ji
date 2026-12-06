@@ -23,3 +23,9 @@ test('runtime UI gate uses the same strict expiry validator', () => {
   assert.match(source, /function isPrem\(\)\{return !PREM\.cfg\.on\|\|isOwner\|\|premiumDateActive\(PREM\.until,TODAY\)\}/);
   assert.match(source, /var has=premiumDateActive\(PREM\.until,TODAY\)/);
 });
+
+test('generated app bundle contains the strict Premium gate', () => {
+  const bundle = readFileSync(new URL('../js/app.js', import.meta.url), 'utf8');
+  assert.match(bundle, /function premiumDateActive\(until,todayISO\)/);
+  assert.match(bundle, /premiumDateActive\(PREM\.until,TODAY\)/);
+});
