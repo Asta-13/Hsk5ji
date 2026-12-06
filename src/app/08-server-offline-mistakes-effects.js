@@ -315,6 +315,14 @@
       $('plOpts').innerHTML='<div id="wBox" style="display:flex;justify-content:center;min-height:240px"></div><div class="row" style="justify-content:center"><button class="btn ghost" type="button" data-speak="'+esc(q.h)+'">🔊</button><button class="btn ghost" type="button" data-whint="1">💡</button><button class="btn ghost" type="button" data-wskip="1">'+esc(T('micSkip'))+'</button></div>';
       wrWrite();return;
     }
+    if(GM.mode==='dictation'){
+      GM.q=q;GM.lock=0;
+      $('plPrompt').innerHTML='<div class="sb-tr">🎧 '+esc(T('dictListen'))+'</div>';
+      $('plOpts').innerHTML='<div class="row" style="justify-content:center;gap:8px;flex-wrap:wrap"><button class="btn ghost" type="button" data-dictplay="1">🔊 '+esc(T('dictReplay'))+'</button><input id="plDictInput" type="text" lang="zh" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="'+esc(T('dictPlaceholder'))+'" aria-label="'+esc(T('dictPlaceholder'))+'" style="max-width:280px;text-align:center;font-family:var(--font-han);font-size:1.2rem"><button class="btn" type="button" data-dictcheck="1">'+esc(T('dictCheck'))+'</button></div>';
+      try{speak(q.h)}catch(e){}
+      try{$('plDictInput').focus({preventScroll:true})}catch(e){}
+      return;
+    }
     if(GM.mode==='type'){
       GM.q=q;GM.lock=0;
       $('plPrompt').innerHTML='<div class="sb-tr">'+esc(mn(q.m))+'</div>';
