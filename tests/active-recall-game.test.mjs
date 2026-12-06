@@ -18,7 +18,7 @@ test('active recall game prompts learners to recall and type Hanzi from the Mong
 });
 
 test('typed Hanzi game awards XP only for correct answers and updates recall progress', () => {
-  assert.match(games, /g\.ok\+\+;g\.earned\+=10;missOk\(g\.q\.h\);srsGrade\(g\.q\.h,2\)/);
+  assert.match(games, /g\.ok\+\+;g\.earned\+=10;gCorrect\(g\.q\)/);
   assert.match(games, /gMiss\(g\.q\);srsGrade\(g\.q\.h,0\)/);
   assert.match(core, /GM\.mode==='type'\?\(GM\.earned\|\|0\)/);
 });
