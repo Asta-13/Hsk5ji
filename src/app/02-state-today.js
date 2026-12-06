@@ -51,6 +51,25 @@
     nPatch('act',date,{w:cnt,m:a.m||0});
   }
   function wordsArr(){return Object.keys(S.words).map(function(k){return S.words[k]})}
+  /* Free, local-first backup: export only learning data, never credentials or auth tokens. */
+  function exportLearningBackup(){
+    try{
+      var payload={app:'HSK5ji',schema:1,exportedAt:new Date().toISOString(),data:{
+        profile:JSON.parse(JSON.stringify(S.profile||{})),
+        words:wordsArr().map(function(w){var x=cleanW(w);x.l=w.l;return x}),
+        activity:JSON.parse(JSON.stringify(S.act||{})),
+        checks:JSON.parse(JSON.stringify(S.chk||{}))
+      }};
+      var blob=new Blob([JSON.stringify(payload,null,2)],{type:'application/json;charset=utf-8'});
+      var url=URL.createObjectURL(blob),a=document.createElement('a');
+      a.href=url;a.download='hsk5ji-backup-'+TODAY+'.json';a.style.display='none';
+      document.body.appendChild(a);a.click();a.remove();
+      setTimeout(function(){URL.revokeObjectURL(url)},1500);
+      toast(T('backupDone'),'cheer');
+    }catch(e){toast(T('backupError'),'oops')}
+  }
+  var backupBtn=$('backupExport');
+  if(backupBtn)backupBtn.addEventListener('click',exportLearningBackup);
 
   /* ---------- plan helpers ---------- */
   function tasksFor(){
@@ -112,6 +131,13 @@
     $('menuBtn').classList.toggle('on',SUBT.indexOf(n)>-1);closeMenu();tbTitleUpdate();
     window.scrollTo(0,0);
     if(n==='cards')renderModes();
+    if(n==='hsk'){
+      if(DATA.EXD)renderHsk();
+      else if(window.ensureData){
+        $('hskList').innerHTML='<div class="hint">Жишээ өгүүлбэр ачаалж байна…</div>';
+        window.ensureData('EXD').then(function(){if(curTab()==='hsk')renderHsk()}).catch(function(){toast('Жишээ өгүүлбэр ачаалж чадсангүй. Дахин оролдоно уу.','oops')});
+      }else renderHsk();
+    }
     if(n==='list')renderLs();
     if(n==='play')renderPlay();
     if(n==='group'){renderGroup();refresh()}
@@ -176,12 +202,47 @@
     }
     el.hidden=!n;if(n)el.textContent=T('tkRemind',{n:n})+(late?' · '+T('tkLate',{n:late}):'');
   }
+  function learningSnapshot(activity,misses,todayISO){
+    var base=new Date(todayISO+'T00:00:00Z'),active=0,words=0,best=0,recent=0,previous=0;
+    for(var i=0;i<30;i++){
+      var key=new Date(base.getTime()-i*86400000).toISOString().slice(0,10),a=activity&&activity[key]||{};
+      var w=Math.max(0,Number(a.w)||0);
+      if(w>0||(Number(a.m)||0)>0)active++;
+      words+=w;if(w>best)best=w;
+      if(i<7)recent+=w;else if(i<14)previous+=w;
+    }
+    var weak=Object.keys(misses||{}).map(function(h){var m=misses[h]||{};return {h:h,n:Math.max(0,Number(m.n)||0)}})
+      .filter(function(x){return x.h&&x.n>0}).sort(function(a,b){return b.n-a.n||a.h.localeCompare(b.h)}).slice(0,3);
+    return {activeDays:active,words:words,average:active?Math.round(words/active*10)/10:0,bestDay:best,recent7:recent,previous7:previous,
+      change:previous?Math.round((recent-previous)*100/previous):null,weak:weak};
+  }
   function renderProg(){
     var c=$('progCard');if(!c)return;if(!hasProfile()){c.hidden=true;return}c.hidden=false;
     var ws=[],mx=1,tot=0;
     for(var k=7;k>=0;k--){var sum=0;for(var d=0;d<7;d++){var a=S.act&&S.act[iso(plus(today,-(k*7+d)))];if(a)sum+=a.w||0}ws.push(sum);tot+=sum;if(sum>mx)mx=sum}
     $('progBars').innerHTML=ws.map(function(v,i){return '<div><b>'+(v||'')+'</b><i style="height:'+Math.round(v*80/mx)+'px"></i><span>'+(i===7?T('progNow'):'-'+(7-i))+'</span></div>'}).join('');
     $('progSum').textContent=T('progSum',{a:wordsArr().length,b:tot,s:streakNow()});
+  }
+  function renderAnalytics(){
+    var el=$('analyticsCard');if(!el)return;
+    if(!hasProfile()){el.hidden=true;return}
+    el.hidden=false;
+    if(typeof isPrem!=='function'||!isPrem()){
+      el.innerHTML=premLock().replace('<div class="card prlock">','<div class="prlock">');
+      return;
+    }
+    var x=learningSnapshot(S.act,S.profile.miss,TODAY),trend=x.change===null?T(x.recent7?'anTrendNew':'anTrendFlat'):x.change>0?T('anTrendUp',{n:x.change}):x.change<0?T('anTrendDown',{n:Math.abs(x.change)}):T('anTrendFlat');
+    var weak=x.weak.length?x.weak.map(function(w){
+      var hit=hskLookup(w.h)||{},meaning=hM(w.h)||hit.m||'';
+      return '<div class="insight-word"><b lang="zh">'+esc(w.h)+'</b><span>'+esc(meaning)+'</span><small>'+esc(T('anMissTimes',{n:w.n}))+'</small></div>';
+    }).join(''):'<p class="hint">'+esc(T('anNoMistakes'))+'</p>';
+    el.innerHTML='<div class="insight-head"><div><div class="label">PRO · '+esc(T('anTitle'))+'</div><p class="hint">'+esc(T('anSub'))+'</p></div><span class="insight-mark" aria-hidden="true">✦</span></div>'+
+      '<div class="insight-grid">'+
+      '<div class="insight-stat"><b>'+x.activeDays+'/30</b><span>'+esc(T('anDays',{n:x.activeDays}))+'</span></div>'+
+      '<div class="insight-stat"><b>'+x.words+'</b><span>'+esc(T('anWords',{n:x.words}))+'</span></div>'+
+      '<div class="insight-stat"><b>'+x.average+'</b><span>'+esc(T('anAvg',{n:x.average}))+'</span></div>'+
+      '<div class="insight-stat"><b>'+x.bestDay+'</b><span>'+esc(T('anBest',{n:x.bestDay}))+'</span></div></div>'+
+      '<div class="insight-trend">'+esc(trend)+'</div><div class="insight-weak"><h3>'+esc(T('anWeakTitle'))+'</h3>'+weak+'</div>';
   }
   function todayTopRender(){
     var d=$('dateTx'),f=$('flameTx');if(!d||!f)return;

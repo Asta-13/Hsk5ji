@@ -1,3 +1,16 @@
+  /* Сонсголын диктант: зөвхөн ханз тэмдэгтийг харьцуулна. */
+  function dictationNormalize(s){return String(s||'').normalize('NFKC').replace(/[^\u3400-\u9fff]/g,'')}
+  function dictationCheck(){
+    var q=GM&&GM.q;if(!q||GM.lock)return;
+    var input=$('plDictInput'),answer=dictationNormalize(input&&input.value),target=dictationNormalize(q.h);
+    if(!answer){if(input)input.focus();return}
+    GM.lock=1;
+    var ok=answer===target;
+    $('plBuilt').style.color=ok?'var(--ok)':'var(--bad)';
+    $('plBuilt').innerHTML=(ok?'✓ ':'✗ ')+revHtml(q);
+    if(ok){GM.ok++;gCorrect(q);cmb(true);$('plScore').textContent=scoreTxt();setTimeout(function(g0){return function(){if(GM!==g0)return;g0.lock=0;g0.i++;nextQ()}}(GM),1200)}
+    else{gMiss(q);srsGrade(q.h,0);cmb(false);$('plScore').textContent=scoreTxt();holdNext(GM)}
+  }
   /* ---------- Бичих дасгал: иероглифыг зураасны дарааллаар, гаргалгүйгээр бичнэ ---------- */
   function wrStop(){try{if(GM&&GM.hw)GM.hw.cancelQuiz()}catch(e){}if(GM)GM.hw=null}
   function wrWrite(){
@@ -21,7 +34,7 @@
         var ok=g.wm<=2*g.chars.length;
         $('plBuilt').style.color=ok?'var(--ok)':'var(--bad)';
         $('plBuilt').textContent=(ok?'✓ ':'✗ ')+g.q.h+(g.wm?' · '+g.wm+'×':'');
-        if(ok){g.ok++;missOk(g.q.h)}else{gMiss(g.q);srsGrade(g.q.h,0)}
+        if(ok){g.ok++;gCorrect(g.q)}else{gMiss(g.q);srsGrade(g.q.h,0)}
         g.lock=1;setTimeout(function(){if(GM!==g)return;g.lock=0;g.i++;nextQ()},ok?900:1700);
       }});
     });
@@ -40,7 +53,7 @@
     });
     var need=t.length<=2?1:.75,ok=!t||best>=need;g.rec=null;
     $('plBuilt').style.color=ok?'var(--ok)':'var(--bad)';
-    if(ok){$('plBuilt').textContent='✓ '+heard;g.ok++;missOk(g.q.h);g.lock=1;micNext(g,900)}
+    if(ok){$('plBuilt').textContent='✓ '+heard;g.ok++;gCorrect(g.q);g.lock=1;micNext(g,900)}
     else if(++g.tries<2){g.lock=0;$('plBuilt').textContent=T('micHeard')+' '+(heard||'—')+' · '+T('micRetry')}
     else{gMiss(g.q);srsGrade(g.q.h,0);g.lock=1;$('plBuilt').textContent=(heard||'—')+'  →  '+g.q.h;micNext(g,1800)}
   }
@@ -67,6 +80,8 @@
     if(e.target.closest('#plBack')){micStop();wrStop();GM=null;$('plGame').hidden=true;$('plMenu').hidden=false;showTab('today');return}
     if(e.target.closest('#plQuit')){micStop();wrStop();clearInterval(SPT);var qw=GM&&GM.wrong;GM=null;missFlush();if(qw&&qw.length)showWrong(qw);$('plGame').hidden=true;$('plMenu').hidden=false;return}
     if(!GM)return;
+    b=e.target.closest('[data-dictplay]');if(b&&GM.mode==='dictation'){try{speak(GM.q.h)}catch(x){}return}
+    b=e.target.closest('[data-dictcheck]');if(b&&GM.mode==='dictation'){dictationCheck();return}
     b=e.target.closest('[data-wskip]');if(b&&GM.mode==='write'){wrStop();GM.lock=0;GM.i++;nextQ();return}
     b=e.target.closest('[data-whint]');if(b&&GM.mode==='write'){if(GM.hw&&!GM.hinted){GM.hinted=true;GM.wm+=2;try{GM.hw.showOutline()}catch(x){}}return}
     b=e.target.closest('[data-micskip]');if(b&&GM.mode==='speak'){micStop();GM.lock=0;GM.i++;nextQ();return}
@@ -75,7 +90,7 @@
     if(b&&!GM.lock){
       GM.lock=1;var ok=b.dataset.opt===GM.q.h;b.style.background=ok?'var(--ok)':'var(--bad)';b.style.color='#fff';
       if(!ok)document.querySelectorAll('#plOpts [data-opt]').forEach(function(x){if(x.dataset.opt===GM.q.h){x.style.background='var(--ok)';x.style.color='#fff'}});
-      if(ok){GM.ok++;missOk(GM.q.h)}else{gMiss(GM.q);srsGrade(GM.q.h,0)}
+      if(ok){GM.ok++;gCorrect(GM.q)}else{gMiss(GM.q);srsGrade(GM.q.h,0)}
       cmb(ok);b.classList.add(ok?'gpop':'gshake');
       if(GM.mode==='sprint'&&ok&&GM.combo>0&&GM.combo%5===0){GM.end+=3000;toast(T('sprBonus'),'cheer')}
       if(GM.mode!=='sprint'){$('plScore').textContent=scoreTxt();if(ok&&GM.combo>=3&&GM.combo%3===0)fxTone([784,988])}
@@ -133,6 +148,83 @@
       tkBub('t','<span class="tkav">老师</span><div class="tkh">'+esc(x.h||T('talkHint'))+'</div>','hint');
     }
   }
+  /* ---------- Story-based learning: reading, audio, vocabulary and comprehension ---------- */
+  var STORY=null,STORYDATA=null,STORYLEVEL=0,STORYPROGRESS={};
+  try{STORYPROGRESS=JSON.parse(lget('hsk-story-progress')||'{}')||{}}catch(e){STORYPROGRESS={}}
+  function storyText(a){var i=['mn','en','ru','ja'].indexOf(document.documentElement.lang);return a&&a[i>=0?i:0]||''}
+  function storySave(){try{lset('hsk-story-progress',JSON.stringify(STORYPROGRESS))}catch(e){}}
+  function storyOpen(){
+    $('plMenu').hidden=true;$('plGame').hidden=true;$('storyView').hidden=false;
+    if(STORYDATA){storyList();return}
+    $('storyContent').innerHTML='<p class="hint">'+esc(T('libLoading'))+'</p>';
+    fetch('data/graded-stories.json').then(function(r){if(!r.ok)throw Error('story data');return r.json()}).then(function(d){STORYDATA=d.stories||[];storyList()}).catch(function(){ $('storyContent').textContent=T('tConnErr')});
+  }
+  function storyBack(){STORY=null;$('storyView').hidden=true;$('plMenu').hidden=false}
+  function storyList(){
+    STORY=null;var levels=[0,1,2,3],items=STORYDATA.filter(function(s){return !STORYLEVEL||s.level===STORYLEVEL});
+    $('storyContent').innerHTML='<p class="hint">'+esc(T('storyIntro'))+'</p><div class="chips">'+levels.map(function(l){return '<button type="button" class="chip" data-story-level="'+l+'" aria-pressed="'+(STORYLEVEL===l)+'">'+(l?'HSK '+l:T('all'))+'</button>'}).join('')+'</div><div class="story-list">'+(items.length?items.map(function(s){var d=STORYPROGRESS[s.id];return '<button class="story-card" type="button" data-story-id="'+esc(s.id)+'"><b>'+esc(storyText(s.title))+'</b><div class="story-meta">HSK '+s.level+' · '+s.lines.length+' '+esc(T('storyRead'))+' · '+s.quiz.length+' '+esc(T('storyQuiz'))+(d!=null?' · ✓ '+d+'/'+s.quiz.length:'')+'</div><div class="hint">'+esc(storyText(s.intro))+'</div></button>'}).join(''):'<p class="hint">'+esc(T('storyNo'))+'</p>')+'</div>';
+  }
+  function storyStart(id){
+    var s=STORYDATA.filter(function(x){return x.id===id})[0];if(!s)return;
+    STORY={data:s,q:0,correct:0,answered:false,showPy:false,showMn:false,known:{}};
+    storyRender();
+  }
+  function storyRender(){
+    var s=STORY.data;
+    var lines=s.lines.map(function(x,i){return '<div class="story-line"><div class="story-cn" lang="zh">'+esc(x.z)+'</div>'+(STORY.showPy?'<div class="story-py">'+esc(x.p)+'</div>':'')+(STORY.showMn?'<div class="story-mn">'+esc(x.m)+'</div>':'')+'<div class="story-actions"><button class="btn small ghost" type="button" data-story-speak="'+i+'">🔊</button></div></div>'}).join('');
+    var vocab=s.vocab.map(function(v){var done=STORY.known[v.h],saved=wordsArr().some(function(w){return w.h===v.h});return '<div><button type="button" data-story-speak-word="'+esc(v.h)+'"><b lang="zh">'+esc(v.h)+'</b><br><small>'+esc(v.p)+' · '+esc(v.m)+'</small></button><div class="story-actions"><button class="btn small ghost" type="button" data-story-save="'+esc(v.h)+'" '+(saved?'disabled':'')+'>'+esc(saved?T('myWords'):T('addBtn'))+'</button><button class="btn small ghost" type="button" data-story-known="'+esc(v.h)+'" '+(done?'disabled':'')+'>'+esc(T('storyKnown'))+'</button><button class="btn small ghost" type="button" data-story-review="'+esc(v.h)+'">'+esc(T('storyReview'))+'</button></div></div>'}).join('');
+    $('storyContent').innerHTML='<button class="chip" type="button" data-story-list="1">← '+esc(T('storyList'))+'</button><div class="story-meta">HSK '+s.level+'</div><h3>'+esc(storyText(s.title))+'</h3><p class="hint">'+esc(storyText(s.intro))+'</p><div class="story-actions"><button class="chip" type="button" data-story-py="1" aria-pressed="'+STORY.showPy+'">'+esc(T('storyPinyin'))+'</button><button class="chip" type="button" data-story-mn="1" aria-pressed="'+STORY.showMn+'">'+esc(T('storyMeaning'))+'</button><button class="btn small" type="button" data-story-audio="1">🔊 '+esc(T('storyRead'))+'</button></div>'+lines+'<h3>'+esc(T('storyWords'))+'</h3><div class="story-vocab">'+vocab+'</div><h3>'+esc(T('storyQuiz'))+'</h3><div id="storyQuizBox"></div>';
+    storyQuizRender();
+  }
+  function storyQuizRender(){
+    var g=STORY,s=g.data.quiz[g.q],box=$('storyQuizBox');if(!box)return;
+    if(!s){storyFinish();return}
+    box.innerHTML='<p><b>'+(g.q+1)+' / '+g.data.quiz.length+' · '+esc(storyText(s.q))+'</b></p>'+s.o.map(function(o,i){return '<button class="btn ghost story-quiz-opt" type="button" data-story-answer="'+i+'" '+(g.answered?'disabled':'')+'>'+esc(storyText(o))+'</button>'}).join('')+(g.answered?'<p class="'+(g.lastCorrect?'story-good':'story-bad')+'">'+(g.lastCorrect?'✓ ':'✗ ')+esc(storyText(s.w))+'</p><button class="btn" type="button" data-story-next="1">'+esc(T('storyNext'))+'</button>':'');
+  }
+  function storyAnswer(i){
+    var g=STORY,s=g.data.quiz[g.q];if(!s||g.answered)return;
+    g.answered=true;g.lastCorrect=i===s.a;if(g.lastCorrect)g.correct++;
+    storyQuizRender();
+  }
+  function storyFinish(){
+    var g=STORY,s=g.data,n=s.quiz.length,old=STORYPROGRESS[s.id]||0,xp=g.correct*5+(g.correct===n?10:0);
+    if(g.correct>old){STORYPROGRESS[s.id]=g.correct;storySave()}
+    if(hasProfile()&&g.correct>0)addXp(xp);
+    $('storyQuizBox').innerHTML='<h3>'+esc(T('storyDone'))+'</h3><p class="story-good">'+esc(T('storyResult',{a:g.correct,b:n,x:hasProfile()?xp:0}))+'</p><div class="story-actions"><button class="btn" type="button" data-story-again="'+esc(s.id)+'">'+esc(T('storyAgain'))+'</button><button class="btn ghost" type="button" data-story-list="1">'+esc(T('storyList'))+'</button></div>';
+  }
+  function storySaveWord(h){
+    if(!STORY)return;var v=STORY.data.vocab.filter(function(x){return x.h===h})[0];if(!v)return;
+    if(wordsArr().some(function(w){return w.h===h})){storyRender();toast(T('tDupMine'),'think');return}
+    var hit=hskLookup(h),level=hit?hit.l:STORY.data.level;
+    addWord(v.h,v.p,v.m,'',TODAY,level);syncSummary(TODAY);missFlush();
+    renderAll();storyRender();toast(T('tAdded'),'cheer');
+  }
+  function storyVocabulary(h,known){
+    if(!STORY)return;var v=STORY.data.vocab.filter(function(x){return x.h===h})[0];if(!v)return;
+    if(known){gCorrect({h:v.h,p:v.p,m:v.m});STORY.known[h]=1}
+    else{missAdd({h:v.h,p:v.p,m:v.m});srsGrade(v.h,0)}
+    missFlush();storyRender();
+    if(!known)toast(T('storySaved'),'think');
+  }
+  document.addEventListener('click',function(e){
+    var b;
+    if((b=e.target.closest('[data-story-open]'))){STORYLEVEL=0;storyOpen();return}
+    if((b=e.target.closest('[data-story-back]'))){storyBack();return}
+    if((b=e.target.closest('[data-story-level]'))){STORYLEVEL=+b.dataset.storyLevel;storyList();return}
+    if((b=e.target.closest('[data-story-id]'))){storyStart(b.dataset.storyId);return}
+    if((b=e.target.closest('[data-story-list]'))){storyList();return}
+    if((b=e.target.closest('[data-story-py]'))){STORY.showPy=!STORY.showPy;storyRender();return}
+    if((b=e.target.closest('[data-story-mn]'))){STORY.showMn=!STORY.showMn;storyRender();return}
+    if((b=e.target.closest('[data-story-audio]'))){var seq=STORY.data.lines.map(function(x){return x.z}),n=0;(function play(){if(n>=seq.length)return;speak(seq[n++],function(){setTimeout(play,350)})})();return}
+    if((b=e.target.closest('[data-story-speak]'))){speak(STORY.data.lines[+b.dataset.storySpeak].z);return}
+    if((b=e.target.closest('[data-story-speak-word]'))){speak(b.dataset.storySpeakWord);return}
+    if((b=e.target.closest('[data-story-save]'))){storySaveWord(b.dataset.storySave);return}
+    if((b=e.target.closest('[data-story-known]'))){storyVocabulary(b.dataset.storyKnown,true);return}
+    if((b=e.target.closest('[data-story-review]'))){storyVocabulary(b.dataset.storyReview,false);return}
+    if((b=e.target.closest('[data-story-answer]'))){storyAnswer(+b.dataset.storyAnswer);return}
+    if((b=e.target.closest('[data-story-next]'))){STORY.q++;STORY.answered=false;storyQuizRender();return}
+    if((b=e.target.closest('[data-story-again]'))){storyStart(b.dataset.storyAgain);return}
+  });
   function tkEnd(){
     var sc=TK.sc,n=sc.turns.length,a=TK.first,xp=a*10+(a===n?10:0);
     if(hasProfile())addXp(xp);if(a===n)fxWin('small');
@@ -158,7 +250,14 @@
   });
   /* гараас хариулах: 1-4 (эсвэл a-d) сонголт, Esc гарах — компьютер дээр хурдан тоглоход */
   document.addEventListener('keydown',function(e){
-    if(!GM||GM.lock||e.ctrlKey||e.metaKey||e.altKey||/INPUT|TEXTAREA|SELECT/.test((e.target||{}).tagName||''))return;
+    if(!GM||GM.lock||e.ctrlKey||e.metaKey||e.altKey)return;
+    if(GM.mode==='dictation'&&e.key==='Enter'&&(e.target||{}).id==='plDictInput'){
+      e.preventDefault();var dictBtn=document.querySelector('#plOpts [data-dictcheck]');if(dictBtn)dictBtn.click();return;
+    }
+    if(GM.mode==='type'&&e.key==='Enter'&&(e.target||{}).id==='plTypeInput'){
+      e.preventDefault();var check=document.querySelector('#plOpts [data-typecheck]');if(check)check.click();return;
+    }
+    if(/INPUT|TEXTAREA|SELECT/.test((e.target||{}).tagName||''))return;
     var k=e.key,n=/^[1-4]$/.test(k)?+k-1:'abcd'.indexOf(String(k).toLowerCase());
     if(n<0||String(k).length!==1)return;
     var bs=document.querySelectorAll('#plOpts [data-opt],#plOpts [data-topt]');
@@ -166,8 +265,15 @@
   });
   $('plBack')&&0;
   function gMiss(q){missAdd(q);if(GM&&q&&q.h){var a=GM.wrong=GM.wrong||[];if(!a.some(function(x){return x.h===q.h}))a.push(q)}}
-  function showWrong(a){var el=$('plWrong');if(!el)return;if(!a||!a.length){el.hidden=true;return}
-    el.innerHTML='<b>'+esc(T('plWrongT'))+'</b>'+a.slice(0,12).map(function(q){return '<div class="pw"><span lang="zh" class="pwh">'+esc(q.h||q.z||'')+'</span><span class="pwp">'+esc(q.p||'')+'</span><span class="pwm">'+esc(mn(q.m)||'')+'</span></div>'}).join('');el.hidden=false}
+  /* Тоглоом бүрийн зөв хариултыг SRS-д ижил түвшнээр бүртгэнэ. */
+  function gCorrect(q){if(!q||!q.h)return;missOk(q.h);srsGrade(q.h,2)}
+  var WRONG=[];
+  function showWrong(a){var el=$('plWrong');if(!el)return;WRONG=(a||[]).slice(0,12);if(!WRONG.length){el.hidden=true;return}
+    el.innerHTML='<b>'+esc(T('plWrongT'))+'</b>'+WRONG.map(function(q){return '<div class="pw"><span lang="zh" class="pwh">'+esc(q.h||q.z||'')+'</span><span class="pwp">'+esc(q.p||'')+'</span><span class="pwm">'+esc(mn(q.m)||'')+'</span></div>'}).join('')+'<button class="btn small" type="button" data-wrong-practice="1">'+esc(T('lsPractice'))+'</button>';el.hidden=false}
+  document.addEventListener('click',function(e){
+    var b=e.target.closest('[data-wrong-practice]');if(!b||!WRONG.length)return;
+    var retry=WRONG.slice();showTab('play');startGame('mean',retry,'play');
+  });
   function scoreTxt(){return '✓ '+GM.ok+((GM.combo||0)>=3?' · 🔥 '+GM.combo:'')}
   function cmb(ok){if(GM)GM.combo=ok?(GM.combo||0)+1:0}
 
@@ -372,7 +478,7 @@
   /* ---------- 🃏 Хос олох (санах ойн тоглоом) ---------- */
   function mcPool(P){
     var base=P.mine.length>=12?P.mine:P.all,seenH={},seenM={},out=[];
-    shuf(base).forEach(function(w){
+    gSelect(base,base.length).forEach(function(w){
       var m=mn(w.m);
       if(out.length>=12||!w.h||!m||seenH[w.h]||seenM[m]||m.length>28)return;
       seenH[w.h]=1;seenM[m]=1;out.push(w);
@@ -399,6 +505,25 @@
     var pl=t.closest('[data-pl]');
     if(pl){lset('hsk-pl',pl.dataset.pl);renderPlLv();return}
     var g=GM;if(!g)return;
+    /* Идэвхтэй санах: утгыг хараад ханзыг өөрөө бичнэ. */
+    var typeCheck=t.closest('[data-typecheck]');
+    if(typeCheck&&g.mode==='type'&&!g.lock){
+      var typed=$('plTypeInput'),answer=typed?typed.value.normalize('NFC').replace(/[\s，。！？、,.!?]/g,''):'';
+      var expected=String(g.q.h||'').normalize('NFC').replace(/\s/g,'');
+      g.lock=1;
+      var ok=!!answer&&answer===expected;
+      if(ok){
+        g.ok++;g.earned+=10;gCorrect(g.q);cmb(true);
+        $('plBuilt').style.color='var(--ok)';$('plBuilt').innerHTML=revHtml(g.q);
+        $('plScore').textContent=scoreTxt();
+        setTimeout(function(){if(GM!==g)return;g.lock=0;g.i++;nextQ()},1000);
+      }else{
+        gMiss(g.q);srsGrade(g.q.h,0);cmb(false);
+        $('plBuilt').style.color='var(--bad)';$('plBuilt').innerHTML='✗ '+revHtml(g.q);
+        $('plScore').textContent=scoreTxt();holdNext(g);
+      }
+      return;
+    }
     /* Тон таах */
     var to=t.closest('[data-topt]');
     if(to&&g.mode==='tone'&&!g.lock){
@@ -406,7 +531,7 @@
       document.querySelectorAll('#plOpts [data-topt]').forEach(function(x){if(x.dataset.topt===g.q.p){x.style.background='var(--ok)';x.style.color='#fff'}});
       if(!ok){to.style.background='var(--bad)';to.style.color='#fff'}
       to.classList.add(ok?'gpop':'gshake');
-      if(ok){g.ok++;missOk(g.q.h)}else{gMiss(g.q);srsGrade(g.q.h,0)}
+      if(ok){g.ok++;gCorrect(g.q)}else{gMiss(g.q);srsGrade(g.q.h,0)}
       cmb(ok);$('plScore').textContent=scoreTxt();if(ok&&g.combo>=3&&g.combo%3===0)fxTone([784,988]);
       $('plBuilt').style.color='';$('plBuilt').innerHTML=revHtml(g.q);
       if(!ok){holdNext(g);return}
@@ -424,10 +549,10 @@
         m.moves++;
         var a=m.cards[m.open[0]],b=m.cards[m.open[1]];
         if(a.id===b.id&&a.t!==b.t){
-          a.ok=b.ok=true;a.open=b.open=false;m.open=[];m.done++;fxTone([659,880]);
-          mcRender();
+          a.ok=b.ok=true;a.open=b.open=false;m.open=[];m.done++;g.ok++;cmb(true);
+          gCorrect(a.w);fxTone([659,880]);
+          mcRender();$('plScore').textContent=scoreTxt();
           if(m.done===m.cards.length/2){
-            g.ok++;$('plScore').textContent=scoreTxt();
             setTimeout(function(){if(GM!==g)return;g.i++;nextQ()},1000);
           }
         }else{

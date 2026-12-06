@@ -67,7 +67,13 @@
     $('exHist').innerHTML=h.length?'<b>'+esc(T('exHistT'))+'</b><br>'+h.map(function(r){return (r.m?'🧪 ':'')+esc(fmt(parseIso(r.d)))+' · HSK '+r.lv+' · '+r.ok+'/'+r.n+' ('+Math.round(r.ok*100/r.n)+'%) · '+exTime(r.s)}).join('<br>'):'';
   }
   function exStart(fixed){
-    var mock=exSel.mode==='mock'&&!fixed,qs=mock?mockBuild(exSel.lv,exSel.n):exBuild(exSel.lv,fixed,exSel.n);
+    var mock=exSel.mode==='mock'&&!fixed;
+    if(mock&&!DATA.EXD&&window.ensureData){
+      toast('Жишээ өгүүлбэр ачаалж байна…');
+      window.ensureData('EXD').then(function(){exStart(fixed)}).catch(function(){toast('Шалгалтын өгөгдөл ачаалж чадсангүй. Дахин оролдоно уу.','oops')});
+      return;
+    }
+    var qs=mock?mockBuild(exSel.lv,exSel.n):exBuild(exSel.lv,fixed,exSel.n);
     if(qs.length<(mock?6:2)){toast(T('tWords'),'oops');return}
     EX={lv:exSel.lv,qs:qs,i:0,t0:Date.now(),running:true,lock:0,mock:mock,limit:mock?qs.length*45:0};
     exShow('exRun');clearInterval(exTimer);

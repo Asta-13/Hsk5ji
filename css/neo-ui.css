@@ -368,3 +368,143 @@ input:focus-visible,textarea:focus-visible,select:focus-visible{
 .mplayer-pro .mp-time{font-size:12px;font-variant-numeric:tabular-nums;white-space:nowrap;color:#cbd5e1}
 .mplayer-pro .mp-seek{min-width:35px;flex:1;accent-color:#38bdf8;cursor:pointer}
 @media(max-width:520px){.mplayer-pro .mp-controls{gap:5px;padding:9px 7px}.mplayer-pro .mp-btn{min-width:32px;height:34px;padding:0 7px;font-size:12px}.mplayer-pro .mp-time{font-size:10px}}
+
+
+/* Pro learning insights */
+.learning-insights{border-color:rgba(84,230,255,.28);background:linear-gradient(145deg,rgba(16,36,58,.98),rgba(17,24,45,.98))}
+:root[data-theme="light"] .learning-insights{background:linear-gradient(145deg,#f8fdff,#f1f5ff)}
+.insight-head{display:flex;align-items:flex-start;justify-content:space-between;gap:14px}
+.insight-head .hint{margin:4px 0 0}
+.insight-mark{display:grid;place-items:center;flex:none;width:38px;height:38px;border-radius:13px;background:var(--accent-soft);color:var(--accent);font-size:1.25rem}
+.insight-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-top:16px}
+.insight-stat{display:flex;flex-direction:column;gap:4px;min-width:0;padding:13px;border:1px solid var(--line);border-radius:15px;background:rgba(84,230,255,.045)}
+.insight-stat b{font-size:1.45rem;line-height:1.2;font-variant-numeric:tabular-nums;color:var(--accent)}
+.insight-stat span{font-size:.78rem;line-height:1.4;color:var(--muted)}
+.insight-trend{margin-top:12px;padding:10px 12px;border-radius:12px;background:var(--accent-soft);color:var(--fg);font-weight:650;font-size:.9rem}
+.insight-weak{margin-top:16px}
+.insight-weak h3{margin:0 0 9px;font-size:1rem}
+.insight-word{display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:10px;padding:10px 0;border-top:1px solid var(--line)}
+.insight-word b{font-family:var(--font-han);font-size:1.2rem}
+.insight-word span{min-width:0;overflow-wrap:anywhere;color:var(--muted);font-size:.9rem}
+.insight-word small{color:var(--seal);font-size:.75rem;white-space:nowrap}
+.learning-insights .prlock{margin:0;border:0;background:transparent;box-shadow:none;padding:0}
+@media(max-width:560px){.insight-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.insight-stat{padding:11px}.insight-stat b{font-size:1.3rem}}
+
+
+/* ---------- Learning-first dashboard and responsive study navigation ---------- */
+/* Keep the existing visual language, but make the main actions easier to scan. */
+#plMenu{
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  align-items:stretch;
+  gap:12px;
+}
+#plMenu>.hint,#plMenu>.plwrong,#plMenu>.label,#plMenu>#plLv,
+#plMenu>[data-exam="open"]{grid-column:1/-1}
+#plMenu>.label{margin-top:4px}
+#plMenu>.btn{
+  width:100%;min-width:0;min-height:58px;
+  display:flex;align-items:center;justify-content:flex-start;
+  text-align:left;white-space:normal;overflow-wrap:anywhere;
+  padding:12px 14px;line-height:1.35;
+}
+#plMenu>[data-talk],#plMenu>[data-story-open]{
+  min-height:68px;align-items:center;
+  background:linear-gradient(135deg,rgba(84,230,255,.16),rgba(126,111,255,.15));
+  border-color:rgba(84,230,255,.34);color:var(--fg);
+}
+#plMenu>[data-game]{
+  background:rgba(84,230,255,.055);
+  border:1px solid rgba(129,174,207,.2);
+  color:var(--fg);box-shadow:none;
+}
+#plMenu>[data-game]:hover{
+  border-color:rgba(84,230,255,.55);
+  background:rgba(84,230,255,.11);
+}
+#plMenu>[data-exam="open"]{justify-content:center}
+#plMenu>#fxTog{grid-column:1/-1;justify-content:center;min-height:44px}
+#plMenu #plLv{gap:7px}
+#plMenu #plLv .chip{flex:1 1 auto;text-align:center}
+#plMenu #plRes{padding:10px 12px;border-radius:12px;background:var(--accent-soft);font-weight:650}
+#plMenu .plwrong{max-height:220px;overflow:auto}
+#plGame,#storyView,#exSetup,#exRun,#exDone{scroll-margin-top:84px}
+#plGame #plPrompt{padding:clamp(18px,5vw,34px) 12px;line-height:1.45;overflow-wrap:anywhere}
+#plGame #plOpts{gap:10px}
+#plGame #plOpts>.btn{min-height:52px;white-space:normal;line-height:1.45}
+.story-list{grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:12px}
+.story-card{min-height:112px;display:flex;flex-direction:column;justify-content:center;gap:5px;
+  background:linear-gradient(145deg,rgba(84,230,255,.075),rgba(126,111,255,.055));
+  transition:transform .16s ease,border-color .16s ease,background .16s ease}
+.story-card:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+@media(hover:hover) and (pointer:fine){.story-card:hover{transform:translateY(-2px);border-color:var(--accent)}}
+
+/* Consistent reading rhythm and more forgiving controls on touch screens. */
+.pane>.card h2{max-width:34ch}
+.card .between{flex-wrap:wrap}
+.card .row>.btn{flex:0 1 auto}
+.card :is(input,select,textarea){min-height:46px}
+.card textarea{min-height:120px}
+.card .chips{gap:7px}
+.card .chip{max-width:100%;overflow-wrap:anywhere}
+#wordList>.w{min-height:76px}
+#p-words #wordList{gap:10px}
+#p-learn #lrnList{gap:12px}
+#p-hsk #hskList,#p-gram #gmList{gap:12px}
+#p-hsk #hskList>.btn,#p-gram #gmList>.btn{min-height:58px;text-align:left;white-space:normal}
+.menu-search{margin-bottom:14px}
+.menu-search:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.mpanel{max-height:min(88dvh,900px);overflow-y:auto;overscroll-behavior:contain}
+.mgrid .tab.mi{min-width:0}
+.tab.mi .mit{min-width:0;overflow-wrap:anywhere}
+#backToTop{width:44px;height:44px}
+@media(min-width:760px){
+  #plMenu{grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+  #plMenu>[data-talk],#plMenu>[data-story-open]{grid-column:span 1}
+  #plMenu>[data-game]{min-height:64px}
+  #plMenu>[data-exam="open"],#plMenu>#fxTog{grid-column:1/-1}
+  #p-play:not([hidden]){max-width:100%;margin-inline:auto}
+  #p-play>#plMenu,#p-play>#plGame,#p-play>#storyView,#p-play>#exSetup,#p-play>#exRun,#p-play>#exDone{width:100%}
+}
+@media(max-width:520px){
+  #plMenu{gap:9px}
+  #plMenu>.btn{min-height:54px;padding:10px 11px;font-size:.88rem}
+  #plMenu>[data-talk],#plMenu>[data-story-open]{min-height:64px;font-size:.84rem}
+  #plMenu #plLv .chip{flex-basis:28%;padding:7px 9px}
+  #plGame #plPrompt{font-size:clamp(1.8rem,9vw,2.4rem)!important}
+  .story-line{padding:11px}
+  .story-cn{font-size:1.18rem}
+}
+@media(max-width:360px){
+  #plMenu{grid-template-columns:1fr}
+  #plMenu>.hint,#plMenu>.plwrong,#plMenu>.label,#plMenu>#plLv,
+  #plMenu>[data-exam="open"],#plMenu>#fxTog{grid-column:1}
+  #plMenu>[data-talk],#plMenu>[data-story-open]{min-height:54px}
+}
+@media(prefers-reduced-motion:reduce){
+  .story-card{transition:none}
+}
+
+
+/* Navigation IA: grouped destinations, route awareness and calm page transitions. */
+#menuSheet .mgrid .menu-group-title{
+  grid-column:1/-1;align-self:end;
+  margin:12px 2px 2px;padding:0 2px 7px;
+  border-bottom:1px solid var(--line);
+  color:var(--muted);font-size:.68rem;font-weight:850;
+  letter-spacing:.11em;line-height:1.3;
+}
+#menuSheet .mgrid .menu-group-title:first-child{margin-top:2px}
+#menuSheet .mgrid .menu-group-title[hidden]{display:none}
+#menuSheet .mgrid .tab[aria-selected="true"]{
+  border-color:color-mix(in srgb,var(--accent) 65%,var(--line));
+  background:linear-gradient(135deg,var(--accent-soft),color-mix(in srgb,var(--surface) 88%,var(--accent)));
+  box-shadow:inset 3px 0 0 var(--accent);
+}
+#menuSheet .mgrid .tab:focus-visible{
+  outline:3px solid color-mix(in srgb,var(--accent) 48%,transparent);
+  outline-offset:2px;z-index:1;
+}
+.pane.nav-enter{animation:navPaneIn .22s cubic-bezier(.2,.75,.25,1) both}
+@keyframes navPaneIn{from{opacity:.55;transform:translateY(7px)}to{opacity:1;transform:translateY(0)}}
+@media(prefers-reduced-motion:reduce){.pane.nav-enter{animation:none}}

@@ -110,14 +110,13 @@
    [['yī','一','нэг'],['yí','姨','ээжийн эгч'],['yǐ','以','-аар'],['yì','意','санаа']]
   ];
   var RAD=DATA.RAD;
-  var EXD=DATA.EXD;
   var SCN=DATA.SCN;
   var SC_L={mn:['🎬 Харилцан яриа','🔤 Үг/өгүүлбэр'],en:['🎬 Dialogue','🔤 Words/sentences'],ru:['🎬 Диалог','🔤 Слова/предложения'],ja:['🎬 会話','🔤 単語・文']};
   var DK=null;
   function dkNorm(t){return String(t||'').replace(/[\s　-〿＀-￯.,!?;:'"()\-—…·]/g,'')}
   function dkPool(lv){
     var pool=hskPool(),L={};pool.forEach(function(x){L[x.h]=x.l});
-    var out=[],seen={};Object.keys(EXD).forEach(function(h){var l=L[h];if(!l||l>lv)return;var z=EXD[h][0];if(!seen[z]){seen[z]=1;out.push({z:z,m:EXD[h][1]})}});
+    var X=(window.DATA&&DATA.EXD)||{},out=[],seen={};Object.keys(X).forEach(function(h){var l=L[h];if(!l||l>lv)return;var z=X[h][0];if(!seen[z]){seen[z]=1;out.push({z:z,m:X[h][1]})}});
     return out;
   }
   function dkMake(){
@@ -161,7 +160,15 @@
     var b=e.target.closest('[data-dklv]');if(b){DK=DK||{};DK.lv=+b.dataset.dklv;dkRender();return}
     b=e.target.closest('[data-dkmode]');if(b){DK=DK||{};DK.mode=b.dataset.dkmode;dkRender();return}
     b=e.target.closest('[data-dkn]');if(b){DK=DK||{};DK.len=+b.dataset.dkn;dkRender();return}
-    if(e.target.closest('[data-dkstart]')){DK=DK||{};DK.lv=DK.lv||Math.min(lvOf(),4);DK.len=DK.len||3;DK.val='';dkMake();dkRender();setTimeout(function(){dkSay('n')},200);return}
+    if(e.target.closest('[data-dkstart]')){
+      DK=DK||{};DK.lv=DK.lv||Math.min(lvOf(),4);DK.len=DK.len||3;DK.val='';
+      if(DK.mode!=='s'&&!DATA.EXD&&window.ensureData){
+        toast('Жишээ өгүүлбэр ачаалж байна…');
+        window.ensureData('EXD').then(function(){dkMake();dkRender();setTimeout(function(){dkSay('n')},200)}).catch(function(){toast('Дасгалын өгөгдөл ачаалж чадсангүй. Дахин оролдоно уу.','oops')});
+        return;
+      }
+      dkMake();dkRender();setTimeout(function(){dkSay('n')},200);return;
+    }
     b=e.target.closest('[data-dkplay]');if(b){if(DK&&DK.text)dkSay(b.dataset.dkplay);return}
     if(e.target.closest('[data-dkcheck]')&&DK&&DK.items){
       var v=$('dkIn').value;DK.val=v;var u=dkNorm(v),t=dkNorm(DK.text),r=dkLcs(t,u);

@@ -234,15 +234,40 @@
       $('dayBody').innerHTML='<div class="w" style="background:var(--surface)"><span class="h" lang="zh">'+esc(a[0])+'</span><span><span class="p">'+esc(hP(a[0],a[1]))+'</span><br><span class="m">'+esc(hM(a[0]))+'</span></span><span><button class="btn small ghost" type="button" data-speak="'+esc(a[0])+'">🔊</button> <button class="btn small ghost" type="button" data-write="'+esc(a[0])+'">✍</button></span></div>'}
   }
   function gPool(){
-    var o=[];wordsArr().forEach(function(w){if(w.m)o.push({h:w.h,p:w.p,m:w.m})});var mine=o.length;
-    gLevels().forEach(function(l){(HR()[l]||'').split(',').forEach(function(it){var a=it.split('|'),m=hM(a[0]);if(m)o.push({h:a[0],p:hP(a[0],a[1]),m:m,l:l})})});
-    return {all:o,mine:o.slice(0,mine)};
+    var by={},mine=[];
+    wordsArr().forEach(function(w){
+      if(!w.h||!w.m||by[w.h])return;
+      var x={h:w.h,p:w.p||'',m:w.m,l:w.l||((hskLookup(w.h)||{}).l)||0,mine:1};
+      by[w.h]=x;mine.push(x);
+    });
+    gLevels().forEach(function(l){(HR()[l]||'').split(',').forEach(function(it){
+      var a=it.split('|'),h=a[0],m=hM(h);if(h&&m&&!by[h])by[h]={h:h,p:hP(h,a[1]),m:m,l:l};
+    })});
+    return {all:Object.keys(by).map(function(h){return by[h]}),mine:mine};
+  }
+  /* Алдаа болон давтах хугацаа болсон үгсийг тоглоомын эхэнд илүү олон гаргана. */
+  function gSelect(pool,limit){
+    var miss=hasProfile()?(S.profile.miss||{}):{},due={},fav=hasProfile()?(S.profile.fav||{}):{},srs={};
+    if(hasProfile()){
+      missDue().forEach(function(h){due[h]=100+Math.min(20,(miss[h]&&miss[h].n)||0)});
+      srsDue().forEach(function(h){due[h]=Math.max(due[h]||0,70)});
+      Object.keys(fav).forEach(function(h){due[h]=Math.max(due[h]||0,35)});
+    }
+    return pool.filter(function(w,i,a){return w&&w.h&&w.m&&a.findIndex(function(x){return x&&x.h===w.h})===i})
+      .map(function(w){return {w:w,rank:due[w.h]||0,noise:Math.random()}})
+      .sort(function(a,b){return b.rank-a.rank||b.noise-a.noise})
+      .slice(0,Math.max(0,limit||pool.length)).map(function(x){return x.w});
   }
   /* тоглоомын түвшин: «Авто» = миний түвшин ба нэг түвшин доош, эсвэл гараар сонгосон HSK түвшин */
   function plLvSel(){var v=0;try{v=+lget('hsk-pl')||0}catch(e){}return v>=1&&v<=6?v:0}
   function gLevels(){var s=plLvSel();if(s)return [s];var lv=(S.profile&&S.profile.level)||2;return lv<=1?[1]:[lv-1,lv]}
   var SPT=null;
   function startGame(mode,custom,back){
+    if(!custom&&(mode==='build'||mode==='cloze')&&!DATA.EXD&&window.ensureData){
+      toast('Жишээ өгүүлбэр ачаалж байна…');
+      window.ensureData('EXD').then(function(){startGame(mode,custom,back)}).catch(function(){toast('Дасгалын өгөгдөл ачаалж чадсангүй. Дахин оролдоно уу.','oops')});
+      return;
+    }
     var P=gPool(),src;
     if(custom)src=shuf(custom).slice(0,10);
     else if(mode==='write'){
@@ -252,12 +277,12 @@
     else if(mode==='sprint')src=shuf(P.all).slice(0,300);
     else if(mode==='build')src=sbPool();
     else if(mode==='cloze')src=clPool();
-    else if(mode==='tone')src=tnPool(P);
+    else if(mode==='tone')src=tnPool({all:gSelect(P.all,P.all.length),mine:P.mine});
     else if(mode==='match'){var mw=mcPool(P);src=mw.length>=12?[mw.slice(0,6),mw.slice(6,12)]:[]}
-    else src=shuf(P.mine.length>=5?P.mine:P.all).slice(0,10);
+    else src=gSelect(P.mine.length>=5?P.mine:P.all,10);
     if(!src.length){toast(T('gEmpty'),'oops');return}
     $('plWrong')&&($('plWrong').hidden=true);
-    GM={mode:mode,src:src,i:0,ok:0,all:P.all,back:back||''};
+    GM={mode:mode,src:src,i:0,ok:0,earned:0,all:P.all,total:mode==='match'?src.reduce(function(n,r){return n+r.length},0):src.length,back:back||''};
     if(mode==='sprint'){GM.end=Date.now()+60000;clearInterval(SPT);SPT=setInterval(function(){if(!GM||GM.mode!=='sprint'){clearInterval(SPT);return}var l=Math.max(0,Math.ceil((GM.end-Date.now())/1000));$('plScore').textContent='⏱ '+l+' · ✓ '+GM.ok;$('plProg').style.width=Math.min(100,Math.round((60-l)*100/60))+'%';if(l<=0){clearInterval(SPT);endGame()}},250)}
     $('plMenu').hidden=true;$('plGame').hidden=false;nextQ();
   }
@@ -267,8 +292,9 @@
       if(hasProfile()){if(nb)pPatch({sb:sc});if(S.profile)S.profile.sb=Math.max(pb,sc);addXp(xps)}
       if(nb&&sc>0)fxWin('big');$('plRes').textContent=T('sprintRes',{a:sc,b:Math.max(pb,sc),x:xps})+(nb&&sc>0?' 🏆':'');$('plGame').hidden=true;$('plMenu').hidden=false;GM=null;missFlush();showWrong(wr);return;
     }
-    var xp=GM.ok*(GM.mode==='build'||GM.mode==='write'?15:10)+(GM.ok===GM.src.length?10:0);addXp(xp);if(GM.ok===GM.src.length&&GM.src.length>=3)fxWin('small');if(GM.task)taskResult(GM.task,GM.ok,GM.src.length);
-    $('plRes').textContent=T('plRes',{a:GM.ok,b:GM.src.length,x:xp});$('plGame').hidden=true;$('plMenu').hidden=false;var bk=GM.back,wr2=GM.wrong;GM=null;missFlush();showWrong(wr2);if(bk){showTab(bk);toast($('plRes').textContent)}
+    var total=GM.total||GM.src.length,complete=GM.ok===total;
+    var xp=GM.mode==='type'?(GM.earned||0)+(complete?10:0):GM.ok*(GM.mode==='build'||GM.mode==='write'?15:10)+(complete?10:0);addXp(xp);if(complete&&total>=3)fxWin('small');if(GM.task)taskResult(GM.task,GM.ok,total);
+    $('plRes').textContent=T('plRes',{a:GM.ok,b:total,x:xp});$('plGame').hidden=true;$('plMenu').hidden=false;var bk=GM.back,wr2=GM.wrong;GM=null;missFlush();showWrong(wr2);if(bk){showTab(bk);toast($('plRes').textContent)}
   }
   function nextQ(){
     if(GM.i>=GM.src.length){endGame();return}
@@ -288,6 +314,21 @@
       $('plPrompt').innerHTML='<div style="font-size:1.3rem;font-weight:800">'+esc(q.p||'')+'</div><div style="font-size:1rem;font-weight:500;margin-top:2px">'+esc(mn(q.m))+'</div>';
       $('plOpts').innerHTML='<div id="wBox" style="display:flex;justify-content:center;min-height:240px"></div><div class="row" style="justify-content:center"><button class="btn ghost" type="button" data-speak="'+esc(q.h)+'">🔊</button><button class="btn ghost" type="button" data-whint="1">💡</button><button class="btn ghost" type="button" data-wskip="1">'+esc(T('micSkip'))+'</button></div>';
       wrWrite();return;
+    }
+    if(GM.mode==='dictation'){
+      GM.q=q;GM.lock=0;
+      $('plPrompt').innerHTML='<div class="sb-tr">🎧 '+esc(T('dictListen'))+'</div>';
+      $('plOpts').innerHTML='<div class="row" style="justify-content:center;gap:8px;flex-wrap:wrap"><button class="btn ghost" type="button" data-dictplay="1">🔊 '+esc(T('dictReplay'))+'</button><input id="plDictInput" type="text" lang="zh" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="'+esc(T('dictPlaceholder'))+'" aria-label="'+esc(T('dictPlaceholder'))+'" style="max-width:280px;text-align:center;font-family:var(--font-han);font-size:1.2rem"><button class="btn" type="button" data-dictcheck="1">'+esc(T('dictCheck'))+'</button></div>';
+      try{speak(q.h)}catch(e){}
+      try{$('plDictInput').focus({preventScroll:true})}catch(e){}
+      return;
+    }
+    if(GM.mode==='type'){
+      GM.q=q;GM.lock=0;
+      $('plPrompt').innerHTML='<div class="sb-tr">'+esc(mn(q.m))+'</div>';
+      $('plOpts').innerHTML='<div class="row" style="justify-content:center;gap:8px"><input id="plTypeInput" type="text" lang="zh" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="'+esc(T('typePlaceholder'))+'" aria-label="'+esc(T('typePlaceholder'))+'" style="max-width:280px;text-align:center;font-family:var(--font-han);font-size:1.2rem"><button class="btn" type="button" data-typecheck="1">'+esc(T('typeCheck'))+'</button></div>';
+      try{$('plTypeInput').focus({preventScroll:true})}catch(e){}
+      return;
     }
     if(GM.mode==='speak'){
       GM.q=q;GM.tries=0;

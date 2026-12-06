@@ -54,7 +54,7 @@
   $('gmConn').addEventListener('click',function(){gConn=!gConn;this.setAttribute('aria-pressed',gConn?'true':'false');renderGram()});
   $('gmQ').addEventListener('input',function(){var v=this.value.trim();clearTimeout(gT);gT=setTimeout(function(){gQ=v;renderGram()},120)});
   function renderAll(){
-    renderOnb();renderToday();renderProg();renderList();renderHsk();renderGram();if($('p-book')&&!$('p-book').hidden&&BK.idx)renderBook();renderPlay();renderLs();renderCls();renderClasses();renderLearn();renderMe();
+    renderOnb();renderToday();renderProg();renderAnalytics();renderList();renderHsk();renderGram();if($('p-book')&&!$('p-book').hidden&&BK.idx)renderBook();renderPlay();renderLs();renderCls();renderClasses();renderLearn();renderMe();
     $('storeNote').textContent=T(mode==='db'?'storeDb':'storeLocal');
     fillSelect('fL',false,+($('fL').value||lvOf()));fillSelect('cLv',true,F.lv);
     tabs.forEach(function(b){if(b.dataset.t==='admin')b.hidden=!isOwner;else b.disabled=!hasProfile()&&!isGuest()&&b.dataset.t!=='today'});$('menuBtn').disabled=!hasProfile()&&!isGuest();
@@ -83,20 +83,24 @@
   hashTab();window.addEventListener('hashchange',hashTab);
 
   /* ---------- Бичлэг · Дуу (media): хадмал дээрх үгийг товшиж сурах ---------- */
-  var MED={items:null,loading:null,kind:'feed',cur:null,sel:'',quiz:null,t:-1,muted:true,pin:true,obs:null};
+  var MED={items:null,loading:null,remoteLoading:null,remoteLoaded:false,kind:'feed',cur:null,sel:'',quiz:null,t:-1,muted:true,pin:true,obs:null};
   function mediaLoad(force){
+    if(force){MED.items=null;MED.loading=null;MED.remoteLoading=null;MED.remoteLoaded=false}
     if(MED.items&&!force)return Promise.resolve(MED.items);
     if(MED.loading&&!force)return MED.loading;
-    MED.loading=(async function(){
-      var out=[];
-      var fl=['data/media.json','data/media-auto.json','data/stories.json'];
-      for(var fi=0;fi<fl.length;fi++){try{var r=await fetch(fl[fi]);if(r.ok){var j=await r.json();(j.items||[]).forEach(function(x){x.local=1;out.push(x)})}}catch(e){}}
-      if(sb){try{
-        var x=await sb.from('media').select('*').order('created_at',{ascending:false});
-        if(!x.error)(x.data||[]).forEach(function(d){out.unshift({id:d.id,kind:d.kind,level:d.level,title:d.title,titleZh:d.title_zh,srcType:d.src_type,src:d.src,lines:d.lines||[]})});
-      }catch(e){}}
-      MED.items=out;return out;
-    })();
+    var fl=['data/media.json','data/media-auto.json','data/stories.json'];
+    MED.loading=Promise.all(fl.map(function(u){return fetch(u).then(function(r){if(!r.ok)throw new Error(u);return r.json()}).catch(function(){return {items:[]}})})).then(function(data){
+      var out=[];data.forEach(function(j){(j.items||[]).forEach(function(x){x.local=1;out.push(x)})});
+      MED.items=out;
+      /* Cloud media is non-blocking: show local content first, merge remote rows in background. */
+      if(sb&&!MED.remoteLoaded&&!MED.remoteLoading){
+        MED.remoteLoading=sb.from('media').select('*').order('created_at',{ascending:false}).then(function(x){
+          if(!x.error){var byId={};(MED.items||[]).forEach(function(v){byId[v.id]=v});(x.data||[]).forEach(function(d){byId[d.id]={id:d.id,kind:d.kind,level:d.level,title:d.title,titleZh:d.title_zh,srcType:d.src_type,src:d.src,lines:d.lines||[]}});MED.items=Object.keys(byId).map(function(k){return byId[k]})}
+          MED.remoteLoaded=true;return MED.items;
+        }).catch(function(){MED.remoteLoaded=true;return MED.items}).then(function(items){MED.remoteLoading=null;if($('mBody')&&!$('mBody').hidden){if(MED.cur){var it=items.filter(function(v){return v.id===MED.cur})[0];if(it)renderMediaItem(it);else renderMediaList(items)}else renderMediaList(items)}return items});
+      }
+      return out;
+    });
     return MED.loading;
   }
   /* Хятад текстийг HSK үгсэд хуваана (хамгийн урт таарсан үг) */
@@ -164,6 +168,7 @@
     mediaStop();
     if(k==='text'){renderTextReader();return}
     var L=items.filter(function(x){return x.kind===k}),hv=haveSet();
+    if(!L.length&&MED.remoteLoading){$('mBody').innerHTML='<div class="card"><div class="hint">⏳ '+esc(T('loading'))+'</div></div>';return}
     $('mBody').innerHTML=L.length?'<div class="list">'+L.map(function(x){
       var ws=mediaWords(x),nw=ws.filter(function(w){return !hv[w.h]&&w.m}).length;
       return '<button class="card mcard" type="button" data-mi="'+esc(x.id)+'"><div class="between"><b>'+esc(x.title)+'</b>'+(x.level?'<span class="badge">HSK '+x.level+'</span>':'')+'</div>'+
@@ -223,7 +228,12 @@
       if(sub)return sb.from('push_subs').update({hour:pushHour(),minute:pushTime().m,freq:pushFreq(),tzo:-new Date().getTimezoneOffset(),lang:lang}).eq('endpoint',sub.endpoint)}).then(pushRender).catch(function(){});
   });
   /* ---------- Premium: эрх · хүсэлт · админ ---------- */
-  function isPrem(){return !PREM.cfg.on||isOwner||!!(PREM.until&&PREM.until>=TODAY)}
+  function premiumDateActive(until,todayISO){
+    if(typeof until!=='string'||!/^\d{4}-\d{2}-\d{2}$/.test(until))return false;
+    var d=new Date(until+'T00:00:00Z');
+    return !isNaN(d.getTime())&&d.toISOString().slice(0,10)===until&&until>=todayISO;
+  }
+  function isPrem(){return !PREM.cfg.on||isOwner||premiumDateActive(PREM.until,TODAY)}
   async function premLoad(){
     if(!sb||!uid)return;
     try{
@@ -239,7 +249,7 @@
       var mx=0;PREM.reqs.forEach(function(x){if(x.status==='approved'&&x.id>mx)mx=x.id});
       var seen=+(lget('hsk-prseen-'+uid)||0);
       if(mx>seen){if(seen||PREM.until)setTimeout(function(){toast(T('prThanks'),'cheer')},900);lset('hsk-prseen-'+uid,String(mx))}
-      var dl=PREM.cfg.on&&PREM.until?Math.round((parseIso(PREM.until)-parseIso(TODAY))/864e5):-1;
+      var dl=PREM.cfg.on&&premiumDateActive(PREM.until,TODAY)?Math.round((parseIso(PREM.until)-parseIso(TODAY))/864e5):-1;
       if(dl>=0&&dl<=5&&lget('hsk-prwarn')!==TODAY){lset('hsk-prwarn',TODAY);setTimeout(function(){toast(T('prSoon',{n:dl}),'think')},3500)}
     }catch(e){}
   }
@@ -249,7 +259,7 @@
     var c=$('premCard');if(!c)return;
     if(!uid||(!PREM.cfg.on&&!isOwner)){c.hidden=true;return}
     c.hidden=false;
-    var has=PREM.until&&PREM.until>=TODAY,pr=PREM.cfg.prices;
+    var has=premiumDateActive(PREM.until,TODAY),pr=PREM.cfg.prices;
     var h='<div class="prhead"><span class="prmas" id="prMas" aria-hidden="true"></span><div class="prht"><h2>'+esc(T('prTitle'))+'</h2><div class="hint">'+esc(T('prSub'))+'</div></div><span class="badge prb'+(has?' on':'')+'">'+(has?esc(T('prUntil',{d:PREM.until})):'Free')+'</span></div>';
     if(has){var dl2=Math.round((parseIso(PREM.until)-parseIso(TODAY))/864e5);h+='<div class="hint">'+esc(T('prLeft',{n:dl2}))+(dl2<=5?' · '+esc(T('prSoon',{n:dl2})):'')+'</div>'}
     if(!PREM.cfg.on)h+='<div class="hint">'+esc(T('prOffNote'))+'</div>';

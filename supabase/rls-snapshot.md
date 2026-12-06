@@ -20,3 +20,41 @@ Production DB-ээс `pg_policy`-оор уншсан. Бүх 15 хүснэгтэ
 - `words` болон `profiles.data` нь бусад нэвтэрсэн хэрэглэгчдэд уншигдана (тэргүүлэгчдийн жагсаалтад хэрэгтэй). Хувийн мэдээлэл (жишээ нь шалгалтын огноо) хадгалахгүй байх нь дээр.
 - Advisor: `claim_premium_trial`, `is_admin`, `join_class` нь `authenticated`-д RPC-ээр дуудагдана. Зориудын.
 - Advisor: **Leaked password protection унтраалттай** → Supabase Dashboard › Authentication › Password security-ээс асаа.
+
+## Function hardening follow-up (2026-12-06)
+
+Verified against the live Supabase project after migration `20261206111452_harden_security_definer_search_paths`:
+
+- `public.claim_premium_trial()` and `public.join_class(text)` retain their intentional authenticated RPC behavior, but now use `SET search_path = ''` and schema-qualified table references.
+- Both functions explicitly revoke execution from `PUBLIC` and `anon`, and grant it only to `authenticated`.
+- `public.is_admin()` was already using an empty search path and a schema-qualified `public.admins` reference; it was not changed.
+- Live privilege verification confirmed: `anon` cannot execute any of the three functions; `authenticated` can execute them as intended.
+- Supabase still reports a SECURITY DEFINER linter warning for authenticated-callable functions. This is expected for these intentionally exposed RPCs; review their bodies and grants rather than blindly revoking authenticated access and breaking trial/class joining.
+- Leaked password protection remains disabled. Supabase documents this setting as available on the Pro plan and above; the current organization is on the Free plan, so treat this as a plan/operations follow-up, not a code change.
+
+The duplicate `words` index and repeated permissive SELECT policies are separate performance findings and have not been changed.
+
+## Index optimization follow-up (2026-12-06)
+
+Applied and verified against the live Supabase project:
+
+- Removed the duplicate `public.words(h)` index `words_h_idx`. Kept `words_h_idx1`, which had recorded index scans; the duplicate had zero scans.
+- Added `public.tasks(class_id)` index `tasks_class_id_idx` to support class task lookups and foreign-key cascade checks.
+- Confirmed the duplicate-index lint finding is cleared.
+- The new tasks index currently has no recorded scans because `public.tasks` contains zero rows; it is retained to support the existing class/task feature as it is used.
+- No user rows or RLS policies were changed.
+
+Remaining performance findings: five tables still have multiple permissive SELECT policies; `push_subs_uid_idx` has no recorded scans. Do not remove that push-subscription index without reviewing the actual query and delete paths first.
+
+## RLS policy optimization follow-up (2026-12-06)
+
+Applied and verified against the live Supabase project:
+
+- Consolidated the five duplicate permissive SELECT-policy findings on `classes`, `gram_edits`, `hsk_edits`, `site` and `tasks`.
+- Replaced admin `FOR ALL` policies with equivalent INSERT, UPDATE and DELETE policies, leaving each table's existing SELECT visibility rule as the only SELECT policy.
+- Kept the original visibility semantics: `classes` and `tasks` remain visible to admins and the relevant class members; grammar edits, HSK edits and site configuration remain readable to authenticated users as before.
+- Wrapped stable `is_admin()` checks in scalar subqueries to allow PostgreSQL initPlan evaluation.
+- Live policy inspection confirmed the dedicated SELECT rules and admin write rules are present.
+- Supabase performance lint no longer reports multiple permissive SELECT policies. No rows, grants or table schemas were changed.
+
+Remaining low-severity findings: `push_subs_uid_idx` has no recorded scans; `tasks_class_id_idx` is new and has not yet been used because the tasks table is currently empty. Both are retained intentionally.

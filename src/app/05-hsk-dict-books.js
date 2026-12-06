@@ -20,7 +20,7 @@
     var X=(window.DATA&&DATA.EXD)||{},seen={},o=[];
     Object.keys(X).forEach(function(h){var s=X[h];if(s&&s[0]&&!seen[s[0]]){seen[s[0]]=1;o.push({z:s[0],m:s[1]||''})}});
     try{gramList().forEach(function(g){if(g.z&&!seen[g.z]){seen[g.z]=1;o.push({z:g.z,m:g.t||''})}})}catch(e){}
-    if(o.length)EXI=o;return o;
+    if(o.length&&DATA.EXD)EXI=o;return o;
   }
   /* up to 3 example sentences for a word: its own first, then short ones from the whole corpus that contain it */
   function exFor(h){

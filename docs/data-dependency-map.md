@@ -38,6 +38,19 @@ Character counts above are UTF-8 decoded source string lengths returned by the r
 4. Do not move `SCN`, `RAD`, `DCP`, `LESSONS`, or `BKW_RAW` in the same change. Ship one dataset at a time and measure cold/warm startup before and after.
 5. Add regression coverage for online first load, offline first load after SW install, AI teacher, build/cloze, mock exam, and dictionary exercise before removing EXD from CORE.
 
+
+## Implementation status — EXD deferred
+
+The first deferral is now implemented on the `perf/defer-examples-dataset` branch:
+
+- `EXD` was removed from the blocking `CORE` map in `js/loader.js`.
+- `window.ensureData('EXD')` deduplicates concurrent fetches, stores the resolved dataset in `window.DATA`, and clears failed promises to allow retries.
+- HSK vocabulary, AI teacher examples/translation practice, build/cloze games, mock exams and word-based dictation request the dataset before using it.
+- `EXD` was removed from the Service Worker install precache. A successful on-demand fetch is cached by the existing runtime cache strategy.
+- `SCN`, `RAD`, `DCP`, `LESSONS` and `BKW_RAW` remain unchanged.
+
+This reduces blocking application startup work; it does not yet claim a measured cold-start improvement. Verify first-load network bytes and timing on the same device/network, plus online and offline feature behavior, before merging.
+
 ## Explicit non-goals
 
 - No Supabase request-flow, schema, authentication, or progress-storage changes.
