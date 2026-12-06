@@ -7,7 +7,7 @@ const games = readFileSync(new URL('../src/app/09-practice-games.js', import.met
 const html = readFileSync(new URL('../index.html', import.meta.url), 'utf8');
 const i18n = readFileSync(new URL('../src/app/01-i18n.js', import.meta.url), 'utf8');
 
-test('active recall game asks learners to type Hanzi from the Mongolian meaning', () => {
+test('active recall game prompts learners to recall and type Hanzi from the Mongolian meaning', () => {
   assert.match(core, /if\(GM\.mode==='type'\)[\s\S]*?data-typecheck/);
   assert.match(core, /typePlaceholder/);
   assert.match(games, /typeCheck=t\.closest\('\[data-typecheck\]'\)/);
