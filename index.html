@@ -31,6 +31,9 @@
 </style>
 <link rel="stylesheet" href="css/style.css">
 <link rel="stylesheet" href="css/neo-ui.css">
+<style>
+.story-list{display:grid;gap:10px;margin-top:12px}.story-card{width:100%;text-align:left;padding:14px;border:1px solid var(--line);border-radius:14px;background:var(--surface);color:inherit}.story-meta{font-size:.82rem;color:var(--muted);margin-top:4px}.story-line{padding:12px;margin:10px 0;border:1px solid var(--line);border-radius:12px;background:var(--surface)}.story-cn{font-family:var(--font-han);font-size:1.25rem;font-weight:750;line-height:1.8}.story-py,.story-mn{margin-top:5px;color:var(--muted)}.story-vocab{display:grid;grid-template-columns:repeat(auto-fit,minmax(135px,1fr));gap:8px}.story-vocab button{padding:10px;border:1px solid var(--line);border-radius:10px;background:var(--surface);color:inherit;text-align:left}.story-actions{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0}.story-quiz-opt{display:block;width:100%;margin:7px 0;text-align:left}.story-good{color:var(--ok)}.story-bad{color:var(--bad)}
+</style>
 </head>
 <body>
 <div id="boot" role="status" aria-live="polite"><div class="bsp"></div><div class="bt" id="bootT">Ачаалж байна…</div><div class="bbar"><i id="bootBar"></i></div></div>
@@ -195,6 +198,7 @@
     <div class="label" id="plLvT" data-i18n="plLvT"></div>
     <div class="chips" id="plLv"></div>
     <button class="btn" type="button" data-talk="1" data-i18n="talkBtn"></button>
+    <button class="btn" type="button" data-story-open="1" data-i18n="storyBtn"></button>
     <button class="btn" type="button" data-game="mean" data-i18n="gMean"></button>
     <button class="btn" type="button" data-game="type" data-i18n="gType"></button>
     <button class="btn" type="button" data-game="listen" data-i18n="gListen"></button>
@@ -208,6 +212,10 @@
     <button class="btn" type="button" data-game="sprint" data-i18n="gSprint"></button>
     <button class="chip" type="button" id="fxTog" aria-pressed="true" data-i18n="fxTog"></button>
     <button class="btn" type="button" data-exam="open" data-i18n="exBtn"></button>
+  </div>
+  <div class="card" id="storyView" hidden>
+    <div class="between"><h2 data-i18n="storyTitle"></h2><button class="btn small ghost" type="button" data-story-back="1" data-i18n="plBack"></button></div>
+    <div id="storyContent"></div>
   </div>
   <div class="card" id="plGame" hidden>
     <div class="prog"><i id="plProg"></i></div>

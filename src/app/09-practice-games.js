@@ -148,6 +148,75 @@
       tkBub('t','<span class="tkav">老师</span><div class="tkh">'+esc(x.h||T('talkHint'))+'</div>','hint');
     }
   }
+  /* ---------- Story-based learning: reading, audio, vocabulary and comprehension ---------- */
+  var STORY=null,STORYDATA=null,STORYLEVEL=0,STORYPROGRESS={};
+  try{STORYPROGRESS=JSON.parse(lget('hsk-story-progress')||'{}')||{}}catch(e){STORYPROGRESS={}}
+  function storyText(a){var i=['mn','en','ru','ja'].indexOf(document.documentElement.lang);return a&&a[i>=0?i:0]||''}
+  function storySave(){try{lset('hsk-story-progress',JSON.stringify(STORYPROGRESS))}catch(e){}}
+  function storyOpen(){
+    $('plMenu').hidden=true;$('plGame').hidden=true;$('storyView').hidden=false;
+    if(STORYDATA){storyList();return}
+    $('storyContent').innerHTML='<p class="hint">'+esc(T('libLoading'))+'</p>';
+    fetch('data/graded-stories.json').then(function(r){if(!r.ok)throw Error('story data');return r.json()}).then(function(d){STORYDATA=d.stories||[];storyList()}).catch(function(){ $('storyContent').textContent=T('tConnErr')});
+  }
+  function storyBack(){STORY=null;$('storyView').hidden=true;$('plMenu').hidden=false}
+  function storyList(){
+    STORY=null;var levels=[0,1,2,3],items=STORYDATA.filter(function(s){return !STORYLEVEL||s.level===STORYLEVEL});
+    $('storyContent').innerHTML='<p class="hint">'+esc(T('storyIntro'))+'</p><div class="chips">'+levels.map(function(l){return '<button type="button" class="chip" data-story-level="'+l+'" aria-pressed="'+(STORYLEVEL===l)+'">'+(l?'HSK '+l:T('all'))+'</button>'}).join('')+'</div><div class="story-list">'+(items.length?items.map(function(s){var d=STORYPROGRESS[s.id];return '<button class="story-card" type="button" data-story-id="'+esc(s.id)+'"><b>'+esc(storyText(s.title))+'</b><div class="story-meta">HSK '+s.level+' · '+s.lines.length+' '+esc(T('storyRead'))+' · '+s.quiz.length+' '+esc(T('storyQuiz'))+(d!=null?' · ✓ '+d+'/'+s.quiz.length:'')+'</div><div class="hint">'+esc(storyText(s.intro))+'</div></button>'}).join(''):'<p class="hint">'+esc(T('storyNo'))+'</p>')+'</div>';
+  }
+  function storyStart(id){
+    var s=STORYDATA.filter(function(x){return x.id===id})[0];if(!s)return;
+    STORY={data:s,q:0,correct:0,answered:false,showPy:false,showMn:false,known:{}};
+    storyRender();
+  }
+  function storyRender(){
+    var s=STORY.data;
+    var lines=s.lines.map(function(x,i){return '<div class="story-line"><div class="story-cn" lang="zh">'+esc(x.z)+'</div>'+(STORY.showPy?'<div class="story-py">'+esc(x.p)+'</div>':'')+(STORY.showMn?'<div class="story-mn">'+esc(x.m)+'</div>':'')+'<div class="story-actions"><button class="btn small ghost" type="button" data-story-speak="'+i+'">🔊</button></div></div>'}).join('');
+    var vocab=s.vocab.map(function(v){var done=STORY.known[v.h];return '<div><button type="button" data-story-speak-word="'+esc(v.h)+'"><b lang="zh">'+esc(v.h)+'</b><br><small>'+esc(v.p)+' · '+esc(v.m)+'</small></button><div class="story-actions"><button class="btn small ghost" type="button" data-story-known="'+esc(v.h)+'" '+(done?'disabled':'')+'>'+esc(T('storyKnown'))+'</button><button class="btn small ghost" type="button" data-story-review="'+esc(v.h)+'">'+esc(T('storyReview'))+'</button></div></div>'}).join('');
+    $('storyContent').innerHTML='<button class="chip" type="button" data-story-list="1">← '+esc(T('storyList'))+'</button><div class="story-meta">HSK '+s.level+'</div><h3>'+esc(storyText(s.title))+'</h3><p class="hint">'+esc(storyText(s.intro))+'</p><div class="story-actions"><button class="chip" type="button" data-story-py="1" aria-pressed="'+STORY.showPy+'">'+esc(T('storyPinyin'))+'</button><button class="chip" type="button" data-story-mn="1" aria-pressed="'+STORY.showMn+'">'+esc(T('storyMeaning'))+'</button><button class="btn small" type="button" data-story-audio="1">🔊 '+esc(T('storyRead'))+'</button></div>'+lines+'<h3>'+esc(T('storyWords'))+'</h3><div class="story-vocab">'+vocab+'</div><h3>'+esc(T('storyQuiz'))+'</h3><div id="storyQuizBox"></div>';
+    storyQuizRender();
+  }
+  function storyQuizRender(){
+    var g=STORY,s=g.data.quiz[g.q],box=$('storyQuizBox');if(!box)return;
+    if(!s){storyFinish();return}
+    box.innerHTML='<p><b>'+(g.q+1)+' / '+g.data.quiz.length+' · '+esc(storyText(s.q))+'</b></p>'+s.o.map(function(o,i){return '<button class="btn ghost story-quiz-opt" type="button" data-story-answer="'+i+'" '+(g.answered?'disabled':'')+'>'+esc(storyText(o))+'</button>'}).join('')+(g.answered?'<p class="'+(g.lastCorrect?'story-good':'story-bad')+'">'+(g.lastCorrect?'✓ ':'✗ ')+esc(storyText(s.w))+'</p><button class="btn" type="button" data-story-next="1">'+esc(T('storyNext'))+'</button>':'');
+  }
+  function storyAnswer(i){
+    var g=STORY,s=g.data.quiz[g.q];if(!s||g.answered)return;
+    g.answered=true;g.lastCorrect=i===s.a;if(g.lastCorrect)g.correct++;
+    storyQuizRender();
+  }
+  function storyFinish(){
+    var g=STORY,s=g.data,n=s.quiz.length,old=STORYPROGRESS[s.id]||0,xp=g.correct*5+(g.correct===n?10:0);
+    if(g.correct>old){STORYPROGRESS[s.id]=g.correct;storySave()}
+    if(hasProfile()&&g.correct>0)addXp(xp);
+    $('storyQuizBox').innerHTML='<h3>'+esc(T('storyDone'))+'</h3><p class="story-good">'+esc(T('storyResult',{a:g.correct,b:n,x:hasProfile()?xp:0}))+'</p><div class="story-actions"><button class="btn" type="button" data-story-again="'+esc(s.id)+'">'+esc(T('storyAgain'))+'</button><button class="btn ghost" type="button" data-story-list="1">'+esc(T('storyList'))+'</button></div>';
+  }
+  function storyVocabulary(h,known){
+    if(!STORY)return;var v=STORY.data.vocab.filter(function(x){return x.h===h})[0];if(!v)return;
+    if(known){gCorrect({h:v.h,p:v.p,m:v.m});STORY.known[h]=1}
+    else{missAdd({h:v.h,p:v.p,m:v.m});srsGrade(v.h,0)}
+    missFlush();storyRender();
+    if(!known)toast(T('storySaved'),'think');
+  }
+  document.addEventListener('click',function(e){
+    var b;
+    if((b=e.target.closest('[data-story-open]'))){STORYLEVEL=0;storyOpen();return}
+    if((b=e.target.closest('[data-story-back]'))){storyBack();return}
+    if((b=e.target.closest('[data-story-level]'))){STORYLEVEL=+b.dataset.storyLevel;storyList();return}
+    if((b=e.target.closest('[data-story-id]'))){storyStart(b.dataset.storyId);return}
+    if((b=e.target.closest('[data-story-list]'))){storyList();return}
+    if((b=e.target.closest('[data-story-py]'))){STORY.showPy=!STORY.showPy;storyRender();return}
+    if((b=e.target.closest('[data-story-mn]'))){STORY.showMn=!STORY.showMn;storyRender();return}
+    if((b=e.target.closest('[data-story-audio]'))){var seq=STORY.data.lines.map(function(x){return x.z}),n=0;(function play(){if(n>=seq.length)return;speak(seq[n++],function(){setTimeout(play,350)})})();return}
+    if((b=e.target.closest('[data-story-speak]'))){speak(STORY.data.lines[+b.dataset.storySpeak].z);return}
+    if((b=e.target.closest('[data-story-speak-word]'))){speak(b.dataset.storySpeakWord);return}
+    if((b=e.target.closest('[data-story-known]'))){storyVocabulary(b.dataset.storyKnown,true);return}
+    if((b=e.target.closest('[data-story-review]'))){storyVocabulary(b.dataset.storyReview,false);return}
+    if((b=e.target.closest('[data-story-answer]'))){storyAnswer(+b.dataset.storyAnswer);return}
+    if((b=e.target.closest('[data-story-next]'))){STORY.q++;STORY.answered=false;storyQuizRender();return}
+    if((b=e.target.closest('[data-story-again]'))){storyStart(b.dataset.storyAgain);return}
+  });
   function tkEnd(){
     var sc=TK.sc,n=sc.turns.length,a=TK.first,xp=a*10+(a===n?10:0);
     if(hasProfile())addXp(xp);if(a===n)fxWin('small');
