@@ -56,7 +56,7 @@
     try{
       var payload={app:'HSK5ji',schema:1,exportedAt:new Date().toISOString(),data:{
         profile:JSON.parse(JSON.stringify(S.profile||{})),
-        words:wordsArr().map(function(w){return cleanW(w)}),
+        words:wordsArr().map(function(w){var x=cleanW(w);x.l=w.l;return x}),
         activity:JSON.parse(JSON.stringify(S.act||{})),
         checks:JSON.parse(JSON.stringify(S.chk||{}))
       }};
