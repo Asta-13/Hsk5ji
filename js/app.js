@@ -3668,7 +3668,7 @@ var DATA=window.DATA;
         var ok=g.wm<=2*g.chars.length;
         $('plBuilt').style.color=ok?'var(--ok)':'var(--bad)';
         $('plBuilt').textContent=(ok?'✓ ':'✗ ')+g.q.h+(g.wm?' · '+g.wm+'×':'');
-        if(ok){g.ok++;missOk(g.q.h)}else{gMiss(g.q);srsGrade(g.q.h,0)}
+        if(ok){g.ok++;gCorrect(g.q)}else{gMiss(g.q);srsGrade(g.q.h,0)}
         g.lock=1;setTimeout(function(){if(GM!==g)return;g.lock=0;g.i++;nextQ()},ok?900:1700);
       }});
     });
@@ -3687,7 +3687,7 @@ var DATA=window.DATA;
     });
     var need=t.length<=2?1:.75,ok=!t||best>=need;g.rec=null;
     $('plBuilt').style.color=ok?'var(--ok)':'var(--bad)';
-    if(ok){$('plBuilt').textContent='✓ '+heard;g.ok++;missOk(g.q.h);g.lock=1;micNext(g,900)}
+    if(ok){$('plBuilt').textContent='✓ '+heard;g.ok++;gCorrect(g.q);g.lock=1;micNext(g,900)}
     else if(++g.tries<2){g.lock=0;$('plBuilt').textContent=T('micHeard')+' '+(heard||'—')+' · '+T('micRetry')}
     else{gMiss(g.q);srsGrade(g.q.h,0);g.lock=1;$('plBuilt').textContent=(heard||'—')+'  →  '+g.q.h;micNext(g,1800)}
   }
@@ -3722,7 +3722,7 @@ var DATA=window.DATA;
     if(b&&!GM.lock){
       GM.lock=1;var ok=b.dataset.opt===GM.q.h;b.style.background=ok?'var(--ok)':'var(--bad)';b.style.color='#fff';
       if(!ok)document.querySelectorAll('#plOpts [data-opt]').forEach(function(x){if(x.dataset.opt===GM.q.h){x.style.background='var(--ok)';x.style.color='#fff'}});
-      if(ok){GM.ok++;missOk(GM.q.h)}else{gMiss(GM.q);srsGrade(GM.q.h,0)}
+      if(ok){GM.ok++;gCorrect(GM.q)}else{gMiss(GM.q);srsGrade(GM.q.h,0)}
       cmb(ok);b.classList.add(ok?'gpop':'gshake');
       if(GM.mode==='sprint'&&ok&&GM.combo>0&&GM.combo%5===0){GM.end+=3000;toast(T('sprBonus'),'cheer')}
       if(GM.mode!=='sprint'){$('plScore').textContent=scoreTxt();if(ok&&GM.combo>=3&&GM.combo%3===0)fxTone([784,988])}
@@ -3817,6 +3817,8 @@ var DATA=window.DATA;
   });
   $('plBack')&&0;
   function gMiss(q){missAdd(q);if(GM&&q&&q.h){var a=GM.wrong=GM.wrong||[];if(!a.some(function(x){return x.h===q.h}))a.push(q)}}
+  /* Тоглоом бүрийн зөв хариултыг SRS-д ижил түвшнээр бүртгэнэ. */
+  function gCorrect(q){if(!q||!q.h)return;missOk(q.h);srsGrade(q.h,2)}
   function showWrong(a){var el=$('plWrong');if(!el)return;if(!a||!a.length){el.hidden=true;return}
     el.innerHTML='<b>'+esc(T('plWrongT'))+'</b>'+a.slice(0,12).map(function(q){return '<div class="pw"><span lang="zh" class="pwh">'+esc(q.h||q.z||'')+'</span><span class="pwp">'+esc(q.p||'')+'</span><span class="pwm">'+esc(mn(q.m)||'')+'</span></div>'}).join('');el.hidden=false}
   function scoreTxt(){return '✓ '+GM.ok+((GM.combo||0)>=3?' · 🔥 '+GM.combo:'')}
@@ -4058,7 +4060,7 @@ var DATA=window.DATA;
       g.lock=1;
       var ok=!!answer&&answer===expected;
       if(ok){
-        g.ok++;g.earned+=10;missOk(g.q.h);srsGrade(g.q.h,2);cmb(true);
+        g.ok++;g.earned+=10;gCorrect(g.q);cmb(true);
         $('plBuilt').style.color='var(--ok)';$('plBuilt').innerHTML=revHtml(g.q);
         $('plScore').textContent=scoreTxt();
         setTimeout(function(){if(GM!==g)return;g.lock=0;g.i++;nextQ()},1000);
@@ -4076,7 +4078,7 @@ var DATA=window.DATA;
       document.querySelectorAll('#plOpts [data-topt]').forEach(function(x){if(x.dataset.topt===g.q.p){x.style.background='var(--ok)';x.style.color='#fff'}});
       if(!ok){to.style.background='var(--bad)';to.style.color='#fff'}
       to.classList.add(ok?'gpop':'gshake');
-      if(ok){g.ok++;missOk(g.q.h)}else{gMiss(g.q);srsGrade(g.q.h,0)}
+      if(ok){g.ok++;gCorrect(g.q)}else{gMiss(g.q);srsGrade(g.q.h,0)}
       cmb(ok);$('plScore').textContent=scoreTxt();if(ok&&g.combo>=3&&g.combo%3===0)fxTone([784,988]);
       $('plBuilt').style.color='';$('plBuilt').innerHTML=revHtml(g.q);
       if(!ok){holdNext(g);return}
@@ -4095,7 +4097,7 @@ var DATA=window.DATA;
         var a=m.cards[m.open[0]],b=m.cards[m.open[1]];
         if(a.id===b.id&&a.t!==b.t){
           a.ok=b.ok=true;a.open=b.open=false;m.open=[];m.done++;g.ok++;cmb(true);
-          missOk(a.w.h);srsGrade(a.w.h,2);fxTone([659,880]);
+          gCorrect(a.w);fxTone([659,880]);
           mcRender();$('plScore').textContent=scoreTxt();
           if(m.done===m.cards.length/2){
             setTimeout(function(){if(GM!==g)return;g.i++;nextQ()},1000);
