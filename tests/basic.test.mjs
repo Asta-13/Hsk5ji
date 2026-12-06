@@ -101,3 +101,10 @@ test('story vocabulary can be saved into the personal word list and SRS', () => 
   assert.match(games, /data-story-save/);
   assert.match(games, /closest\('\[data-story-save\]'\)\)\)\{storySaveWord/);
 });
+
+
+test('story vocabulary save button reflects existing personal words', () => {
+  const games = read('src/app/09-practice-games.js');
+  assert.match(games, /saved\?T\('myWords'\):T\('addBtn'\)/);
+  assert.match(games, /saved\?'disabled':''/);
+});
