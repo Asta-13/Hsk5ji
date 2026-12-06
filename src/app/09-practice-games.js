@@ -157,7 +157,7 @@
     $('plMenu').hidden=true;$('plGame').hidden=true;$('storyView').hidden=false;
     if(STORYDATA){storyList();return}
     $('storyContent').innerHTML='<p class="hint">'+esc(T('libLoading'))+'</p>';
-    fetch('data/stories.json').then(function(r){if(!r.ok)throw Error('story data');return r.json()}).then(function(d){STORYDATA=d.stories||[];storyList()}).catch(function(){ $('storyContent').textContent=T('tConnErr')});
+    fetch('data/graded-stories.json').then(function(r){if(!r.ok)throw Error('story data');return r.json()}).then(function(d){STORYDATA=d.stories||[];storyList()}).catch(function(){ $('storyContent').textContent=T('tConnErr')});
   }
   function storyBack(){STORY=null;$('storyView').hidden=true;$('plMenu').hidden=false}
   function storyList(){
