@@ -109,6 +109,7 @@
       filterMenu();
     }
     menuInput.addEventListener('input',filterMenu);
+    filterMenu();
     menu.addEventListener('click',function(e){
       if(e.target.closest('[data-menuclose]')||e.target.closest('.tab[data-t]'))resetMenu();
     });
@@ -176,12 +177,17 @@
     if(tab.getAttribute('aria-selected')!=='true')tab.click();
     restoringRoute=false;
   }
-  document.addEventListener('click',function(e){
-    var tab=e.target.closest('.tab[data-t]');
-    if(!tab||restoringRoute||tab.hidden)return;
-    var id=tab.dataset.t;
-    if(routeTabs.indexOf(id)>-1&&routeId()!==id)writeRoute(id,false);
+  /* Observe selected-tab changes, including internal shortcuts and contextual links. */
+  var routeTabObserver=new MutationObserver(function(records){
+    if(restoringRoute)return;
+    records.forEach(function(record){
+      var tab=record.target;
+      if(tab.getAttribute('aria-selected')!=='true'||tab.hidden)return;
+      var id=tab.dataset.t;
+      if(routeTabs.indexOf(id)>-1&&routeId()!==id)writeRoute(id,false);
+    });
   });
+  $('.tab[data-t]').forEach(function(tab){routeTabObserver.observe(tab,{attributes:true,attributeFilter:['aria-selected']})});
   window.addEventListener('popstate',applyRoute);
   window.addEventListener('hashchange',applyRoute);
   /* Wait until the boot overlay disappears so app.js has registered its tab handlers. */
