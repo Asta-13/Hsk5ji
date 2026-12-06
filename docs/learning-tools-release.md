@@ -48,3 +48,29 @@ Static asset/manifest/CSS checks and JavaScript syntax checks run in CI. Browser
 - Displays temporary recall/listening scores and elapsed time. Results are not saved to the learner profile, and no new SRS or progress store is created.
 - Interface labels support Mongolian, English, Russian, and Japanese.
 - Manual browser/TWA checks are still required for device speech support, keyboard behavior, and responsive layout.
+
+## Measure-word (量词) trainer
+- New Today card: 10-question multiple choice ("一 ＿ 书" → 本), covering 26 measure words and 105 common nouns.
+- After every answer it shows the full phrase with pinyin (including the 一 tone change: yì běn, yí gè), a short Mongolian/English rule for the measure word, and an audio button (browser SpeechSynthesis).
+- Where several measure words are natural (e.g. 一杯水 / 一瓶水), the alternatives are accepted and shown instead of being marked wrong. 个 is never offered as a distractor.
+- A cheat sheet lists every measure word with its rule and example nouns.
+- Mistakes are counted in one small local key (`hsk-measure-weak`); weak measure words appear more often in the next session. No profile, SRS, auth or Supabase data is touched.
+- Data lives in `data/measure-words.json` (rows: `[hanzi, pinyin, mongolian, english, measure, [accepted alternatives]]`). Content should get a native-speaker review of the Mongolian wording.
+- Files: `js/measure-words.js`, `data/measure-words.json`, card `#measureCard` in `index.html`, precache entries in `sw.js` (VER bumped).
+
+## Confusable-words trainer (的/得/地, 在/再, 不/没 …)
+- New Today card: 10 fill-in-the-blank sentences drawn from 19 groups of look-alike words (52 sentences in `data/confusables.json`).
+- After each answer: the full sentence, a Mongolian/English translation, an audio button and the short rule for that group. Where two answers are natural (e.g. 会/能 for ability) the second is accepted and shown.
+- A rule sheet lists all groups. Missed groups reappear more often via one small local key (`hsk-confusable-weak`).
+- Item format: `[group, sentence-with-＿, options, answer, mongolian, english, [accepted alternatives]?]`.
+
+## HSK exam countdown
+- New Today card (`js/exam-goal.js`): enter the exam date → days/weeks left and a rough "new words per day" figure from the size of the level shown on Today. The figure assumes learning the level from scratch and says so on the card.
+- One local key: `hsk-exam-date`.
+
+## Note for future cards
+`js/app.js` listens at `document` level for clicks on `[data-opt]` and `[data-clear]` (practice games and search-clear buttons). New standalone cards must use their own prefixed attributes (`data-mw-*`, `data-cf-*`, `data-eg-*`); a unit test enforces this.
+
+## Game UI polish (mascot toast, question transitions)
+- While a practice game or a story is open, Teacher Hanzi's speech bubble (`.hzbox`, the app's toast) appears under the score header instead of above the bottom dock, so it no longer covers answer buttons, the input field or the "Гарах" button. Needs `:has()` (iOS 15.4+/modern Android); older browsers keep the previous bottom position.
+- Each new game question fades/slides in (`plQIn`) via CSS only: question nodes are re-created with `innerHTML`, so the animation restarts by itself. `:where()` keeps specificity at zero so the correct/wrong feedback animations (`.gpop`, `.gshake`) still win. All of this is disabled under `prefers-reduced-motion`.

@@ -14,7 +14,7 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="HSK">
 <link rel="icon" href="icon-192.png">
-<link rel="apple-touch-icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif:wght@400;600;700;800;900&family=Noto+Sans:wght@400;500;600;700;800;900&family=Ma+Shan+Zheng&display=swap" media="print" data-async-css>
 <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif:wght@400;600;700;800;900&family=Noto+Sans:wght@400;500;600;700;800;900&family=Ma+Shan+Zheng&display=swap"></noscript>
@@ -38,7 +38,7 @@
 <body>
 <div id="boot" role="status" aria-live="polite"><div class="bsp"></div><div class="bt" id="bootT">Ачаалж байна…</div><div class="bbar"><i id="bootBar"></i></div></div>
 <div class="wrap">
-<header class="topbar"><div class="tbbrand"><span class="tbzh" aria-hidden="true">汉</span><span class="tbttl" id="tbTitle"></span></div><button id="menuBtn" class="tbmenu" type="button" aria-haspopup="dialog" aria-expanded="false" aria-controls="menuSheet"><span class="tbml" data-i18n="tabMenu">Цэс</span><span class="tbburger" aria-hidden="true"><i></i><i></i><i></i></span></button></header>
+<header class="topbar"><div class="tbbrand"><img class="tbzh" src="icon-192.png" alt="" width="34" height="34" aria-hidden="true"><span class="tbttl" id="tbTitle"></span></div><button id="menuBtn" class="tbmenu" type="button" aria-haspopup="dialog" aria-expanded="false" aria-controls="menuSheet"><span class="tbml" data-i18n="tabMenu">Цэс</span><span class="tbburger" aria-hidden="true"><i></i><i></i><i></i></span></button></header>
 
 <!-- TODAY -->
 <div class="pane" id="p-today" role="tabpanel">
@@ -106,6 +106,9 @@
   <div class="card" id="dueCard" hidden><button class="btn" type="button" id="dueBtn" hidden></button> <button class="btn" type="button" id="missDueBtn" hidden></button> <button class="btn" type="button" id="srsBtn" hidden></button></div>
   <section class="card adaptive-card" id="adaptiveCard" hidden aria-live="polite"></section>
   <section class="card guided-session" id="guidedSessionCard" hidden aria-live="polite"></section>
+  <section class="card guided-session" id="measureCard" hidden aria-live="polite"></section>
+  <section class="card guided-session" id="confusableCard" hidden aria-live="polite"></section>
+  <section class="card guided-session" id="examGoalCard" hidden aria-live="polite"></section>
   <div class="card" id="taskCard" hidden></div>
   <div class="card" id="instCard" hidden><button class="btn" type="button" id="instBtn" data-i18n="instBtn"></button><div class="hint" data-i18n="instHint"></div></div>
   <div class="card" id="lrnCard" hidden><button class="btn" type="button" data-golearn="1" data-i18n="lrnCard"></button></div>
@@ -521,9 +524,14 @@
 <script src="js/hanzi.js"></script>
 <script src="js/learning-tools.js"></script>
 <script src="js/study-session.js"></script>
+<script src="js/measure-words.js"></script>
+<script src="js/confusables.js"></script>
+<script src="js/exam-goal.js"></script>
+<script src="js/placement.js"></script>
 <script src="js/learning-lab.js"></script>
 <script src="js/loader.js"></script>
 <script src="js/sw-register.js"></script>
 <script src="js/shell-enhancements.js" defer></script>
+<script src="js/today-lite.js" defer></script>
 </body>
 </html>
