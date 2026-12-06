@@ -45,3 +45,16 @@ Applied and verified against the live Supabase project:
 - No user rows or RLS policies were changed.
 
 Remaining performance findings: five tables still have multiple permissive SELECT policies; `push_subs_uid_idx` has no recorded scans. Do not remove that push-subscription index without reviewing the actual query and delete paths first.
+
+## RLS policy optimization follow-up (2026-12-06)
+
+Applied and verified against the live Supabase project:
+
+- Consolidated the five duplicate permissive SELECT-policy findings on `classes`, `gram_edits`, `hsk_edits`, `site` and `tasks`.
+- Replaced admin `FOR ALL` policies with equivalent INSERT, UPDATE and DELETE policies, leaving each table's existing SELECT visibility rule as the only SELECT policy.
+- Kept the original visibility semantics: `classes` and `tasks` remain visible to admins and the relevant class members; grammar edits, HSK edits and site configuration remain readable to authenticated users as before.
+- Wrapped stable `is_admin()` checks in scalar subqueries to allow PostgreSQL initPlan evaluation.
+- Live policy inspection confirmed the dedicated SELECT rules and admin write rules are present.
+- Supabase performance lint no longer reports multiple permissive SELECT policies. No rows, grants or table schemas were changed.
+
+Remaining low-severity findings: `push_subs_uid_idx` has no recorded scans; `tasks_class_id_idx` is new and has not yet been used because the tasks table is currently empty. Both are retained intentionally.
