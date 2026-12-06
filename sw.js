@@ -19,9 +19,14 @@ self.addEventListener('fetch',function(e){
   /* толь (CC-CEDICT хэсгүүд, иероглифийн өгөгдөл): өөрчлөгддөггүй тул кэшээс эхлээд, нэг л удаа татна */
   if(/\/data\/(cd\/\d+|hanzi(-mn)?|decomp)\.json$/.test(u.pathname)){
     e.respondWith(caches.open('hsk-dict').then(function(c){return c.match(r).then(function(m){return m||fetch(r).then(function(res){if(res&&res.status===200)c.put(r,res.clone()).catch(function(){});return res})})}));return}
-  /* media жагсаалт: эхлээд сүлжээнээс (шинэ файл шууд харагдана), офлайн бол кэшээс */
-  if(/\/data\/(media|media-auto|stories|world|world-dict|news)\.json$/.test(u.pathname)||/\/data\/books\//.test(u.pathname)){
-    e.respondWith(fetch(r,{cache:'no-store'}).then(function(res){var cp=res.clone();caches.open(VER).then(function(c){c.put(r,cp)}).catch(function(){});return res}).catch(function(){return caches.match(r)}));return}
+  /* Ном/media metadata: кэш байвал шууд харуулж, шинэ хувилбарыг ард нь татна.
+     Анхны нээлтэд сүлжээнээс татна; дараагийн нээлтүүд network latency-г хүлээхгүй. */
+  if(/\/data\/(media|media-auto|stories|world|world-dict|news)\.json$/.test(u.pathname)||/\/data\/books\/.*\.json$/.test(u.pathname)){
+    e.respondWith(caches.open(VER).then(function(c){return c.match(r).then(function(hit){
+      var update=fetch(r,{cache:'no-store'}).then(function(res){if(res&&res.status===200)c.put(r,res.clone()).catch(function(){});return res});
+      if(hit){e.waitUntil(update.catch(function(){}));return hit}
+      return update.catch(function(){return caches.match(r)});
+    })}));return}
   e.respondWith(caches.open(VER).then(function(c){
     return c.match(r).then(function(m){
       var net=fetch(r,{cache:'no-cache'}).then(function(res){
