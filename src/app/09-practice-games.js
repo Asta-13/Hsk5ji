@@ -424,7 +424,7 @@
         m.moves++;
         var a=m.cards[m.open[0]],b=m.cards[m.open[1]];
         if(a.id===b.id&&a.t!==b.t){
-          a.ok=b.ok=true;a.open=b.open=false;m.open=[];m.done++;g.ok++;
+          a.ok=b.ok=true;a.open=b.open=false;m.open=[];m.done++;g.ok++;cmb(true);
           missOk(a.w.h);srsGrade(a.w.h,2);fxTone([659,880]);
           mcRender();$('plScore').textContent=scoreTxt();
           if(m.done===m.cards.length/2){
