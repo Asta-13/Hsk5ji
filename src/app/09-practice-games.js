@@ -372,7 +372,7 @@
   /* ---------- 🃏 Хос олох (санах ойн тоглоом) ---------- */
   function mcPool(P){
     var base=P.mine.length>=12?P.mine:P.all,seenH={},seenM={},out=[];
-    shuf(base).forEach(function(w){
+    gSelect(base,base.length).forEach(function(w){
       var m=mn(w.m);
       if(out.length>=12||!w.h||!m||seenH[w.h]||seenM[m]||m.length>28)return;
       seenH[w.h]=1;seenM[m]=1;out.push(w);
@@ -424,10 +424,10 @@
         m.moves++;
         var a=m.cards[m.open[0]],b=m.cards[m.open[1]];
         if(a.id===b.id&&a.t!==b.t){
-          a.ok=b.ok=true;a.open=b.open=false;m.open=[];m.done++;fxTone([659,880]);
-          mcRender();
+          a.ok=b.ok=true;a.open=b.open=false;m.open=[];m.done++;g.ok++;
+          missOk(a.w.h);srsGrade(a.w.h,2);fxTone([659,880]);
+          mcRender();$('plScore').textContent=scoreTxt();
           if(m.done===m.cards.length/2){
-            g.ok++;$('plScore').textContent=scoreTxt();
             setTimeout(function(){if(GM!==g)return;g.i++;nextQ()},1000);
           }
         }else{
