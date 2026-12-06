@@ -202,3 +202,8 @@ test('book reader keeps page images lazy and preloads only adjacent pages', () =
   assert.match(books, /loading="lazy" decoding="async"/);
   assert.match(books, /\[1,-1\]\.forEach/);
 });
+
+test('shell-enhancements.js: $ нэг элемент буцаадаг тул .forEach-ийг зөвхөн $$-тай хэрэглэнэ', () => {
+  const src = read('js/shell-enhancements.js');
+  assert.doesNotMatch(src, /(^|[^$])\$\([^)]*\)\.(forEach|map|filter|some|every)\b/m);
+});

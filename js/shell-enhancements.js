@@ -90,7 +90,7 @@
     function filterMenu(){
       var q=menuInput.value.trim().toLocaleLowerCase();
       var shown=0;
-      $('.tab[data-t]',menuGrid).forEach(function(tab){
+      $$('.tab[data-t]',menuGrid).forEach(function(tab){
         /* Never override the app's own hidden state (for example owner-only admin tab). */
         var available=!tab.hidden;
         var match=available&&(!q||(tab.textContent||'').toLocaleLowerCase().indexOf(q)>-1);
@@ -187,7 +187,7 @@
       if(routeTabs.indexOf(id)>-1&&routeId()!==id)writeRoute(id,false);
     });
   });
-  $('.tab[data-t]').forEach(function(tab){routeTabObserver.observe(tab,{attributes:true,attributeFilter:['aria-selected']})});
+  $$('.tab[data-t]').forEach(function(tab){routeTabObserver.observe(tab,{attributes:true,attributeFilter:['aria-selected']})});
   window.addEventListener('popstate',applyRoute);
   window.addEventListener('hashchange',applyRoute);
   /* Wait until the boot overlay disappears so app.js has registered its tab handlers. */
