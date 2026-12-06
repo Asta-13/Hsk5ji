@@ -1,5 +1,5 @@
   /* Сонсголын диктант: зөвхөн ханз тэмдэгтийг харьцуулна. */
-  function dictationNormalize(s){return String(s||'').normalize('NFKC').replace(/[^\\u3400-\\u9fff]/g,'')}
+  function dictationNormalize(s){return String(s||'').normalize('NFKC').replace(/[^\u3400-\u9fff]/g,'')}
   function dictationCheck(){
     var q=GM&&GM.q;if(!q||GM.lock)return;
     var input=$('plDictInput'),answer=dictationNormalize(input&&input.value),target=dictationNormalize(q.h);
