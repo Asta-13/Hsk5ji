@@ -33,3 +33,15 @@ Verified against the live Supabase project after migration `20261206111452_harde
 - Leaked password protection remains disabled. Supabase documents this setting as available on the Pro plan and above; the current organization is on the Free plan, so treat this as a plan/operations follow-up, not a code change.
 
 The duplicate `words` index and repeated permissive SELECT policies are separate performance findings and have not been changed.
+
+## Index optimization follow-up (2026-12-06)
+
+Applied and verified against the live Supabase project:
+
+- Removed the duplicate `public.words(h)` index `words_h_idx`. Kept `words_h_idx1`, which had recorded index scans; the duplicate had zero scans.
+- Added `public.tasks(class_id)` index `tasks_class_id_idx` to support class task lookups and foreign-key cascade checks.
+- Confirmed the duplicate-index lint finding is cleared.
+- The new tasks index currently has no recorded scans because `public.tasks` contains zero rows; it is retained to support the existing class/task feature as it is used.
+- No user rows or RLS policies were changed.
+
+Remaining performance findings: five tables still have multiple permissive SELECT policies; `push_subs_uid_idx` has no recorded scans. Do not remove that push-subscription index without reviewing the actual query and delete paths first.
