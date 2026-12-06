@@ -89,3 +89,14 @@ test('navigation group labels support all four app languages', () => {
     assert.ok(shell.includes(label), 'Missing navigation label: ' + label);
   }
 });
+
+
+test('story vocabulary can be saved into the personal word list and SRS', () => {
+  const games = read('src/app/09-practice-games.js');
+  assert.match(games, /data-story-save=/);
+  assert.match(games, /function storySaveWord\(h\)/);
+  assert.match(games, /addWord\(v\.h,v\.p,v\.m,'',TODAY,level\)/);
+  assert.match(games, /syncSummary\(TODAY\)/);
+  assert.match(games, /wordsArr\(\)\.some\(function\(w\)\{return w\.h===h\}\)/);
+  assert.match(games, /data-story-save\]\)\)\{storySaveWord/);
+});
