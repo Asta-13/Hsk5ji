@@ -3297,17 +3297,6 @@ var DATA=window.DATA;
       $('mAdList').innerHTML=mine.length?mine.map(function(x){return '<div class="between"><span>'+esc(x.title)+' <small>('+esc(x.kind)+')</small></span><button class="btn small ghost" type="button" data-mdel="'+esc(x.id)+'">×</button></div>'}).join(''):'<div class="hint">'+esc(T('mEmpty'))+'</div>';
     });
   }
-  $('mSave').addEventListener('click',async function(){
-    if(!sb||!isOwner)return;
-    var title=$('mTitle').value.trim(),lines=parseLines($('mText').value),src=$('mSrc').value.trim();
-    if(!title||!lines.length){toast(T('mNeed'),'oops');return}
-    var type=ytId(src)?'youtube':(/^media\/[^\/\\<>"'?#]+\.(mp4|mp3|m4a|wav|ogg|webm)$/i.test(src)?'file':'none');
-    var row={id:'m_'+Date.now().toString(36),kind:$('mKind').value,level:+$('mLvl').value||null,title:title,title_zh:$('mTitleZh').value.trim(),src_type:type,src:type==='youtube'?ytId(src):(type==='file'?src:''),lines:lines};
-    var x=await sb.from('media').insert(row);
-    if(x.error){toast(String(x.error.message||x.error));return}
-    ['mTitle','mTitleZh','mSrc','mText'].forEach(function(i){$(i).value=''});
-    toast(T('mSaved'),'cheer');MED.items=null;renderMediaAdmin();
-  });
   document.addEventListener('click',async function(e){
     var t=e.target;if(!t.closest)return;
     var d=t.closest('[data-mdel]');if(d&&isOwner&&sb){var x=await sb.from('media').delete().eq('id',d.dataset.mdel);if(!x.error){MED.items=null;renderMediaAdmin()}return}
