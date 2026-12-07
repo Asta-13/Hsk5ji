@@ -255,3 +255,16 @@ test('Номын OCR: давхарга app.js дотор, ocr.json бүтэцт�
   assert.ok(lines.length > 10 && lines.every((l) => l.length === 5 && /[㐀-鿿]/.test(l[4])));
   assert.match(read('tools/ocr_book.py'), /chi_sim/);
 });
+
+test('hanzi card collection is wired in', () => {
+  const js = read('js/hanzi-collection.js');
+  const css = read('css/hanzi-collection.css');
+  assert.match(read('index.html'), /js\/hanzi-collection\.js/);
+  assert.match(read('index.html'), /css\/hanzi-collection\.css/);
+  assert.match(read('sw.js'), /hanzi-collection\.js/);
+  assert.match(read('sw.js'), /hanzi-collection\.css/);
+  assert.match(js, /window\.HanziCollection/);
+  assert.match(css, /\.hzcard/);
+  // must not reuse the legacy global .hzc modal class from style.css
+  assert.doesNotMatch(css, /\.hzc[\s{,.:]/);
+});

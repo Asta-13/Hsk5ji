@@ -79,3 +79,6 @@ Static asset/manifest/CSS checks and JavaScript syntax checks run in CI. Browser
 - `tools/ocr_book.py` нь хуудсын зураг/PDF-ийг Tesseract (chi_sim)-ээр уншиж `ocr.json` үүсгэнэ; `library.json` дахь номын `"ocr"` талбарт зам/URL өгнө.
 - Үзэгч дээр иероглифыг дарахад тодорч, доороос пиньинь, утга, 🔊, "Мөрийн пиньинь" (үг бүрийн дээр ruby) гарна. 🔍 хайлт нь толь + номын текст (хуудас руу үсрэх)-ийг хамт хайна.
 - Одоогоор 中级综合 2 (227 хуудас) OCR хийгдсэн. Бусад ном алсын сангаас ирдэг тул өөрийн компьютер дээр скриптийг ажиллуулна.
+
+## Hanzi card collection
+Menu → "Хэнзний цуглуулга": every character of the word bank as a rarity-coloured card (by HSK level). Tap a card: fly-in, 3D flip, sparkles, then details (meaning, parts, words containing it). Standalone: `js/hanzi-collection.js`, `css/hanzi-collection.css`. No profile/SRS/Supabase writes.
