@@ -227,3 +227,16 @@ test('PWA икон нь Ханзи багш, apple-touch тусдаа, today-lit
   assert.match(read('js/today-lite.js'), /data-golearn/);
   assert.match(read('js/placement.js'), /#obLv \[data-l=/);
 });
+
+test('зурж хайх: CC-CEDICT нөөц, зураасны дараалал автоматаар, жишээ өгүүлбэр нэмэгдсэн', () => {
+  const hw = read('js/hw-lite.js'), app = read('src/app/10-hsk-test-classes.js');
+  assert.match(hw, /animateCharacter\(\{onComplete/);
+  assert.match(hw, /strokes:strokes/);
+  assert.match(app, /id="hwDict"/);
+  assert.match(app, /cdLoad\(first\)/);
+  const ex = JSON.parse(read('data/examples.json'));
+  for (const w of ['好多', '白菜', '做客', '电子邮件']) {
+    assert.ok(Array.isArray(ex[w]) && ex[w][0].includes(w) && ex[w][1], w);
+  }
+  assert.ok(Object.keys(ex).length >= 3100);
+});

@@ -307,9 +307,22 @@
       var p=it.split('|'),h=p[0];if(!h||h.indexOf(q)<0||seen[h])return;seen[h]=1;
       out.push({h:h,p:hP(h,p[1]),m:hM(h),l:lv,x:h===q?1:0})})})});
     out.sort(function(x,y){return (y.x-x.x)||(x.h.length-y.h.length)||(x.l-y.l)});
-    if(!out.length)return '<div class="hint">'+esc(window.HWL.t?window.HWL.t('hwNone'):'—')+'</div>';
-    return '<div class="list">'+out.slice(0,20).map(function(x){
-      return '<div class="w"><span class="h" lang="zh">'+hl(x.h,q)+'</span><span><span class="p">'+esc(x.p)+'</span> <span class="badge">HSK '+x.l+'</span><br><span class="m">'+(x.m?esc(x.m):'<span class="hint">'+T('hskNoTr')+'</span>')+'</span></span><span><button class="btn small ghost" type="button" data-speak="'+esc(x.h)+'" aria-label="Audio">🔊</button></span></div>'}).join('')+'</div>';
+    var none='<div class="hint">'+esc(window.HWL.t?window.HWL.t('hwNone'):'—')+'</div>';
+    var hsk=out.length?'<div class="list">'+out.slice(0,20).map(function(x){
+      return '<div class="w"><span class="h" lang="zh">'+hl(x.h,q)+'</span><span><span class="p">'+esc(x.p)+'</span> <span class="badge">HSK '+x.l+'</span><br><span class="m">'+(x.m?esc(x.m):'<span class="hint">'+T('hskNoTr')+'</span>')+'</span></span><span><button class="btn small ghost" type="button" data-speak="'+esc(x.h)+'" aria-label="Audio">🔊</button> <button class="btn small ghost" type="button" data-write="'+esc(x.h)+'" aria-label="Write">✍</button></span>'+exHtml(x.h)+'</div>'}).join('')+'</div>':'';
+    /* HSK-д олдохгүй иероглиф/үгийг бүтэн толь (CC-CEDICT)-оос нэмж харуулна */
+    var seenH={};out.forEach(function(x){seenH[x.h]=1});
+    var first=Array.from(q)[0];
+    if(first&&/[\u4e00-\u9fff]/.test(first)){
+      cdLoad(first).then(function(sh){
+        var box=document.getElementById('hwDict');if(!box||box.dataset.q!==q)return;
+        var L=Object.keys(sh).filter(function(w){return w.indexOf(q)===0&&!seenH[w]}).sort(function(a,b){return (b===q)-(a===q)||a.length-b.length||(a<b?-1:1)}).slice(0,12);
+        if(!L.length){box.innerHTML=out.length?'':none;return}
+        box.innerHTML='<div class="hint" style="margin:8px 0 4px">📚 '+esc(T('cdTitle'))+'</div><div class="list">'+L.map(function(w){var e=sh[w];
+          return '<div class="w"><span class="h" lang="zh">'+hl(w,q)+'</span><span><span class="p">'+esc(e[0])+'</span><br><span class="m">'+esc(e[1])+'</span></span><span><button class="btn small ghost" type="button" data-speak="'+esc(w)+'" aria-label="Audio">🔊</button> <button class="btn small ghost" type="button" data-write="'+esc(w)+'" aria-label="Write">✍</button></span></div>'}).join('')+'</div>';
+      });
+    }
+    return hsk+'<div id="hwDict" data-q="'+esc(q)+'">'+(out.length?'':'<div class="hint">…</div>')+'</div>';
   };
   if(window.HWL.ready)window.HWL.ready();
   /* ---------- beginner course ---------- */

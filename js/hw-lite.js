@@ -19,7 +19,27 @@
   function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
   function cssv(n){return getComputedStyle(document.documentElement).getPropertyValue(n).trim()||'#888'}
 
-  var HWL=window.HWL={lookup:null,t:t,ready:function(){renderRes()}};
+  var HWL=window.HWL={lookup:null,t:t,ready:function(){renderRes()},strokes:strokes};
+  /* Зураасны дараалал: товч дарахгүйгээр шууд давтан тоглоно (HanziWriter, шаардлагатай үед л ачаална) */
+  function loadHW(cb){
+    if(window.HanziWriter){cb();return}
+    var sc=document.createElement('script');sc.src='js/vendor/hanzi-writer.min.js';sc.onload=cb;document.head.appendChild(sc);
+  }
+  function strokes(host,text){
+    if(!host)return;
+    var chars=[];Array.from(String(text||'')).forEach(function(c){if(/[\u4e00-\u9fff]/.test(c)&&chars.indexOf(c)<0)chars.push(c)});
+    chars=chars.slice(0,6);
+    if(!chars.length){host.hidden=true;return}
+    host.hidden=false;host.classList.add('stk');
+    host.innerHTML='<div class="stkrow">'+chars.map(function(c){return '<button type="button" class="stkbox" data-write="'+esc(c)+'" aria-label="'+esc(c)+'"><span class="stkc" data-stkc="'+esc(c)+'"></span></button>'}).join('')+'</div>';
+    loadHW(function(){
+      Array.prototype.forEach.call(host.querySelectorAll('[data-stkc]'),function(el){
+        var w;try{w=window.HanziWriter.create(el,el.getAttribute('data-stkc'),{width:92,height:92,padding:5,showOutline:true,strokeColor:cssv('--fg'),outlineColor:cssv('--line'),radicalColor:cssv('--seal'),strokeAnimationSpeed:1.3,delayBetweenStrokes:180})}catch(x){return}
+        var run=function(){if(!document.body.contains(el))return;w.animateCharacter({onComplete:function(){setTimeout(run,1200)}})};
+        run();
+      });
+    });
+  }
   var hwInk=[],hwCv=null,hwCx=null,hwDraw=false,hwT0=0,hwTm=null,hwK=1,hwSeq=0,hwAbort=null,q='',mode='foot';
 
   function fill(){
@@ -46,7 +66,8 @@
     var box=$('hwRes');if(!box)return;
     if(!q){box.hidden=true;box.innerHTML='';setTimeout(hwSize,0);return}
     box.hidden=false;
-    box.innerHTML=HWL.lookup?HWL.lookup(q):'<div class="hint">'+esc(t('hwLoading'))+'</div>';
+    box.innerHTML='<div id="hwStk"></div>'+(HWL.lookup?HWL.lookup(q):'<div class="hint">'+esc(t('hwLoading'))+'</div>');
+    strokes($('hwStk'),q);
     setTimeout(hwSize,0);
   }
   function setQ(v){
