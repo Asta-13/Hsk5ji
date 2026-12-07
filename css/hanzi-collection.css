@@ -86,3 +86,16 @@ button.hzd-part{cursor:pointer}
 @media (max-width:420px){.hzd-nav{width:34px}.hzd-wr{flex-basis:132px;width:132px;height:132px}}
 @media (prefers-reduced-motion:reduce){.hzcard,.hzc-art{animation:none!important;transition:none!important}}
 .tab.mi.menu-hzc{grid-column:1/-1;border-color:rgba(194,123,255,.6);background:linear-gradient(135deg,rgba(194,123,255,.2),rgba(255,211,77,.1))}
+
+/* үгийн горим */
+.hzc-mode{display:flex;gap:0;border-radius:12px;overflow:hidden;border:2px solid rgba(255,255,255,.25);align-self:flex-start}
+.hzc-mode button{height:34px;padding:0 18px;border:0;background:rgba(0,0,0,.3);color:#fff;font-weight:800;cursor:pointer}
+.hzc-mode button.on{background:#c27bff;color:#fff}
+.hzcard.word .hzc-art b{white-space:nowrap}
+.hzcard.word .hzc-art i{max-width:94%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:11cqw}
+.hzcard.word .hzc-bar u{font-size:8cqw;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;padding-right:3cqw}
+.hzd-front .hzcard.word .hzc-art i{font-size:9cqw}
+.hzd-wd{flex:0 0 auto;max-width:48%;line-height:1.1;font-weight:800;color:#fff;word-break:keep-all;text-shadow:0 3px 0 rgba(0,0,0,.4)}
+.hzd-chs{display:flex;gap:8px;flex-wrap:wrap}
+.hzd-ch{display:flex;flex-direction:column;align-items:center;gap:1px;min-width:66px;padding:8px 10px;border-radius:12px;border:1px solid rgba(255,255,255,.22);background:rgba(255,255,255,.1);color:#fff;cursor:pointer}
+.hzd-ch b{font-size:1.7rem}.hzd-ch span{color:#8feaff;font-weight:700;font-size:.8rem}.hzd-ch small{font-size:.7rem;color:#cdbfe6;max-width:90px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}

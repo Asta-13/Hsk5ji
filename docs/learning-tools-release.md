@@ -81,4 +81,4 @@ Static asset/manifest/CSS checks and JavaScript syntax checks run in CI. Browser
 - Одоогоор 中级综合 2 (227 хуудас) OCR хийгдсэн. Бусад ном алсын сангаас ирдэг тул өөрийн компьютер дээр скриптийг ажиллуулна.
 
 ## Hanzi card collection
-Menu → "Хэнзний цуглуулга": every character of the word bank as a rarity-coloured card (by HSK level). Tap a card: fly-in, 3D flip, sparkles, then details (meaning, parts, words containing it). Standalone: `js/hanzi-collection.js`, `css/hanzi-collection.css`. No profile/SRS/Supabase writes.
+Menu → "Хэнзний цуглуулга" (Ханз | Үг toggle): every character or word of the word bank as a rarity-coloured card (by HSK level). Tap a card: fly-in, 3D flip, sparkles, then details (meaning, parts, words containing it). Standalone: `js/hanzi-collection.js`, `css/hanzi-collection.css`. No profile/SRS/Supabase writes.

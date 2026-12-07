@@ -6,29 +6,32 @@
   var $=function(s,r){return (r||document).querySelector(s)};
   var L='mn';try{L=localStorage.getItem('hsk-lang')||document.documentElement.lang||'mn'}catch(e){}
   var C={
-    mn:{menu:'Ханзны цуглуулга',menuD:'Бүх иероглиф карт болсон',title:'🃏 Ханзны цуглуулга',seen:'үзсэн',all:'Бүгд',ph:'Иероглиф, пиньинь хайх',words:'үг',wordsH:'Энэ ханзтай үгс',partsH:'Бүрдэл хэсэг',exH:'Жишээ',close:'Хаах',none:'Олдсонгүй',load:'Ачаалж байна…',more:'Дахин нэг',lvl:'HSK'},
-    en:{menu:'Hanzi collection',menuD:'Every character as a card',title:'🃏 Hanzi collection',seen:'seen',all:'All',ph:'Search character or pinyin',words:'words',wordsH:'Words with this character',partsH:'Components',exH:'Examples',close:'Close',none:'Nothing found',load:'Loading…',more:'More',lvl:'HSK'},
-    ru:{menu:'Коллекция иероглифов',menuD:'Каждый иероглиф — карточка',title:'🃏 Коллекция иероглифов',seen:'просмотрено',all:'Все',ph:'Иероглиф или пиньинь',words:'слов',wordsH:'Слова с этим иероглифом',partsH:'Составные части',exH:'Примеры',close:'Закрыть',none:'Ничего не найдено',load:'Загрузка…',more:'Ещё',lvl:'HSK'},
-    ja:{menu:'漢字コレクション',menuD:'すべての漢字をカードに',title:'🃏 漢字コレクション',seen:'閲覧済み',all:'すべて',ph:'漢字・ピンインで検索',words:'語',wordsH:'この漢字を含む単語',partsH:'構成要素',exH:'例文',close:'閉じる',none:'見つかりません',load:'読み込み中…',more:'もっと',lvl:'HSK'}
+    mn:{menu:'Ханзны цуглуулга',menuD:'Бүх иероглиф карт болсон',title:'🃏 Ханзны цуглуулга',seen:'үзсэн',all:'Бүгд',ph:'Иероглиф, пиньинь хайх',words:'үг',wordsH:'Энэ ханзтай үгс',partsH:'Бүрдэл хэсэг',exH:'Жишээ',close:'Хаах',none:'Олдсонгүй',load:'Ачаалж байна…',more:'Дахин нэг',lvl:'HSK',modeC:'Ханз',modeW:'Үг',phW:'Үг, пиньинь, утга хайх',charsH:'Ханзнууд',chars:'ханз'},
+    en:{menu:'Hanzi collection',menuD:'Every character as a card',title:'🃏 Hanzi collection',seen:'seen',all:'All',ph:'Search character or pinyin',words:'words',wordsH:'Words with this character',partsH:'Components',exH:'Examples',close:'Close',none:'Nothing found',load:'Loading…',more:'More',lvl:'HSK',modeC:'Characters',modeW:'Words',phW:'Search word, pinyin, meaning',charsH:'Characters',chars:'chars'},
+    ru:{menu:'Коллекция иероглифов',menuD:'Каждый иероглиф — карточка',title:'🃏 Коллекция иероглифов',seen:'просмотрено',all:'Все',ph:'Иероглиф или пиньинь',words:'слов',wordsH:'Слова с этим иероглифом',partsH:'Составные части',exH:'Примеры',close:'Закрыть',none:'Ничего не найдено',load:'Загрузка…',more:'Ещё',lvl:'HSK',modeC:'Иероглифы',modeW:'Слова',phW:'Слово, пиньинь, значение',charsH:'Иероглифы',chars:'иер.'},
+    ja:{menu:'漢字コレクション',menuD:'すべての漢字をカードに',title:'🃏 漢字コレクション',seen:'閲覧済み',all:'すべて',ph:'漢字・ピンインで検索',words:'語',wordsH:'この漢字を含む単語',partsH:'構成要素',exH:'例文',close:'閉じる',none:'見つかりません',load:'読み込み中…',more:'もっと',lvl:'HSK',modeC:'漢字',modeW:'単語',phW:'単語・ピンイン・意味で検索',charsH:'漢字',chars:'字'}
   };
   var T=C[L]||C.mn;
-  var KEY='hsk-hzc-seen',RICH=['','common','common','rare','epic','legend','champ'];
+  var KEY='hsk-hzc-seen',KEYW='hsk-hzc-seenw',mode='c',RICH=['','common','common','rare','epic','legend','champ'];
   var D=null,loading=null,view=null,list=[],shown=0,flt={lv:0,q:''},seen={},cur=-1,reduce=false;
   try{reduce=window.matchMedia('(prefers-reduced-motion: reduce)').matches}catch(e){}
   function esc(v){return String(v==null?'':v).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
-  function getSeen(){try{var s=localStorage.getItem(KEY)||'';s.split('').forEach(function(c){seen[c]=1})}catch(e){}}
-  function putSeen(c){if(seen[c])return;seen[c]=1;try{localStorage.setItem(KEY,Object.keys(seen).join(''))}catch(e){}}
+  function getSeen(){try{var s=localStorage.getItem(KEY)||'';s.split('').forEach(function(c){seen[c]=1});(localStorage.getItem(KEYW)||'').split('|').forEach(function(w){if(w)seen['w:'+w]=1})}catch(e){}}
+  function sid(o){return o.k==='w'?'w:'+o.w:o.c}
+  function putSeen(o){var id=sid(o);if(seen[id])return;seen[id]=1;try{var ks=Object.keys(seen);localStorage.setItem(KEY,ks.filter(function(k){return k.indexOf('w:')!==0}).join(''));localStorage.setItem(KEYW,ks.filter(function(k){return k.indexOf('w:')===0}).map(function(k){return k.slice(2)}).join('|'))}catch(e){}}
   function j(u){return fetch(u).then(function(r){return r.ok?r.json():{}}).catch(function(){return {}})}
   /* ---- өгөгдөл ---- */
   function load(){
     if(D)return Promise.resolve(D);
-    return loading||(loading=Promise.all([j('data/hsk-words.json'),j('data/hanzi.json'),j('data/hanzi-mn.json'),j('data/decomp.json'),j('data/hsk-mongolian.json')]).then(function(r){
-      var hw=r[0],hz=r[1],mn=r[2],dc=r[3],wm=r[4],wmn={};
+    return loading||(loading=Promise.all([j('data/hsk-words.json'),j('data/hanzi.json'),j('data/hanzi-mn.json'),j('data/decomp.json'),j('data/hsk-mongolian.json'),j('data/hsk-translations.json')]).then(function(r){
+      var hw=r[0],hz=r[1],mn=r[2],dc=r[3],wm=r[4],wmn={},we={},words=[],sw={};
+      var tr=r[5]&&r[5].en;if(typeof tr==='string')tr.split('|').forEach(function(p){var k=p.indexOf('=');if(k>0)we[p.slice(0,k)]=p.slice(k+1)});
       if(typeof wm==='string')wm.split('|').forEach(function(p){var k=p.indexOf('=');if(k>0)wmn[p.slice(0,k)]=p.slice(k+1)});
       var ch={},order=[];
       [1,2,3,4,5,6].forEach(function(lv){
         String(hw[lv]||'').split(',').forEach(function(x){
           var a=x.split('|'),w=a[0];if(!w)return;
+          if(!sw[w]){sw[w]=1;words.push({k:'w',w:w,p:a[1]||'',lv:lv,m:wmn[w]||'',en:we[w]||'',n:Array.from(w).length})}
           Array.from(w).forEach(function(c){
             if(!/[一-鿿]/.test(c))return;
             var o=ch[c];if(!o){o=ch[c]={c:c,lv:lv,w:[],n:0};order.push(c)}
@@ -36,25 +39,30 @@
           });
         });
       });
-      var arr=order.map(function(c){var o=ch[c],h=hz[c]||[];o.p=(h[0]||'').split('/')[0];o.en=h[1]||'';o.mn=mn[c]||'';o.parts=dc[c]||[];
+      var arr=order.map(function(c){var o=ch[c],h=hz[c]||[];o.k='c';o.p=(h[0]||'').split('/')[0];o.en=h[1]||'';o.mn=mn[c]||'';o.parts=dc[c]||[];
         o.w.sort(function(a,b){return a.lv-b.lv||a.w.length-b.w.length});return o});
       arr.sort(function(a,b){return a.lv-b.lv||b.n-a.n});
-      D={arr:arr,map:ch,ex:null};return D;
+      D={arr:arr,words:words,map:ch,ex:null};return D;
     }));
   }
   function loadEx(){return D&&D.ex?Promise.resolve(D.ex):j('data/examples.json').then(function(e){D.ex=e;return e})}
   /* ---- карт ---- */
   function card(o,i){
-    var s=seen[o.c];
+    var s=seen[sid(o)];
+    if(o.k==='w'){var sz=o.n<2?44:o.n===2?32:o.n===3?23:o.n===4?18:14;
+      return '<button type="button" class="hzcard word r-'+RICH[o.lv]+(s?' seen':'')+'" data-hzi="'+i+'" aria-label="'+esc(o.w+' '+o.p)+'">'+
+      '<span class="hzc-drop">'+o.n+'</span><span class="hzc-art"><b lang="zh" style="font-size:'+sz+'cqw">'+esc(o.w)+'</b><i>'+esc(o.p)+'</i></span>'+
+      '<span class="hzc-lv">'+T.lvl+' '+o.lv+'</span><span class="hzc-bar"><em></em><u>'+(s?'✓':esc(o.m||o.en||'')) +'</u></span></button>'}
     return '<button type="button" class="hzcard r-'+RICH[o.lv]+(s?' seen':'')+'" data-hzi="'+i+'" aria-label="'+esc(o.c+' '+o.p)+'">'+
       '<span class="hzc-drop">'+o.n+'</span><span class="hzc-art"><b lang="zh">'+esc(o.c)+'</b><i>'+esc(o.p)+'</i></span>'+
       '<span class="hzc-lv">'+T.lvl+' '+o.lv+'</span><span class="hzc-bar"><em></em><u>'+(s?'✓':o.n+' '+esc(T.words))+'</u></span></button>';
   }
   function apply(){
     var q=flt.q.trim().toLowerCase();
-    list=D.arr.filter(function(o){
+    list=(mode==='w'?D.words:D.arr).filter(function(o){
       if(flt.lv&&o.lv!==flt.lv)return false;
       if(!q)return true;
+      if(o.k==='w')return o.w.indexOf(q)>=0||o.p.toLowerCase().replace(/[^a-z]/g,'').indexOf(q.replace(/[^a-z]/g,''))===0&&q.replace(/[^a-z]/g,'')!==''||o.m.toLowerCase().indexOf(q)>=0||o.en.toLowerCase().indexOf(q)>=0;
       return o.c.indexOf(q)>=0||o.p.toLowerCase().replace(/[^a-z]/g,'').indexOf(q.replace(/[^a-z]/g,''))===0&&q.replace(/[^a-z]/g,'')!==''||(o.mn&&o.mn.toLowerCase().indexOf(q)>=0)||o.en.toLowerCase().indexOf(q)>=0;
     });
     shown=0;$('.hzc-grid',view).innerHTML='';more();
@@ -65,18 +73,19 @@
     for(var i=shown;i<end;i++)h+=card(list[i],i);
     g.insertAdjacentHTML('beforeend',h);shown=end;
   }
-  function stat(){var n=D.arr.filter(function(o){return seen[o.c]}).length;$('.hzc-stat',view).textContent=n+' / '+D.arr.length+' '+T.seen}
+  function stat(){var src=mode==='w'?D.words:D.arr,n=src.filter(function(o){return seen[sid(o)]}).length;$('.hzc-stat',view).textContent=n+' / '+src.length+' '+T.seen}
   /* ---- үндсэн дэлгэц ---- */
   function build(){
     view=document.createElement('div');view.id='hzcView';view.className='hzc-view';view.hidden=true;
     view.innerHTML='<div class="hzc-top"><b class="hzc-ttl">'+esc(T.title)+'</b><span class="hzc-stat"></span><button type="button" class="hzc-x" data-hzx aria-label="'+esc(T.close)+'">×</button></div>'+
-      '<div class="hzc-tools"><div class="hzc-chips"><button type="button" class="on" data-hzl="0">'+esc(T.all)+'</button>'+[1,2,3,4,5,6].map(function(n){return '<button type="button" data-hzl="'+n+'" class="lv'+n+'">'+n+'</button>'}).join('')+'</div>'+
+      '<div class="hzc-tools"><div class="hzc-mode"><button type="button" class="on" data-hzm="c">'+esc(T.modeC)+'</button><button type="button" data-hzm="w">'+esc(T.modeW)+'</button></div><div class="hzc-chips"><button type="button" class="on" data-hzl="0">'+esc(T.all)+'</button>'+[1,2,3,4,5,6].map(function(n){return '<button type="button" data-hzl="'+n+'" class="lv'+n+'">'+n+'</button>'}).join('')+'</div>'+
       '<input type="search" class="hzc-q" placeholder="'+esc(T.ph)+'" autocomplete="off" aria-label="'+esc(T.ph)+'"></div>'+
       '<div class="hzc-scroll"><div class="hzc-grid"></div><div class="hzc-empty" hidden>'+esc(T.none)+'</div><div class="hzc-sent"></div></div>';
     document.body.appendChild(view);
     view.addEventListener('click',function(e){
       var b;
       if(e.target.closest('[data-hzx]')){close();return}
+      if((b=e.target.closest('[data-hzm]'))){mode=b.dataset.hzm;Array.prototype.forEach.call(view.querySelectorAll('[data-hzm]'),function(x){x.classList.toggle('on',x===b)});$('.hzc-q',view).placeholder=mode==='w'?T.phW:T.ph;$('.hzc-scroll',view).scrollTop=0;apply();return}
       if((b=e.target.closest('[data-hzl]'))){flt.lv=+b.dataset.hzl;Array.prototype.forEach.call(view.querySelectorAll('[data-hzl]'),function(x){x.classList.toggle('on',x===b)});apply();return}
       if((b=e.target.closest('[data-hzi]'))){openCard(+b.dataset.hzi,b);return}
     });
@@ -100,7 +109,15 @@
   function close(){closeDet(true);if(view){view.hidden=true}document.body.style.overflow=''}
   /* ---- дэлгэрэнгүй: нисэх + эргэх анимаци ---- */
   function wordRow(w){return '<div class="hzd-w"><b lang="zh">'+esc(w.w)+'</b><span class="p">'+esc(w.p)+'</span><span class="m">'+esc(w.m)+'</span><i class="badge">'+T.lvl+' '+w.lv+'</i></div>'}
+  function backW(o){
+    var cs=Array.from(o.w).filter(function(c){return D.map[c]}).map(function(c){var x=D.map[c];return '<button type="button" class="hzd-ch" data-hzp="'+esc(c)+'"><b lang="zh">'+esc(c)+'</b><span>'+esc(x.p)+'</span><small>'+esc((L==='mn'&&x.mn?x.mn:x.en).split(/[,;]/)[0])+'</small></button>'}).join('');
+    return '<div class="hzd-head"><div class="hzd-wd" lang="zh" style="font-size:'+(o.n<3?4.2:o.n<4?3.2:2.4)+'rem">'+esc(o.w)+'</div><div class="hzd-info"><div class="hzd-py">'+esc(o.p)+'</div>'+
+      '<button type="button" class="hzd-sp" data-hzsp="'+esc(o.w)+'" aria-label="Audio">🔊</button><span class="badge r-'+RICH[o.lv]+'">'+T.lvl+' '+o.lv+'</span></div></div>'+
+      (o.m&&L==='mn'?'<div class="hzd-m">'+esc(o.m)+'</div>':'')+(o.en?'<div class="hzd-en">'+esc(o.en)+'</div>':'')+
+      (cs&&o.n>1?'<h4>'+esc(T.charsH)+'</h4><div class="hzd-chs">'+cs+'</div>':'')+'<div class="hzd-ex"></div>';
+  }
   function back(o){
+    if(o.k==='w')return backW(o);
     var m=L==='mn'?o.mn:'';var en=o.en;
     var parts=(o.parts||[]).map(function(p){return D.map[p]?'<button type="button" class="hzd-part" data-hzp="'+esc(p)+'" lang="zh">'+esc(p)+'</button>':'<span class="hzd-part" lang="zh">'+esc(p)+'</span>'}).join('');
     return '<div class="hzd-head"><div class="hzd-wr" id="hzdWr" data-c="'+esc(o.c)+'"></div><div class="hzd-info"><div class="hzd-py">'+esc(o.p)+'</div>'+
@@ -136,15 +153,15 @@
   function fillBack(o){
     var b=$('.hzd-back .hzd-in'),n=$('#hzcDet');if(!b)return;
     b.innerHTML=back(o);
-    animWr($('#hzdWr'),o.c);
+    if(o.k!=='w')animWr($('#hzdWr'),o.c);
     loadEx().then(function(ex){
       var out='';var k=0;
-      for(var i=0;i<o.w.length&&k<2;i++){var e=ex[o.w[i].w];if(e&&e[0]){out+='<div class="hzd-s"><span lang="zh">'+esc(e[0])+'</span><br><span class="m">'+esc(e[1]||'')+'</span></div>';k++}}
+      var src=o.k==='w'?[{w:o.w}]:o.w;for(var i=0;i<src.length&&k<(o.k==='w'?3:2);i++){var e=ex[src[i].w];if(e&&e[0]){out+='<div class="hzd-s"><span lang="zh">'+esc(e[0])+'</span><br><span class="m">'+esc(e[1]||'')+'</span></div>';k++}}
       var box=$('.hzd-ex',n);if(box&&out)box.innerHTML='<h4>'+esc(T.exH)+'</h4>'+out;
     });
   }
   function openCard(i,src){
-    var o=list[i];if(!o)return;cur=i;putSeen(o.c);
+    var o=list[i];if(!o)return;cur=i;putSeen(o);
     if(src){src.classList.add('seen');var u=$('u',src);if(u)u.textContent='✓'}stat();
     closeDet(true);
     var det=document.createElement('div');det.id='hzcDet';det.className='hzd';
@@ -160,7 +177,7 @@
       if(e.target.closest('[data-hzdx]')){closeDet();return}
       if((b=e.target.closest('[data-hzn]'))){step(+b.dataset.hzn);return}
       if((b=e.target.closest('[data-hzsp]'))){speak(b.dataset.hzsp);return}
-      if((b=e.target.closest('[data-hzp]'))){var t=D.map[b.dataset.hzp];if(t){var k=list.indexOf(t);if(k<0){flt.lv=0;flt.q='';list=D.arr.slice();k=list.indexOf(t)}cur=k;showBack(t,true)}return}
+      if((b=e.target.closest('[data-hzp]'))){var t=D.map[b.dataset.hzp];if(t){showBack(t,true)}return}
       if(e.target.closest('.hzd-front')&&!flipped)reveal();
     });
     var flipped=false;
