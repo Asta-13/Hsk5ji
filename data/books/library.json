@@ -218,7 +218,8 @@
     "count": 227,
     "ext": "webp",
     "pad": 3
-   }
+   },
+   "ocr": "data/books/zhongji-zonghe-2/ocr.json"
   },
   {
    "n": 13,
