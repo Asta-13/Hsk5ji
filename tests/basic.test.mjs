@@ -240,3 +240,18 @@ test('зурж хайх: CC-CEDICT нөөц, зураасны дараалал �
   }
   assert.ok(Object.keys(ex).length >= 3100);
 });
+
+test('Номын OCR: давхарга app.js дотор, ocr.json бүтэцтэй, library.json холбогдсон', () => {
+  const app = read('js/app.js');
+  const iife = app.lastIndexOf('})();');
+  assert.ok(app.indexOf('function ocrAttach') > 0 && app.indexOf('function ocrAttach') < iife, 'ocr функц IIFE-ийн дотор байх ёстой');
+  assert.match(app, /ocrSearchHtml\(o,v\)/);
+  const lib = JSON.parse(read('data/books/library.json'));
+  const b = lib.books.find((x) => x.ocr);
+  assert.ok(b, 'ocr-тай ном');
+  const o = JSON.parse(read(b.ocr));
+  assert.equal(o.n, b.pages.count);
+  const lines = o.pages['30'];
+  assert.ok(lines.length > 10 && lines.every((l) => l.length === 5 && /[㐀-鿿]/.test(l[4])));
+  assert.match(read('tools/ocr_book.py'), /chi_sim/);
+});

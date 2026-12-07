@@ -74,3 +74,8 @@ Static asset/manifest/CSS checks and JavaScript syntax checks run in CI. Browser
 ## Game UI polish (mascot toast, question transitions)
 - While a practice game or a story is open, Teacher Hanzi's speech bubble (`.hzbox`, the app's toast) appears under the score header instead of above the bottom dock, so it no longer covers answer buttons, the input field or the "Гарах" button. Needs `:has()` (iOS 15.4+/modern Android); older browsers keep the previous bottom position.
 - Each new game question fades/slides in (`plQIn`) via CSS only: question nodes are re-created with `innerHTML`, so the animation restarts by itself. `:where()` keeps specificity at zero so the correct/wrong feedback animations (`.gpop`, `.gshake`) still win. All of this is disabled under `prefers-reduced-motion`.
+
+## Номын OCR давхарга (хуудсаар үзэх горим)
+- `tools/ocr_book.py` нь хуудсын зураг/PDF-ийг Tesseract (chi_sim)-ээр уншиж `ocr.json` үүсгэнэ; `library.json` дахь номын `"ocr"` талбарт зам/URL өгнө.
+- Үзэгч дээр иероглифыг дарахад тодорч, доороос пиньинь, утга, 🔊, "Мөрийн пиньинь" (үг бүрийн дээр ruby) гарна. 🔍 хайлт нь толь + номын текст (хуудас руу үсрэх)-ийг хамт хайна.
+- Одоогоор 中级综合 2 (227 хуудас) OCR хийгдсэн. Бусад ном алсын сангаас ирдэг тул өөрийн компьютер дээр скриптийг ажиллуулна.

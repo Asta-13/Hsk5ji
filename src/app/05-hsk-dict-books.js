@@ -262,6 +262,7 @@
       if(!v){res.innerHTML='<div class="hint" style="padding:8px">'+esc(T('rdHint'))+'</div>';return}
       var L=rdFind(v);
       res.innerHTML=L.length?L.map(function(r){return '<div class="rdrow"><span class="h" lang="zh">'+esc(r.h)+'</span><span class="rdm"><span class="p">'+esc(r.p)+'</span><br>'+esc(r.m)+'</span><span class="badge">'+esc(r.t)+'</span><button class="btn small ghost" type="button" data-rdsp="'+esc(r.h)+'" aria-label="listen">🔊</button></div>'}).join(''):'<div class="empty" style="padding:10px">'+esc(T('rdNone',{q:v}))+'</div>';
+      res.innerHTML+=ocrSearchHtml(o,v);
     }
     btn.addEventListener('click',function(){sh.hidden=!sh.hidden;btn.setAttribute('aria-pressed',String(!sh.hidden));if(!sh.hidden){run();setTimeout(function(){try{inp.focus()}catch(e){}},50)}});
     inp.addEventListener('input',function(){clearTimeout(t);t=setTimeout(run,120)});
@@ -281,10 +282,11 @@
     pdfClose();var g=b.pages,o=document.createElement('div'),h='';
     o.id='pdfView';o.className='pdfview';
     for(var i=1;i<=g.count;i++){var n=String(i);while(n.length<g.pad)n='0'+n;
-      h+='<img class="pgimg" id="pg'+i+'" loading="lazy" decoding="async" width="900" height="1200" alt="'+esc(b.title)+' · '+i+'" src="'+esc(g.dir+'/p'+n+'.'+g.ext)+'">'}
+      var im='<img class="pgimg" '+(b.ocr?'':'id="pg'+i+'" ')+'loading="lazy" decoding="async" width="900" height="1200" alt="'+esc(b.title)+' · '+i+'" src="'+esc(g.dir+'/p'+n+'.'+g.ext)+'">';
+      h+=b.ocr?'<div class="pgbox" id="pg'+i+'">'+im+'</div>':im}
     o.innerHTML='<div class="pdfbar"><b class="pdft">'+esc(b.title)+' · '+esc(libTitle(b))+'</b><label class="pgjump">'+T('libGo')+' <input id="pgGo" type="number" min="1" max="'+g.count+'" value="1" inputmode="numeric"> / '+g.count+'</label><button class="btn small" type="button" id="pdfX" aria-label="close">✕</button></div><div class="pgscroll" id="pgScroll">'+h+'</div>';
     document.body.appendChild(o);document.body.style.overflow='hidden';
-    document.getElementById('pdfX').addEventListener('click',pdfClose);rdAttach(o);
+    document.getElementById('pdfX').addEventListener('click',pdfClose);rdAttach(o);if(b.ocr)ocrAttach(o,b.ocr);
     var go=document.getElementById('pgGo'),sc=document.getElementById('pgScroll');
     go.addEventListener('change',function(){var v=Math.max(1,Math.min(g.count,parseInt(go.value,10)||1)),el=document.getElementById('pg'+v);go.value=v;if(el)sc.scrollTop=el.offsetTop-sc.offsetTop});
     var t=0;sc.addEventListener('scroll',function(){clearTimeout(t);t=setTimeout(function(){var imgs=sc.children,y=sc.scrollTop+sc.clientHeight/3;for(var k=0;k<imgs.length;k++){if(imgs[k].offsetTop-sc.offsetTop+imgs[k].offsetHeight>y){go.value=k+1;break}}},120)});
