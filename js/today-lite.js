@@ -21,8 +21,8 @@
     sheet.addEventListener('click',function(e){if(e.target.closest('[data-xclose]'))closeX()});
     document.addEventListener('keydown',function(e){if(e.key==='Escape'&&!sheet.hidden)closeX()});
   }
-  var xBody=$('#xBody'),EX=['measureCard','confusableCard','examGoalCard','worldCard','dayCard','phaseCard'];
-  if(xBody&&!xBody.children.length)EX.forEach(function(id){var n=document.getElementById(id);if(n)xBody.appendChild(n)});
+  var xBody=$('#xBody'),EX=['aboutCard','learningLab','measureCard','confusableCard','examGoalCard','worldCard','dayCard','phaseCard'];
+  if(xBody&&!xBody.children.length)EX.forEach(function(id){var n=document.getElementById(id);if(n){xBody.appendChild(n);if(id==='aboutCard')n.classList.add('x-off')}});
   function openX(view){
     var about=$('#aboutCard');if(!sheet)return;
     $('#xTtl').textContent=view==='about'?T.about:T.more;
@@ -33,6 +33,22 @@
     sheet.hidden=false;document.body.classList.add('menuopen');
   }
   function closeX(){if(sheet){sheet.hidden=true;document.body.classList.remove('menuopen')}}
+
+  /* 1b. Today: clear sections — "to do today" and "quick links". */
+  var due=$('#dueCard'),inst=$('#instCard'),lrn=$('#lrnCard');
+  if(due&&inst&&lrn&&!$('#todayDoH')){
+    var H={mn:['📌 Өнөөдрийн даалгавар','🧭 Хурдан холбоос'],en:['📌 To do today','🧭 Quick links'],ru:['📌 На сегодня','🧭 Быстрые ссылки'],ja:['📌 今日のタスク','🧭 クイックリンク']}[L]||['📌','🧭'];
+    var h1=document.createElement('h2');h1.id='todayDoH';h1.className='today-h';h1.textContent=H[0];due.parentNode.insertBefore(h1,due);
+    var h2=document.createElement('h2');h2.className='today-h';h2.textContent=H[1];
+    var row=document.createElement('div');row.className='today-quick';
+    inst.parentNode.insertBefore(h2,inst);inst.parentNode.insertBefore(row,inst);row.appendChild(inst);row.appendChild(lrn);
+    var sec=function(h,ids){var els=ids.map(function(i){return document.getElementById(i)}).filter(Boolean);
+      var upd=function(){h.hidden=els.every(function(e){return e.hidden||e.classList.contains('x-off')})};
+      var mo=new MutationObserver(upd);els.forEach(function(e){mo.observe(e,{attributes:true,attributeFilter:['hidden']})});upd()};
+    sec(h1,['dueCard','adaptiveCard','guidedSessionCard','taskCard']);
+    var rowUpd=function(){var all=inst.hidden&&lrn.hidden;h2.hidden=all;row.hidden=all};
+    var mo2=new MutationObserver(rowUpd);[inst,lrn].forEach(function(e){mo2.observe(e,{attributes:true,attributeFilter:['hidden']})});rowUpd();
+  }
 
   /* 2. Menu: own "Beginner" destination (existing pane p-learn, opened by the app's data-golearn handler). */
   var grid=$('#menuSheet .mgrid');

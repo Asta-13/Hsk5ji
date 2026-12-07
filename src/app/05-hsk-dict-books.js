@@ -60,6 +60,7 @@
     if(!q){el.innerHTML='';CDR=[];return}
     var tok=++CDTOK,cjk=/[\u4e00-\u9fff]/.test(q),have=haveSet();
     el.innerHTML='<div class="card"><b>📚 '+esc(T('cdTitle'))+'</b><div class="hint" id="cdBody">…</div></div>';
+    if(cjk&&window.HWL&&HWL.strokes){el.insertAdjacentHTML('afterbegin','<div class="card"><div id="hskStk"></div></div>');HWL.strokes($('hskStk'),q)}
     var show=function(list){if(tok!==CDTOK)return;var b=$('cdBody');if(!b)return;b.outerHTML='<div id="cdBody">'+(list.length?cdRows(list,haveSet()):'<div class="hint">'+esc(T('cdNone'))+'</div>')+'</div>'};
     if(cjk){cdLoad(Array.from(q)[0]).then(function(sh){
       var L=Object.keys(sh).filter(function(w){return w.indexOf(q)===0&&!hskLookup(w)}).sort(function(a,b){return a.length-b.length||(a<b?-1:1)}).slice(0,30).map(function(w){return [w,sh[w]]});show(L);
