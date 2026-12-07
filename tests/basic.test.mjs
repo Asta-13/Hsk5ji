@@ -268,3 +268,10 @@ test('hanzi card collection is wired in', () => {
   // must not reuse the legacy global .hzc modal class from style.css
   assert.doesNotMatch(css, /\.hzc[\s{,.:]/);
 });
+
+test('hanzi collection has word mode', () => {
+  const js = read('js/hanzi-collection.js');
+  assert.match(js, /data-hzm/);
+  assert.match(js, /backW/);
+  assert.match(read('css/hanzi-collection.css'), /\.hzcard\.word/);
+});
