@@ -293,3 +293,14 @@ test('hanzi collection opens above the book reader without closing it', () => {
   assert.match(js, /prevOv/);
   assert.match(read('css/hanzi-collection.css'), /\.hzc-view\{position:fixed;inset:0;z-index:400/);
 });
+
+test('hanzi collection has stacked page navigation, back, menu and styled reader search', () => {
+  const js = read('js/hanzi-collection.js');
+  const css = read('css/hanzi-collection.css');
+  assert.match(js, /data-hzb/);
+  assert.match(js, /function backNav/);
+  assert.match(js, /data-hzmenu/);
+  assert.match(js, /data-hzw/);
+  assert.match(css, /\.hzd-card\[data-depth/);
+  assert.match(css, /\.rdsrch\{/);
+});
