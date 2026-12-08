@@ -99,3 +99,24 @@ button.hzd-part{cursor:pointer}
 .hzd-chs{display:flex;gap:8px;flex-wrap:wrap}
 .hzd-ch{display:flex;flex-direction:column;align-items:center;gap:1px;min-width:66px;padding:8px 10px;border-radius:12px;border:1px solid rgba(255,255,255,.22);background:rgba(255,255,255,.1);color:#fff;cursor:pointer}
 .hzd-ch b{font-size:1.7rem}.hzd-ch span{color:#8feaff;font-weight:700;font-size:.8rem}.hzd-ch small{font-size:.7rem;color:#cdbfe6;max-width:90px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+
+/* хөдөлгөөн ба хайлтын мөр */
+.hzc-view.in{animation:hzvIn .3s cubic-bezier(.2,.9,.3,1)}
+.hzc-view.out{animation:hzvOut .22s ease-in forwards}
+@keyframes hzvIn{from{opacity:0;transform:translateY(28px) scale(.98)}to{opacity:1;transform:none}}
+@keyframes hzvOut{to{opacity:0;transform:translateY(20px) scale(.98)}}
+.hzcard{animation:hzcIn .42s cubic-bezier(.2,.9,.3,1.25) var(--d,0ms) backwards}
+@keyframes hzcIn{from{opacity:0;transform:translateY(18px) scale(.85)}to{opacity:1;transform:none}}
+@media (hover:hover){.hzcard:hover{transform:translateY(-3px) scale(1.04);filter:brightness(1.1)}}
+.hzc-res{position:relative;display:flex;align-items:center;gap:10px;margin:0 14px 6px;padding:6px 8px 6px 12px;border-radius:12px;background:rgba(255,211,77,.16);border:1px solid rgba(255,211,77,.45)}
+.hzc-res[hidden]{display:none}
+.hzc-rt{flex:1;min-width:0;font-weight:800;font-size:.9rem;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.hzc-res button{height:30px;padding:0 12px;border-radius:9px;border:0;background:rgba(0,0,0,.35);color:#fff;font-weight:800;cursor:pointer;white-space:nowrap}
+.hzc-chips button,.hzc-mode button{transition:background .18s,color .18s,transform .12s}
+.hzc-chips button:active,.hzc-mode button:active{transform:scale(.92)}
+.hzd-in>*{animation:hzdUp .42s cubic-bezier(.2,.9,.3,1) both}
+.hzd-in>:nth-child(1){animation-delay:.3s}.hzd-in>:nth-child(2){animation-delay:.36s}.hzd-in>:nth-child(3){animation-delay:.42s}
+.hzd-in>:nth-child(4){animation-delay:.48s}.hzd-in>:nth-child(5){animation-delay:.54s}.hzd-in>:nth-child(n+6){animation-delay:.6s}
+@keyframes hzdUp{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+.hzd-nav{transition:background .15s,transform .12s}.hzd-nav:active{transform:translateY(-50%) scale(.9);background:rgba(0,0,0,.7)}
+@media (prefers-reduced-motion:reduce){.hzc-view,.hzcard,.hzd-in>*{animation:none!important}}
