@@ -122,3 +122,33 @@ button.hzd-part{cursor:pointer}
 @media (prefers-reduced-motion:reduce){.hzc-view,.hzcard,.hzd-in>*{animation:none!important}}
 
 .rdrow{cursor:pointer}
+
+/* дараалсан хуудас: буцах товч, давхарласан картын сүүдэр */
+.hzd-bk{position:absolute;left:14px;top:calc(10px + env(safe-area-inset-top,0px));z-index:3;height:40px;padding:0 14px;border-radius:12px;border:0;background:rgba(0,0,0,.45);color:#fff;font-size:1.5rem;font-weight:800;line-height:1;cursor:pointer;display:flex;align-items:center;gap:6px;animation:hzdUp .25s both}
+.hzd-bk[hidden]{display:none}
+.hzd-bk .n{font-size:.8rem;min-width:20px;height:20px;border-radius:10px;background:#ffd34d;color:#3b2200;display:grid;place-items:center;padding:0 5px}
+.hzd-card[data-depth="1"]::before,.hzd-card[data-depth="2"]::before,.hzd-card[data-depth="3"]::before,
+.hzd-card[data-depth="2"]::after,.hzd-card[data-depth="3"]::after{content:"";position:absolute;inset:0;z-index:-1;border-radius:22px;background:#2a1650;border:3px solid rgba(185,140,255,.55);box-shadow:0 8px 24px rgba(0,0,0,.5)}
+.hzd-card[data-depth]::before{transform:translate(9px,-9px) rotate(2.2deg)}
+.hzd-card[data-depth]::after{transform:translate(-9px,-16px) rotate(-3deg)}
+.hzd-w.lk{cursor:pointer}.hzd-w.lk:active{background:rgba(255,255,255,.18)}
+.hzc-mn{font-size:1.25rem}
+.hzc-top .hzc-stat{margin-right:0}
+.hzc-up{position:absolute;right:16px;bottom:calc(18px + env(safe-area-inset-bottom,0px));z-index:4;width:46px;height:46px;border-radius:50%;border:2px solid #fff;background:linear-gradient(#e07bff,#9a22c9);color:#fff;font-size:1.4rem;font-weight:900;box-shadow:0 6px 16px rgba(0,0,0,.45);cursor:pointer;animation:hzdUp .25s both}
+.hzc-up[hidden]{display:none}
+
+/* ном уншигчийн хайлтын самбар: цэвэрхэн, толь шиг */
+.rdsrch{left:50%;right:auto;bottom:auto;top:calc(58px + env(safe-area-inset-top,0px));transform:translateX(-50%);width:min(560px,calc(100% - 20px));max-height:min(70%,560px);
+  background:linear-gradient(170deg,#3b1f66,#241040);color:#f1e9ff;border:2px solid #b98cff;border-radius:18px;box-shadow:0 18px 50px rgba(0,0,0,.55);animation:rdsIn .26s cubic-bezier(.2,.9,.3,1)}
+@keyframes rdsIn{from{opacity:0;transform:translate(-50%,-14px) scale(.97)}to{opacity:1;transform:translate(-50%,0)}}
+.rdq{box-sizing:border-box;width:calc(100% - 24px);margin:12px 12px 8px;padding:12px 14px 12px 40px;border:2px solid rgba(255,255,255,.25);border-radius:12px;background:rgba(0,0,0,.35) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23c9b6ee' stroke-width='2.2' stroke-linecap='round'%3E%3Ccircle cx='11' cy='11' r='7'/%3E%3Cpath d='M20 20l-3.5-3.5'/%3E%3C/svg%3E") 12px center/20px no-repeat;color:#fff;font-size:1rem}
+.rdq::placeholder{color:rgba(255,255,255,.55)}
+.rdq:focus{outline:0;border-color:#ffd34d}
+.rdres{padding:0 12px 12px}
+.rdres .hint{color:#cdbfe6}
+.rdrow{margin-bottom:6px;padding:8px 10px;border:0;border-radius:12px;background:rgba(255,255,255,.09);transition:background .15s,transform .12s}
+.rdrow:active{background:rgba(255,255,255,.2);transform:scale(.98)}
+.rdrow .h{color:#fff}.rdm{color:#e6dcf7}.rdm .p{color:#8feaff;opacity:1}
+.rdrow .badge{background:rgba(255,255,255,.16);color:#fff}
+.rdrow .btn{background:rgba(0,0,0,.3);color:#fff;border:0}
+@media (prefers-reduced-motion:reduce){.rdsrch,.hzd-bk,.hzc-up{animation:none!important}}
