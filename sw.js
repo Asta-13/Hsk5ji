@@ -2,7 +2,7 @@
    Кэшээс шууд нээгдэнэ (хурдан), ард нь шинэчлэлийг татна → шинэ хувилбар дараагийн нээлтээр гарна.
    Supabase API дуудлагыг хэзээ ч кэшлэхгүй. Бүх зүйлийг шууд шинэчлэхийг хүсвэл VER-ийг нэмж өгнө.
    Татахдаа браузерын HTTP кэшийг тойрч (no-cache / reload) шалгана: GitHub Pages 10 мин кэшлэдэг тул index.html шинэ, app.js хуучин гэсэн үл тохирол гарахаас сэргийлнэ. */
-var VER='hsk-312b69b6',CORE=['./','./index.html','./manifest.json','./icon-192.png','./icon-512.png','./apple-touch-icon.png',
+var VER='hsk-20fd32f3',CORE=['./','./index.html','./manifest.json','./icon-192.png','./icon-512.png','./apple-touch-icon.png',
   './css/style.css','./css/neo-ui.css','./css/hanzi-collection.css','./js/loader.js','./js/hanzi.js','./js/hw-lite.js','./js/vendor/supabase.min.js','./js/vendor/hanzi-writer.min.js','./js/app.js','./js/learning-tools.js','./js/study-session.js','./js/measure-words.js','./js/confusables.js','./js/exam-goal.js','./js/today-lite.js','./js/hanzi-collection.js','./js/placement.js','./js/learning-lab.js','./js/sw-register.js','./data/hsk-words.json','./data/book-words.json','./data/hsk-mongolian.json','./data/grammar.json','./data/course-lessons.json','./data/scenarios.json','./data/talk.json','./data/radicals.json','./data/decomp.json'];
 var OPT=['./data/hsk-translations.json','./data/grammar-translations.json','./data/course-translations.json','./data/measure-words.json','./data/confusables.json'];
 /* Орчуулгын том файлуудыг offline-д зориулж ард нь (алдаа гарвал үл тоон) кэшлэнэ */
