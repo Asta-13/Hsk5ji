@@ -1,5 +1,5 @@
 /* Ханзны цуглуулга — карт, дэлгэц, дэлгэрэнгүйн анимаци */
-.hzc-view{position:fixed;inset:0;z-index:80;display:flex;flex-direction:column;color:#fff;
+.hzc-view{position:fixed;inset:0;z-index:400;display:flex;flex-direction:column;color:#fff;
   background:radial-gradient(120% 80% at 50% 0,#5a2f94,#34185c 70%),#34185c}
 .hzc-view::before{content:"";position:absolute;inset:0;pointer-events:none;opacity:.35;
   background:repeating-linear-gradient(45deg,transparent 0 38px,rgba(255,255,255,.07) 38px 40px),repeating-linear-gradient(-45deg,transparent 0 38px,rgba(255,255,255,.07) 38px 40px)}
@@ -120,3 +120,5 @@ button.hzd-part{cursor:pointer}
 @keyframes hzdUp{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
 .hzd-nav{transition:background .15s,transform .12s}.hzd-nav:active{transform:translateY(-50%) scale(.9);background:rgba(0,0,0,.7)}
 @media (prefers-reduced-motion:reduce){.hzc-view,.hzcard,.hzd-in>*{animation:none!important}}
+
+.rdrow{cursor:pointer}

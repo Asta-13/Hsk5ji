@@ -12,7 +12,7 @@
     ja:{menu:'漢字コレクション',menuD:'すべての漢字をカードに',title:'🃏 漢字コレクション',seen:'閲覧済み',all:'すべて',ph:'漢字・ピンインで検索',words:'語',wordsH:'この漢字を含む単語',partsH:'構成要素',exH:'例文',close:'閉じる',none:'見つかりません',load:'読み込み中…',more:'もっと',lvl:'HSK',modeC:'漢字',modeW:'単語',phW:'単語・ピンイン・意味で検索',charsH:'漢字',chars:'字',res:'件',clr:'クリア'}
   };
   var T=C[L]||C.mn;
-  var HIDE_OLD_BANK=true,KEY='hsk-hzc-seen',KEYW='hsk-hzc-seenw',mode='c',RICH=['','common','common','rare','epic','legend','champ'];
+  var prevOv='',HIDE_OLD_BANK=true,KEY='hsk-hzc-seen',KEYW='hsk-hzc-seenw',mode='c',RICH=['','common','common','rare','epic','legend','champ'];
   var D=null,loading=null,view=null,list=[],shown=0,flt={lv:0,q:''},seen={},cur=-1,reduce=false;
   try{reduce=window.matchMedia('(prefers-reduced-motion: reduce)').matches}catch(e){}
   function esc(v){return String(v==null?'':v).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
@@ -108,9 +108,9 @@
     sc.addEventListener('scroll',function(){if(shown<list.length&&sc.scrollTop+sc.clientHeight>sc.scrollHeight-600)more()},{passive:true});
     document.addEventListener('keydown',function(e){
       if(view.hidden)return;
-      if(e.key==='Escape'){if($('#hzcDet'))closeDet();else close()}
-      else if($('#hzcDet')){if(e.key==='ArrowRight')step(1);if(e.key==='ArrowLeft')step(-1)}
-    });
+      if(e.key==='Escape'){e.stopPropagation();if($('#hzcDet'))closeDet();else close()}
+      else if($('#hzcDet')&&(e.key==='ArrowRight'||e.key==='ArrowLeft')){e.stopPropagation();step(e.key==='ArrowRight'?1:-1)}
+    },true);
   }
   function open(o){
     var pend=(o&&typeof o.q==='string')?o.q.trim():'';
@@ -119,7 +119,7 @@
     if(!view)build();
     flt.lv=0;flt.q=pend;$('.hzc-q',view).value=pend;
     Array.prototype.forEach.call(view.querySelectorAll('[data-hzl]'),function(x){x.classList.toggle('on',x.dataset.hzl==='0')});
-    clearTimeout(view.__t);view.classList.remove('out');view.hidden=false;document.body.style.overflow='hidden';
+    clearTimeout(view.__t);view.classList.remove('out');if(view.hidden)prevOv=document.body.style.overflow;view.hidden=false;document.body.style.overflow='hidden';
     if(!reduce){view.classList.remove('in');void view.offsetWidth;view.classList.add('in')}
     $('.hzc-grid',view).innerHTML='<div class="hint" style="grid-column:1/-1;padding:20px;text-align:center">'+esc(T.load)+'</div>';
     load().then(function(){
@@ -131,7 +131,7 @@
   }
   function search(q){q=String(q||'').trim();if(q)open({q:q})}
   function close(){
-    closeDet(true);if(!view)return;document.body.style.overflow='';
+    closeDet(true);if(!view)return;document.body.style.overflow=prevOv;
     if(reduce){view.hidden=true;return}
     view.classList.add('out');view.__t=setTimeout(function(){view.hidden=true;view.classList.remove('out','in')},220);
   }
@@ -257,5 +257,14 @@
   var gf=$('#gsForm');
   if(gf)gf.addEventListener('submit',function(e){var gi=$('#gsQ'),v=gi?gi.value.trim():'';if(!v)return;e.preventDefault();e.stopImmediatePropagation();try{gi.blur()}catch(x){}search(v)},true);
   document.addEventListener('click',function(e){var b=e.target.closest('[data-gsq]');if(!b)return;e.preventDefault();e.stopPropagation();var gi=$('#gsQ');if(gi)gi.value=b.dataset.gsq;search(b.dataset.gsq)},true);
+  /* Ном уншиж байхдаа (PDF / зурагт ном) хайх: Enter эсвэл үр дүнгийн мөр дарахад цуглуулга номын ДЭЭР нээгдэнэ, ном хаагдахгүй */
+  document.addEventListener('keydown',function(e){
+    if(e.key!=='Enter'||!e.target.classList||!e.target.classList.contains('rdq'))return;
+    var v=e.target.value.trim();if(!v)return;e.preventDefault();e.stopPropagation();try{e.target.blur()}catch(x){}search(v);
+  },true);
+  document.addEventListener('click',function(e){
+    var r=e.target.closest&&e.target.closest('.rdrow');if(!r||e.target.closest('[data-rdsp]'))return;
+    var h=r.querySelector('.h');if(h){e.preventDefault();e.stopPropagation();search(h.textContent.trim())}
+  },true);
   window.HanziCollection={open:open,search:search};
 })();

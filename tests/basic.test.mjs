@@ -285,3 +285,11 @@ test('footbar search opens hanzi collection and old bank is hidden from menu', (
   assert.match(js, /normalize\('NFD'\)/);
   assert.match(read('css/hanzi-collection.css'), /hzcIn/);
 });
+
+test('hanzi collection opens above the book reader without closing it', () => {
+  const js = read('js/hanzi-collection.js');
+  assert.match(js, /classList\.contains\('rdq'\)/);
+  assert.match(js, /\.rdrow/);
+  assert.match(js, /prevOv/);
+  assert.match(read('css/hanzi-collection.css'), /\.hzc-view\{position:fixed;inset:0;z-index:400/);
+});
