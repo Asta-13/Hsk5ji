@@ -82,3 +82,4 @@ Static asset/manifest/CSS checks and JavaScript syntax checks run in CI. Browser
 
 ## Hanzi card collection
 Menu → "Хэнзний цуглуулга" (Ханз | Үг toggle): every character or word of the word bank as a rarity-coloured card (by HSK level). Tap a card: fly-in, 3D flip, sparkles, then details (meaning, parts, words containing it). Standalone: `js/hanzi-collection.js`, `css/hanzi-collection.css`. No profile/SRS/Supabase writes.
+Search: the footbar search and "recent search" chips now open the collection with the query (exact match auto-opens its card; pinyin matches ignore tone marks). The old HSK vocabulary tab is temporarily hidden from the menu (`HIDE_OLD_BANK` in `js/hanzi-collection.js`; set to `false` to restore). Motion: staggered card entrance, view slide in/out, swipe or arrows slide between cards, detail rows rise in.
