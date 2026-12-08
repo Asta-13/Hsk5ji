@@ -304,3 +304,13 @@ test('hanzi collection has stacked page navigation, back, menu and styled reader
   assert.match(css, /\.hzd-card\[data-depth/);
   assert.match(css, /\.rdsrch\{/);
 });
+
+test('browser OCR tool and PDF reader OCR convention exist', () => {
+  const t = read('tools/ocr.html');
+  assert.match(t, /tesseract\.js@5\.1\.1/);
+  assert.match(t, /chi_sim/);
+  assert.match(t, /createScheduler/);
+  const app = read('js/app.js');
+  assert.match(app, /data\/books\/ocr\//);
+  assert.match(app, /o\.__off/);
+});

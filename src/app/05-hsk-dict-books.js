@@ -234,7 +234,7 @@
     var q=BK.q,items=books.filter(function(b){return (!BK.lv||b.level===BK.lv)&&(!q||mq(b.title+' '+libTitle(b)+' '+b.level+' '+b.skill,q))});
     $('bkCnt').textContent=items.length+' / '+books.length;
     $('bkList').innerHTML='<div class="hint" style="margin:0 2px">'+T('libHint')+'</div>'+(isPrem()?'':'<div class="hint prfree" style="margin:6px 2px">🔓 '+esc(T('prLibFree'))+'</div>')+items.map(function(b){
-      return '<div class="libbk"><div class="libh"><b lang="zh">'+esc(b.title)+'</b><span class="hint">'+esc(libTitle(b))+'</span></div><div class="libparts">'+
+      return '<div class="libbk" data-n="'+b.n+'"><div class="libh"><b lang="zh">'+esc(b.title)+'</b><span class="hint">'+esc(libTitle(b))+'</span></div><div class="libparts">'+
         b.parts.map(function(p,pi){if(!isPrem()&&!(b===books[0]&&pi===0))return '<button class="chip prlk" type="button" data-prgo="1">🔒 '+T('libPart',{n:p.p})+' · '+T('libPg',{a:p.a,b:p.b})+'</button>';return '<a class="chip" data-pdf="1" data-a="'+p.a+'" href="'+esc(libUrl(p.f))+'" target="_blank" rel="noopener">📖 '+T('libPart',{n:p.p})+' · '+T('libPg',{a:p.a,b:p.b})+' · '+p.mb+' MB</a>'}).join('')+
         (b.pages?(isPrem()?'<button class="chip" type="button" data-imgs="'+b.n+'">'+T('libImgs',{n:b.pages.count})+'</button>':'<button class="chip prlk" type="button" data-prgo="1">🔒 '+T('libImgs',{n:b.pages.count})+'</button>'):'')+'</div></div>'}).join('')||emptyRes(q,'bkQ');
   }
@@ -300,7 +300,7 @@
     var a=e.target.closest&&e.target.closest('a[data-pdf]');if(!a)return;
     e.preventDefault();
     var bk=a.closest('.libbk'),h=bk&&bk.querySelector('.libh b'),ttl=(h?h.textContent+' · ':'')+a.textContent.replace(/^📖\s*/,'');
-    pdfRead(a.getAttribute('href'),ttl,a.dataset.a?+a.dataset.a:0);
+    pdfRead(a.getAttribute('href'),ttl,a.dataset.a?+a.dataset.a:0,undefined,bk&&bk.dataset.n?+bk.dataset.n:0);
   });
   /* PDF.js: ном шууд сайт дотор, хуудас хуудсаар нь гүйлгэж унших (татаж авах/шинэ tab хэрэггүй). Алдаа гарвал iframe руу буцна. */
   function pdfjsLoad(cb,err){
@@ -310,15 +310,16 @@
     sc.onerror=err;document.head.appendChild(sc);
   }
   function libTok(){return sb&&sb.auth?sb.auth.getSession().then(function(r){return (r&&r.data&&r.data.session&&r.data.session.access_token)||''},function(){return ''}):Promise.resolve('')}
-  function pdfRead(url,title,firstPg,tok){
+  function pdfRead(url,title,firstPg,tok,bn){
     var auth=!!(BK.lib&&BK.lib.auth);
-    if(auth&&tok===undefined){libTok().then(function(t){pdfRead(url,title,firstPg,t||'')});return}
+    if(auth&&tok===undefined){libTok().then(function(t){pdfRead(url,title,firstPg,t||'',bn)});return}
     pdfClose();
     var o=document.createElement('div');o.id='pdfView';o.className='pdfview';
     o.innerHTML='<div class="pdfbar"><b class="pdft">'+esc(title)+'</b><label class="pgjump">'+esc(T('libGo'))+' <input id="pgGo" type="number" min="1" value="1" inputmode="numeric"> / <span id="pgN">…</span></label>'+(auth?'':'<a class="btn small ghost" href="'+esc(url)+'" target="_blank" rel="noopener" aria-label="open in new tab">↗</a>')+'<button class="btn small" type="button" id="pdfX" aria-label="close">✕</button></div>'+
       '<div class="pgscroll" id="pgScroll"><div class="pgload" id="pgLoad">'+esc(T('libLoading'))+'</div></div>';
     document.body.appendChild(o);document.body.style.overflow='hidden';
     document.getElementById('pdfX').addEventListener('click',pdfClose);rdAttach(o);
+    if(bn){var bo=BK.lib&&BK.lib.books&&BK.lib.books.filter(function(k){return k.n===bn})[0];ocrAttach(o,(bo&&bo.ocr)||'data/books/ocr/'+bn+'.json',firstPg?firstPg-1:0)}
     var gone=false;
     function fallback(){if(gone||!document.getElementById('pdfView'))return;gone=true;if(auth){var l=document.getElementById('pgLoad');if(l)l.textContent=T('prLockD');return}pdfOpen(url,title)}
     pdfjsLoad(function(){
