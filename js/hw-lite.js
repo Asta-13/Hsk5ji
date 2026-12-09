@@ -68,6 +68,10 @@
     box.hidden=false;
     box.innerHTML='<div id="hwStk"></div>'+(HWL.lookup?HWL.lookup(q):'<div class="hint">'+esc(t('hwLoading'))+'</div>');
     strokes($('hwStk'),q);
+    if(window.HanziCollection&&HanziCollection.peek){
+      var d=document.createElement('div');d.id='hwCards';box.insertBefore(d,box.firstChild);var qq=q;
+      HanziCollection.peek(qq,9).then(function(h){if(qq===q&&d.isConnected){d.innerHTML=h;setTimeout(hwSize,0)}}).catch(function(){});
+    }
     setTimeout(hwSize,0);
   }
   function setQ(v){

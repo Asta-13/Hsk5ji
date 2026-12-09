@@ -314,3 +314,12 @@ test('browser OCR tool and PDF reader OCR convention exist', () => {
   assert.match(app, /data\/books\/ocr\//);
   assert.match(app, /o\.__off/);
 });
+
+test('hanzi collection is windowed and draw-search shows cards', () => {
+  const js = read('js/hanzi-collection.js');
+  assert.match(js, /function renderWin/);
+  assert.match(js, /function peek/);
+  assert.doesNotMatch(js, /function more\(/);
+  assert.match(read('js/hw-lite.js'), /HanziCollection\.peek/);
+  assert.match(read('css/hanzi-collection.css'), /#hwCards/);
+});
