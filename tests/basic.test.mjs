@@ -281,7 +281,7 @@ test('footbar search opens hanzi collection and old bank is hidden from menu', (
   assert.match(js, /HIDE_OLD_BANK=true/);
   assert.match(js, /gsForm/);
   assert.match(js, /stopImmediatePropagation/);
-  assert.match(js, /HanziCollection=\{open:open,search:search,peek:peek\}/);
+  assert.match(js, /window\.HanziCollection=\{[^}]*open:open[^}]*search:search[^}]*\}/);
   assert.match(js, /normalize\('NFD'\)/);
   assert.match(read('css/hanzi-collection.css'), /hzcIn/);
 });
@@ -322,4 +322,10 @@ test('hanzi collection is windowed and draw-search shows cards', () => {
   assert.doesNotMatch(js, /function more\(/);
   assert.match(read('js/hw-lite.js'), /HanziCollection\.peek/);
   assert.match(read('css/hanzi-collection.css'), /#hwCards/);
+});
+
+test('draw-search candidates show pinyin and meaning', () => {
+  assert.match(read('js/hanzi-collection.js'), /meta:meta/);
+  assert.match(read('js/hw-lite.js'), /HanziCollection\.meta/);
+  assert.match(read('css/hanzi-collection.css'), /hzq-cand/);
 });
