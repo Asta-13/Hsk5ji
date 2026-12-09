@@ -281,7 +281,7 @@ test('footbar search opens hanzi collection and old bank is hidden from menu', (
   assert.match(js, /HIDE_OLD_BANK=true/);
   assert.match(js, /gsForm/);
   assert.match(js, /stopImmediatePropagation/);
-  assert.match(js, /HanziCollection=\{open:open,search:search\}/);
+  assert.match(js, /HanziCollection=\{open:open,search:search,peek:peek\}/);
   assert.match(js, /normalize\('NFD'\)/);
   assert.match(read('css/hanzi-collection.css'), /hzcIn/);
 });
