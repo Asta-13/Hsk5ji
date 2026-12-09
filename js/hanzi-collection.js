@@ -169,6 +169,9 @@
         sh.map(function(o){var t=o.k==='w'?o.w:o.c;return card(o,0).replace(/ data-hzi="[^"]*"/,' data-hzq="'+esc(t)+'"').replace(/ style="[^"]*"/,'')}).join('')+'</div>';
     });
   }
+  function meta(chars){
+    return load().then(function(){var m={};chars.forEach(function(c){var o=D.map[c];if(o)m[c]={p:o.p,m:((L==='mn'&&o.mn?o.mn:o.en)||'').split(/[,;]/)[0].trim(),lv:o.lv}});return m});
+  }
   function search(q){q=String(q||'').trim();if(q)open({q:q})}
   function close(){
     closeDet(true);if(!view)return;document.body.style.overflow=prevOv;
@@ -320,5 +323,5 @@
     var h=r.querySelector('.h');if(h){e.preventDefault();e.stopPropagation();search(h.textContent.trim())}
   },true);
   document.addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('[data-hzq]');if(!b)return;e.preventDefault();e.stopPropagation();search(b.dataset.hzq)},true);
-  window.HanziCollection={open:open,search:search,peek:peek};
+  window.HanziCollection={open:open,search:search,peek:peek,meta:meta};
 })();

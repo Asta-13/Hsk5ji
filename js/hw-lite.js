@@ -104,6 +104,10 @@
       var c=(j&&j[0]==='SUCCESS'&&j[1]&&j[1][0]&&j[1][0][1])||[];
       $('hwCand').innerHTML=c.slice(0,16).map(function(x){return '<button class="btn ghost" type="button" data-hwpick="'+esc(x)+'" lang="zh" style="font-size:1.6rem">'+esc(x)+'</button>'}).join('')||'<span class="hint">—</span>';
       $('hwCand').scrollLeft=0;
+      if(window.HanziCollection&&HanziCollection.meta)HanziCollection.meta(c.slice(0,16)).then(function(m){
+        if(my!==hwSeq)return;
+        Array.prototype.forEach.call($('hwCand').querySelectorAll('[data-hwpick]'),function(b){var i=m[b.dataset.hwpick];if(!i)return;b.classList.add('hzq-cand');b.innerHTML=esc(b.dataset.hwpick)+'<small>'+esc(i.p)+'</small>'+(i.m?'<em>'+esc(i.m)+'</em>':'')});
+      }).catch(function(){});
     }catch(x){if(my!==hwSeq)return;if(x&&x.name==='AbortError'){hwCandHint();return}$('hwCand').innerHTML='<span class="hint" style="white-space:nowrap">'+esc(t('hwErr'))+'</span>'}
     finally{clearTimeout(to)}
   }

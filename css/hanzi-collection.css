@@ -161,3 +161,10 @@ button.hzd-part{cursor:pointer}
 .hzq-h{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:8px}
 .hzq-all{height:32px;padding:0 12px;border-radius:10px;border:0;background:linear-gradient(#e07bff,#9a22c9);color:#fff;font-weight:800;cursor:pointer}
 .hzq-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(76px,1fr));gap:10px 8px}
+
+/* зурж хайх: нэр дэвшигч ханзын доорх пиньинь, утга */
+#hwCand .hzq-cand{display:inline-flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;line-height:1.05;padding:6px 12px;min-width:64px;flex:none;animation:hzdUp .25s both}
+#hwCand .hzq-cand small{font-size:.7rem;font-weight:800;color:#8feaff}
+#hwCand .hzq-cand em{font-style:normal;font-size:.6rem;opacity:.8;max-width:78px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#hwCand{height:86px}
+#hwCand .hzq-cand{height:78px}
