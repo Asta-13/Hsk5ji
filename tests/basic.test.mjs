@@ -281,7 +281,7 @@ test('footbar search opens hanzi collection and old bank is hidden from menu', (
   assert.match(js, /HIDE_OLD_BANK=true/);
   assert.match(js, /gsForm/);
   assert.match(js, /stopImmediatePropagation/);
-  assert.match(js, /HanziCollection=\{open:open,search:search\}/);
+  assert.match(js, /HanziCollection=\{open:open,search:search,peek:peek\}/);
   assert.match(js, /normalize\('NFD'\)/);
   assert.match(read('css/hanzi-collection.css'), /hzcIn/);
 });
@@ -303,4 +303,23 @@ test('hanzi collection has stacked page navigation, back, menu and styled reader
   assert.match(js, /data-hzw/);
   assert.match(css, /\.hzd-card\[data-depth/);
   assert.match(css, /\.rdsrch\{/);
+});
+
+test('browser OCR tool and PDF reader OCR convention exist', () => {
+  const t = read('tools/ocr.html');
+  assert.match(t, /tesseract\.js@5\.1\.1/);
+  assert.match(t, /chi_sim/);
+  assert.match(t, /createScheduler/);
+  const app = read('js/app.js');
+  assert.match(app, /data\/books\/ocr\//);
+  assert.match(app, /o\.__off/);
+});
+
+test('hanzi collection is windowed and draw-search shows cards', () => {
+  const js = read('js/hanzi-collection.js');
+  assert.match(js, /function renderWin/);
+  assert.match(js, /function peek/);
+  assert.doesNotMatch(js, /function more\(/);
+  assert.match(read('js/hw-lite.js'), /HanziCollection\.peek/);
+  assert.match(read('css/hanzi-collection.css'), /#hwCards/);
 });

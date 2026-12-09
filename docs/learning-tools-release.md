@@ -85,3 +85,11 @@ Menu → "Хэнзний цуглуулга" (Ханз | Үг toggle): every cha
 Search: the footbar search and "recent search" chips now open the collection with the query (exact match auto-opens its card; pinyin matches ignore tone marks). The old HSK vocabulary tab is temporarily hidden from the menu (`HIDE_OLD_BANK` in `js/hanzi-collection.js`; set to `false` to restore). Motion: staggered card entrance, view slide in/out, swipe or arrows slide between cards, detail rows rise in.
 Reader: pressing Enter in the book reader's 🔍 box (or tapping a result row) opens the collection above the reader (z-index 400); Esc/× closes only the collection and the book stays open at the same page.
 Navigation: inside a card, tap a character/part/word to open its card as a new stacked page (page-turn animation, stacked-card shadow, ‹ n back button; Esc also goes back one page). ☰ in the collection header closes it and opens the app menu; ↑ jumps to the top. Reader search panel restyled (top-docked, rounded, dark).
+
+## Бусад PDF ном-ыг OCR хийх (амар арга)
+1. Сайтын `tools/ocr.html` хуудсыг компьютер дээрээ нээнэ (жишээ нь `https://<сайт>/tools/ocr.html`). Python, Tesseract суулгах шаардлагагүй, бүгд браузер дотор ажиллана.
+2. Номын дугаар (`library.json` дахь `n`)-ийг бичиж, тухайн номын бүх PDF хэсгийг чирж оруулна. Файлын нэр `_21-132.pdf` гэсэн төгсгөлтэй бол эхний хуудасны дугаарыг өөрөө таана, үгүй бол талбарт бичнэ.
+3. Эхлүүл → дуустал хүлээж → «ocr.json татах». Дундаас зогсвол ахиц хадгалагдана.
+4. Татсан файлыг `data/books/ocr/<n>.json` нэрээр хийж, `git add data/books/ocr && git commit && git push`.
+5. Сайт PDF ном нээхдээ `data/books/ocr/<n>.json` байгаа эсэхийг өөрөө шалгаж, байвал иероглиф дарахад пиньинь, номын доторх хайлтыг идэвхжүүлнэ (`library.json`-д өөрчлөлт хэрэггүй; өөр газар байлгавал номд `"ocr"` талбар тавина).
+Performance: the collection grid is windowed (only visible rows + buffer are in the DOM, ~50 cards instead of thousands; scrolling a 7400-word grid at 4× CPU throttle went from 617 ms worst frame / 20.7k nodes to 150 ms / 8.9k). Draw-search: after picking a hanzi in the "draw" dialog, a card strip (the char, the exact word, related words) appears; tapping a card or "See all" opens the collection above the dialog.

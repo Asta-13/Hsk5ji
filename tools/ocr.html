@@ -1,0 +1,172 @@
+<!doctype html>
+<html lang="mn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Номын OCR хэрэгсэл</title>
+<style>
+:root{color-scheme:dark;--bg:#160c2b;--card:#241347;--line:#4a2f80;--acc:#ffd34d;--txt:#f3ecff;--mut:#bba9dd}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--txt);font:16px/1.5 system-ui,"Segoe UI",sans-serif;padding:18px}
+main{max-width:760px;margin:0 auto}
+h1{font-size:1.5rem;margin:0 0 4px}.sub{color:var(--mut);margin:0 0 18px}
+.card{background:var(--card);border:2px solid var(--line);border-radius:16px;padding:16px;margin-bottom:14px}
+.card h2{margin:0 0 10px;font-size:1.05rem;color:var(--acc)}
+label{display:block;margin:8px 0 4px;color:var(--mut);font-size:.9rem}
+input[type=number],input[type=text],select{width:100%;padding:10px 12px;border-radius:10px;border:2px solid var(--line);background:#0e0720;color:#fff;font:inherit}
+#drop{border:3px dashed var(--line);border-radius:16px;padding:26px 12px;text-align:center;cursor:pointer;color:var(--mut)}
+#drop.on{border-color:var(--acc);color:#fff;background:rgba(255,211,77,.08)}
+.f{display:grid;grid-template-columns:1fr 120px;gap:8px;align-items:center;padding:8px 0;border-bottom:1px solid var(--line)}
+.f small{color:var(--mut)}
+button{padding:12px 18px;border-radius:12px;border:0;background:linear-gradient(#ffd34d,#f0a800);color:#3b2200;font:inherit;font-weight:800;cursor:pointer}
+button.g{background:#3a2370;color:#fff}button:disabled{opacity:.45;cursor:default}
+.bar{height:16px;border-radius:9px;background:#0e0720;overflow:hidden;border:2px solid var(--line)}
+.bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,#7bdcff,#c27bff);transition:width .3s}
+#log{font:13px/1.45 ui-monospace,Consolas,monospace;color:var(--mut);max-height:180px;overflow:auto;white-space:pre-wrap}
+.row{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}
+ol{margin:6px 0 0 20px;padding:0}code{background:#0e0720;padding:1px 6px;border-radius:6px}
+</style>
+</head>
+<body>
+<main>
+<h1>📖 Номын OCR хэрэгсэл</h1>
+<p class="sub">PDF-ээ чирж оруулаад Эхлүүл дарна. Суулгах зүйлгүй, бүгд браузер дотор (өөрийн компьютер дээр) ажиллана. Дууссаны дараа нэг <code>.json</code> файл татна.</p>
+
+<div class="card"><h2>1. Ном</h2>
+<label>Номын дугаар (library.json дахь <code>n</code>)</label>
+<input id="bn" type="number" min="1" placeholder="жишээ нь 1">
+</div>
+
+<div class="card"><h2>2. PDF файлууд</h2>
+<div id="drop">PDF-ээ энд чирж оруул, эсвэл дараад сонго<br><small>Номын бүх хэсгийг (part1, part2 …) нэг дор сонгож болно</small></div>
+<input id="pick" type="file" accept="application/pdf" multiple hidden>
+<div id="files"></div>
+</div>
+
+<div class="card"><h2>3. Тохиргоо</h2>
+<label>Зургийн чанар (өндөр бол илүү нарийн, удаан)</label>
+<select id="sc"><option value="1.6">Хурдан (1.6×)</option><option value="2" selected>Дундаж (2×) — зөвлөмж</option><option value="2.6">Нарийн (2.6×)</option></select>
+<label>Зэрэг ажиллах тоо (компьютерийн цөм)</label>
+<select id="wk"></select>
+</div>
+
+<div class="card"><h2>4. Ажиллуулах</h2>
+<div class="bar"><i id="pb"></i></div>
+<p id="st" class="sub" style="margin:8px 0 0">Бэлэн биш</p>
+<div class="row"><button id="go" disabled>▶ Эхлүүл</button><button id="stop" class="g" disabled>⏸ Түр зогсоо</button><button id="dl" class="g" disabled>⬇ ocr.json татах</button></div>
+<p class="sub" style="margin-top:12px">Дундаас нь зогсвол ахиц хадгалагдана: дахин нээгээд ижил PDF-ээ сонгоход дууссан хуудсыг алгасна.</p>
+<div id="log"></div>
+</div>
+
+<div class="card"><h2>5. Сайтад оруулах</h2>
+<ol>
+<li>Татсан файлыг <code>data/books/ocr/НОМЫН_ДУГААР.json</code> нэрээр хадгал (жишээ нь <code>data/books/ocr/1.json</code>).</li>
+<li>Терминалд: <code>git add data/books/ocr && git commit -m "OCR" && git push</code></li>
+<li>Номыг сайт дээр нээхэд иероглиф дарвал пиньинь гарна. Өөр тохиргоо хэрэггүй.</li>
+</ol></div>
+</main>
+
+<script src="../js/vendor/pdf.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/tesseract.js@5.1.1/dist/tesseract.min.js"></script>
+<script>
+(function(){
+  var $=function(i){return document.getElementById(i)},CJK=/[㐀-鿿]/;
+  var files=[],result={v:1,n:0,pages:{}},running=false,stopReq=false,sched=null;
+  try{pdfjsLib.GlobalWorkerOptions.workerSrc='../js/vendor/pdf.worker.min.js'}catch(e){}
+  var hc=Math.max(1,Math.min(8,navigator.hardwareConcurrency||4)),sel=$('wk');
+  for(var i=1;i<=8;i++){var o=document.createElement('option');o.value=i;o.textContent=i+(i===Math.max(1,hc-1)?' (зөвлөмж)':'');if(i===Math.max(1,Math.min(4,hc-1)))o.selected=true;sel.appendChild(o)}
+  function log(t){var l=$('log');l.textContent+=t+'\n';l.scrollTop=l.scrollHeight}
+  function key(){return 'hskocr-'+($('bn').value||'x')}
+  function load(){try{var j=JSON.parse(localStorage.getItem(key())||'null');if(j&&j.pages)result=j}catch(e){}}
+  function save(){try{localStorage.setItem(key(),JSON.stringify(result))}catch(e){}}
+  function addFiles(list){
+    Array.prototype.forEach.call(list,function(f){
+      if(!/\.pdf$/i.test(f.name))return;
+      var m=f.name.match(/_(\d+)-(\d+)\.pdf$/i),a=m?+m[1]:'';
+      files.push({f:f,a:a});
+    });
+    files.sort(function(x,y){return (x.a||1e9)-(y.a||1e9)||x.f.name.localeCompare(y.f.name)});
+    var prev=0;files.forEach(function(x){if(!x.a)x.a='';});
+    draw();
+  }
+  function draw(){
+    $('files').innerHTML=files.map(function(x,i){return '<div class="f"><div>'+x.f.name+'<br><small>'+(x.f.size/1048576).toFixed(1)+' MB</small></div><div><label style="margin:0">Эхний хуудас №</label><input type="number" min="1" data-i="'+i+'" value="'+x.a+'" placeholder="1"></div></div>'}).join('');
+    Array.prototype.forEach.call($('files').querySelectorAll('input'),function(inp){inp.addEventListener('input',function(){files[+inp.dataset.i].a=inp.value?+inp.value:''})});
+    $('go').disabled=!files.length;
+  }
+  var dr=$('drop');
+  dr.addEventListener('click',function(){$('pick').click()});
+  $('pick').addEventListener('change',function(){addFiles(this.files);this.value=''});
+  ['dragenter','dragover'].forEach(function(ev){dr.addEventListener(ev,function(e){e.preventDefault();dr.classList.add('on')})});
+  ['dragleave','drop'].forEach(function(ev){dr.addEventListener(ev,function(e){e.preventDefault();dr.classList.remove('on')})});
+  dr.addEventListener('drop',function(e){addFiles(e.dataTransfer.files)});
+  function fmt(s){s=Math.round(s);var m=Math.floor(s/60);return m?m+' мин '+(s%60)+' сек':s+' сек'}
+
+  function lines(data,W,H){
+    var out=[];
+    (data.lines||[]).forEach(function(l){
+      var t=(l.text||'').replace(/\s+/g,'');if(!CJK.test(t))return;
+      var b=l.bbox;out.push([Math.round(b.x0*1000/W),Math.round(b.y0*1000/H),Math.round((b.x1-b.x0)*1000/W),Math.round((b.y1-b.y0)*1000/H),t]);
+    });
+    out.sort(function(a,b){return (a[1]/12|0)-(b[1]/12|0)||a[0]-b[0]});
+    return out;
+  }
+  function render(doc,i,scale){
+    return doc.getPage(i).then(function(pg){
+      var vp0=pg.getViewport({scale:1}),k=scale*1000/Math.max(vp0.width,1)*(vp0.width>vp0.height?1:1);
+      var vp=pg.getViewport({scale:Math.min(3.5,Math.max(1,scale*1.7))}),cv=document.createElement('canvas');
+      cv.width=Math.floor(vp.width);cv.height=Math.floor(vp.height);
+      return pg.render({canvasContext:cv.getContext('2d'),viewport:vp}).promise.then(function(){return cv});
+    });
+  }
+  async function run(){
+    var bn=+$('bn').value;if(!bn){alert('Номын дугаараа оруул');return}
+    running=true;stopReq=false;$('go').disabled=true;$('stop').disabled=false;$('dl').disabled=true;
+    result.n=0;load();
+    var jobs=[];
+    for(var fi=0;fi<files.length;fi++){
+      var x=files[fi],buf=await x.f.arrayBuffer(),doc=await pdfjsLib.getDocument({data:buf}).promise,first=x.a||(fi?(jobs.length?jobs[jobs.length-1].bp+1:1):1);
+      for(var i=1;i<=doc.numPages;i++)jobs.push({doc:doc,i:i,bp:first+i-1});
+    }
+    var total=jobs.length,todo=jobs.filter(function(j){return !result.pages[j.bp]}),done=total-todo.length,t0=Date.now(),d0=done;
+    log('Нийт '+total+' хуудас, үлдсэн '+todo.length);
+    $('st').textContent='Хэл ачаалж байна (анх удаа ~20 MB, дараа нь кэшнээс)…';
+    sched=Tesseract.createScheduler();
+    var nw=+$('wk').value;
+    for(var w=0;w<nw;w++){var wk=await Tesseract.createWorker('chi_sim',1,{logger:function(){}});await wk.setParameters({tessedit_pageseg_mode:'3',preserve_interword_spaces:'0'});sched.addWorker(wk)}
+    var scale=+$('sc').value,idx=0;
+    async function lane(){
+      while(!stopReq){
+        var j=todo[idx++];if(!j)return;
+        try{
+          var cv=await render(j.doc,j.i,scale),r=await sched.addJob('recognize',cv);
+          result.pages[j.bp]=lines(r.data,cv.width,cv.height);cv.width=cv.height=0;
+        }catch(e){log('Алдаа хуудас '+j.bp+': '+e.message);result.pages[j.bp]=[]}
+        done++;
+        if(done%5===0)save();
+        var el=(Date.now()-t0)/1000,rate=(done-d0)/Math.max(el,1),eta=(total-done)/Math.max(rate,.001);
+        $('pb').style.width=(done*100/total).toFixed(1)+'%';
+        $('st').textContent=done+' / '+total+' хуудас · ойролцоогоор '+fmt(eta)+' үлдсэн';
+      }
+    }
+    var ls=[];for(var k=0;k<nw;k++)ls.push(lane());
+    await Promise.all(ls);
+    await sched.terminate();sched=null;save();
+    result.n=Math.max.apply(null,Object.keys(result.pages).map(Number).concat([0]));
+    running=false;$('stop').disabled=true;$('go').disabled=false;$('dl').disabled=false;
+    if(stopReq){$('st').textContent='Түр зогссон: '+done+' / '+total+' (дахин Эхлүүл дарвал үргэлжилнэ)';log('Зогссон')}
+    else{$('st').textContent='✅ Дууслаа: '+done+' хуудас. «ocr.json татах» дар.';log('Дууслаа')}
+  }
+  $('go').addEventListener('click',function(){run().catch(function(e){log('Алдаа: '+e.message);running=false;$('go').disabled=false;$('stop').disabled=true;$('st').textContent='Алдаа: '+e.message})});
+  $('stop').addEventListener('click',function(){stopReq=true;$('st').textContent='Зогсоож байна…'});
+  $('dl').addEventListener('click',function(){
+    var bn=$('bn').value||'book',keys=Object.keys(result.pages).map(Number).sort(function(a,b){return a-b}),o={v:1,n:keys.length?keys[keys.length-1]:0,pages:{}};
+    keys.forEach(function(k){o.pages[k]=result.pages[k]});
+    var b=new Blob([JSON.stringify(o)],{type:'application/json'}),a=document.createElement('a');
+    a.href=URL.createObjectURL(b);a.download=bn+'.json';document.body.appendChild(a);a.click();setTimeout(function(){a.remove();URL.revokeObjectURL(a.href)},1000);
+  });
+  window.__ocr={result:function(){return result},run:run};
+})();
+</script>
+</body>
+</html>

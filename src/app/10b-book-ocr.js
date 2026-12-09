@@ -61,7 +61,7 @@
   }
   function ocrTap(e,o,data){
     var box=e.target.closest&&e.target.closest('.pgbox');if(!box)return;
-    var r=box.getBoundingClientRect(),px=(e.clientX-r.left)/r.width*1000,py=(e.clientY-r.top)/r.height*1000,L=data.pages[+box.id.slice(2)]||[],hit=null;
+    var r=box.getBoundingClientRect(),px=(e.clientX-r.left)/r.width*1000,py=(e.clientY-r.top)/r.height*1000,L=data.pages[+box.id.slice(2)+(o.__off||0)]||[],hit=null;
     for(var k=0;k<L.length;k++){var l=L[k];if(px>=l[0]-6&&px<=l[0]+l[2]+6&&py>=l[1]-8&&py<=l[1]+l[3]+8){hit=l;break}}
     if(!hit){ocrHide(o);return}
     var ch=Array.from(hit[4]),tot=0,f=Math.max(0,Math.min(.999,(px-hit[0])/Math.max(1,hit[2])));
@@ -69,7 +69,8 @@
     var acc=0,idx=0;for(var i=0;i<ch.length;i++){acc+=ocrW(ch[i]);if(acc/tot>f){idx=i;break}idx=i}
     ocrShow(o,box,hit,ch,idx);
   }
-  function ocrAttach(o,url){
+  function ocrAttach(o,url,off){
+    o.__off=off||0;
     ocrLoad(url).then(function(data){
       if(!data||!data.pages||!document.body.contains(o))return;
       o.__ocr=data;o.classList.add('hasocr');
@@ -89,8 +90,8 @@
         return;
       }
       if((b=e.target.closest('[data-ocgo]'))){
-        var sc=o.querySelector('#pgScroll'),el=document.getElementById('pg'+b.dataset.ocgo),go=document.getElementById('pgGo');
-        if(sc&&el){sc.scrollTop=el.offsetTop-sc.offsetTop;if(go)go.value=b.dataset.ocgo;var sr=o.querySelector('.rdsrch');if(sr)sr.hidden=true}
+        var sc=o.querySelector('#pgScroll'),el=document.getElementById('pg'+(b.dataset.ocgo-(o.__off||0))),go=document.getElementById('pgGo');
+        if(sc&&el){sc.scrollTop=el.offsetTop-sc.offsetTop;if(go)go.value=b.dataset.ocgo-(o.__off||0);var sr=o.querySelector('.rdsrch');if(sr)sr.hidden=true}
       }
     });
   }
@@ -98,7 +99,7 @@
   function ocrSearchHtml(o,q){
     var d=o&&o.__ocr;if(!d||!OC_CJK.test(q))return '';
     var out=[],ps=Object.keys(d.pages).sort(function(a,b){return a-b});
-    for(var i=0;i<ps.length&&out.length<30;i++){d.pages[ps[i]].forEach(function(l){
+    for(var i=0;i<ps.length&&out.length<30;i++){if(!document.getElementById('pg'+(ps[i]-(o.__off||0))))continue;d.pages[ps[i]].forEach(function(l){
       var k=l[4].indexOf(q);if(k<0||out.length>=30)return;
       var a=Math.max(0,k-8),sn=l[4].slice(a,k+q.length+14);
       out.push('<button type="button" class="rdrow ocgo" data-ocgo="'+ps[i]+'"><span class="badge">'+T('libGo')+' '+ps[i]+'</span><span lang="zh" class="ocsn">'+esc(sn.slice(0,k-a))+'<mark>'+esc(q)+'</mark>'+esc(sn.slice(k-a+q.length))+'</span></button>')})}

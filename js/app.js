@@ -2288,7 +2288,7 @@ var DATA=window.DATA;
     var q=BK.q,items=books.filter(function(b){return (!BK.lv||b.level===BK.lv)&&(!q||mq(b.title+' '+libTitle(b)+' '+b.level+' '+b.skill,q))});
     $('bkCnt').textContent=items.length+' / '+books.length;
     $('bkList').innerHTML='<div class="hint" style="margin:0 2px">'+T('libHint')+'</div>'+(isPrem()?'':'<div class="hint prfree" style="margin:6px 2px">🔓 '+esc(T('prLibFree'))+'</div>')+items.map(function(b){
-      return '<div class="libbk"><div class="libh"><b lang="zh">'+esc(b.title)+'</b><span class="hint">'+esc(libTitle(b))+'</span></div><div class="libparts">'+
+      return '<div class="libbk" data-n="'+b.n+'"><div class="libh"><b lang="zh">'+esc(b.title)+'</b><span class="hint">'+esc(libTitle(b))+'</span></div><div class="libparts">'+
         b.parts.map(function(p,pi){if(!isPrem()&&!(b===books[0]&&pi===0))return '<button class="chip prlk" type="button" data-prgo="1">🔒 '+T('libPart',{n:p.p})+' · '+T('libPg',{a:p.a,b:p.b})+'</button>';return '<a class="chip" data-pdf="1" data-a="'+p.a+'" href="'+esc(libUrl(p.f))+'" target="_blank" rel="noopener">📖 '+T('libPart',{n:p.p})+' · '+T('libPg',{a:p.a,b:p.b})+' · '+p.mb+' MB</a>'}).join('')+
         (b.pages?(isPrem()?'<button class="chip" type="button" data-imgs="'+b.n+'">'+T('libImgs',{n:b.pages.count})+'</button>':'<button class="chip prlk" type="button" data-prgo="1">🔒 '+T('libImgs',{n:b.pages.count})+'</button>'):'')+'</div></div>'}).join('')||emptyRes(q,'bkQ');
   }
@@ -2354,7 +2354,7 @@ var DATA=window.DATA;
     var a=e.target.closest&&e.target.closest('a[data-pdf]');if(!a)return;
     e.preventDefault();
     var bk=a.closest('.libbk'),h=bk&&bk.querySelector('.libh b'),ttl=(h?h.textContent+' · ':'')+a.textContent.replace(/^📖\s*/,'');
-    pdfRead(a.getAttribute('href'),ttl,a.dataset.a?+a.dataset.a:0);
+    pdfRead(a.getAttribute('href'),ttl,a.dataset.a?+a.dataset.a:0,undefined,bk&&bk.dataset.n?+bk.dataset.n:0);
   });
   /* PDF.js: ном шууд сайт дотор, хуудас хуудсаар нь гүйлгэж унших (татаж авах/шинэ tab хэрэггүй). Алдаа гарвал iframe руу буцна. */
   function pdfjsLoad(cb,err){
@@ -2364,15 +2364,16 @@ var DATA=window.DATA;
     sc.onerror=err;document.head.appendChild(sc);
   }
   function libTok(){return sb&&sb.auth?sb.auth.getSession().then(function(r){return (r&&r.data&&r.data.session&&r.data.session.access_token)||''},function(){return ''}):Promise.resolve('')}
-  function pdfRead(url,title,firstPg,tok){
+  function pdfRead(url,title,firstPg,tok,bn){
     var auth=!!(BK.lib&&BK.lib.auth);
-    if(auth&&tok===undefined){libTok().then(function(t){pdfRead(url,title,firstPg,t||'')});return}
+    if(auth&&tok===undefined){libTok().then(function(t){pdfRead(url,title,firstPg,t||'',bn)});return}
     pdfClose();
     var o=document.createElement('div');o.id='pdfView';o.className='pdfview';
     o.innerHTML='<div class="pdfbar"><b class="pdft">'+esc(title)+'</b><label class="pgjump">'+esc(T('libGo'))+' <input id="pgGo" type="number" min="1" value="1" inputmode="numeric"> / <span id="pgN">…</span></label>'+(auth?'':'<a class="btn small ghost" href="'+esc(url)+'" target="_blank" rel="noopener" aria-label="open in new tab">↗</a>')+'<button class="btn small" type="button" id="pdfX" aria-label="close">✕</button></div>'+
       '<div class="pgscroll" id="pgScroll"><div class="pgload" id="pgLoad">'+esc(T('libLoading'))+'</div></div>';
     document.body.appendChild(o);document.body.style.overflow='hidden';
     document.getElementById('pdfX').addEventListener('click',pdfClose);rdAttach(o);
+    if(bn){var bo=BK.lib&&BK.lib.books&&BK.lib.books.filter(function(k){return k.n===bn})[0];ocrAttach(o,(bo&&bo.ocr)||'data/books/ocr/'+bn+'.json',firstPg?firstPg-1:0)}
     var gone=false;
     function fallback(){if(gone||!document.getElementById('pdfView'))return;gone=true;if(auth){var l=document.getElementById('pgLoad');if(l)l.textContent=T('prLockD');return}pdfOpen(url,title)}
     pdfjsLoad(function(){
@@ -4648,7 +4649,7 @@ var DATA=window.DATA;
   }
   function ocrTap(e,o,data){
     var box=e.target.closest&&e.target.closest('.pgbox');if(!box)return;
-    var r=box.getBoundingClientRect(),px=(e.clientX-r.left)/r.width*1000,py=(e.clientY-r.top)/r.height*1000,L=data.pages[+box.id.slice(2)]||[],hit=null;
+    var r=box.getBoundingClientRect(),px=(e.clientX-r.left)/r.width*1000,py=(e.clientY-r.top)/r.height*1000,L=data.pages[+box.id.slice(2)+(o.__off||0)]||[],hit=null;
     for(var k=0;k<L.length;k++){var l=L[k];if(px>=l[0]-6&&px<=l[0]+l[2]+6&&py>=l[1]-8&&py<=l[1]+l[3]+8){hit=l;break}}
     if(!hit){ocrHide(o);return}
     var ch=Array.from(hit[4]),tot=0,f=Math.max(0,Math.min(.999,(px-hit[0])/Math.max(1,hit[2])));
@@ -4656,7 +4657,8 @@ var DATA=window.DATA;
     var acc=0,idx=0;for(var i=0;i<ch.length;i++){acc+=ocrW(ch[i]);if(acc/tot>f){idx=i;break}idx=i}
     ocrShow(o,box,hit,ch,idx);
   }
-  function ocrAttach(o,url){
+  function ocrAttach(o,url,off){
+    o.__off=off||0;
     ocrLoad(url).then(function(data){
       if(!data||!data.pages||!document.body.contains(o))return;
       o.__ocr=data;o.classList.add('hasocr');
@@ -4676,8 +4678,8 @@ var DATA=window.DATA;
         return;
       }
       if((b=e.target.closest('[data-ocgo]'))){
-        var sc=o.querySelector('#pgScroll'),el=document.getElementById('pg'+b.dataset.ocgo),go=document.getElementById('pgGo');
-        if(sc&&el){sc.scrollTop=el.offsetTop-sc.offsetTop;if(go)go.value=b.dataset.ocgo;var sr=o.querySelector('.rdsrch');if(sr)sr.hidden=true}
+        var sc=o.querySelector('#pgScroll'),el=document.getElementById('pg'+(b.dataset.ocgo-(o.__off||0))),go=document.getElementById('pgGo');
+        if(sc&&el){sc.scrollTop=el.offsetTop-sc.offsetTop;if(go)go.value=b.dataset.ocgo-(o.__off||0);var sr=o.querySelector('.rdsrch');if(sr)sr.hidden=true}
       }
     });
   }
@@ -4685,7 +4687,7 @@ var DATA=window.DATA;
   function ocrSearchHtml(o,q){
     var d=o&&o.__ocr;if(!d||!OC_CJK.test(q))return '';
     var out=[],ps=Object.keys(d.pages).sort(function(a,b){return a-b});
-    for(var i=0;i<ps.length&&out.length<30;i++){d.pages[ps[i]].forEach(function(l){
+    for(var i=0;i<ps.length&&out.length<30;i++){if(!document.getElementById('pg'+(ps[i]-(o.__off||0))))continue;d.pages[ps[i]].forEach(function(l){
       var k=l[4].indexOf(q);if(k<0||out.length>=30)return;
       var a=Math.max(0,k-8),sn=l[4].slice(a,k+q.length+14);
       out.push('<button type="button" class="rdrow ocgo" data-ocgo="'+ps[i]+'"><span class="badge">'+T('libGo')+' '+ps[i]+'</span><span lang="zh" class="ocsn">'+esc(sn.slice(0,k-a))+'<mark>'+esc(q)+'</mark>'+esc(sn.slice(k-a+q.length))+'</span></button>')})}
