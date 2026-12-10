@@ -244,8 +244,8 @@
   function rdFind(qs){
     var out=[],seen={};qs=String(qs||'').trim();if(!qs)return out;
     function add(h,p,m,tag){if(seen[h]||out.length>=40)return;seen[h]=1;out.push({h:h,p:p,m:m,t:tag})}
-    LEVELS.forEach(function(lv){(HR()[lv]||'').split(',').forEach(function(it){var a=it.split('|'),h=a[0];if(!h)return;var p=hP(h,a[1]),m=hMn(h)||hM(h);if(mq(h+' '+p+' '+m,qs))add(h,p,m,'HSK '+lv)})});
-    BKW.forEach(function(w){if(mq(w[0]+' '+w[1]+' '+w[3]+' '+w[4],qs))add(w[0],hP(w[0],w[1]),hMn(w[0])||w[3],'📖 '+(RD_LV[w[7]]||''))});
+    LEVELS.forEach(function(lv){(HR()[lv]||'').split(',').forEach(function(it){var a=it.split('|'),h=a[0];if(!h)return;var p=hP(h,a[1]),m=hM(h)||hMn(h);if(mq(h+' '+p+' '+m+' '+hMn(h),qs))add(h,p,m,'HSK '+lv)})});
+    BKW.forEach(function(w){if(mq(w[0]+' '+w[1]+' '+w[3]+' '+w[4],qs))add(w[0],hP(w[0],w[1]),(lang!=='mn'&&hM(w[0]))||hMn(w[0])||w[3],'📖 '+(RD_LV[w[7]]||''))});
     out.sort(function(a,b){var ea=a.h===qs?0:1,eb=b.h===qs?0:1;return ea-eb||a.h.length-b.h.length});
     return out;
   }
