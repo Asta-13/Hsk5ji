@@ -141,9 +141,9 @@ button.hzd-part{cursor:pointer}
 .rdsrch{left:50%;right:auto;bottom:auto;top:calc(58px + env(safe-area-inset-top,0px));transform:translateX(-50%);width:min(560px,calc(100% - 20px));max-height:min(70%,560px);
   background:linear-gradient(170deg,#3b1f66,#241040);color:#f1e9ff;border:2px solid #b98cff;border-radius:18px;box-shadow:0 18px 50px rgba(0,0,0,.55);animation:rdsIn .26s cubic-bezier(.2,.9,.3,1)}
 @keyframes rdsIn{from{opacity:0;transform:translate(-50%,-14px) scale(.97)}to{opacity:1;transform:translate(-50%,0)}}
-.rdq{box-sizing:border-box;width:calc(100% - 24px);margin:12px 12px 8px;padding:12px 14px 12px 40px;border:2px solid rgba(255,255,255,.25);border-radius:12px;background:rgba(0,0,0,.35) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23c9b6ee' stroke-width='2.2' stroke-linecap='round'%3E%3Ccircle cx='11' cy='11' r='7'/%3E%3Cpath d='M20 20l-3.5-3.5'/%3E%3C/svg%3E") 12px center/20px no-repeat;color:#fff;font-size:1rem}
-.rdq::placeholder{color:rgba(255,255,255,.55)}
-.rdq:focus{outline:0;border-color:#ffd34d}
+.rdsrch input.rdq{box-sizing:border-box;width:auto;align-self:stretch;max-width:none;margin:12px 12px 8px;padding:12px 14px 12px 40px;border:2px solid rgba(255,255,255,.25);border-radius:12px;background:rgba(0,0,0,.35) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23c9b6ee' stroke-width='2.2' stroke-linecap='round'%3E%3Ccircle cx='11' cy='11' r='7'/%3E%3Cpath d='M20 20l-3.5-3.5'/%3E%3C/svg%3E") 12px center/20px no-repeat;color:#fff;font-size:1rem}
+.rdsrch input.rdq::placeholder{color:rgba(255,255,255,.55)}
+.rdsrch input.rdq:focus{outline:0;border-color:#ffd34d}
 .rdres{padding:0 12px 12px}
 .rdres .hint{color:#cdbfe6}
 .rdrow{margin-bottom:6px;padding:8px 10px;border:0;border-radius:12px;background:rgba(255,255,255,.09);transition:background .15s,transform .12s}
@@ -168,3 +168,19 @@ button.hzd-part{cursor:pointer}
 #hwCand .hzq-cand em{font-style:normal;font-size:.6rem;opacity:.8;max-width:78px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 #hwCand{height:86px}
 #hwCand .hzq-cand{height:78px}
+
+/* дээд мөр: нарийн дэлгэц дээр халихгүй */
+.hzc-top{gap:8px;padding-left:12px;padding-right:12px}
+.hzc-ttl{flex:1 1 auto;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.hzc-top .hzc-stat{margin-left:0;flex:none;font-size:.72rem;padding:4px 8px}
+.hzc-top .hzc-x{flex:none;width:38px;height:38px}
+@media (max-width:360px){.hzc-top .hzc-stat{display:none}}
+
+/* толь (CC-CEDICT) */
+.hzc-dict{padding:6px 14px 40px}
+.hzc-dh{font-weight:800;margin:14px 0 8px;color:#ffd34d}
+.hzc-dr{display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:10px;padding:10px 12px;margin-bottom:6px;border-radius:12px;background:rgba(255,255,255,.09)}
+.hzc-dr b{font-size:1.5rem;font-weight:800}
+.hzc-dr i{font-style:normal;color:#8feaff;font-weight:700;font-size:.85rem}
+.hzc-dr small{opacity:.85}
+.hzc-dr button{width:40px;height:40px;border-radius:12px;border:0;background:rgba(0,0,0,.35);color:#fff;cursor:pointer}

@@ -329,3 +329,11 @@ test('draw-search candidates show pinyin and meaning', () => {
   assert.match(read('js/hw-lite.js'), /HanziCollection\.meta/);
   assert.match(read('css/hanzi-collection.css'), /hzq-cand/);
 });
+
+test('hanzi collection: CEDICT fallback + reader input fix', () => {
+  const js = read('js/hanzi-collection.js'), css = read('css/hanzi-collection.css');
+  assert.match(js, /function dictFill/);
+  assert.match(js, /data\/cd\//);
+  assert.match(css, /\.rdsrch input\.rdq/);
+  assert.match(css, /\.hzc-dict/);
+});
