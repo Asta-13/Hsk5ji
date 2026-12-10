@@ -6,10 +6,10 @@
   var $=function(s,r){return (r||document).querySelector(s)};
   var L='mn';try{L=localStorage.getItem('hsk-lang')||document.documentElement.lang||'mn'}catch(e){}
   var C={
-    mn:{menu:'Ханзны цуглуулга',menuD:'Бүх иероглиф карт болсон',title:'🃏 Ханзны цуглуулга',seen:'үзсэн',all:'Бүгд',ph:'Иероглиф, пиньинь хайх',words:'үг',wordsH:'Энэ ханзтай үгс',partsH:'Бүрдэл хэсэг',exH:'Жишээ',close:'Хаах',none:'Олдсонгүй',load:'Ачаалж байна…',more:'Дахин нэг',lvl:'HSK',modeC:'Ханз',modeW:'Үг',phW:'Үг, пиньинь, утга хайх',charsH:'Ханзнууд',chars:'ханз',res:'үр дүн',clr:'Цэвэрлэх',back:'Буцах',menu:'Цэс',top:'Дээш',peek:'Карт',all:'Бүгдийг харах'},
-    en:{menu:'Hanzi collection',menuD:'Every character as a card',title:'🃏 Hanzi collection',seen:'seen',all:'All',ph:'Search character or pinyin',words:'words',wordsH:'Words with this character',partsH:'Components',exH:'Examples',close:'Close',none:'Nothing found',load:'Loading…',more:'More',lvl:'HSK',modeC:'Characters',modeW:'Words',phW:'Search word, pinyin, meaning',charsH:'Characters',chars:'chars',res:'results',clr:'Clear',back:'Back',menu:'Menu',top:'Top',peek:'Cards',all:'See all'},
-    ru:{menu:'Коллекция иероглифов',menuD:'Каждый иероглиф — карточка',title:'🃏 Коллекция иероглифов',seen:'просмотрено',all:'Все',ph:'Иероглиф или пиньинь',words:'слов',wordsH:'Слова с этим иероглифом',partsH:'Составные части',exH:'Примеры',close:'Закрыть',none:'Ничего не найдено',load:'Загрузка…',more:'Ещё',lvl:'HSK',modeC:'Иероглифы',modeW:'Слова',phW:'Слово, пиньинь, значение',charsH:'Иероглифы',chars:'иер.',res:'результатов',clr:'Сброс',back:'Назад',menu:'Меню',top:'Вверх',peek:'Карточки',all:'Все'},
-    ja:{menu:'漢字コレクション',menuD:'すべての漢字をカードに',title:'🃏 漢字コレクション',seen:'閲覧済み',all:'すべて',ph:'漢字・ピンインで検索',words:'語',wordsH:'この漢字を含む単語',partsH:'構成要素',exH:'例文',close:'閉じる',none:'見つかりません',load:'読み込み中…',more:'もっと',lvl:'HSK',modeC:'漢字',modeW:'単語',phW:'単語・ピンイン・意味で検索',charsH:'漢字',chars:'字',res:'件',clr:'クリア',back:'戻る',menu:'メニュー',top:'上へ',peek:'カード',all:'すべて'}
+    mn:{menu:'Ханзны цуглуулга',menuD:'Бүх иероглиф карт болсон',title:'🃏 Ханзны цуглуулга',seen:'үзсэн',all:'Бүгд',ph:'Иероглиф, пиньинь хайх',words:'үг',wordsH:'Энэ ханзтай үгс',partsH:'Бүрдэл хэсэг',exH:'Жишээ',close:'Хаах',none:'Олдсонгүй',load:'Ачаалж байна…',more:'Дахин нэг',lvl:'HSK',modeC:'Ханз',modeW:'Үг',phW:'Үг, пиньинь, утга хайх',charsH:'Ханзнууд',chars:'ханз',res:'үр дүн',dict:'Толь (HSK-ээс гадуур)',clr:'Цэвэрлэх',back:'Буцах',menu:'Цэс',top:'Дээш',peek:'Карт',all:'Бүгдийг харах'},
+    en:{menu:'Hanzi collection',menuD:'Every character as a card',title:'🃏 Hanzi collection',seen:'seen',all:'All',ph:'Search character or pinyin',words:'words',wordsH:'Words with this character',partsH:'Components',exH:'Examples',close:'Close',none:'Nothing found',load:'Loading…',more:'More',lvl:'HSK',modeC:'Characters',modeW:'Words',phW:'Search word, pinyin, meaning',charsH:'Characters',chars:'chars',res:'results',dict:'Dictionary (outside HSK)',clr:'Clear',back:'Back',menu:'Menu',top:'Top',peek:'Cards',all:'See all'},
+    ru:{menu:'Коллекция иероглифов',menuD:'Каждый иероглиф — карточка',title:'🃏 Коллекция иероглифов',seen:'просмотрено',all:'Все',ph:'Иероглиф или пиньинь',words:'слов',wordsH:'Слова с этим иероглифом',partsH:'Составные части',exH:'Примеры',close:'Закрыть',none:'Ничего не найдено',load:'Загрузка…',more:'Ещё',lvl:'HSK',modeC:'Иероглифы',modeW:'Слова',phW:'Слово, пиньинь, значение',charsH:'Иероглифы',chars:'иер.',res:'результатов',dict:'Словарь (вне HSK)',clr:'Сброс',back:'Назад',menu:'Меню',top:'Вверх',peek:'Карточки',all:'Все'},
+    ja:{menu:'漢字コレクション',menuD:'すべての漢字をカードに',title:'🃏 漢字コレクション',seen:'閲覧済み',all:'すべて',ph:'漢字・ピンインで検索',words:'語',wordsH:'この漢字を含む単語',partsH:'構成要素',exH:'例文',close:'閉じる',none:'見つかりません',load:'読み込み中…',more:'もっと',lvl:'HSK',modeC:'漢字',modeW:'単語',phW:'単語・ピンイン・意味で検索',charsH:'漢字',chars:'字',res:'件',dict:'辞書 (HSK外)',clr:'クリア',back:'戻る',menu:'メニュー',top:'上へ',peek:'カード',all:'すべて'}
   };
   var T=C[L]||C.mn;
   var stk=[],curObj=null,prevOv='',HIDE_OLD_BANK=true,KEY='hsk-hzc-seen',KEYW='hsk-hzc-seenw',mode='c',RICH=['','common','common','rare','epic','legend','champ'];
@@ -71,8 +71,30 @@
     list=(mode==='w'?D.words:D.arr).filter(function(o){return(!flt.lv||o.lv===flt.lv)&&hit(o,q)});
     if(q){var rk=list.map(function(o,i){return[rank(o,q),i,o]});rk.sort(function(a,b){return a[0]-b[0]||a[1]-b[1]});list=rk.map(function(x){return x[2]})}
     win={a:0,b:0};geo.rowH=0;var gg=$('.hzc-grid',view);gg.innerHTML='';gg.style.paddingTop=gg.style.paddingBottom='';$('.hzc-scroll',view).scrollTop=0;renderWin(true,true);
-    $('.hzc-empty',view).hidden=list.length>0;stat();
+    $('.hzc-empty',view).hidden=list.length>0;stat();dictFill(q?flt.q.trim():'');
     var rs=$('.hzc-res',view);rs.hidden=!q;if(q)$('.hzc-rt',rs).textContent='«'+flt.q.trim()+'» · '+list.length+' '+T.res;
+  }
+  /* HSK-ээс гадуурх үг: CC-CEDICT (хуучин хайлтад байсан). Зөвхөн хайлт хийх үед ачаална. */
+  var CDS_={},CDALL_=null,dictTok=0;
+  function cdShard2(n){var k=(n<10?'0':'')+n;return CDS_[k]||(CDS_[k]=fetch('data/cd/'+k+'.json').then(function(r){return r.ok?r.json():{}}).catch(function(){return {}}))}
+  function cdAll2(){return CDALL_||(CDALL_=Promise.all(Array.from({length:64},function(_,k){return cdShard2(k)})).then(function(a){var m={};a.forEach(function(o){Object.assign(m,o)});return m}))}
+  function dictFill(q){
+    var box=$('.hzc-dict',view);if(!box)return;var tok=++dictTok;box.innerHTML='';if(!q)return;
+    var cjk=/[一-鿿]/.test(q),lq=q.toLowerCase(),qp=pyn(q);
+    function row(r){var e=r[1];return '<div class="hzc-dr"><b lang="zh">'+esc(r[0])+'</b><span><i>'+esc(e[0])+'</i><br><small>'+esc(String(e[1]).slice(0,140))+'</small></span><button type="button" data-hzsp="'+esc(r[0])+'" aria-label="Audio">🔊</button></div>'}
+    function done(L){if(tok!==dictTok)return;box.innerHTML=L.length?'<div class="hzc-dh">📚 '+esc(T.dict)+' · '+L.length+'</div>'+L.map(row).join(''):''}
+    var byLen=function(a,b){return a[0].length-b[0].length||(a[0]<b[0]?-1:1)};
+    if(cjk){cdShard2(Array.from(q)[0].codePointAt(0)%64).then(function(sh){done(Object.keys(sh).filter(function(w){return w.indexOf(q)===0&&!D.wmap[w]}).map(function(w){return [w,sh[w]]}).sort(byLen).slice(0,30))});return}
+    if(!/[a-z]/.test(lq)||lq.length<2)return;
+    setTimeout(function(){
+      if(tok!==dictTok)return;box.innerHTML='<div class="hzc-dh">📚 '+esc(T.dict)+' …</div>';
+      cdAll2().then(function(m){
+        if(tok!==dictTok)return;var L=[];
+        for(var w in m){var e=m[w],h=false;for(var k=0;k<e.length;k+=2){if((qp&&pyn(e[k])===qp)||(lq.length>=3&&String(e[k+1]).toLowerCase().indexOf(lq)>-1)||(qp.length>=2&&pyn(e[k]).indexOf(qp)===0&&w.length<=3)){h=true;break}}
+          if(h&&!D.wmap[w])L.push([w,e])}
+        done(L.sort(byLen).slice(0,40));
+      });
+    },350);
   }
   function setMode(m){mode=m;Array.prototype.forEach.call(view.querySelectorAll('[data-hzm]'),function(x){x.classList.toggle('on',x.dataset.hzm===m)});$('.hzc-q',view).placeholder=m==='w'?T.phW:T.ph}
   function pickMode(q){
@@ -115,13 +137,14 @@
       '<div class="hzc-tools"><div class="hzc-mode"><button type="button" class="on" data-hzm="c">'+esc(T.modeC)+'</button><button type="button" data-hzm="w">'+esc(T.modeW)+'</button></div><div class="hzc-chips"><button type="button" class="on" data-hzl="0">'+esc(T.all)+'</button>'+[1,2,3,4,5,6].map(function(n){return '<button type="button" data-hzl="'+n+'" class="lv'+n+'">'+n+'</button>'}).join('')+'</div>'+
       '<input type="search" class="hzc-q" placeholder="'+esc(T.ph)+'" autocomplete="off" aria-label="'+esc(T.ph)+'"></div>'+
       '<div class="hzc-res" hidden><span class="hzc-rt"></span><button type="button" data-hzr>'+esc(T.clr)+' ×</button></div>'+
-      '<div class="hzc-scroll"><div class="hzc-grid"></div><div class="hzc-empty" hidden>'+esc(T.none)+'</div><div class="hzc-sent"></div></div><button type="button" class="hzc-up" data-hzup hidden aria-label="'+esc(T.top)+'">↑</button>';
+      '<div class="hzc-scroll"><div class="hzc-grid"></div><div class="hzc-empty" hidden>'+esc(T.none)+'</div><div class="hzc-dict"></div><div class="hzc-sent"></div></div><button type="button" class="hzc-up" data-hzup hidden aria-label="'+esc(T.top)+'">↑</button>';
     document.body.appendChild(view);
     view.addEventListener('click',function(e){
       var b;
       if(e.target.closest('[data-hzx]')){close();return}
       if(e.target.closest('[data-hzmenu]')){close();var mb=$('#menuBtn');if(mb)setTimeout(function(){mb.click()},reduce?0:230);return}
       if(e.target.closest('[data-hzup]')){$('.hzc-scroll',view).scrollTo({top:0,behavior:reduce?'auto':'smooth'});return}
+      if((b=e.target.closest('.hzc-dict [data-hzsp]'))){speak(b.dataset.hzsp);return}
       if(e.target.closest('[data-hzr]')){flt.q='';$('.hzc-q',view).value='';apply();return}
       if((b=e.target.closest('[data-hzm]'))){setMode(b.dataset.hzm);$('.hzc-scroll',view).scrollTop=0;apply();return}
       if((b=e.target.closest('[data-hzl]'))){flt.lv=+b.dataset.hzl;Array.prototype.forEach.call(view.querySelectorAll('[data-hzl]'),function(x){x.classList.toggle('on',x===b)});apply();return}
