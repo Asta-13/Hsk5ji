@@ -337,3 +337,9 @@ test('hanzi collection: CEDICT fallback + reader input fix', () => {
   assert.match(css, /\.rdsrch input\.rdq/);
   assert.match(css, /\.hzc-dict/);
 });
+
+test('cedict mongolian glosses', () => {
+  const j = JSON.parse(read('data/cedict-mn.json'));
+  assert.ok(Object.keys(j).length > 1000);
+  assert.match(read('js/hanzi-collection.js'), /cedict-mn\.json/);
+});
