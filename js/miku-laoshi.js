@@ -143,6 +143,15 @@
       }
     });
 
+    (db.library.books || []).forEach(function (book) {
+      var parts = Array.isArray(book.parts) ? book.parts.map(function (part) {
+        return 'хэсэг ' + part.p + ', PDF ' + part.f + ', хуудас ' + part.a + '-' + part.b;
+      }).join('; ') : '';
+      addDoc('Номын сангийн каталог', book.title || 'Нэргүй ном',
+        'Түвшин: ' + (book.level || '') + ' | Чадвар: ' + (book.skill || '') +
+        (parts ? ' | Бүтэц: ' + parts : ''), 2);
+    });
+
     db.counts = {
       hsk: hskCount, bookWords: bookCount, grammar: grammarCount,
       lessons: lessonCount, ocrPages: ocrCount, documents: db.docs.length
