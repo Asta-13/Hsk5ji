@@ -420,9 +420,8 @@
 
   async function getContext(q) {
     var keys = ['hsk', 'mn', 'bookWords', 'cedict', 'examples', 'grammar',
-      'grammarTranslations', 'confusables', 'measureWords', 'decomp', 'radicals',
-      'hanzi', 'hanziMn'];
-    if (wantsGrammar(q)) keys = keys.concat(['lessons', 'courseTranslations']);
+      'grammarTranslations', 'confusables', 'measureWords'];
+    if (wantsGrammar(q)) keys = keys.concat(['lessons', 'courseTranslations', 'talk', 'scenarios']);
     if (wantsCharacter(q)) keys = keys.concat(['hanzi', 'hanziMn', 'decomp', 'radicals']);
     if (wantsBook(q)) keys = keys.concat(['library', 'bookOcr']);
     if (wantsConversation(q)) keys = keys.concat(['gradedStories', 'scenarios', 'talk', 'stories']);
