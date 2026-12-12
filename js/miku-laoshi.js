@@ -22,6 +22,7 @@ async function load(){
   loadOne('library','data/books/library.json')
  ]);
  db.mn=parsePairs(db.mn);
+ var radicalMap={};if(Array.isArray(db.rad))db.rad.forEach(function(x){if(Array.isArray(x)&&x[0])radicalMap[x[0]]=x[1]||[]});else if(db.rad&&typeof db.rad==='object')radicalMap=db.rad;db.rad=radicalMap;
  var bw=db.bookRaw&&db.bookRaw.w?parseJsonText(db.bookRaw.w):[];
  db.bookWords=Array.isArray(bw)?bw:[];
  var gr=typeof db.grammarRaw==='string'?db.grammarRaw:'';
