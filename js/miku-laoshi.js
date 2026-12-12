@@ -1,16 +1,69 @@
 (function(){'use strict';
 var API='http://127.0.0.1:8787', $=function(x){return document.getElementById(x)}, history=[],busy=false;
-var db={hsk:{},mn:{},rad:{},words:[]};
+var db={hsk:{},mn:{},rad:{},words:[],bookWords:[],grammar:[],grammarTranslations:{},lessons:[],ocr:{}},loaded={};
 function setStatus(c,t){$('status').className='status '+c;$('status').textContent=t}
 function add(role,text,context){var a=document.createElement('article'),av=document.createElement('b'),b=document.createElement('div'),s=document.createElement('small'),p=document.createElement('p');a.className='msg '+role;av.className='avatar';av.textContent=role==='user'?'我':'文';b.className='bubble';s.textContent=role==='user'?'YOU':'MIKU LAOSHI · 老师';p.textContent=text;b.append(s,p);if(context){var d=document.createElement('div');d.className='context';d.textContent=context;b.appendChild(d)}a.append(av,b);$('messages').appendChild(a);$('messages').scrollTop=$('messages').scrollHeight;return a}
-function indexWords(){Object.keys(db.hsk).forEach(function(l){if(typeof db.hsk[l]!=='string')return;db.hsk[l].split(',').forEach(function(x){var p=x.split('|');if(p[0])db.words.push({word:p[0],py:p[1]||'',level:l})})})}
-function localContext(q){var out=[],seen={};db.words.forEach(function(w){if(q.includes(w.word)&&!seen[w.word]){seen[w.word]=1;out.push(w.word+' (pinyin '+w.py+', HSK '+w.level+(db.mn[w.word]?', Монгол: '+db.mn[w.word]:'')+')')}});var chars=(q.match(/[\u3400-\u4dbf\u4e00-\u9fff]/g)||[]);chars.forEach(function(ch){if(db.rad[ch])out.push(ch+' component data: '+db.rad[ch].join(' + '))});return out.slice(0,15).join('\n')||'HSK local dictionary-д шууд таарах бичлэг олдсонгүй.'}
-function systemPrompt(q){return 'You are Miku Laoshi, an expert Chinese-language tutor embedded in HSK5ji. Explain mainly in natural Mongolian, retaining Chinese characters and pinyin. Understand Mongolian Cyrillic and Latin transliteration, English and Japanese code-switching. For a character explain meaning, pinyin/tones, radical/components when known, structure, common words and examples. For words give part of speech, nuance, collocations and contrast with similar words. For sentences parse chunks and grammar, then translate naturally. Use the HSK5ji local dictionary context below; never invent HSK level or dictionary data. Distinguish a modern mnemonic/component hint from verified historical etymology; do not invent etymology. If uncertain, say so.\n\nHSK5ji local data:\n'+localContext(q)}
-async function load(){var fs=[['hsk','data/hsk-words.json'],['mn','data/hsk-mongolian.json'],['rad','data/radicals.json']];await Promise.all(fs.map(async function(x){try{var r=await fetch(x[1]);if(r.ok)db[x[0]]=await r.json()}catch(e){}}));indexWords()}
-async function health(){try{var r=await fetch(API+'/health');if(!r.ok)throw Error();var d=await r.json();setStatus('ok','● Local AI · '+d.default_model)}catch(e){setStatus('bad','● API offline · 127.0.0.1:8787')}}
+function parseJsonText(s){try{return JSON.parse(s)}catch(e){return s}}
+function parsePairs(s){var o={};String(s||'').split('|').forEach(function(x){var i=x.indexOf('=');if(i>0)o[x.slice(0,i).trim()]=x.slice(i+1).trim()});return o}
+function addWord(w){if(!w||!w.word)return;db.words.push(w)}
+function indexData(){
+ db.words=[];
+ Object.keys(db.hsk).forEach(function(level){if(typeof db.hsk[level]!=='string')return;db.hsk[level].split(',').forEach(function(x){var p=x.split('|');if(p[0])addWord({word:p[0],py:p[1]||'',level:level,source:'HSK '+level})})});
+ Object.keys(db.mn).forEach(function(w){var found=db.words.find(function(x){return x.word===w});if(found)found.mn=db.mn[w]});
+ db.bookWords.forEach(function(a){if(Array.isArray(a)&&a[0])addWord({word:a[0],py:a[1]||'',pos:a[2]||'',mn:a[3]||'',en:a[4]||'',note:a[5]||'',book:a[6]||'',level:a[7]||'',source:'Номын үгс'})});
+}
+function loadOne(key,path){return fetch(path,{cache:'no-cache'}).then(function(r){if(!r.ok)throw Error(path+' HTTP '+r.status);return r.json()}).then(function(v){db[key]=v;loaded[key]=true}).catch(function(e){console.warn('Miku data load:',path,e);loaded[key]=false})}
+async function load(){
+ await Promise.all([
+  loadOne('hsk','data/hsk-words.json'),loadOne('mn','data/hsk-mongolian.json'),
+  loadOne('rad','data/radicals.json'),loadOne('bookRaw','data/book-words.json'),
+  loadOne('grammarRaw','data/grammar.json'),loadOne('grammarTranslations','data/grammar-translations.json'),
+  loadOne('lessons','data/course-lessons.json'),loadOne('ocr','data/books/zhongji-zonghe-2/ocr.json'),
+  loadOne('library','data/books/library.json')
+ ]);
+ db.mn=parsePairs(db.mn);
+ var radicalMap={};if(Array.isArray(db.rad))db.rad.forEach(function(x){if(Array.isArray(x)&&x[0])radicalMap[x[0]]=x[1]||[]});else if(db.rad&&typeof db.rad==='object')radicalMap=db.rad;db.rad=radicalMap;
+ var bw=db.bookRaw&&db.bookRaw.w?parseJsonText(db.bookRaw.w):[];
+ db.bookWords=Array.isArray(bw)?bw:[];
+ var gr=typeof db.grammarRaw==='string'?db.grammarRaw:'';
+ db.grammar=gr.split(/\r?\n/).map(function(line){var p=line.split('|');return p.length>=4?{level:p[0],pattern:p[1],mn:p[2],example:p[3],translation:p.slice(4).join('|')}:null}).filter(Boolean);
+ Object.keys(db.grammarTranslations||{}).forEach(function(k){db.grammarTranslations[k]=parseJsonText(db.grammarTranslations[k])});
+ indexData();
+}
+function addUnique(out,seen,s){if(s&&!seen[s]){seen[s]=1;out.push(s)}}
+function relevantWords(q){
+ return db.words.filter(function(w){return w.word&&w.word.length>=(q===w.word?1:2)&&q.indexOf(w.word)>=0})
+ .sort(function(a,b){return b.word.length-a.word.length}).slice(0,18)
+}
+function grammarHits(q){
+ return db.grammar.filter(function(g){
+  if(q.indexOf(g.pattern)>=0)return true;
+  var anchors=g.pattern.split(/……|…|\.\.\./).map(function(x){return x.replace(/[（）()]/g,'').trim()}).filter(Boolean);
+  return anchors.length>1&&anchors.every(function(x){return q.indexOf(x)>=0});
+ }).slice(0,8)
+}
+function localContext(q){
+ var out=[],seen={},hits=relevantWords(q),gh=grammarHits(q);
+ hits.forEach(function(w){var line='Үг: '+w.word+' | pinyin: '+w.py+(w.mn?' | Монгол: '+w.mn:'')+(w.pos?' | аймаг: '+w.pos:'')+(w.level?' | түвшин: '+w.level:'')+(w.book?' | ном: '+w.book:'')+(w.note?' | тэмдэглэл: '+w.note:'');addUnique(out,seen,line)});
+ Object.keys(db.rad||{}).forEach(function(ch){if(q.indexOf(ch)>=0&&db.rad[ch])addUnique(out,seen,'Ханзны бүрэлдэхүүн (сайтын mnemonic): '+ch+' = '+db.rad[ch].join(' + '))});
+ gh.forEach(function(g){addUnique(out,seen,'Дүрэм ('+g.level+'): '+g.pattern+' — '+g.mn+' | Жишээ: '+g.example+' | Орчуулга: '+g.translation)});
+ Object.keys(db.grammarTranslations||{}).forEach(function(k){if(q.indexOf(k)>=0){var v=db.grammarTranslations[k];if(v&&typeof v==='object')addUnique(out,seen,'Дүрмийн нэмэлт орчуулга '+k+': '+JSON.stringify(v))}});
+ (db.lessons||[]).forEach(function(l,i){var hay=(l.t||'')+' '+(l.n||'');var matched=hits.some(function(w){return w.word.length>1&&hay.indexOf(w.word)>=0});if(matched)addUnique(out,seen,'Сайтын хичээл '+(i+1)+' — '+l.t+': '+l.n)});
+ var ocrPages=db.ocr&&db.ocr.pages?db.ocr.pages:{},ocrMatches=[];
+ Object.keys(ocrPages).forEach(function(pg){var lines=(ocrPages[pg]||[]).map(function(a){return a&&a[4]?a[4]:''}).filter(Boolean);var found=lines.filter(function(line){return hits.some(function(w){return w.word.length>1&&line.indexOf(w.word)>=0})||gh.some(function(g){return line.indexOf(g.pattern.replace(/……|…/g,''))>=0})});if(found.length)ocrMatches.push({page:pg,lines:found.slice(0,3)})});
+ ocrMatches.slice(0,3).forEach(function(x){addUnique(out,seen,'Номын OCR · 中级综合 2 · хуудас '+x.page+' (эх текст, OCR тул алдаа байж болно): '+x.lines.join(' / '))});
+ var sources=[];if(loaded.hsk)sources.push('HSK үгс');if(loaded.mn)sources.push('Монгол орчуулга');if(loaded.bookRaw)sources.push('Номын үгс');if(loaded.grammarRaw)sources.push('Дүрэм');if(loaded.grammarTranslations)sources.push('Дүрмийн орчуулга');if(loaded.lessons)sources.push('Хичээлүүд');if(loaded.ocr)sources.push('Номын OCR');if(loaded.rad)sources.push('Ханзны бүрэлдэхүүн');
+ var text=out.slice(0,35).join('\n');
+ return {text:text.slice(0,8500)||'Энэ асуултад шууд тохирох өгөгдөл олдсонгүй. Ерөнхий мэдлэгээр тайлбарлахдаа үүнийг сайтын баталгаатай мэдээллээс ялгаж хэл.',sources:sources.join(', '),count:out.length};
+}
+function systemPrompt(q,ctx){
+ return 'Чи Miku Laoshi — HSK5жи сайтын хятад хэлний хувийн багш. Гол тайлбарын хэл нь байгалийн, зөв монгол хэл. Хэрэглэгч монгол кирилл, монгол латин галиг, хятад, англи, япон хэлийг хольж бичиж болно. Асуултын хэлбэрт тааруулж хариул.\n\nЭХ СУРВАЛЖИЙН ДҮРЭМ:\n1. Доорх HSK5жи өгөгдлийг үг, pinyin, монгол утга, түвшин, дүрмийн тайлбарын үндсэн эх сурвалж болго. Сайтын утгыг өөрчилж, зохиомол орчуулга бүү гарга.\n2. Өгөгдөлд байхгүй үг, pinyin, түвшин, дүрмийг байгаа мэт бүү хэл. Олдохгүй бол “сайтын санд олдсонгүй” гэж ялгаж, ерөнхий хэлний мэдлэгээр тайлбарлаж байгаагаа хэл.\n3. OCR хэсэг нь номоос таньсан эх текст; үсгийн алдаа байж болох тул дангаар нь баталгаа гэж бүү үз.\n4. Нэг ханз олон утга, олон дуудлагатай бол тухайн өгүүлбэрийн нөхцөлөөр тайлбарла. Үг хоорондын ялгааг хэт хатуу зохиомол дүрэм болгохгүй.\n\nБАГШИЙН ЧАДВАР:\n- Үг тайлбарлахдаа ханз, pinyin/тон, үгийн аймаг, монгол утга, түгээмэл холбоо үг, 2-оос доошгүй байгалийн жишээ ба монгол орчуулга өг.\n- Өгүүлбэр шалгахыг хүсвэл эх өгүүлбэрийн утгыг хадгал; алдаатай хэсгийг зааж, зөв хувилбар, яагаад, илүү байгалийн хувилбарыг тайлбарла. Зөв өгүүлбэрийг хүчээр засаж алдаа бүү зохио.\n- Өгүүлбэр зохиохыг хүсвэл тухайн үг/дүрмийг бодитоор ашигласан, түвшинд тохирсон шинэ өгүүлбэр зохио. Pinyin ба монгол орчуулгыг хавсарга.\n- Дүрэм тайлбарлахдаа бүтэц, хэрэглээ, байрлал, анхаарах ялгаа, жишээ өг.\n- Өөрийн зохиосон жишээг сайтын эх жишээ мэт бүү танилцуул.\n- Тодорхойгүй зүйл дээр итгэлтэй мэт бүү зохио. Үг бүрийн ханз-pinyin-утга, жишээ-орчуулгыг дотроо дахин шалга.\n\nHSK5жи-ээс энэ асуултад холбогдох олдвор:\n'+ctx.text+'\n\nАшигласан сайтын өгөгдлийн сангууд: '+(ctx.sources||'өгөгдөл олдоогүй')+'. Олдворын тоо: '+ctx.count+'.';
+}
+async function health(){try{var r=await fetch(API+'/health');if(!r.ok)throw Error();var d=await r.json();setStatus('ok','● Local AI · '+d.default_model+' · HSK5жи холбогдсон')}catch(e){setStatus('bad','● API offline · 127.0.0.1:8787')}}
 var dataReady=load();
-async function send(value){await dataReady;var q=(value||$('input').value).trim();if(!q||busy)return;busy=true;$('send').disabled=true;$('input').value='';add('user',q);history.push({role:'user',content:q});var pending=add('assistant','Бодож байна…');pending.querySelector('p').className='typing';try{var r=await fetch(API+'/api/chat',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({messages:[{role:'system',content:systemPrompt(q)}].concat(history.slice(-12))})});var d=await r.json();if(!r.ok)throw Error(d.detail||('HTTP '+r.status));var answer=d.message&&d.message.content;if(!answer)throw Error('Empty response');pending.remove();var ctx=localContext(q);add('assistant',answer,ctx!=='HSK local dictionary-д шууд таарах бичлэг олдсонгүй.'?'HSK5жи local data ашиглав':'Local HSK dictionary-д таарсан entry олдсонгүй');history.push({role:'assistant',content:answer});setStatus('ok','● Local AI · '+d.model)}catch(e){pending.remove();add('assistant','Miku API-тэй холбогдож чадсангүй: '+e.message+'\n\nProject-Miku API ажиллаж байгаа эсэхийг шалгаарай.');setStatus('bad','● Local API алдаа')}finally{busy=false;$('send').disabled=false;$('input').focus()}}
-$('send').addEventListener('click',function(){send()});$('input').addEventListener('keydown',function(e){if(e.key==='Enter'&&!e.shiftKey){e.preventDefault();send()}});$('clear').addEventListener('click',function(){history=[];$('messages').textContent='';add('assistant','Шинэ хичээлээ эхэлье. Ямар ханз эсвэл үгийг задлах вэ?')});
+async function send(value){await dataReady;var q=(value||$('input').value).trim();if(!q||busy)return;busy=true;$('send').disabled=true;$('input').value='';add('user',q);history.push({role:'user',content:q});var pending=add('assistant','Сайтын мэдлэгийн сангаас хайж байна…');pending.querySelector('p').className='typing';try{var ctx=localContext(q);pending.querySelector('p').textContent='Олдсон мэдээллийг шалгаж байна…';var r=await fetch(API+'/api/chat',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({messages:[{role:'system',content:systemPrompt(q,ctx)}].concat(history.slice(-12))})});var d=await r.json();if(!r.ok)throw Error(d.detail||('HTTP '+r.status));var answer=d.message&&d.message.content;if(!answer)throw Error('Empty response');pending.remove();add('assistant',answer,'Ашигласан эх сурвалж: '+(ctx.sources||'Сайтын сангаас шууд тохирох мэдээлэл олдсонгүй'));history.push({role:'assistant',content:answer});setStatus('ok','● Local AI · '+d.model+' · өгөгдөл холбогдсон')}catch(e){pending.remove();add('assistant','Miku API-тэй холбогдож чадсангүй: '+e.message+'\n\nProject-Miku API ажиллаж байгаа эсэхийг шалгаарай.');setStatus('bad','● Local API алдаа')}finally{busy=false;$('send').disabled=false;$('input').focus()}}
+$('send').addEventListener('click',function(){send()});$('input').addEventListener('keydown',function(e){if(e.key==='Enter'&&!e.shiftKey){e.preventDefault();send()}});
+$('clear').addEventListener('click',function(){history=[];$('messages').textContent='';add('assistant','Шинэ хичээлээ эхэлье. Үг, дүрэм, өгүүлбэрээ явуулаарай.')});
 document.addEventListener('click',function(e){var ex=e.target.closest('[data-example]');if(ex){send(ex.dataset.example);return}var m=e.target.closest('.mode');if(m){document.querySelectorAll('.mode').forEach(function(x){x.classList.remove('active')});m.classList.add('active');$('input').value=m.dataset.prompt;$('input').focus()}});
 health();setInterval(health,25000);
 })();
