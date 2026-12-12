@@ -309,15 +309,80 @@
       });
     }
 
-    // Толь бичгийн олон хэлний орчуулга зөвхөн тухайн хэлээр хүссэн үед.
-    if (/english|англи|英語|英文/i.test(query) && data.hskTranslations && data.hskTranslations.en) {
-      terms.forEach(function (term) {
-        var map = parseMnMap(data.hskTranslations.en);
-        if (map[term]) push('HSK English', term + ' = ' + map[term]);
+    // Хичээлийн орчуулгууд (англи, орос, япон) — эх өгүүлбэртэй нь тулгана.
+    if (data.courseTranslations && Array.isArray(data.lessons)) {
+      data.lessons.forEach(function (lesson) {
+        var translatedTitle = data.courseTranslations[lesson.t];
+        var translatedBody = data.courseTranslations[lesson.n];
+        if (translatedTitle || translatedBody) {
+          var match = scoreText(lesson.t + ' ' + lesson.n, query, terms);
+          if (match) push('Хичээлийн олон хэлний орчуулга',
+            lesson.t + ' · ' + (translatedTitle || []).join(' / ') +
+            (translatedBody ? ' · ' + translatedBody.join(' / ') : ''));
+        }
       });
     }
 
-    return lines.slice(0, 32).join('\n').slice(0, 7200) ||
+    // Номын сангийн бүртгэл: байгаа ном, түвшин, чадварын мэдээллийг л хэлнэ.
+    if (data.library && Array.isArray(data.library.books) && wantsBook(query)) {
+      data.library.books.forEach(function (book) {
+        var label = book.title + ' · ' + book.level + ' · ' + book.skill;
+        if (scoreText(label, query, terms) || /ном|book|课本|中级综合/i.test(query)) {
+          push('HSK5ji номын сан', label + ' · ' +
+            (book.parts || []).map(function (part) {
+              return 'хэсэг ' + part.p + ' (' + part.a + '-' + part.b + ' хуудас)';
+            }).join(', '));
+        }
+      });
+    }
+
+    // Дэлхийн лавлах болон хятад тайлбартай танин мэдэхүйн картууд.
+    if (data.worldDict && wantsWorld(query)) {
+      Object.keys(data.worldDict).forEach(function (word) {
+        if (terms.indexOf(word) >= 0) {
+          var item = data.worldDict[word];
+          push('Дэлхийн нэр томьёо', word + ' · ' + item.join(' · '));
+        }
+      });
+    }
+    if (data.world && Array.isArray(data.world.items) && wantsWorld(query)) {
+      data.world.items.forEach(function (item) {
+        if (terms.some(function (term) { return (item.zh || '').indexOf(term) >= 0; }) ||
+            query.indexOf(item.t || '') >= 0) {
+          push('Дэлхийн сэдэвчилсэн хичээл',
+            (item.t || '') + ' · ' + (item.zh || '') + ' · ' + (item.mn || ''));
+        }
+      });
+    }
+
+    // Сайтын мэдээ: гарчиг, эх хятад текст, огноо. Орчуулга байхгүй бол зохиож байгаа мэт бүү үзүүл.
+    if (data.news && Array.isArray(data.news.items) && wantsNews(query)) {
+      data.news.items.forEach(function (item) {
+        if (terms.some(function (term) {
+          return (item.t || '').indexOf(term) >= 0 || (item.zh || '').indexOf(term) >= 0;
+        })) {
+          push('HSK5ji мэдээ · ' + (item.nd || ''),
+            (item.t || '') + ' · ' + (item.zh || '') +
+            (item.mn ? ' · Монгол: ' + item.mn : ' · Монгол орчуулга сайтад байхгүй'));
+        }
+      });
+    }
+
+    // Толь бичгийн олон хэлний орчуулга зөвхөн тухайн хэлээр хүссэн үед.
+    if (data.hskTranslations) {
+      var requestedLanguages = [];
+      if (/english|англи|英語|英文/i.test(query)) requestedLanguages.push('en');
+      if (/япон|japanese|日本語/i.test(query)) requestedLanguages.push('ja');
+      if (/орос|russian|русский/i.test(query)) requestedLanguages.push('ru');
+      requestedLanguages.forEach(function (language) {
+        var map = parseMnMap(data.hskTranslations[language]);
+        terms.forEach(function (term) {
+          if (map[term]) push('HSK ' + language.toUpperCase(), term + ' = ' + map[term]);
+        });
+      });
+    }
+
+    return lines.slice(0, 36).join('\n').slice(0, 7600) ||
       'Сайтын сангаас энэ асуултад шууд таарах бичлэг олдсонгүй. Үг, дүрмийн түвшинг зохиож болохгүй.';
   }
 
