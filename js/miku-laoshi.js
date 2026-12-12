@@ -124,8 +124,20 @@
   }
 
   function extractChinese(text) {
-    return (text.match(/[\u3400-\u4dbf\u4e00-\u9fff]{1,12}/g) || [])
-      .filter(function (v, i, a) { return a.indexOf(v) === i; });
+    var runs = text.match(/[\u3400-\u4dbf\u4e00-\u9fff]+/g) || [];
+    var result = [];
+    runs.forEach(function (run) {
+      if (run.length === 1) result.push(run);
+      if (run.length > 1) {
+        result.push(run);
+        for (var size = 2; size <= Math.min(4, run.length); size++) {
+          for (var i = 0; i <= run.length - size; i++) {
+            result.push(run.slice(i, i + size));
+          }
+        }
+      }
+    });
+    return result.filter(function (v, i, a) { return a.indexOf(v) === i; });
   }
 
   function scoreText(text, query, terms) {
@@ -162,9 +174,7 @@
     // HSK болон номын үгийн сан: exact word / phrase matches.
     var wordHits = [];
     index.forEach(function (item) {
-      var hit = terms.some(function (term) {
-        return term === item.word || (term.length >= 2 && item.word.indexOf(term) >= 0);
-      });
+      var hit = item.word && query.indexOf(item.word) >= 0;
       if (hit) {
         var translation = item.mn || mn[item.word] || cedict[item.word] || '';
         wordHits.push({
@@ -192,8 +202,11 @@
       if (data.decomp && data.decomp[term]) {
         push('Ханзны бүтэц', term + ' = ' + data.decomp[term].join(' + '));
       }
-      if (data.radicals && data.radicals[term]) {
-        push('Ханзны бүрэлдэхүүн', term + ' = ' + data.radicals[term].join(' + '));
+      if (data.radicals) {
+        var radicalParts = Array.isArray(data.radicals) ?
+          (data.radicals.find(function (entry) { return entry && entry[0] === term; }) || [])[1] :
+          data.radicals[term];
+        if (radicalParts) push('Ханзны бүрэлдэхүүн', term + ' = ' + radicalParts.join(' + '));
       }
       if (examples[term]) {
         var ex = examples[term];
