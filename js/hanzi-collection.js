@@ -75,14 +75,16 @@
     var rs=$('.hzc-res',view);rs.hidden=!q;if(q)$('.hzc-rt',rs).textContent='«'+flt.q.trim()+'» · '+list.length+' '+T.res;
   }
   /* HSK-ээс гадуурх үг: CC-CEDICT (хуучин хайлтад байсан). Зөвхөн хайлт хийх үед ачаална. */
-  var CDS_={},CDALL_=null,dictTok=0;
+  var CDS_={},CDALL_=null,dictTok=0,CDMN=null,CDMNP=null;
+  function cdMn(){return CDMNP||(CDMNP=fetch('data/cedict-mn.json').then(function(r){return r.ok?r.json():null}).then(function(o){CDMN=o}).catch(function(){}))}
   function cdShard2(n){var k=(n<10?'0':'')+n;return CDS_[k]||(CDS_[k]=fetch('data/cd/'+k+'.json').then(function(r){return r.ok?r.json():{}}).catch(function(){return {}}))}
   function cdAll2(){return CDALL_||(CDALL_=Promise.all(Array.from({length:64},function(_,k){return cdShard2(k)})).then(function(a){var m={};a.forEach(function(o){Object.assign(m,o)});return m}))}
   function dictFill(q){
     var box=$('.hzc-dict',view);if(!box)return;var tok=++dictTok;box.innerHTML='';if(!q)return;
     var cjk=/[一-鿿]/.test(q),lq=q.toLowerCase(),qp=pyn(q);
-    function row(r){var e=r[1];return '<div class="hzc-dr"><b lang="zh">'+esc(r[0])+'</b><span><i>'+esc(e[0])+'</i><br><small>'+esc(String(e[1]).slice(0,140))+'</small></span><button type="button" data-hzsp="'+esc(r[0])+'" aria-label="Audio">🔊</button></div>'}
-    function done(L){if(tok!==dictTok)return;box.innerHTML=L.length?'<div class="hzc-dh">📚 '+esc(T.dict)+' · '+L.length+'</div>'+L.map(row).join(''):''}
+    function row(r){var e=r[1],mn=L==='mn'&&CDMN&&CDMN[r[0]];return '<div class="hzc-dr"><b lang="zh">'+esc(r[0])+'</b><span><i>'+esc(e[0])+'</i><br>'+(mn?'<span class="hzc-dm">'+esc(mn)+'</span><br>':'')+'<small>'+esc(String(e[1]).slice(0,140))+'</small></span><button type="button" data-hzsp="'+esc(r[0])+'" aria-label="Audio">🔊</button></div>'}
+    function done(L){cdMn().then(function(){fin(L)})}
+    function fin(L){if(tok!==dictTok)return;box.innerHTML=L.length?'<div class="hzc-dh">📚 '+esc(T.dict)+' · '+L.length+'</div>'+L.map(row).join(''):''}
     var byLen=function(a,b){return a[0].length-b[0].length||(a[0]<b[0]?-1:1)};
     if(cjk){cdShard2(Array.from(q)[0].codePointAt(0)%64).then(function(sh){done(Object.keys(sh).filter(function(w){return w.indexOf(q)===0&&!D.wmap[w]}).map(function(w){return [w,sh[w]]}).sort(byLen).slice(0,30))});return}
     if(!/[a-z]/.test(lq)||lq.length<2)return;
