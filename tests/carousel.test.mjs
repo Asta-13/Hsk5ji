@@ -50,7 +50,7 @@ test('Carousel uses the existing Hanzi Laoshi mascot and shared Reel brand palet
   assert.match(renderer, /#54E6FF/i);
   assert.match(renderer, /#FFD166/i);
   assert.match(videoBrand, /BRAND_EN = 'HANZI LAOSHI'/);
-  assert.match(videoBrand, /d\\.text\\(\\(250, 209\\), BRAND_EN/);
+  assert.ok(videoBrand.includes('d.text((250, 209), BRAND_EN'));
 });
 
 test('Video and story templates share the Hanzi Laoshi wordmark', () => {
