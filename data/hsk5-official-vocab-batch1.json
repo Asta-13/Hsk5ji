@@ -1,5 +1,5 @@
 {
-  "source": "Official HSK syllabus 2025-11, vocabulary sequence 2001-2082",
+  "source": "Official HSK syllabus 2025-11, vocabulary sequence 2001-2120",
   "level": 5,
   "entries": [
     {
@@ -656,6 +656,310 @@
       "word": "步行",
       "pinyin": "bù xíng",
       "mn": "явган явах",
+      "status": "added"
+    },
+    {
+      "no": 2083,
+      "level": 5,
+      "word": "才",
+      "pinyin": "cái",
+      "mn": "эд хөрөнгө, хөрөнгө; авьяас чадвар",
+      "status": "added"
+    },
+    {
+      "no": 2084,
+      "level": 5,
+      "word": "裁判",
+      "pinyin": "cái pàn",
+      "mn": "шүүгч; шүүх, шийдвэр гаргах",
+      "status": "already-in-list"
+    },
+    {
+      "no": 2085,
+      "level": 5,
+      "word": "采访",
+      "pinyin": "cǎi fǎng",
+      "mn": "сурвалжлага хийх, ярилцлага авах",
+      "status": "added"
+    },
+    {
+      "no": 2086,
+      "level": 5,
+      "word": "采取",
+      "pinyin": "cǎi qǔ",
+      "mn": "авах, хэрэгжүүлэх (арга хэмжээ)",
+      "status": "added"
+    },
+    {
+      "no": 2087,
+      "level": 5,
+      "word": "采用",
+      "pinyin": "cǎi yòng",
+      "mn": "ашиглах, хэрэглэх, нэвтрүүлэх",
+      "status": "added"
+    },
+    {
+      "no": 2088,
+      "level": 5,
+      "word": "彩色",
+      "pinyin": "cǎi sè",
+      "mn": "өнгөт",
+      "status": "added"
+    },
+    {
+      "no": 2089,
+      "level": 5,
+      "word": "参考",
+      "pinyin": "cān kǎo",
+      "mn": "лавлах,参考 болгон ашиглах",
+      "status": "added"
+    },
+    {
+      "no": 2090,
+      "level": 5,
+      "word": "参与",
+      "pinyin": "cān yù",
+      "mn": "оролцох",
+      "status": "added"
+    },
+    {
+      "no": 2091,
+      "level": 5,
+      "word": "餐饮",
+      "pinyin": "cān yǐn",
+      "mn": "хоол хүнс, нийтийн хоолны үйлчилгээ",
+      "status": "already-in-list"
+    },
+    {
+      "no": 2092,
+      "level": 5,
+      "word": "藏",
+      "pinyin": "cáng",
+      "mn": "нуух, далдлах",
+      "status": "added"
+    },
+    {
+      "no": 2093,
+      "level": 5,
+      "word": "操作",
+      "pinyin": "cāo zuò",
+      "mn": "ажиллуулах, үйлдэл хийх",
+      "status": "added"
+    },
+    {
+      "no": 2094,
+      "level": 5,
+      "word": "册",
+      "pinyin": "cè",
+      "mn": "дэвтэр, боть; номын тоологч",
+      "status": "already-in-list"
+    },
+    {
+      "no": 2095,
+      "level": 5,
+      "word": "测",
+      "pinyin": "cè",
+      "mn": "хэмжих, шалгах",
+      "status": "added"
+    },
+    {
+      "no": 2096,
+      "level": 5,
+      "word": "测试",
+      "pinyin": "cè shì",
+      "mn": "турших, шалгах; тест",
+      "status": "added"
+    },
+    {
+      "no": 2097,
+      "level": 5,
+      "word": "曾",
+      "pinyin": "céng",
+      "mn": "урьд нь, өмнө нь",
+      "status": "added"
+    },
+    {
+      "no": 2098,
+      "level": 5,
+      "word": "曾经",
+      "pinyin": "céng jīng",
+      "mn": "урьд нь, нэгэн цагт",
+      "status": "added"
+    },
+    {
+      "no": 2099,
+      "level": 5,
+      "word": "叉子",
+      "pinyin": "chā zi",
+      "mn": "сэрээ",
+      "status": "already-in-list"
+    },
+    {
+      "no": 2100,
+      "level": 5,
+      "word": "差别",
+      "pinyin": "chā bié",
+      "mn": "ялгаа, зөрүү",
+      "status": "already-in-list"
+    },
+    {
+      "no": 2101,
+      "level": 5,
+      "word": "差距",
+      "pinyin": "chā jù",
+      "mn": "ялгаа, зөрүү (түвшин, хэмжээний)",
+      "status": "already-in-list"
+    },
+    {
+      "no": 2102,
+      "level": 5,
+      "word": "插",
+      "pinyin": "chā",
+      "mn": "шургуулж хийх, залгах",
+      "status": "already-in-list"
+    },
+    {
+      "no": 2103,
+      "level": 5,
+      "word": "拆",
+      "pinyin": "chāi",
+      "mn": "задлах, салгах",
+      "status": "already-in-list"
+    },
+    {
+      "no": 2104,
+      "level": 5,
+      "word": "产",
+      "pinyin": "chǎn",
+      "mn": "үйлдвэрлэх, төрүүлэх",
+      "status": "added"
+    },
+    {
+      "no": 2105,
+      "level": 5,
+      "word": "产量",
+      "pinyin": "chǎn liàng",
+      "mn": "үйлдвэрлэлийн хэмжээ, гарц",
+      "status": "added"
+    },
+    {
+      "no": 2106,
+      "level": 5,
+      "word": "产品",
+      "pinyin": "chǎn pǐn",
+      "mn": "бүтээгдэхүүн",
+      "status": "added"
+    },
+    {
+      "no": 2107,
+      "level": 5,
+      "word": "产业",
+      "pinyin": "chǎn yè",
+      "mn": "салбар, үйлдвэрлэл",
+      "status": "already-in-list"
+    },
+    {
+      "no": 2108,
+      "level": 5,
+      "word": "长处",
+      "pinyin": "cháng chù",
+      "mn": "давуу тал",
+      "status": "added"
+    },
+    {
+      "no": 2109,
+      "level": 5,
+      "word": "长度",
+      "pinyin": "cháng dù",
+      "mn": "урт, уртын хэмжээ",
+      "status": "already-in-list"
+    },
+    {
+      "no": 2110,
+      "level": 5,
+      "word": "长久",
+      "pinyin": "cháng jiǔ",
+      "mn": "удаан хугацааны, урт удаан",
+      "status": "added"
+    },
+    {
+      "no": 2111,
+      "level": 5,
+      "word": "长期",
+      "pinyin": "cháng qī",
+      "mn": "урт хугацаа, удаан хугацааны",
+      "status": "added"
+    },
+    {
+      "no": 2112,
+      "level": 5,
+      "word": "长途",
+      "pinyin": "cháng tú",
+      "mn": "холын замын, алсын",
+      "status": "added"
+    },
+    {
+      "no": 2113,
+      "level": 5,
+      "word": "长远",
+      "pinyin": "cháng yuǎn",
+      "mn": "урт хугацааны, алсын ирээдүйн",
+      "status": "added"
+    },
+    {
+      "no": 2114,
+      "level": 5,
+      "word": "尝试",
+      "pinyin": "cháng shì",
+      "mn": "туршиж үзэх, оролдох",
+      "status": "already-in-list"
+    },
+    {
+      "no": 2115,
+      "level": 5,
+      "word": "常识",
+      "pinyin": "cháng shí",
+      "mn": "ерөнхий мэдлэг, нийтлэг ойлголт",
+      "status": "added"
+    },
+    {
+      "no": 2116,
+      "level": 5,
+      "word": "场所",
+      "pinyin": "chǎng suǒ",
+      "mn": "газар, байр, орчин",
+      "status": "added"
+    },
+    {
+      "no": 2117,
+      "level": 5,
+      "word": "超",
+      "pinyin": "chāo",
+      "mn": "давах, хэтрэх",
+      "status": "added"
+    },
+    {
+      "no": 2118,
+      "level": 5,
+      "word": "超出",
+      "pinyin": "chāo chū",
+      "mn": "хэтрэх, давж гарах",
+      "status": "added"
+    },
+    {
+      "no": 2119,
+      "level": 5,
+      "word": "超级",
+      "pinyin": "chāo jí",
+      "mn": "супер, дээд зэрэглэлийн",
+      "status": "added"
+    },
+    {
+      "no": 2120,
+      "level": 5,
+      "word": "超速",
+      "pinyin": "chāo sù",
+      "mn": "хурд хэтрүүлэх",
       "status": "added"
     }
   ]
