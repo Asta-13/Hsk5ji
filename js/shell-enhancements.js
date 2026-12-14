@@ -89,7 +89,7 @@
       if(!extraHeading){extraHeading=document.createElement('div');extraHeading.className='menu-group-title';extraHeading.dataset.navHeading='extras';headings.extras=extraHeading}
       extraHeading.textContent=(navLabels[lang]||navLabels.mn).extras;
       menuGrid.appendChild(extraHeading);
-      $('.tab.mi[href]',menuGrid).forEach(function(link){menuGrid.appendChild(link)});
+      $$('.tab.mi[href]',menuGrid).forEach(function(link){menuGrid.appendChild(link)});
     }
     organizeMenu();
     function filterMenu(){
@@ -213,7 +213,7 @@
   if(menuGrid)menuGrid.addEventListener('keydown',function(e){
     var current=e.target.closest('.tab[data-t],.tab.mi[href]');
     if(!current||['ArrowDown','ArrowUp','Home','End'].indexOf(e.key)<0)return;
-    var items=$('.tab[data-t],.tab.mi[href]',menuGrid).filter(function(x){return !x.hidden&&!x.classList.contains('menu-filter-hidden')});
+    var items=$$('.tab[data-t],.tab.mi[href]',menuGrid).filter(function(x){return !x.hidden&&!x.classList.contains('menu-filter-hidden')});
     var at=items.indexOf(current);if(at<0||!items.length)return;
     e.preventDefault();
     var next=e.key==='Home'?0:e.key==='End'?items.length-1:e.key==='ArrowDown'?(at+1)%items.length:(at-1+items.length)%items.length;
