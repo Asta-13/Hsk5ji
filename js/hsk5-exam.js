@@ -41,7 +41,7 @@ function check(id,right,label){total++;if(answers[id]===undefined){unanswered++;
 var d=base.dialog.concat(extra.dialog),long=base.long.concat(extra.long),i=0;
 d.slice(0,19).forEach(function(x){i++;check('l'+i,x[3],'Сонсгол '+i)});
 long.forEach(function(x){x[1].forEach(function(q){i++;check('l'+i,q[2],'Сонсгол '+i)})});
-var n=0;base.cloze.slice(0,4).forEach(function(x){x[1].forEach(function(q,qi){if(n<10){n++;check('r'+n,q[1],'Үг нөхөх '+n)}})});
+var n=0;base.cloze.slice(0,4).forEach(function(x){x[1].forEach(function(q){if(n<10){n++;check('r'+n,q[1],'Үг нөхөх '+n);}});});
 base.order.slice(0,2).forEach(function(lines,j){var a=answers['o'+j];for(var k=0;k<5;k++){total++;if(!a){unanswered++;wrong.push('Дараалал '+(j+1)+' · '+(k+1)+' байрлал')}else if(a[k]===k)correct++;else wrong.push('Дараалал '+(j+1)+' · '+(k+1)+' байрлал буруу')}});
 reading.slice(0,5).forEach(function(p){(p.q||[]).slice(0,3).forEach(function(q){n++;check('r'+n,q[2],'Уншлага '+n)})});
 var h=el('h2','','Шалгалтын дүн'),score=el('div','exam-score',correct+' / '+total);root.append(h,score,el('p','', 'Объектив хэсэг: '+Math.round(correct/total*100)+'% · Хариулаагүй: '+unanswered),el('p','exam-muted','Бичих 2 даалгаврыг автоматаар оноолоогүй. Доорх шалгуураар өөрөө шалгаарай.'));
