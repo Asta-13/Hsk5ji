@@ -76,11 +76,9 @@ function gram(){
 var box=$('box'),todo=D.gram.filter(function(g){return !S.gram[g[1]]}),n=quota(D.gram.length);
 box.replaceChildren(el('small','','Өдөрт '+n+' дүрэм · үлдсэн '+todo.length+'/'+D.gram.length+' · утгыг нь сонгож шалгана'));
 todo.slice(0,n).forEach(function(g){
-var a=el('article'),q=el('p',''),choices=shuf([g].concat(shuf(D.gram.filter(function(x){return x[1]!==g[1]})).slice(0,3))),done=false;
-a.append(zh('h2','',g[1]),el('p','',g[2]),el('small','','Доорх Монгол утгад тохирох дүрмийн бүтцийг сонго.'));
-q.textContent=g[4]||'';
+var a=el('article'),choices=shuf([g].concat(shuf(D.gram.filter(function(x){return x[1]!==g[1]})).slice(0,3)));
+a.append(el('p','','Утга: '+g[2]),el('small','','Энэ утгад тохирох дүрмийн бүтцийг сонго.'));
 options(a,choices.map(function(x){return x[1]}),choices.indexOf(g),function(ok){
-done=true;
 var feedback=el('p','');
 feedback.className=ok?'ok':'no';
 feedback.textContent=(ok?'✓ Зөв. ':'✗ Зөв хариулт: '+g[1]+'. ')+g[2];
