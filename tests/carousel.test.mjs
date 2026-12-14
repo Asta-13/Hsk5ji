@@ -17,6 +17,10 @@ test('Hanzi carousel content is concise and complete', () => {
     }
     assert.ok(Array.isArray(item.parts));
     assert.ok(item.breakdown.length < 180, item.id + ' explanation too long');
+    assert.ok(item.hook && item.hook.length < 100, item.id + ':hook');
+    assert.ok(item.quiz_question && item.quiz_question.length < 100, item.id + ':quiz_question');
+    assert.equal(item.quiz_options.length, 3, item.id + ':quiz_options');
+    assert.ok(item.quiz_answer >= 0 && item.quiz_answer <= 2, item.id + ':quiz_answer');
   }
 });
 
@@ -49,6 +53,8 @@ test('Carousel uses the existing Hanzi Laoshi mascot and shared Reel brand palet
   assert.match(renderer, /#070D1E/i);
   assert.match(renderer, /#54E6FF/i);
   assert.match(renderer, /#FFD166/i);
+  assert.match(renderer, /ЖИЖИГ СОРИЛ/);
+  assert.match(renderer, /ХАРИУЛТАА COMMENT-Д БИЧЭЭРЭЙ/);
   assert.match(videoBrand, /BRAND_EN = 'HANZI LAOSHI'/);
   assert.ok(videoBrand.includes('d.text((250, 209), BRAND_EN'));
 });
