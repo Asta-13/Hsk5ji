@@ -771,7 +771,7 @@
     "partOfSpeech": "副、（动）",
     "homograph": null,
     "sourcePage": 107,
-    "translation": "хүнд; дахин, давтан"
+    "translation": "дахин, давтан; давхар"
   },
   {
     "id": 1087,
@@ -3921,7 +3921,7 @@
     "partOfSpeech": "形、（副）",
     "homograph": null,
     "sourcePage": 115,
-    "translation": "хоосон, агаар, тэнгэр; сул, завтай"
+    "translation": "хоосон; сул, эзгүй; агаар, тэнгэр (орон зайтай холбоотой хэрэглээ)"
   },
   {
     "id": 1437,
@@ -3948,7 +3948,7 @@
     "partOfSpeech": "动、形、名",
     "homograph": null,
     "sourcePage": 115,
-    "translation": "хоосон, агаар, тэнгэр; сул, завтай"
+    "translation": "сул чөлөөтэй, завтай; сул зай гаргах, чөлөөлөх"
   },
   {
     "id": 1440,
@@ -5811,7 +5811,7 @@
     "partOfSpeech": "动",
     "homograph": 1,
     "sourcePage": 121,
-    "translation": "төрөх, амьд, түүхий; түүхий, боловсруулаагүй"
+    "translation": "төрөх; бий болох; ургах; амьдрах"
   },
   {
     "id": 1647,
@@ -5820,7 +5820,7 @@
     "partOfSpeech": "形、（副）",
     "homograph": 2,
     "sourcePage": 121,
-    "translation": "төрөх, амьд, түүхий; түүхий, боловсруулаагүй"
+    "translation": "түүхий, боловсруулаагүй; шинэхэн; танихгүй, дасал болоогүй"
   },
   {
     "id": 1648,
@@ -8637,7 +8637,7 @@
     "partOfSpeech": "名、形",
     "homograph": null,
     "sourcePage": 128,
-    "translation": "хүнд; дахин, давтан"
+    "translation": "хүнд; чухал; ноцтой"
   },
   {
     "id": 1961,
