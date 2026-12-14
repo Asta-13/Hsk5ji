@@ -44,7 +44,7 @@ test('Carousel Python modules compile', () => {
 test('Carousel uses the existing Hanzi Laoshi mascot and shared Reel brand palette', () => {
   const renderer = read('Reel/make_carousel.py');
   const videoBrand = read('Reel/brand.py');
-  assert.match(renderer, /Reel", "teacher", "cheer\\.png/);
+  assert.ok(renderer.includes('os.path.join(ROOT, "Reel", "teacher", "cheer.png")'));
   assert.match(renderer, /HANZI LAOSHI/);
   assert.match(renderer, /#070D1E/i);
   assert.match(renderer, /#54E6FF/i);
