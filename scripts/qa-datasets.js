@@ -88,7 +88,7 @@ if(hsk4v.length!==1000)throw new Error('HSK4 official vocabulary expected 1000 e
 for(const row of hsk4v)requireText(row.translation,'HSK4 vocabulary '+row.word);
 const hsk5v=loadJson('data/hsk5-official-vocab-batch1.json');
 const hsk5legacy=JSON.parse(read('data/hsk5-words30.json')).split(',').filter(Boolean);
-for(const [i,entry] of hsk5legacy.entries()){const p=entry.split('|');if(p.length!==2||!p[0].trim()||!p[1].trim())throw new Error('Malformed HSK5 legacy vocabulary row '+(i+1));if(/^[A-ZĀÁǍÀĒÉĚÈĪÍǏÌŌÓǑÒŪÚǓÙǕǗǙǛ]/.test(p[1]))throw new Error('Unexpected uppercase pinyin in HSK5 legacy vocabulary: '+entry);if(/\\d/.test(p[1]))throw new Error('Tone number should not remain in HSK5 pinyin: '+entry)}
+for(const [i,entry] of hsk5legacy.entries()){const p=entry.split('|');if(p.length!==2||!p[0].trim()||!p[1].trim())throw new Error('Malformed HSK5 legacy vocabulary row '+(i+1));if(/^[A-ZĀÁǍÀĒÉĚÈĪÍǏÌŌÓǑÒŪÚǓÙǕǗǙǛ]/.test(p[1]))throw new Error('Unexpected uppercase pinyin in HSK5 legacy vocabulary: '+entry);if(/\d/.test(p[1]))throw new Error('Tone number should not remain in HSK5 pinyin: '+entry)}
 if(hsk5v.entries.length!==320)throw new Error('HSK5 audited vocabulary batch expected 320 entries');
 for(const row of hsk5v.entries)requireText(row.mn,'HSK5 vocabulary '+row.word);
 const book=loadJson('data/book-words.json');
