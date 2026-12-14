@@ -28,21 +28,42 @@ def center(draw, text, y, f, fill=INK):
     box = draw.textbbox((0, 0), text, font=f)
     draw.text(((W - (box[2] - box[0])) / 2, y), text, font=f, fill=fill)
 
+def is_cjk(ch):
+    code = ord(ch)
+    return 0x3400 <= code <= 0x9FFF or 0xF900 <= code <= 0xFAFF
+
+def mixed_width(draw, text, f):
+    total = 0
+    for ch in text:
+        cf = font(FONT_ZH, f.size) if is_cjk(ch) else f
+        total += draw.textlength(ch, font=cf)
+    return total
+
+def draw_mixed(draw, xy, text, f, fill):
+    x, y = xy
+    for ch in text:
+        cf = font(FONT_ZH, f.size) if is_cjk(ch) else f
+        draw.text((x, y), ch, font=cf, fill=fill)
+        x += draw.textlength(ch, font=cf)
+
 def wrap_text(draw, text, f, max_width):
-    out, line = [], ""
-    for word in text.split():
-        trial = (line + " " + word).strip()
-        if draw.textlength(trial, font=f) <= max_width or not line:
-            line = trial
-        else:
-            out.append(line); line = word
-    if line: out.append(line)
+    out = []
+    for paragraph in text.splitlines() or [""]:
+        line = ""
+        for ch in paragraph:
+            if line and mixed_width(draw, line + ch, f) > max_width:
+                out.append(line.rstrip())
+                line = ch.lstrip()
+            else:
+                line += ch
+        if line:
+            out.append(line)
     return out
 
 def paragraph(draw, text, y, f, fill=INK, max_width=850, gap=18, center_text=False):
     for line in wrap_text(draw, text, f, max_width):
-        x = (W - draw.textlength(line, font=f)) / 2 if center_text else 112
-        draw.text((x, y), line, font=f, fill=fill)
+        x = (W - mixed_width(draw, line, f)) / 2 if center_text else 112
+        draw_mixed(draw, (x, y), line, f, fill)
         y += f.size + gap
     return y
 
@@ -50,7 +71,7 @@ def base(item, page):
     im = Image.new("RGB", (W, H), BG)
     d = ImageDraw.Draw(im)
     d.text((76, 58), "HSK5JI", font=font(FONT_MNB, 28), fill=INK)
-    d.text((W-300, 62), item["series"], font=font(FONT_MN, 24), fill=MUTED)
+    d.text((W-300, 62), item["series"], font=font(FONT_ZH, 24), fill=MUTED)
     d.line((76, 112, W-76, 112), fill="#D8D3CA", width=2)
     d.text((76, H-82), "ХЯТАД ХЭЛ · БОГИНО ТАЙЛБАР", font=font(FONT_MNB, 20), fill=MUTED)
     d.text((W-150, H-88), f"{page}/4", font=font(FONT_MNB, 24), fill=INK)
@@ -60,7 +81,7 @@ def render(item, outdir):
     os.makedirs(outdir, exist_ok=True)
     im, d = base(item, 1)
     rounded(d, (76, 172, 310, 226), 24, ACCENT)
-    d.text((105, 183), item["level"], font=font(FONT_MNB, 24), fill=WHITE)
+    d.text((105, 183), item["level"], font=font(FONT_ZHB, 24), fill=WHITE)
     center(d, item["hanzi"], 320, font(FONT_ZHB, 118), ACCENT)
     center(d, item["pinyin"], 485, font(FONT_MN, 36), MUTED)
     center(d, item["meaning"], 565, font(FONT_MNB, 34), INK)
