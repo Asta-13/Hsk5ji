@@ -54,7 +54,7 @@ for(const [word,pair] of Object.entries(examples)){
 
 function loadJson(p){return JSON.parse(read(p))}
 function requireText(value,label){if(typeof value!=='string'||!value.trim())throw new Error(label+': missing Mongolian text')}
-function requireNoCjk(value,label){if(/[\\u3400-\\u9fff]/u.test(value))throw new Error(label+': Chinese text remains in Mongolian field')}
+function requireNoCjk(value,label){if(Array.from(value).some(ch=>ch.codePointAt(0)>=0x3400&&ch.codePointAt(0)<=0x9fff))throw new Error(label+': Chinese text remains in Mongolian field')}
 const hskDict=new Map(mongolian.map(entry=>{const i=entry.indexOf('=');return [entry.slice(0,i),entry.slice(i+1)]}));
 for(const [word,value] of hskDict){requireText(value,'hsk-mongolian '+word);if(/[“”]$/.test(value))throw new Error('Unclosed quote in Mongolian dictionary: '+word)}
 if(hskDict.get('床')!=='ор')throw new Error('HSK dictionary regression: 床 must be translated as ор');
@@ -66,7 +66,7 @@ for(const row of cnJp){requireText(row.m,'cn-jp '+row.c);if(hanziMn[row.c]!==row
 const cedict=loadJson('data/cedict-mn.json');
 for(const [word,value] of Object.entries(cedict))requireText(value,'cedict-mn '+word);
 for(const [word,pair] of Object.entries(examples)){requireText(pair[1],'example translation '+word);if(/[“”]$/.test(pair[1]))throw new Error('Malformed quote in example translation: '+word)}
-const grammarRows=JSON.parse(read('data/grammar.json')).split(/\\r?\\n/).filter(Boolean);
+const grammarRows=JSON.parse(read('data/grammar.json')).split(String.fromCharCode(10)).filter(Boolean);
 for(const [i,line] of grammarRows.entries()){const f=line.split('|');requireText(f[4],'grammar translation row '+(i+1));if(/мөн гадна гадил|япониар ярьдаг|нэг талаас .* зэрэг/iu.test(f[4]))throw new Error('Known grammar translation regression at row '+(i+1))}
 const official=loadJson('data/hsk4-5-official-grammar.json');
 for(const row of official.items){requireText(row.mnCategory,'official grammar category '+row.no);requireText(row.mnDetail,'official grammar detail '+row.no);requireText(row.mnHint,'official grammar hint '+row.no);requireNoCjk(row.mnCategory+' '+row.mnDetail+' '+row.mnHint,'official grammar Mongolian fields '+row.no)}
