@@ -78,3 +78,14 @@ Actions → улаан run → улаан алхамын лог. Дуу үүсг
 - scene: сэдвийн дэвсгэр (харлуулсан) + яриа бөмбөлөг поп + тэмдэгт тэмдэгтээр гэрэлтэх (karaoke) + багш ярихад үсрэх.
 - story: HTML/JS шаардлагатай ижил палитр/толгой/багш; Instagram-д хадмал (пиньинь + Монгол) шатаасан хувилбар гарна.
 Өнгө/фонт/хөдөлгөөнийг `Reel/brand.py` дотор нэг дор өөрчилнө. Story-ийн файлууд `-v2` нэртэй (R2 кэш).
+
+
+## Instagram зурагт carousel · 汉字拆解
+
+- Workflow: `.github/workflows/daily-hanzi-carousel.yml` — өдөр бүр 09:40 (Улаанбаатарын цагаар) 4 слайдтай 1080×1350 PNG carousel үүсгээд Instagram feed-д нийтэлнэ.
+- Контент: `Reel/carousel-content.json` — ханз, пиньинь, Монгол утга, бүтцийн санамж, нэг жишээ, богино хэрэглээний зөвлөгөө. Нэг постод нэг ойлголт.
+- Зураг: `Reel/make_carousel.py`; Instagram нийтлэл: `Reel/post_carousel_instagram.py`.
+- Зургууд Cloudflare R2-ийн `hsk-media/instagram/carousel/YYYY-MM-DD/` замд байрлана. R2 public URL болон IG token-оор carousel container үүсгэж нийтэлнэ.
+- Шаардлагатай GitHub Secrets: `CLOUDFLARE_API_TOKEN`, `CLOUDFLARE_ACCOUNT_ID`, `IG_ACCESS_TOKEN`, `IG_USER_ID`. Одоо байгаа Reel workflow-ийн secret-үүдийг ашиглана.
+- Давхар нийтлэлээс хамгаалж, амжилттай нийтэлсэн өдрийн ID-г `Reel/carousel-published/` дотор хадгална. Гараар ажиллуулахдаа `force=true` сонговол тухайн өдрийн постыг дахин нийтэлнэ.
+- Турших: `python Reel/make_carousel.py --out /tmp/hanzi-carousel --date 2026-12-14`; нийтлэхгүй шалгах: `python Reel/post_carousel_instagram.py /tmp/hanzi-carousel --date 2026-12-14 --dry-run`.
