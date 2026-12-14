@@ -82,10 +82,11 @@ Actions → улаан run → улаан алхамын лог. Дуу үүсг
 
 ## Instagram зурагт carousel · 汉字拆解
 
-- Workflow: `.github/workflows/daily-hanzi-carousel.yml` — өдөр бүр 09:40 (Улаанбаатарын цагаар) 4 слайдтай 1080×1350 PNG carousel үүсгээд Instagram feed-д нийтэлнэ.
-- Контент: `Reel/carousel-content.json` — ханз, пиньинь, Монгол утга, бүтцийн санамж, нэг жишээ, богино хэрэглээний зөвлөгөө. Нэг постод нэг ойлголт.
+- Workflow: `.github/workflows/daily-hanzi-carousel.yml` — өдөр бүр Улаанбаатарын цагаар **09:00, 13:00, 17:00, 21:00** цагт нийт 4 carousel нийтэлнэ (GitHub cron UTC: 01:00, 05:00, 09:00, 13:00).
+- Нэг пост 4 слайдтай, 1080×1350 PNG. Нэг өдөрт 4 өөр сэдэв сонгогдоно.
+- Контент: `Reel/carousel-content.json` — ханз, пиньинь, Монгол утга, бүтцийн санамж, нэг жишээ, богино хэрэглээний зөвлөгөө. Одоогоор 10 curated жишээтэй; дараа нь HSK түвшин, үгийн сангаар өргөжүүлнэ.
 - Зураг: `Reel/make_carousel.py`; Instagram нийтлэл: `Reel/post_carousel_instagram.py`.
-- Зургууд Cloudflare R2-ийн `hsk-media/instagram/carousel/YYYY-MM-DD/` замд байрлана. R2 public URL болон IG token-оор carousel container үүсгэж нийтэлнэ.
-- Шаардлагатай GitHub Secrets: `CLOUDFLARE_API_TOKEN`, `CLOUDFLARE_ACCOUNT_ID`, `IG_ACCESS_TOKEN`, `IG_USER_ID`. Одоо байгаа Reel workflow-ийн secret-үүдийг ашиглана.
-- Давхар нийтлэлээс хамгаалж, амжилттай нийтэлсэн өдрийн ID-г `Reel/carousel-published/` дотор хадгална. Гараар ажиллуулахдаа `force=true` сонговол тухайн өдрийн постыг дахин нийтэлнэ.
-- Турших: `python Reel/make_carousel.py --out /tmp/hanzi-carousel --date 2026-12-14`; нийтлэхгүй шалгах: `python Reel/post_carousel_instagram.py /tmp/hanzi-carousel --date 2026-12-14 --dry-run`.
+- Зургууд Cloudflare R2-ийн `hsk-media/instagram/carousel/YYYY-MM-DD/slot-N/` замд байрлана.
+- Шаардлагатай GitHub Secrets: `CLOUDFLARE_API_TOKEN`, `CLOUDFLARE_ACCOUNT_ID`, `IG_ACCESS_TOKEN`, `IG_USER_ID`.
+- Давхар нийтлэлээс хамгаалж, өдөр/цагийн багц тус бүрээр publish record хадгална. Гараар ажиллуулахад `slot=1..4`, шаардлагатай бол `force=true` сонгоно.
+- Турших: `python Reel/make_carousel.py --out /tmp/hanzi-carousel --date 2026-12-14 --slot 1`; нийтлэхгүй шалгах: `python Reel/post_carousel_instagram.py /tmp/hanzi-carousel --date 2026-12-14 --slot 1 --dry-run`.
