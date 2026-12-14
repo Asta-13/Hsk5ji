@@ -11,6 +11,7 @@ test('new standalone menu destinations are grouped, searchable and keyboard reac
   assert.match(shell, /\$\$\('\.tab\.mi\[href\]',menuGrid\)\.forEach/);
   assert.match(shell, /\$\$\('\.tab\[data-t\],\.tab\.mi\[href\]',menuGrid\)\.forEach/);
   assert.match(shell, /\$\$\('\.tab\[data-t\],\.tab\.mi\[href\]',menuGrid\)\.filter/);
+  assert.match(shell, /var focusable=\$\$\('button:not\(\[disabled\]\),input:not\(\[disabled\]\),select:not\(\[disabled\]\),a\[href\]/);
   assert.match(shell, /a\[href\]/);
   for (const href of ['hsk4.html', 'hsk5.html', 'sentences.html', 'kanji.html', 'miku-laoshi.html']) {
     assert.match(html, new RegExp('href="' + href.replace('.', '\\.') + '"[^>]*data-menu-link="1"'));
