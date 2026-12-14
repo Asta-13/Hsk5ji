@@ -223,7 +223,7 @@
   document.addEventListener('keydown',function(e){
     if(e.key!=='Tab'||!menu||menu.hidden)return;
     var panel=$('.mpanel',menu);
-    var focusable=$('button:not([disabled]),input:not([disabled]),select:not([disabled]),a[href],[tabindex]:not([tabindex="-1"])',panel)
+    var focusable=$$('button:not([disabled]),input:not([disabled]),select:not([disabled]),a[href],[tabindex]:not([tabindex="-1"])',panel)
       .filter(function(x){return !x.hidden&&x.getClientRects().length});
     if(!focusable.length)return;
     var first=focusable[0],last=focusable[focusable.length-1];
