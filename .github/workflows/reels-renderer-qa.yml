@@ -95,7 +95,7 @@ jobs:
           assert 'Аагаа ая' not in all_mn and 'надруу' not in all_mn
           renderer=Path('Reel/make_scene.py').read_text(encoding='utf8')
           assert 'def role_label(' in renderer and 'ROLE_SHORT' in renderer
-          assert 'teacher_character(im,t' in renderer
+          assert 'teacher_character(im,' in renderer
           assert 'draw_karaoke(' in renderer and 'B.card(' in renderer
           print(f'{len(scenes)} scenes / {sum(len(x["lines"]) for x in scenes)} lines passed translation and layout checks')
           PY

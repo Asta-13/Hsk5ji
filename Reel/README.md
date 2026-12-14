@@ -78,3 +78,26 @@ Actions → улаан run → улаан алхамын лог. Дуу үүсг
 - scene: сэдвийн дэвсгэр (харлуулсан) + яриа бөмбөлөг поп + тэмдэгт тэмдэгтээр гэрэлтэх (karaoke) + багш ярихад үсрэх.
 - story: HTML/JS шаардлагатай ижил палитр/толгой/багш; Instagram-д хадмал (пиньинь + Монгол) шатаасан хувилбар гарна.
 Өнгө/фонт/хөдөлгөөнийг `Reel/brand.py` дотор нэг дор өөрчилнө. Story-ийн файлууд `-v2` нэртэй (R2 кэш).
+
+
+## Hanzi Laoshi брэндийн нэгдсэн загвар
+
+- Албан ёсны нэршил: **汉字老师 · HANZI LAOSHI**, Instagram: **@hanzilaoshi**.
+- Одоо байгаа сахиусыг хэвээр ашиглана: `Reel/teacher/cheer.png` болон бусад mood PNG. Шинэ, өөр дүрээр солихгүй.
+- Видео: `Reel/brand.py` — navy gradient, cyan/gold accent, хөдөлгөөнт бөөмс, progress bar, Hanzi Laoshi wordmark, сахиус.
+- Carousel: `Reel/make_carousel.py` — видеоныхтой ижил navy/cyan/gold палитр, Хятад/Монгол фонтын шатлал, ижил сахиус, `HANZI LAOSHI · HSK5JI` брэндийн мөр. 1080×1350, 4 слайд.
+- Story-ийн HTML загвар одоогийн палитр, хөдөлгөөнийг давтана. Брэндийн нэр, сахиусыг өөрчлөх бол shared video болон story template-ийг хамтад нь шалгана.
+
+## Instagram зурагт carousel · 汉字拆解
+
+- Workflow: `.github/workflows/daily-hanzi-carousel.yml` — өдөр бүр Улаанбаатарын цагаар **09:00, 13:00, 17:00, 21:00** цагт нийт 4 carousel нийтэлнэ (GitHub cron UTC: 01:00, 05:00, 09:00, 13:00).
+- Нэг пост 4 слайдтай, 1080×1350 PNG. Нэг өдөрт 4 өөр сэдэв сонгогдоно.
+- Контент: `Reel/carousel-content.json` — ханз, пиньинь, Монгол утга, бүтцийн санамж, нэг жишээ, богино хэрэглээний зөвлөгөө.
+- Зургууд Cloudflare R2-ийн `hsk-media/instagram/carousel/YYYY-MM-DD/slot-N/` замд байрлана.
+- Шаардлагатай GitHub Secrets: `CLOUDFLARE_API_TOKEN`, `CLOUDFLARE_ACCOUNT_ID`, `IG_ACCESS_TOKEN`, `IG_USER_ID`.
+- Давхар нийтлэлээс хамгаалж, өдөр/цагийн багц тус бүрээр publish record хадгална. Гараар ажиллуулахад `slot=1..4`, шаардлагатай бол `force=true` сонгоно.
+- Турших: `python Reel/make_carousel.py --out /tmp/hanzi-carousel --date 2026-12-14 --slot 1`; нийтлэхгүй шалгах: `python Reel/post_carousel_instagram.py /tmp/hanzi-carousel --date 2026-12-14 --slot 1 --dry-run`.
+
+
+Brand QA follow-up: verify the latest video/story/carousel lockup changes together before merge.
+

@@ -16,6 +16,8 @@ CARD, CARD_LINE = '#12213f', '#2f4a78'
 KIND = {'words': ('ӨДРИЙН 10 ҮГ', GOLD), 'scene': ('БОДИТ ЯРИА', CYAN), 'story': ('ТҮҮХ', SEAL)}
 MASCOT_X, MASCOT_Y, MASCOT_W, MASCOT_H = 48, 1290, 200, 196
 SITE = 'asta-13.github.io/Hsk5ji'
+BRAND_EN = 'HANZI LAOSHI'
+BRAND_TAGLINE = 'ХЯТАД ХЭЛ · МОНГОЛ ТАЙЛБАР'
 
 
 def rgb(h): h = h.lstrip('#'); return tuple(int(h[i:i + 2], 16) for i in (0, 2, 4))
@@ -95,7 +97,8 @@ def header(im, d, t, kind, lv, num=None, progress=0.0, label=None):
     title, col = KIND[kind]; label = label or title
     d.rounded_rectangle((48, 205, W - 48, 281), 38, fill='#10203d', outline=CARD_LINE, width=2)
     d.rounded_rectangle((62, 219, 226, 267), 24, fill=col); center(d, '汉字老师', 222, zh(32), '#0b1220', 144)
-    d.text((250, 224), label, font=mn(33), fill=FG)
+    d.text((250, 209), BRAND_EN, font=mn(19), fill=MUTED)
+    d.text((250, 237), label, font=fit(d, label, mn, 30, 560, 22), fill=FG)
     x = W - 70
     if num:
         s = f'#{num}'; f = mn(32); w = text_w(d, s, f); d.rounded_rectangle((x - w - 34, 219, x, 267), 24, fill=col); d.text((x - w - 17, 223), s, font=f, fill='#0b1220'); x -= w + 52
@@ -161,7 +164,7 @@ def bumper_outro(im, d, t, line1, line2=None, kind='words'):
     for i, (s, c) in enumerate((('ХАДГАЛ', GOLD), ('ДАГА', SEAL), ('НАЙЗДАА ИЛГЭЭ', CYAN))):
         p = card(d, (180, 760 + i * 130, W - 180, 860 + i * 130), t, 0.35 + i * 0.22, fill='#10203d', line=c, radius=50, width=3)
         if p > 0.5: center(d, s, 786 + i * 130, mn(40), fade(c, p))
-    a3, _ = enter(t, 1.3, 0.4); center(d, SITE, 1190, mn(36), fade(MUTED, a3))
+    a3, _ = enter(t, 1.3, 0.4); center(d, BRAND_EN, 1135, mn(30), fade(GOLD, a3))\n    center(d, SITE, 1190, mn(36), fade(MUTED, a3))
     mascot(im, t, 'cheer', pop=seg(t, 0.2, 0.8))
 
 
