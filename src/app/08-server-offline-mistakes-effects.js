@@ -256,7 +256,7 @@
     return pool.filter(function(w,i,a){return w&&w.h&&w.m&&a.findIndex(function(x){return x&&x.h===w.h})===i})
       .map(function(w){return {w:w,rank:due[w.h]||0,noise:Math.random()}})
       .sort(function(a,b){return b.rank-a.rank||b.noise-a.noise})
-      .slice(0,Math.max(0,limit||pool.length)).map(function(x){return x.w});
+      .slice(0,Math.max(0,limit==null?pool.length:limit)).map(function(x){return x.w});
   }
   /* тоглоомын түвшин: «Авто» = миний түвшин ба нэг түвшин доош, эсвэл гараар сонгосон HSK түвшин */
   function plLvSel(){var v=0;try{v=+lget('hsk-pl')||0}catch(e){}return v>=1&&v<=6?v:0}
@@ -270,6 +270,7 @@
     }
     var P=gPool(),src;
     if(custom)src=shuf(custom).slice(0,10);
+    else if(mode==='scramble')src=gSelect(P.mine.length>=5?P.mine:P.all,40).filter(function(w){return Array.from(w.h||'').length>=2}).slice(0,10);
     else if(mode==='write'){
       var ms=hasProfile()?missMap():{},pool=(P.mine.length>=5?P.mine:P.all).filter(function(w){var n=Array.from(w.h).filter(function(c){return /[\u4e00-\u9fff]/.test(c)}).length;return n>=1&&n<=3});
       src=shuf(pool.filter(function(w){return ms[w.h]})).concat(shuf(pool.filter(function(w){return !ms[w.h]}))).slice(0,5);
@@ -305,6 +306,7 @@
     }
     $('plOpts').className='list m-'+GM.mode;
     $('plBuilt').textContent='';$('plBuilt').style.color='';
+    if(GM.mode==='scramble'){scrambleStart(q);return}
     if(GM.mode==='build'){sbStart(q);return}
     if(GM.mode==='match'){mcStart(q);return}
     if(GM.mode==='tone'){tnStart(q);return}
