@@ -1,5 +1,5 @@
 {
-  "source": "Official HSK syllabus 2025-11, vocabulary sequence 2001-2200",
+  "source": "Official HSK syllabus 2025-11, vocabulary sequence 2001-2240",
   "level": 5,
   "entries": [
     {
@@ -1600,6 +1600,326 @@
       "word": "从不",
       "pinyin": "cóng bù",
       "mn": "хэзээ ч ...-гүй, огт ...-даггүй",
+      "status": "added"
+    },
+    {
+      "no": 2201,
+      "level": 5,
+      "word": "从而",
+      "pinyin": "cóng ér",
+      "mn": "ингэснээр, үүний үр дүнд",
+      "status": "already-in-list"
+    },
+    {
+      "no": 2202,
+      "level": 5,
+      "word": "从前",
+      "pinyin": "cóng qián",
+      "mn": "эрт урьд, урьд өмнө",
+      "status": "added"
+    },
+    {
+      "no": 2203,
+      "level": 5,
+      "word": "从事",
+      "pinyin": "cóng shì",
+      "mn": "эрхлэх, ажиллах",
+      "status": "added"
+    },
+    {
+      "no": 2204,
+      "level": 5,
+      "word": "促进",
+      "pinyin": "cù jìn",
+      "mn": "дэмжих, хурдасгах, ахиулах",
+      "status": "added"
+    },
+    {
+      "no": 2205,
+      "level": 5,
+      "word": "促使",
+      "pinyin": "cù shǐ",
+      "mn": "хүргэх, түлхэц өгөх",
+      "status": "added"
+    },
+    {
+      "no": 2206,
+      "level": 5,
+      "word": "促销",
+      "pinyin": "cù xiāo",
+      "mn": "урамшуулалтай худалдах, хямдрал зарлах",
+      "status": "added"
+    },
+    {
+      "no": 2207,
+      "level": 5,
+      "word": "催",
+      "pinyin": "cuī",
+      "mn": "яаруулах, шавдуулах",
+      "status": "added"
+    },
+    {
+      "no": 2208,
+      "level": 5,
+      "word": "存放",
+      "pinyin": "cún fàng",
+      "mn": "хадгалуулах, тавьж хадгалах",
+      "status": "added"
+    },
+    {
+      "no": 2209,
+      "level": 5,
+      "word": "存款",
+      "pinyin": "cún kuǎn",
+      "mn": "хадгаламж; мөнгө хадгалуулах",
+      "status": "already-in-list"
+    },
+    {
+      "no": 2210,
+      "level": 5,
+      "word": "存在",
+      "pinyin": "cún zài",
+      "mn": "орших, байх; оршин тогтнох",
+      "status": "added"
+    },
+    {
+      "no": 2211,
+      "level": 5,
+      "word": "措施",
+      "pinyin": "cuò shī",
+      "mn": "арга хэмжээ",
+      "status": "added"
+    },
+    {
+      "no": 2212,
+      "level": 5,
+      "word": "达成",
+      "pinyin": "dá chéng",
+      "mn": "хүрэх, тохиролцоонд хүрэх",
+      "status": "already-in-list"
+    },
+    {
+      "no": 2213,
+      "level": 5,
+      "word": "打扮",
+      "pinyin": "dǎ ban",
+      "mn": "гоёх, хувцаслах",
+      "status": "already-in-list"
+    },
+    {
+      "no": 2214,
+      "level": 5,
+      "word": "打包",
+      "pinyin": "dǎ bāo",
+      "mn": "боож савлах; хоолыг авч явахаар савлуулах",
+      "status": "already-in-list"
+    },
+    {
+      "no": 2215,
+      "level": 5,
+      "word": "打断",
+      "pinyin": "dǎ duàn",
+      "mn": "таслах, яриаг таслах",
+      "status": "added"
+    },
+    {
+      "no": 2216,
+      "level": 5,
+      "word": "打破",
+      "pinyin": "dǎ pò",
+      "mn": "эвдэх, нураах; эвдэх (дүрэм, рекорд)",
+      "status": "added"
+    },
+    {
+      "no": 2217,
+      "level": 5,
+      "word": "打听",
+      "pinyin": "dǎ ting",
+      "mn": "сураглах, лавлах",
+      "status": "added"
+    },
+    {
+      "no": 2218,
+      "level": 5,
+      "word": "大胆",
+      "pinyin": "dà dǎn",
+      "mn": "зоригтой, аймшиггүй",
+      "status": "already-in-list"
+    },
+    {
+      "no": 2219,
+      "level": 5,
+      "word": "大多",
+      "pinyin": "dà duō",
+      "mn": "ихэнх нь, дийлэнх",
+      "status": "added"
+    },
+    {
+      "no": 2220,
+      "level": 5,
+      "word": "大会",
+      "pinyin": "dà huì",
+      "mn": "их хурал, чуулган",
+      "status": "added"
+    },
+    {
+      "no": 2221,
+      "level": 5,
+      "word": "大力",
+      "pinyin": "dà lì",
+      "mn": "эрчимтэй, их хүчээр",
+      "status": "added"
+    },
+    {
+      "no": 2222,
+      "level": 5,
+      "word": "大妈",
+      "pinyin": "dà mā",
+      "mn": "ахимаг насны эмэгтэй; авга эгч",
+      "status": "added"
+    },
+    {
+      "no": 2223,
+      "level": 5,
+      "word": "大米",
+      "pinyin": "dà mǐ",
+      "mn": "цагаан будаа (түүхий)",
+      "status": "added"
+    },
+    {
+      "no": 2224,
+      "level": 5,
+      "word": "大脑",
+      "pinyin": "dà nǎo",
+      "mn": "тархи",
+      "status": "already-in-list"
+    },
+    {
+      "no": 2225,
+      "level": 5,
+      "word": "大批",
+      "pinyin": "dà pī",
+      "mn": "их хэмжээний, олноор",
+      "status": "added"
+    },
+    {
+      "no": 2226,
+      "level": 5,
+      "word": "大厦",
+      "pinyin": "dà shà",
+      "mn": "өндөр барилга, том байшин",
+      "status": "added"
+    },
+    {
+      "no": 2227,
+      "level": 5,
+      "word": "大事",
+      "pinyin": "dà shì",
+      "mn": "томоохон хэрэг, чухал үйл явдал",
+      "status": "already-in-list"
+    },
+    {
+      "no": 2228,
+      "level": 5,
+      "word": "大象",
+      "pinyin": "dà xiàng",
+      "mn": "заан",
+      "status": "already-in-list"
+    },
+    {
+      "no": 2229,
+      "level": 5,
+      "word": "大型",
+      "pinyin": "dà xíng",
+      "mn": "том хэмжээний, том оврын",
+      "status": "added"
+    },
+    {
+      "no": 2230,
+      "level": 5,
+      "word": "大爷",
+      "pinyin": "dà ye",
+      "mn": "ахмад эрэгтэй; авга ах (ярианы)",
+      "status": "added"
+    },
+    {
+      "no": 2231,
+      "level": 5,
+      "word": "大于",
+      "pinyin": "dà yú",
+      "mn": "их байх, ...-аас их",
+      "status": "already-in-list"
+    },
+    {
+      "no": 2232,
+      "level": 5,
+      "word": "大众",
+      "pinyin": "dà zhòng",
+      "mn": "олон нийт, ард олон",
+      "status": "added"
+    },
+    {
+      "no": 2233,
+      "level": 5,
+      "word": "代",
+      "pinyin": "dài",
+      "mn": "орлох; үе, ээлж",
+      "status": "added"
+    },
+    {
+      "no": 2234,
+      "level": 5,
+      "word": "代表",
+      "pinyin": "dài biǎo",
+      "mn": "төлөөлөх; төлөөлөгч",
+      "status": "added"
+    },
+    {
+      "no": 2235,
+      "level": 5,
+      "word": "代替",
+      "pinyin": "dài tì",
+      "mn": "орлох, оронд нь хийх",
+      "status": "added"
+    },
+    {
+      "no": 2236,
+      "level": 5,
+      "word": "带动",
+      "pinyin": "dài dòng",
+      "mn": "хөдөлгөх, дагуулан хөгжүүлэх",
+      "status": "added"
+    },
+    {
+      "no": 2237,
+      "level": 5,
+      "word": "待遇",
+      "pinyin": "dài yù",
+      "mn": "хангамж, нөхцөл; харьцаа",
+      "status": "added"
+    },
+    {
+      "no": 2238,
+      "level": 5,
+      "word": "担任",
+      "pinyin": "dān rèn",
+      "mn": "албан үүрэг гүйцэтгэх, эрхлэх",
+      "status": "added"
+    },
+    {
+      "no": 2239,
+      "level": 5,
+      "word": "单",
+      "pinyin": "dān",
+      "mn": "ганц, дан; хуудас, жагсаалт",
+      "status": "added"
+    },
+    {
+      "no": 2240,
+      "level": 5,
+      "word": "单独",
+      "pinyin": "dān dú",
+      "mn": "ганцаараа, тусдаа",
       "status": "added"
     }
   ]
