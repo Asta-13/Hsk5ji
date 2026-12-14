@@ -16,6 +16,10 @@ function walk(rel) {
   }
 }
 ['css', 'js'].forEach(walk);
+// Root-level JSON datasets are cached by the service worker too; include them so offline users receive vocabulary/grammar corrections.
+for (const n of readdirSync(join(root, 'data')).sort()) {
+  if (n.endsWith('.json') && statSync(join(root, 'data', n)).isFile()) files.push(join('data', n));
+}
 files.push('index.html', 'manifest.json');
 
 const h = createHash('sha256');
