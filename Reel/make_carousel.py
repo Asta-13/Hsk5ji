@@ -100,16 +100,17 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--out", default="carousel-out")
     ap.add_argument("--date", default=dt.date.today().isoformat())
+    ap.add_argument("--slot", type=int, choices=range(1, 5), default=1)
     args = ap.parse_args()
     date = dt.date.fromisoformat(args.date)
     items = json.load(open(os.path.join(ROOT, "Reel", "carousel-content.json"), encoding="utf-8"))
-    item = items[date.toordinal() % len(items)]
+    item = items[(date.toordinal() * 4 + args.slot - 1) % len(items)]
     render(item, args.out)
     with open(os.path.join(args.out, "caption.txt"), "w", encoding="utf-8") as f:
         f.write(item["caption"] + "\n\n#learnchinese #mandarin #hanzi #hsk #hsk5ji")
     with open(os.path.join(args.out, "manifest.json"), "w", encoding="utf-8") as f:
-        json.dump({"date": args.date, "content_id": item["id"], "slides": [f"slide-0{i}.png" for i in range(1,5)]}, f, ensure_ascii=False, indent=2)
-    print(f"Rendered {item['id']} · 4 slides · {args.out}")
+        json.dump({"date": args.date, "slot": args.slot, "content_id": item["id"], "slides": [f"slide-0{i}.png" for i in range(1,5)]}, f, ensure_ascii=False, indent=2)
+    print(f"Rendered slot {args.slot}: {item['id']} · 4 slides · {args.out}")
 
 if __name__ == "__main__":
     main()
