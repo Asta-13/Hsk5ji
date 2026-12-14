@@ -1,5 +1,5 @@
 {
-  "source": "Official HSK syllabus 2025-11, vocabulary sequence 2001-2120",
+  "source": "Official HSK syllabus 2025-11, vocabulary sequence 2001-2160",
   "level": 5,
   "entries": [
     {
@@ -960,6 +960,326 @@
       "word": "超速",
       "pinyin": "chāo sù",
       "mn": "хурд хэтрүүлэх",
+      "status": "added"
+    },
+    {
+      "no": 2121,
+      "level": 5,
+      "word": "朝",
+      "pinyin": "cháo",
+      "mn": "чиглэн, ... руу; нүүр тулах",
+      "status": "added"
+    },
+    {
+      "no": 2122,
+      "level": 5,
+      "word": "吵",
+      "pinyin": "chǎo",
+      "mn": "чанга дуугарах, шуугих; маргалдах",
+      "status": "added"
+    },
+    {
+      "no": 2123,
+      "level": 5,
+      "word": "炒",
+      "pinyin": "chǎo",
+      "mn": "хуурах, шарж болгох",
+      "status": "added"
+    },
+    {
+      "no": 2124,
+      "level": 5,
+      "word": "车祸",
+      "pinyin": "chē huò",
+      "mn": "зам тээврийн осол",
+      "status": "added"
+    },
+    {
+      "no": 2125,
+      "level": 5,
+      "word": "车库",
+      "pinyin": "chē kù",
+      "mn": "гарааш",
+      "status": "added"
+    },
+    {
+      "no": 2126,
+      "level": 5,
+      "word": "车辆",
+      "pinyin": "chē liàng",
+      "mn": "тээврийн хэрэгсэл",
+      "status": "added"
+    },
+    {
+      "no": 2127,
+      "level": 5,
+      "word": "车厢",
+      "pinyin": "chē xiāng",
+      "mn": "галт тэрэгний вагон; тээврийн хэрэгслийн бүхээг",
+      "status": "added"
+    },
+    {
+      "no": 2128,
+      "level": 5,
+      "word": "车主",
+      "pinyin": "chē zhǔ",
+      "mn": "тээврийн хэрэгслийн эзэмшигч",
+      "status": "already-in-list"
+    },
+    {
+      "no": 2129,
+      "level": 5,
+      "word": "彻底",
+      "pinyin": "chè dǐ",
+      "mn": "бүрэн, үндсээр нь; туйлын",
+      "status": "added"
+    },
+    {
+      "no": 2130,
+      "level": 5,
+      "word": "沉",
+      "pinyin": "chén",
+      "mn": "живэх; хүнд, нам (дуу)",
+      "status": "added"
+    },
+    {
+      "no": 2131,
+      "level": 5,
+      "word": "沉默",
+      "pinyin": "chén mò",
+      "mn": "чимээгүй байх, дуугүй болох",
+      "status": "added"
+    },
+    {
+      "no": 2132,
+      "level": 5,
+      "word": "称1",
+      "pinyin": "chēng",
+      "mn": "нэрлэх, дуудах; нэр өгөх",
+      "status": "added"
+    },
+    {
+      "no": 2133,
+      "level": 5,
+      "word": "称2",
+      "pinyin": "chēng",
+      "mn": "жинлэх; хэмжих",
+      "status": "added"
+    },
+    {
+      "no": 2134,
+      "level": 5,
+      "word": "称为",
+      "pinyin": "chēng wéi",
+      "mn": "... гэж нэрлэх, ... хэмээн нэрлэх",
+      "status": "added"
+    },
+    {
+      "no": 2135,
+      "level": 5,
+      "word": "称赞",
+      "pinyin": "chēng zàn",
+      "mn": "магтах, сайшаах",
+      "status": "added"
+    },
+    {
+      "no": 2136,
+      "level": 5,
+      "word": "成本",
+      "pinyin": "chéng běn",
+      "mn": "өртөг, зардал",
+      "status": "already-in-list"
+    },
+    {
+      "no": 2137,
+      "level": 5,
+      "word": "成分",
+      "pinyin": "chéng fèn",
+      "mn": "найрлага, бүрэлдэхүүн хэсэг",
+      "status": "added"
+    },
+    {
+      "no": 2138,
+      "level": 5,
+      "word": "成果",
+      "pinyin": "chéng guǒ",
+      "mn": "үр дүн, ололт амжилт",
+      "status": "added"
+    },
+    {
+      "no": 2139,
+      "level": 5,
+      "word": "成就",
+      "pinyin": "chéng jiù",
+      "mn": "амжилт, ололт; амжилтад хүрэх",
+      "status": "added"
+    },
+    {
+      "no": 2140,
+      "level": 5,
+      "word": "成立",
+      "pinyin": "chéng lì",
+      "mn": "байгуулагдах, байгуулах",
+      "status": "added"
+    },
+    {
+      "no": 2141,
+      "level": 5,
+      "word": "成年1",
+      "pinyin": "chéng nián",
+      "mn": "насанд хүрэх",
+      "status": "added"
+    },
+    {
+      "no": 2142,
+      "level": 5,
+      "word": "成人",
+      "pinyin": "chéng rén",
+      "mn": "насанд хүрсэн хүн; насанд хүрэх",
+      "status": "added"
+    },
+    {
+      "no": 2143,
+      "level": 5,
+      "word": "成熟",
+      "pinyin": "chéng shú",
+      "mn": "боловсрох, төлөвших",
+      "status": "added"
+    },
+    {
+      "no": 2144,
+      "level": 5,
+      "word": "成员",
+      "pinyin": "chéng yuán",
+      "mn": "гишүүн, бүрэлдэхүүн",
+      "status": "added"
+    },
+    {
+      "no": 2145,
+      "level": 5,
+      "word": "成长",
+      "pinyin": "chéng zhǎng",
+      "mn": "өсөж хөгжих, төлөвших",
+      "status": "added"
+    },
+    {
+      "no": 2146,
+      "level": 5,
+      "word": "承担",
+      "pinyin": "chéng dān",
+      "mn": "үүрэх, хариуцах",
+      "status": "added"
+    },
+    {
+      "no": 2147,
+      "level": 5,
+      "word": "承认",
+      "pinyin": "chéng rèn",
+      "mn": "хүлээн зөвшөөрөх",
+      "status": "added"
+    },
+    {
+      "no": 2148,
+      "level": 5,
+      "word": "承受",
+      "pinyin": "chéng shòu",
+      "mn": "тэсвэрлэх, даах",
+      "status": "added"
+    },
+    {
+      "no": 2149,
+      "level": 5,
+      "word": "城区",
+      "pinyin": "chéng qū",
+      "mn": "хотын төв хэсэг, хот суурин газар",
+      "status": "added"
+    },
+    {
+      "no": 2150,
+      "level": 5,
+      "word": "乘务员",
+      "pinyin": "chéng wù yuán",
+      "mn": "галт тэрэг, онгоцны үйлчлэгч",
+      "status": "added"
+    },
+    {
+      "no": 2151,
+      "level": 5,
+      "word": "程度",
+      "pinyin": "chéng dù",
+      "mn": "түвшин, хэмжээ, зэрэг",
+      "status": "added"
+    },
+    {
+      "no": 2152,
+      "level": 5,
+      "word": "程序",
+      "pinyin": "chéng xù",
+      "mn": "журам, дараалал; программ",
+      "status": "added"
+    },
+    {
+      "no": 2153,
+      "level": 5,
+      "word": "橙子",
+      "pinyin": "chéng zi",
+      "mn": "жүрж",
+      "status": "added"
+    },
+    {
+      "no": 2154,
+      "level": 5,
+      "word": "池",
+      "pinyin": "chí",
+      "mn": "цөөрөм, усан сан",
+      "status": "added"
+    },
+    {
+      "no": 2155,
+      "level": 5,
+      "word": "持续",
+      "pinyin": "chí xù",
+      "mn": "үргэлжлэх, тасралтгүй үргэлжлэх",
+      "status": "added"
+    },
+    {
+      "no": 2156,
+      "level": 5,
+      "word": "尺子",
+      "pinyin": "chǐ zi",
+      "mn": "шугам",
+      "status": "added"
+    },
+    {
+      "no": 2157,
+      "level": 5,
+      "word": "翅膀",
+      "pinyin": "chì bǎng",
+      "mn": "далавч",
+      "status": "added"
+    },
+    {
+      "no": 2158,
+      "level": 5,
+      "word": "冲",
+      "pinyin": "chōng",
+      "mn": "дайрах, чиглэх; зайлах",
+      "status": "added"
+    },
+    {
+      "no": 2159,
+      "level": 5,
+      "word": "充电",
+      "pinyin": "chōng diàn",
+      "mn": "цэнэглэх",
+      "status": "added"
+    },
+    {
+      "no": 2160,
+      "level": 5,
+      "word": "充分",
+      "pinyin": "chōng fèn",
+      "mn": "хангалттай, бүрэн",
       "status": "added"
     }
   ]
