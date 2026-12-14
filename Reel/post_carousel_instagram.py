@@ -66,15 +66,16 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("folder")
     ap.add_argument("--date", required=True)
+    ap.add_argument("--slot", type=int, choices=range(1, 5), required=True)
     ap.add_argument("--dry-run", action="store_true")
     args = ap.parse_args()
     if not args.dry_run and (not TOKEN or not USER or not PUBLIC):
         raise SystemExit("IG_ACCESS_TOKEN, IG_USER_ID, R2_PUBLIC_URL гурвыг тохируулна уу.")
     manifest = json.load(open(os.path.join(args.folder, "manifest.json"), encoding="utf-8"))
-    if manifest["date"] != args.date:
-        raise SystemExit("Manifest date does not match requested date.")
+    if manifest["date"] != args.date or manifest.get("slot") != args.slot:
+        raise SystemExit("Manifest date/slot does not match requested publication.")
     caption = open(os.path.join(args.folder, "caption.txt"), encoding="utf-8").read().strip()
-    urls = [f"{PUBLIC}/instagram/carousel/{args.date}/{name}" for name in manifest["slides"]]
+    urls = [f"{PUBLIC}/instagram/carousel/{args.date}/slot-{args.slot}/{name}" for name in manifest["slides"]]
     if args.dry_run:
         print("DRY RUN", manifest["content_id"], len(urls), "slides")
         for url in urls: print(url)
@@ -85,7 +86,7 @@ def main():
         print("Already published:", json.load(open(marker, encoding="utf-8")))
         return
     media_id = publish(urls, caption)
-    json.dump({"date": args.date, "content_id": manifest["content_id"], "instagram_media_id": media_id},
+    json.dump({"date": args.date, "slot": args.slot, "content_id": manifest["content_id"], "instagram_media_id": media_id},
               open(marker, "w", encoding="utf-8"), ensure_ascii=False, indent=2)
     print("Instagram carousel published:", media_id)
 
