@@ -73,25 +73,26 @@ function systemPrompt(q,ctx){
 }
 
 function shouldQualityCheck(q){
- return /[\\u3400-\\u9fff]/.test(q)||/хятад|ханз|pinyin|пиньинь|үг|дүрэм|өгүүлбэр|орчуул|харьцуул|ялгаа/i.test(q);
+ return /[\u3400-\u9fff]/.test(q)||/хятад|ханз|pinyin|пиньинь|үг|дүрэм|өгүүлбэр|орчуул|харьцуул|ялгаа/i.test(q);
 }
+function requiresMongolian(q){return !/(日本語で|日语|用日语|in Japanese|япон хэлээр|англи хэлээр|in English|用英语|中文回答|用中文)/i.test(q);}
 function qualitySignals(q,answer){
  var issues=[],a=String(answer||''),asksPinyin=/拼音|pinyin|пиньинь/i.test(q),asksExamples=/例句|例子|жишээ|өгүүлбэр зохио|жишээ өг/i.test(q);
- var hasChinese=/[\\u3400-\\u9fff]/.test(a),hasMongolian=/[ӨөҮүЁёА-Яа-я]/.test(a);
- if(!hasMongolian)issues.push('Монгол кирилл тайлбар алга');
+ var hasChinese=/[\u3400-\u9fff]/.test(a),hasMongolian=/[ӨөҮүЁёА-Яа-я]/.test(a);
+ if(requiresMongolian(q)&&!hasMongolian)issues.push('Монгол кирилл тайлбар алга');
  if((asksPinyin||asksExamples)&&hasChinese&&!/拼音|pinyin/i.test(a))issues.push('Pinyin хэсэг алга');
- if(/不要用英语|不使用英语|англи хэл бүү|англиар биш/i.test(q)&&/\\b(no wonder|it means|the difference|because|however|turns out)\\b/i.test(a))issues.push('Англи тайлбар орсон');
+ if(/不要用英语|不使用英语|англи хэл бүү|англиар биш/i.test(q)&&/\b(no wonder|it means|the difference|because|however|turns out)\b/i.test(a))issues.push('Англи тайлбар орсон');
  if(/难怪/.test(q)&&/怪不得/.test(q)){
   if(/难怪.{0,45}(更口语|更正式|更书面)|怪不得.{0,45}(更口语|更正式|更书面)/s.test(a))issues.push('难怪/怪不得-д нотолгоогүй албан/ярианы ялгаа оноосон байж болзошгүй');
   if(/怪不得.{0,35}(表示|意思是|用于).{0,20}(责怪|责备)|怪不得.{0,35}(就是|等于).{0,15}(责怪|责备)/s.test(a))issues.push('怪不得-ийг责怪/责备 гэсэн утгаар андуурсан байж болзошгүй');
-  if(/pinyin|拼音/i.test(q)&&(!/nán\\s*guài/i.test(a)||!/guài\\s*bu\\s*de/i.test(a)))issues.push('难怪/怪不得-ийн үндсэн pinyin шалгалт дутуу');
+  if(/pinyin|拼音/i.test(q)&&(!/nán\s*guài/i.test(a)||!/guài\s*bu\s*de/i.test(a)))issues.push('难怪/怪不得-ийн үндсэн pinyin шалгалт дутуу');
  }
  return issues;
 }
 async function qualityReview(q,ctx,answer,repair){
  var sys='Чи Miku Laoshi-ийн хараат бус чанарын хянагч. Хэрэглэгчийн асуулт, HSK5жи-ийн өгөгдөл, эхний хариултыг шалга. Монгол кирилл хэлний байгалийн найруулга; хятад хэлний утга ба бодит хэрэглээ; ханз-pinyin-ийн тохирол ба дөрвөн тон; жишээ өгүүлбэрийн байгалийн байдал; жишээ-орчуулгын утгын таарал; зохиомол дүрмийн ялгаа; хэрэглэгчийн хэлний зааврыг шалга. Pinyin эсвэл дүрмийн баримтыг эргэлзээтэй үед таамгаар бүү нөх; тодорхойгүйг ил тод тэмдэглэ. Сайтын өгөгдлийг зөвхөн нотолгоо хүрэх хэмжээнд ашигла. Хариултыг сайжруулж, зөвхөн эцсийн хариултыг буцаа. Хэрэггүй шинэ мэдээлэл нэмж болохгүй.';
- if(repair)sys+='\\nӨмнөх хяналтын дараа автомат шалгалт дараах асуудлыг илрүүлсэн: '+repair.join('; ')+'. Эдгээрийг заавал зас. Хэрэв баттай засах боломжгүй бол тухайн хэсгийг хасаж, хязгаарлалтыг Монгол хэлээр товч тэмдэглэ.';
- var messages=[{role:'system',content:sys+'\\n\\nХэрэглэгчийн асуулт: '+q+'\\n\\nHSK5жи контекст: '+(ctx.text||'Олдворгүй')+'\\nӨгөгдлийн эх сурвалж: '+(ctx.sources||'байхгүй')},{role:'user',content:'Эхний хариултыг нягталж, шаардлагатай бол зас. Зөвхөн эцсийн хариулт:\\n\\n'+answer}];
+ if(repair)sys+='\nӨмнөх хяналтын дараа автомат шалгалт дараах асуудлыг илрүүлсэн: '+repair.join('; ')+'. Эдгээрийг заавал зас. Хэрэв баттай засах боломжгүй бол тухайн хэсгийг хасаж, хязгаарлалтыг Монгол хэлээр товч тэмдэглэ.';
+ var messages=[{role:'system',content:sys+'\n\nХэрэглэгчийн асуулт: '+q+'\n\nHSK5жи контекст: '+(ctx.text||'Олдворгүй')+'\nӨгөгдлийн эх сурвалж: '+(ctx.sources||'байхгүй')},{role:'user',content:'Эхний хариултыг нягталж, шаардлагатай бол зас. Зөвхөн эцсийн хариулт:\n\n'+answer}];
  var r=await fetch(API+'/api/chat',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({messages:messages})});
  if(!r.ok)throw Error('review HTTP '+r.status);
  var d=await r.json(),out=d.message&&d.message.content;
