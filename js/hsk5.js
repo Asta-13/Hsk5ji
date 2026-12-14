@@ -72,7 +72,8 @@ var next=btn('Дараагийн үг →',word);a.append(next);
 a.append(el('small','','Монгол утгыг сонго:'),opts,result,hint);
 box.replaceChildren(a)
 }
-function syllabus(){var box=$('box');box.replaceChildren(el('h2','','HSK 3.0 · Албан ёсны HSK5 дүрэм ('+D.official.length+')'),el('p','exam-muted','2025 оны албан ёсны syllabus-ийн HSK5 түвшний бүтцийн жагсаалт. Эх жишээнүүдийг хадгалсан; Монгол тайлбаруудыг нягталж үе шаттай нэмнэ.'));D.official.forEach(function(g){var a=el('article','exam-card');a.append(el('small','exam-muted',(g.categoryName||g.category)+' · '+(g.detail||'')),zh('p','zh',g.content));(g.examples||[]).slice(0,2).forEach(function(x){a.append(zh('p','zh',x))});box.append(a)})}\nfunction gram(){
+function syllabus(){var box=$('box');box.replaceChildren(el('h2','','HSK 3.0 · Албан ёсны HSK5 дүрэм ('+D.official.length+')'),el('p','exam-muted','2025 оны албан ёсны syllabus-ийн HSK5 түвшний бүтцийн жагсаалт. Эх жишээнүүдийг хадгалсан; Монгол тайлбаруудыг нягталж үе шаттай нэмнэ.'));D.official.forEach(function(g){var a=el('article','exam-card');a.append(el('small','exam-muted',(g.categoryName||g.category)+' · '+(g.detail||'')),zh('p','zh',g.content));(g.examples||[]).slice(0,2).forEach(function(x){a.append(zh('p','zh',x))});box.append(a)})}
+function gram(){
 var box=$('box'),todo=D.gram.filter(function(g){return !S.gram[g[1]]}),n=quota(D.gram.length);
 box.replaceChildren(el('small','','Өдөрт '+n+' дүрэм · үлдсэн '+todo.length+'/'+D.gram.length+' · утгыг нь сонгож шалгана'));
 todo.slice(0,n).forEach(function(g){
