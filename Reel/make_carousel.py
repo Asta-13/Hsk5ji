@@ -106,7 +106,7 @@ def main():
     item = items[date.toordinal() % len(items)]
     render(item, args.out)
     with open(os.path.join(args.out, "caption.txt"), "w", encoding="utf-8") as f:
-        f.write(item["caption"] + "\\n\\n#learnchinese #mandarin #hanzi #hsk #hsk5ji")
+        f.write(item["caption"] + "\n\n#learnchinese #mandarin #hanzi #hsk #hsk5ji")
     with open(os.path.join(args.out, "manifest.json"), "w", encoding="utf-8") as f:
         json.dump({"date": args.date, "content_id": item["id"], "slides": [f"slide-0{i}.png" for i in range(1,5)]}, f, ensure_ascii=False, indent=2)
     print(f"Rendered {item['id']} · 4 slides · {args.out}")
