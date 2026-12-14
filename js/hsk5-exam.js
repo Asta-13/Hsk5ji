@@ -28,7 +28,7 @@ long.forEach(function(x,i){var c=el('article','exam-card');c.append(el('small','
 }
 function makeReading(){show();header();note('35 асуулт · 35 минут. Хэсэг тус бүрийн асуултыг өөрийн хурдаар гүйцэтгээрэй.');
 var n=0;root.append(el('h3','','第一部分 · Үг нөхөх (10)'));
-base.cloze.slice(0,4).forEach(function(x,ci){var c=el('article','exam-card');var text=x[0];c.append(el('p','exam-chinese',text));x[1].forEach(function(q,qi){if(n>=10)return;var k='r'+(++n);question(c,k,'（'+['①','②','③'][qi]+'）',q[0],q[1])});root.append(c)});
+base.cloze.slice(0,4).forEach(function(x,ci){var c=el('article','exam-card');var text=x[0];if(ci===3){text=text.replace('（②）',x[1][1][0][x[1][1][1]]).replace('（③）',x[1][2][0][x[1][2][1]])}c.append(el('p','exam-chinese',text));x[1].forEach(function(q,qi){if(n>=10)return;var k='r'+(++n);question(c,k,'（'+['①','②','③'][qi]+'）',q[0],q[1])});root.append(c)});
 root.append(el('h3','','第二部分 · Өгүүлбэрийн дараалал (10)'));
 base.order.slice(0,2).forEach(function(lines,i){var c=el('article','exam-card'),picked=[],pool=el('div','exam-options'),out=el('p','exam-muted','Сонгосон дараалал энд харагдана.');c.append(el('small','exam-muted','Багц '+(i+1)+' · өгүүлбэрүүдийг зөв дарааллаар сонго'));shuffle(lines.map(function(s,j){return{s:s,j:j}})).forEach(function(o){var b=btn(o.s,function(){if(picked.length>=5)return;picked.push(o.j);b.disabled=true;out.textContent=picked.map(function(j){return lines[j]}).join(' → ');if(picked.length===5)setAnswer('o'+i,picked.slice())});pool.append(b)});c.append(pool,out);root.append(c)});
 root.append(el('h3','','第三部分 · Эх уншиж ойлгох (15)'));
