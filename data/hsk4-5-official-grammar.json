@@ -1,0 +1,2604 @@
+{
+  "meta": {
+    "title": "HSK 3.0 official grammar syllabus",
+    "published": "2025-11",
+    "effective": "2026-07",
+    "levels": {
+      "4": 95,
+      "5": 70
+    },
+    "note": "Official syllabus entries are structural categories and examples; Mongolian teaching explanations are maintained separately."
+  },
+  "items": [
+    {
+      "no": 245,
+      "level": 4,
+      "category": "词类",
+      "categoryName": "动词",
+      "detail": "能愿动词",
+      "content": "敢",
+      "examples": [
+        "我刚学会开车，不敢开得很快。",
+        "你敢不敢跟我比一比，谁的力气大？"
+      ],
+      "source": "2025-11 HSK 3.0 syllabus",
+      "sourceUrl": "https://www.chinesetest.cn/syllabus"
+    },
+    {
+      "no": 246,
+      "level": 4,
+      "category": "词类",
+      "categoryName": "代词",
+      "detail": "指示代词",
+      "content": "各、各位、各种、任何、此",
+      "examples": [
+        "对于这个问题，同学们各有各的看法。",
+        "节日期间，各地举行了丰富的庆祝活动。",
+        "各位同学，请大家安静一下。",
+        "欢迎各位报名参加这次运动会。",
+        "南方各种花都开了，可是北方还比较冷。",
+        "商场、超市总是通过各种方式吸引顾客。",
+        "你遇到任何困难都可以联系我。",
+        "在中国，几乎任何一家商店都可以使用手机支付。",
+        "此处不能扔垃圾，请扔到垃圾桶里。",
+        "对于此事，你的父母有什么意见？"
+      ],
+      "source": "2025-11 HSK 3.0 syllabus",
+      "sourceUrl": "https://www.chinesetest.cn/syllabus"
+    },
+    {
+      "no": 247,
+      "level": 4,
+      "category": "词类",
+      "categoryName": "量词",
+      "detail": "名量词",
+      "content": "专用名量词：打、袋、棵、台、幅",
+      "examples": [
+        "昨晚老张买了一打啤酒。",
+        "我买了一打鸡蛋，准备做蛋糕。",
+        "我这儿有一袋方便面，你要不要吃？",
+        "妈妈从市场买回来好几袋水果。",
+        "我家院子里种着两棵苹果树。",
+        "小猫爬上了路边的一棵大树。",
+        "这台空调太旧了，没办法修。",
+        "搬家时，我把家里那台冰箱卖了。",
+        "您能介绍一下这幅画吗？",
+        "张老师，我想请您给我写一幅字。"
+      ],
+      "source": "2025-11 HSK 3.0 syllabus",
+      "sourceUrl": "https://www.chinesetest.cn/syllabus"
+    },
+    {
+      "no": 248,
+      "level": 4,
+      "category": "词类",
+      "categoryName": "量词",
+      "detail": "名量词",
+      "content": "借用名量词：脸、手、盒、屋子、桌子",
+      "examples": [
+        "她拿着礼物，一脸兴奋地跑了进来。",
+        "小明见到了自己喜欢的作家，满脸高兴。",
+        "我不知道从哪儿弄了一手油。",
+        "他从小练习书法，写得一手好字。",
+        "我从国外买回来一盒巧克力。",
+        "老师让我们准备一盒画笔。",
+        "我非常喜欢读书，家里有一屋子的书。",
+        "我有一屋子的衣服，你随便选。",
+        "听到这个消息，一桌子的人都很开心。",
+        "我每次回家，父母都会准备一桌子饭菜。"
+      ],
+      "source": "2025-11 HSK 3.0 syllabus",
+      "sourceUrl": "https://www.chinesetest.cn/syllabus"
+    },
+    {
+      "no": 249,
+      "level": 4,
+      "category": "词类",
+      "categoryName": "量词",
+      "detail": "动量词",
+      "content": "场、顿、趟",
+      "examples": [
+        "大卫参加了一场文化活动，体验了美食和音乐。",
+        "同学们都想在中国观看一场京剧演出。",
+        "周末咱们去饭馆好好吃一顿，怎么样？",
+        "中秋节我们一起吃了一顿饭。",
+        "我假期打算回一趟家，看看父母。",
+        "我刚才去了一趟办公室，没看见王老师。"
+      ],
+      "source": "2025-11 HSK 3.0 syllabus",
+      "sourceUrl": "https://www.chinesetest.cn/syllabus"
+    },
+    {
+      "no": 250,
+      "level": 4,
+      "category": "词类",
+      "categoryName": "副词",
+      "detail": "程度副词",
+      "content": "十分、更加、稍、稍微、尤其、多么",
+      "examples": [
+        "她十分激动地对我们表示感谢。",
+        "那位导游对游客十分热情。",
+        "随着互联网的发展，网上购物变得更加方便了。",
+        "读完这本书，他对中国历史更加感兴趣了。",
+        "请您在这儿稍等一下，王经理马上就到。",
+        "对于这个词，两本词典的解释稍有不同。",
+        "如果裙子的颜色稍微浅一点儿，那就更好了。",
+        "你能不能把字写得稍微大一些？",
+        "人与人之间，尤其是父母和孩子之间，相互理解是很重要的。",
+        "刚开始，我对这里的生活很不适应，尤其不习惯吃中国菜。",
+        "你听，她唱得多么好听啊！",
+        "成为母亲以后，我才明白教育孩子有多么不容易。"
+      ],
+      "source": "2025-11 HSK 3.0 syllabus",
+      "sourceUrl": "https://www.chinesetest.cn/syllabus"
+    },
+    {
+      "no": 251,
+      "level": 4,
+      "category": "词类",
+      "categoryName": "副词",
+      "detail": "范围副词",
+      "content": "共、全、光、仅、仅仅、至少",
+      "examples": [
+        "上一年大学，学费和生活费共需多少钱？",
+        "中国人习惯一家人共吃一桌菜。",
+        "昨天学习的生词和语法我已经全记住了。",
+        "全班同学都报名参加了这次的运动会。",
+        "光这一间教室，他就打扫了一整天。",
+        "你不能光练口语，不练汉字，这样你的中文水平很难提高。",
+        "这个公园平时不开，仅在周末开放。",
+        "他仅用一年多的时间就学完了高中所有的课程。",
+        "她仅仅去过一次，就深深地爱上了那里。",
+        "你想学好中文，仅仅有想法是不够的，必须努力学习。",
+        "你们两个人一起去，遇到问题至少能商量一下。",
+        "那里的景点很多，都参观完至少要三天的时间。"
+      ],
+      "source": "2025-11 HSK 3.0 syllabus",
+      "sourceUrl": "https://www.chinesetest.cn/syllabus"
+    },
+    {
+      "no": 252,
+      "level": 4,
+      "category": "词类",
+      "categoryName": "副词",
+      "detail": "时间副词",
+      "content": "按时、从来、赶紧、赶快、已、忽然、将、将要、从、本来",
+      "examples": [
+        "时间很紧张，但我们必须按时完成任务。",
+        "医生让我回家按时吃药，多喝热水。",
+        "我从来没有离开过家乡，父母不放心我一个人出国留学。",
+        "我常常吃饺子，可是从来不知道饺子是怎么做的。",
+        "服务员见到我们，赶紧跑过来，热情地说“欢迎”。",
+        "这儿的风景太漂亮了，我得赶紧拍几张照片。",
+        "咱们赶快往前走，大家都在前面等着呢。",
+        "你现在赶快叫一辆出租车，马上出发。",
+        "到今年十月，公司的收入已超过去年。",
+        "他的父亲已有五十多岁，两个姐姐也都已结婚了。",
+        "看着儿子努力学习的样子，我忽然觉得他长大了。",
+        "忽然，我听到一个声音说“小伙子，等一等”。",
+        "比赛一结束，他就将自己获奖的消息告诉了父母。",
+        "如果孩子学到自己感兴趣的知识，他的能力将得到更好的发展。",
+        "根据计划，公司下周将要推出新产品。",
+        "学校最近将要安排我们到南方进行调查研究。",
+        "我从没有听说过这个消息。",
+        "父母总是鼓励我，从不批评我。",
+        "我本来计划学习一年中文就回国工作，现在我想继续学下去。",
+        "我本来以为父母会反对我留在中国，没想到他们竟然这么支持。"
+      ],
+      "source": "2025-11 HSK 3.0 syllabus",
+      "sourceUrl": "https://www.chinesetest.cn/syllabus"
+    },
+    {
+      "no": 253,
+      "level": 4,
+      "category": "词类",
+      "categoryName": "副词",
+      "detail": "频率副词",
+      "content": "重新、往往、偶尔、再次、老",
+      "examples": [
+        "我们需要重新安排会议时间。",
+        "这个问题，您能不能重新考虑一下？",
+        "其实，一些看起来很小的事情往往会影响人的一生。",
+        "这两个词意思差不多，如果不知道它们的区别，往往容易用错。",
+        "他平时工作很忙，回家以后看看书、上上网，偶尔运动一下，就睡觉了。",
+        "我们偶尔会一起出去玩儿，有时候看电影，有时候踢足球。",
+        "老师再次提醒同学们考试以前一定要认真复习。",
+        "再次回到童年时生活的地方，我感到既熟悉又感动。",
+        "他老说要跟同学们多交流，可是从来不参加班级活动。",
+        "大家的工作都很忙，你老想让别人照顾你，是不可能的。"
+      ],
+      "source": "2025-11 HSK 3.0 syllabus",
+      "sourceUrl": "https://www.chinesetest.cn/syllabus"
+    },
+    {
+      "no": 254,
+      "level": 4,
+      "category": "词类",
+      "categoryName": "副词",
+      "detail": "方式副词",
+      "content": "故意、互相、相互",
+      "examples": [
+        "真对不起，我不是故意的，你千万别生气。",
+        "他故意提高声音，好让大家都能听见。",
+        "我想练习中文，咱们互相学习，互相帮助，怎么样？",
+        "大家都是同学，应该互相关心，互相照顾。",
+        "国家之间应该相互尊重，相互交流，共同发展。",
+        "随着信息技术的发展，不同语言的相互影响越来越普遍。"
+      ],
+      "source": "2025-11 HSK 3.0 syllabus",
+      "sourceUrl": "https://www.chinesetest.cn/syllabus"
+    },
+    {
+      "no": 255,
+      "level": 4,
+      "category": "词类",
+      "categoryName": "副词",
+      "detail": "关联副词",
+      "content": "却",
+      "examples": [
+        "有些打折的商品尽管便宜，质量却不能让人满意。",
+        "她长得很像她的姐姐，但两个人的性格却完全不同。"
+      ],
+      "source": "2025-11 HSK 3.0 syllabus",
+      "sourceUrl": "https://www.chinesetest.cn/syllabus"
+    },
+    {
+      "no": 256,
+      "level": 4,
+      "category": "词类",
+      "categoryName": "副词",
+      "detail": "情态副词",
+      "content": "也许、恐怕",
+      "examples": [
+        "你可以加一点儿糖，味道也许不错。",
+        "现在不愿意花时间练习写汉字，你将来也许会后悔的。",
+        "我感觉头疼，还有点儿咳嗽，恐怕是感冒了。",
+        "年底是公司最忙的时候，你想休假恐怕不行。"
+      ],
+      "source": "2025-11 HSK 3.0 syllabus",
+      "sourceUrl": "https://www.chinesetest.cn/syllabus"
+    },
+    {
+      "no": 257,
+      "level": 4,
+      "category": "词类",
+      "categoryName": "副词",
+      "detail": "语气副词",
+      "content": "才4、就5、并1、还4、竟然、究竟、正好、到底、难道、千万、确实、只好、差（一）点儿",
+      "examples": [
+        "昨天那场比赛才精彩呢！",
+        "他总是迟到，我才不相信他今天能准时来。",
+        "我就知道他肯定会答应的。",
+        "我就不信我考不上大学。",
+        "她并不相信我说的话。",
+        "我以为考试很简单，其实并没有那么简单。",
+        "没想到他的中文说得还真不错。",
+        "老张还真厉害，这么快就把问题解决了。",
+        "他竟然在那么短的时间内完成了这么复杂的工作，太厉害了。",
+        "昨天天气还很暖和，没想到今天竟然下雪了。",
+        "他究竟是不是真的喜欢我，我还是有些怀疑。",
+        "我很想知道汉字究竟是怎么产生的。",
+        "我明天下午正好有时间，可以帮你一起搬家。",
+        "上个月我借了一本书，今天正好一个月了，你帮我还回去吧。",
+        "明天就是最后一天了，你到底想不想报名？",
+        "昨天的比赛你看了吗？他们队到底赢了没有？",
+        "难道你不知道坐飞机需要带护照吗？",
+        "你难道不认为网上购物更方便吗？",
+        "你把地址写在这儿，千万别写错了。",
+        "路上人多车也多，骑车时千万要小心。",
+        "昨天晚上的京剧演出确实精彩。",
+        "跟过去相比，这里确实发生了巨大的变化。",
+        "电梯坏了，我们只好走楼梯上去。",
+        "因为没买到火车票，我假期只好留在学校。",
+        "出门的时候太着急，我差（一）点儿忘带手机。",
+        "我早上七点半才起床，差（一）点儿没迟到。"
+      ],
+      "source": "2025-11 HSK 3.0 syllabus",
+      "sourceUrl": "https://www.chinesetest.cn/syllabus"
+    },
+    {
+      "no": 258,
+      "level": 4,
+      "category": "词类",
+      "categoryName": "介词",
+      "detail": "引出时间、处所",
+      "content": "自、当、由1、随着、等1",
+      "examples": [
+        "自1978年以来，中国发生了很大的变化。",
+        "我们自北京出发，开车往南走，来到了上海。",
+        "当遇到困难时，先冷静地想一想。",
+        "当听到放假的消息时，同学们都非常高兴。",
+        "各位乘客，由北京飞往上海的航班就要起飞了。",
+        "学校决定由下个月开始每周增加一节中文课。",
+        "随着生活水平的提高，人们对食品健康的要求越来越高。",
+        "随着春天的到来，天气一天比一天暖和了。",
+        "等我写完作业，咱们一起去踢足球。",
+        "等我们赶到车站，火车已经开走了。"
+      ],
+      "source": "2025-11 HSK 3.0 syllabus",
+      "sourceUrl": "https://www.chinesetest.cn/syllabus"
+    },
+    {
+      "no": 259,
+      "level": 4,
+      "category": "词类",
+      "categoryName": "介词",
+      "detail": "引出施事、受事",
+      "content": "将、由2、叫、让",
+      "examples": [
+        "离开教室时，请将垃圾带走，并将门窗关好。",
+        "根据规定，禁止将食物带入图书馆。",
+        "这些商品的质量问题应该由工厂负责。",
+        "我只是提供一些建议，到底怎么做由你决定。",
+        "我刚才放在桌上的那些文件叫谁拿走了？",
+        "我本来想去图书馆借书，可是学生证让我弄丢了。"
+      ],
+      "source": "2025-11 HSK 3.0 syllabus",
+      "sourceUrl": "https://www.chinesetest.cn/syllabus"
+    },
+    {
+      "no": 260,
+      "level": 4,
+      "category": "词类",
+      "categoryName": "介词",
+      "detail": "引出原因",
+      "content": "由于1",
+      "examples": [
+        "由于上次失败的经历，她对自己失去了信心。",
+        "由于工作的原因，我一年内搬了好几次家。"
+      ],
+      "source": "2025-11 HSK 3.0 syllabus",
+      "sourceUrl": "https://www.chinesetest.cn/syllabus"
+    },
+    {
+      "no": 261,
+      "level": 4,
+      "category": "词类",
+      "categoryName": "介词",
+      "detail": "引出对象",
+      "content": "对于、与1",
+      "examples": [
+        "对于任何一种语言，文字的出现都是十分重要的。",
+        "对于学习成绩优秀的同学，学校每年都会提供奖学金。",
+        "你放心，我们会与你共同解决这个问题。",
+        "这件事我没与任何人交流过。"
+      ],
+      "source": "2025-11 HSK 3.0 syllabus",
+      "sourceUrl": "https://www.chinesetest.cn/syllabus"
+    },
+    {
+      "no": 262,
+      "level": 4,
+      "category": "词类",
+      "categoryName": "介词",
+      "detail": "引出凭借、依据",
+      "content": "作为、按、按照",
+      "examples": [
+        "作为生活在中国的外国人，我很想了解中国人的生活习惯。",
+        "作为首都，北京的发展比一般的城市更快，工作机会更多。",
+        "你应该按医生说的方法坚持锻炼。",
+        "这里租房子比较方便，房租可以按月付，也可以按天付。",
+        "按照北方人的习惯，过年一般要吃饺子。",
+        "我们已经按照计划完成了全部工作。"
+      ],
+      "source": "2025-11 HSK 3.0 syllabus",
+      "sourceUrl": "https://www.chinesetest.cn/syllabus"
+    },
+    {
+      "no": 263,
+      "level": 4,
+      "category": "词类",
+      "categoryName": "连词",
+      "detail": "连接词或词组",
+      "content": "并2、而1、与2",
+      "examples": [
+        "学校同意并支持学生们的想法。",
+        "公司讨论并通过了这项计划。",
+        "这里的人民热情而友好。",
+        "她工作起来积极而努力。",
+        "学校与家庭对孩子的影响同样重要。",
+        "课程目标是帮助学生提高阅读能力与听说能力。"
+      ],
+      "source": "2025-11 HSK 3.0 syllabus",
+      "sourceUrl": "https://www.chinesetest.cn/syllabus"
+    },
+    {
+      "no": 264,
+      "level": 4,
+      "category": "词类",
+      "categoryName": "连词",
+      "detail": "连接分句或句子",
+      "content": "此外、而2、既然、甚至、不过、并且",
+      "examples": [
+        "我每天要上两节中文课，此外一周还要参加一次文化活动。",
+        "我来中国是想提高自己的汉语水平，此外还想学习中国文化。",
+        "冬天的时候，北方下雪比较多，而南方下雪比较少。",
+        "他们兄弟的性格完全不同，哥哥喜欢热闹，而弟弟喜欢安静。",
+        "你说得对，既然来了中国，就要学习一些中国的文化。",
+        "既然你决定应聘那份工作，就应该认真准备面试。",
+        "活动还没开始，教室里就坐满了人，甚至还有人站在后面。",
+        "他最近工作很忙，有时候甚至连吃饭的时间都没有。",
+        "我姐姐还没有结婚，不过已经有男朋友了。",
+        "那家公司的地址我也不知道，不过我可以上网帮你查查。",
+        "从那天开始，我就跟着老师学习中国功夫，并且一直坚持到现在。",
+        "她打算在中国学习中文，并且还想申请读研究生。"
+      ],
+      "source": "2025-11 HSK 3.0 syllabus",
+      "sourceUrl": "https://www.chinesetest.cn/syllabus"
+    },
+    {
+      "no": 265,
+      "level": 4,
+      "category": "词类",
+      "categoryName": "连词",
+      "detail": "连接分句或句子",
+      "content": "不光、不仅、另外、要是、因此、由于2、加上",
+      "examples": [
+        "我不光要学习中文，还要学习中国的历史和文化。",
+        "学校周围不光环境好，交通也很方便。",
+        "我弟弟不仅学习成绩好，而且性格也很好。",
+        "骑自行车旅行不仅便宜，还能锻炼身体。",
+        "我大学学的是广告专业，另外还有三年工作经验。",
+        "这些商品质量不错，另外价格也比较便宜。",
+        "要是你也觉得满意，咱们就买吧。",
+        "要是天气不好，明天的活动就取消。",
+        "买汽车的人越来越多，因此堵车成为了城市交通的大问题。",
+        "她在中国生活过，因此对中国文化有一些了解。",
+        "由于去晚了，前面没有座位了，我只好坐在最后一排。",
+        "由于天气原因，我们的航班被取消了。",
+        "我爸爸平时工作很忙，加上经常出差，有时候一周也见不到他。",
+        "景区实在太大了，加上天气这么热，走了半天，我们又累又渴。"
+      ],
+      "source": "2025-11 HSK 3.0 syllabus",
+      "sourceUrl": "https://www.chinesetest.cn/syllabus"
+    },
+    {
+      "no": 266,
+      "level": 4,
+      "category": "词类",
+      "categoryName": "助词",
+      "detail": "其他助词",
+      "content": "等2、者、之、就是",
+      "examples": [
+        "我会说英语、汉语、法语等很多种语言。",
+        "你最好提前上网了解一下那里的天气、交通、景点等方面的信息。",
+        "根据学校的规定，迟到十分钟以上者不允许参加考试。",
+        "申请参加会议者，请将您的个人信息发送到此邮箱。",
+        "其实，来中国留学一开始并不在我的计划之内。",
+        "我希望在提高中文水平的基础之上，能够学习一些专业知识。",
+        "我们明天一定完成任务，您放心就是了。",
+        "我开车去学校接你，你在门口等我就是了。"
+      ],
+      "source": "2025-11 HSK 3.0 syllabus",
+      "sourceUrl": "https://www.chinesetest.cn/syllabus"
+    },
+    {
+      "no": 267,
+      "level": 4,
+      "category": "词类",
+      "categoryName": "叹词",
+      "detail": "",
+      "content": "啊、嗯",
+      "examples": [
+        "啊，原来是这么一回事！                                          ",
+        "啊，这么多人排队！",
+        "A：八点出发来得及吗？",
+        "B：嗯，应该来得及。"
+      ],
+      "source": "2025-11 HSK 3.0 syllabus",
+      "sourceUrl": "https://www.chinesetest.cn/syllabus"
+    },
+    {
+      "no": 268,
+      "level": 4,
+      "category": "短语",
+      "categoryName": "结构类型",
+      "detail": "",
+      "content": "数词+形容词+量词",
+      "examples": [
+        "奶奶把一小盒巧克力装进了孙子的书包里。",
+        "回国前，我给父母买了两大包中国茶作为礼物。"
+      ],
+      "source": "2025-11 HSK 3.0 syllabus",
+      "sourceUrl": "https://www.chinesetest.cn/syllabus"
+    },
+    {
+      "no": 269,
+      "level": 4,
+      "category": "短语",
+      "categoryName": "固定短语",
+      "detail": "四字格",
+      "content": "一A一B",
+      "examples": [
+        "她说话的声音不大，但是一字一句说得很清楚。",
+        "这会儿路上堵车，一来一回至少需要两个小时。"
+      ],
+      "source": "2025-11 HSK 3.0 syllabus",
+      "sourceUrl": "https://www.chinesetest.cn/syllabus"
+    },
+    {
+      "no": 270,
+      "level": 4,
+      "category": "短语",
+      "categoryName": "固定短语",
+      "detail": "四字格",
+      "content": "无A无B",
+      "examples": [
+        "我无儿无女，一人吃饱全家不饿。",
+        "母亲无日无夜地照顾着生病的孩子。"
+      ],
+      "source": "2025-11 HSK 3.0 syllabus",
+      "sourceUrl": "https://www.chinesetest.cn/syllabus"
+    },
+    {
+      "no": 271,
+      "level": 4,
+      "category": "短语",
+      "categoryName": "固定短语",
+      "detail": "四字格",
+      "content": "有A有B",
+      "examples": [
+        "下课了，同学们有说有笑地走出了教室。",
+        "这部作品的每个人物都写得有血有肉。"
+      ],
+      "source": "2025-11 HSK 3.0 syllabus",
+      "sourceUrl": "https://www.chinesetest.cn/syllabus"
+    },
+    {
+      "no": 272,
+      "level": 4,
+      "category": "短语",
+      "categoryName": "固定短语",
+      "detail": "其他",
+      "content": "来得及/来不及",
+      "examples": [
+        "我这两天很忙，没来得及考虑这个问题。                                   ",
+        "我想参加明天的比赛，现在报名来得及吗？",
+        "我发现这个问题时已经太晚了，来不及做出任何改变。",
+        "飞机就要起飞了，你得快一点儿，否则就来不及了。"
+      ],
+      "source": "2025-11 HSK 3.0 syllabus",
+      "sourceUrl": "https://www.chinesetest.cn/syllabus"
+    },
+    {
+      "no": 273,
+      "level": 4,
+      "category": "短语",
+      "categoryName": "固定短语",
+      "detail": "其他",
+      "content": "有的是",
+      "examples": [
+        "一次失败并不可怕，以后有的是机会。",
+        "这种水果我的家乡有的是。"
+      ],
+      "source": "2025-11 HSK 3.0 syllabus",
+      "sourceUrl": "https://www.chinesetest.cn/syllabus"
+    },
+    {
+      "no": 274,
+      "level": 4,
+      "category": "短语",
+      "categoryName": "固定短语",
+      "detail": "其他",
+      "content": "说不定",
+      "examples": [
+        "客人来不来还说不定。",
+        "说不定路上堵车，再等一会儿吧。"
+      ],
+      "source": "2025-11 HSK 3.0 syllabus",
+      "sourceUrl": "https://www.chinesetest.cn/syllabus"
+    },
+    {
+      "no": 275,
+      "level": 4,
+      "category": "短语",
+      "categoryName": "固定短语",
+      "detail": "其他",
+      "content": "不怎么",
+      "examples": [
+        "她从来都不怎么关心别人的看法。",
+        "从检查结果来看，他受的伤不怎么严重。"
+      ],
+      "source": "2025-11 HSK 3.0 syllabus",
+      "sourceUrl": "https://www.chinesetest.cn/syllabus"
+    },
+    {
+      "no": 276,
+      "level": 4,
+      "category": "短语",
+      "categoryName": "固定短语",
+      "detail": "其他",
+      "content": "就是说/这就是说",
+      "examples": [
+        "他们没有直接拒绝你，而是让你回来等消息，就是说，你还有机会，千万不要放弃。",
+        "他总是为自己的错误找各种原因，这就是说，他是一个不愿意负责任的人。"
+      ],
+      "source": "2025-11 HSK 3.0 syllabus",
+      "sourceUrl": "https://www.chinesetest.cn/syllabus"
+    },
+    {
+      "no": 277,
+      "level": 4,
+      "category": "固定格式",
+      "categoryName": "",
+      "detail": "",
+      "content": "一+量词+比+一+量词",
+      "examples": [
+        "他的表演一次比一次精彩。",
+        "最近天气一天比一天暖和。"
+      ],
+      "source": "2025-11 HSK 3.0 syllabus",
+      "sourceUrl": "https://www.chinesetest.cn/syllabus"
+    },
+    {
+      "no": 278,
+      "level": 4,
+      "category": "固定格式",
+      "categoryName": "",
+      "detail": "",
+      "content": "在……方面",
+      "examples": [
+        "在教育孩子方面，张老师有丰富的经验。",
+        "在生活方面，他还不太习惯。"
+      ],
+      "source": "2025-11 HSK 3.0 syllabus",
+      "sourceUrl": "https://www.chinesetest.cn/syllabus"
+    },
+    {
+      "no": 279,
+      "level": 4,
+      "category": "固定格式",
+      "categoryName": "",
+      "detail": "",
+      "content": "够……的",
+      "examples": [
+        "这个房间真够大的，估计能住七八个人。",
+        "你男朋友真够浪漫的，每天都给你送一枝花。"
+      ],
+      "source": "2025-11 HSK 3.0 syllabus",
+      "sourceUrl": "https://www.chinesetest.cn/syllabus"
+    },
+    {
+      "no": 280,
+      "level": 4,
+      "category": "固定格式",
+      "categoryName": "",
+      "detail": "",
+      "content": "拿……来说",
+      "examples": [
+        "中国各地的生活习惯各不相同，拿吃饭来说，南方人一般喜欢吃米饭，而北方人爱吃面条、馒头等面食。",
+        "科技改变了人类的生活，拿交通来说，高铁的出现使人们的日常出行更快、更方便了。"
+      ],
+      "source": "2025-11 HSK 3.0 syllabus",
+      "sourceUrl": "https://www.chinesetest.cn/syllabus"
+    },
+    {
+      "no": 281,
+      "level": 4,
+      "category": "固定格式",
+      "categoryName": "",
+      "detail": "",
+      "content": "再也不/没……",
+      "examples": [
+        "我保证今后再也不迟到了。",
+        "大学毕业以后，我再也没见过他。"
+      ],
+      "source": "2025-11 HSK 3.0 syllabus",
+      "sourceUrl": "https://www.chinesetest.cn/syllabus"
+    },
+    {
+      "no": 282,
+      "level": 4,
+      "category": "固定格式",
+      "categoryName": "",
+      "detail": "",
+      "content": "怎么都/也+不/没……",
+      "examples": [
+        "他们跑了好几家医院，怎么也没查出孩子生病的原因。",
+        "尽管每天细心照顾，可阳台上的花怎么都不开。"
+      ],
+      "source": "2025-11 HSK 3.0 syllabus",
+      "sourceUrl": "https://www.chinesetest.cn/syllabus"
+    },
+    {
+      "no": 283,
+      "level": 4,
+      "category": "固定格式",
+      "categoryName": "",
+      "detail": "",
+      "content": "为了……而……",
+      "examples": [
+        "为了梦想而努力的人值得我们学习。",
+        "我们减少使用塑料袋，是为了保护环境而改变习惯。"
+      ],
+      "source": "2025-11 HSK 3.0 syllabus",
+      "sourceUrl": "https://www.chinesetest.cn/syllabus"
+    },
+    {
+      "no": 284,
+      "level": 4,
+      "category": "固定格式",
+      "categoryName": "",
+      "detail": "",
+      "content": "动词+一X是一X",
+      "examples": [
+        "虽然日子过得很难，但也不能过一天是一天。",
+        "要学的内容实在太多了，学一点儿是一点儿吧。"
+      ],
+      "source": "2025-11 HSK 3.0 syllabus",
+      "sourceUrl": "https://www.chinesetest.cn/syllabus"
+    },
+    {
+      "no": 285,
+      "level": 4,
+      "category": "固定格式",
+      "categoryName": "",
+      "detail": "",
+      "content": "（没）有什么（好）X的",
+      "examples": [
+        "想好了就直接做，有什么好害怕的。",
+        "只是一次考试没考好，没有什么好难过的。"
+      ],
+      "source": "2025-11 HSK 3.0 syllabus",
+      "sourceUrl": "https://www.chinesetest.cn/syllabus"
+    },
+    {
+      "no": 286,
+      "level": 4,
+      "category": "固定格式",
+      "categoryName": "",
+      "detail": "",
+      "content": "X是X，Y是Y",
+      "examples": [
+        "他是他，我是我，我们的意见不一样。",
+        "工作是工作，家庭是家庭，不要用工作的方式解决家里的问题。"
+      ],
+      "source": "2025-11 HSK 3.0 syllabus",
+      "sourceUrl": "https://www.chinesetest.cn/syllabus"
+    },
+    {
+      "no": 287,
+      "level": 4,
+      "category": "固定格式",
+      "categoryName": "",
+      "detail": "",
+      "content": "X也得X，不X也得X",
+      "examples": [
+        "这场会议很重要，你去也得去，不去也得去。",
+        "结果改变不了了，你接受也得接受，不接受也得接受。"
+      ],
+      "source": "2025-11 HSK 3.0 syllabus",
+      "sourceUrl": "https://www.chinesetest.cn/syllabus"
+    },
+    {
+      "no": 288,
+      "level": 4,
+      "category": "固定格式",
+      "categoryName": "",
+      "detail": "",
+      "content": "X就是了",
+      "examples": [
+        "别浪费时间了，有什么想法说就是了。",
+        "你不要生气，下次別答应他就是了。"
+      ],
+      "source": "2025-11 HSK 3.0 syllabus",
+      "sourceUrl": "https://www.chinesetest.cn/syllabus"
+    },
+    {
+      "no": 289,
+      "level": 4,
+      "category": "固定格式",
+      "categoryName": "",
+      "detail": "",
+      "content": "还X呢",
+      "examples": [
+        "还国际公司呢，服务质量这么差。",
+        "还中文专业的呢，中文说得还不如我。"
+      ],
+      "source": "2025-11 HSK 3.0 syllabus",
+      "sourceUrl": "https://www.chinesetest.cn/syllabus"
+    },
+    {
+      "no": 290,
+      "level": 4,
+      "category": "固定格式",
+      "categoryName": "",
+      "detail": "",
+      "content": "你X你的吧",
+      "examples": [
+        "我不饿，你吃你的吧，不用等我。",
+        "没有什么重要的事，你忙你的吧。"
+      ],
+      "source": "2025-11 HSK 3.0 syllabus",
+      "sourceUrl": "https://www.chinesetest.cn/syllabus"
+    },
+    {
+      "no": 291,
+      "level": 4,
+      "category": "固定格式",
+      "categoryName": "",
+      "detail": "",
+      "content": "让/叫你X你就X",
+      "examples": [
+        "老师让你多练你就多练，肯定没坏处。",
+        "叫你拿着你就拿着，不用跟我客气。"
+      ],
+      "source": "2025-11 HSK 3.0 syllabus",
+      "sourceUrl": "https://www.chinesetest.cn/syllabus"
+    },
+    {
+      "no": 292,
+      "level": 4,
+      "category": "固定格式",
+      "categoryName": "",
+      "detail": "",
+      "content": "说什么/怎么（着）也得X",
+      "examples": [
+        "他受伤了，我说什么也得去看看他。",
+        "快要迟到了，说什么也得走了。",
+        "这么有用的技术，我怎么（着）也得学。"
+      ],
+      "source": "2025-11 HSK 3.0 syllabus",
+      "sourceUrl": "https://www.chinesetest.cn/syllabus"
+    },
+    {
+      "no": 293,
+      "level": 4,
+      "category": "固定格式",
+      "categoryName": "",
+      "detail": "",
+      "content": "X就X（点儿）吧",
+      "examples": [
+        "买就买（点儿）吧，也不太贵。",
+        "慢就慢（点儿）吧，能做完就行。"
+      ],
+      "source": "2025-11 HSK 3.0 syllabus",
+      "sourceUrl": "https://www.chinesetest.cn/syllabus"
+    },
+    {
+      "no": 294,
+      "level": 4,
+      "category": "固定格式",
+      "categoryName": "",
+      "detail": "",
+      "content": "X是X",
+      "examples": [
+        "我们讨论是讨论了，可是大家各有各的想法。",
+        "留学生活累是累，不过我们学到了很多知识。"
+      ],
+      "source": "2025-11 HSK 3.0 syllabus",
+      "sourceUrl": "https://www.chinesetest.cn/syllabus"
+    },
+    {
+      "no": 295,
+      "level": 4,
+      "category": "句子成分",
+      "categoryName": "",
+      "detail": "程度补语2",
+      "content": "形容词/心理动词+死了/厉害",
+      "examples": [
+        "面试的时候，我心里紧张死了。",
+        "不知道从哪儿来的声音，吵死了。",
+        "吃完冰激凌，我突然牙疼得厉害。",
+        "我们这儿有个同学病得很厉害，请你们赶快来看看。"
+      ],
+      "source": "2025-11 HSK 3.0 syllabus",
+      "sourceUrl": "https://www.chinesetest.cn/syllabus"
+    },
+    {
+      "no": 296,
+      "level": 4,
+      "category": "句子成分",
+      "categoryName": "",
+      "detail": "可能补语2",
+      "content": "动词+得/不+了",
+      "examples": [
+        "你点了这么多菜，咱们两个人吃得了吗？",
+        "我帮你一起做，下班之前肯定完成得了。",
+        "行李太重了，我一个人拿不了。",
+        "明天的比赛他参加不了。"
+      ],
+      "source": "2025-11 HSK 3.0 syllabus",
+      "sourceUrl": "https://www.chinesetest.cn/syllabus"
+    },
+    {
+      "no": 297,
+      "level": 4,
+      "category": "句子的类型",
+      "categoryName": "句类",
+      "detail": "反问句2",
+      "content": "难道……吗？",
+      "examples": [
+        "作为学生，难道学习不是最重要的事情吗？",
+        "工作出了问题，你难道不应该负责吗？"
+      ],
+      "source": "2025-11 HSK 3.0 syllabus",
+      "sourceUrl": "https://www.chinesetest.cn/syllabus"
+    },
+    {
+      "no": 298,
+      "level": 4,
+      "category": "句子的类型",
+      "categoryName": "句类",
+      "detail": "反问句2",
+      "content": "由疑问代词构成的反问句",
+      "examples": [
+        "这么有名的作家，谁不认识他？",
+        "他去哪儿从来不说，我怎么会知道呢？",
+        "事情这么多，我哪儿有时间出去旅游啊？"
+      ],
+      "source": "2025-11 HSK 3.0 syllabus",
+      "sourceUrl": "https://www.chinesetest.cn/syllabus"
+    },
+    {
+      "no": 299,
+      "level": 4,
+      "category": "句子的类型",
+      "categoryName": "特殊句型",
+      "detail": "“把”字句2",
+      "content": "主语+把+宾语+动词（+一/了）+动词",
+      "examples": [
+        "你再把那件衣服洗一洗。",
+        "你把窗户擦一擦，我把地板扫一扫",
+        "他把钱算了算，又取了一点儿出来。"
+      ],
+      "source": "2025-11 HSK 3.0 syllabus",
+      "sourceUrl": "https://www.chinesetest.cn/syllabus"
+    },
+    {
+      "no": 300,
+      "level": 4,
+      "category": "句子的类型",
+      "categoryName": "特殊句型",
+      "detail": "“把”字句2",
+      "content": "主语+把+宾语+动词+了",
+      "examples": [
+        "我把银行卡密码忘了。",
+        "他把新买的手机丢了。"
+      ],
+      "source": "2025-11 HSK 3.0 syllabus",
+      "sourceUrl": "https://www.chinesetest.cn/syllabus"
+    },
+    {
+      "no": 301,
+      "level": 4,
+      "category": "句子的类型",
+      "categoryName": "特殊句型",
+      "detail": "“把”字句2",
+      "content": "主语+把+宾语+动词+动量补语/时量补语",
+      "examples": [
+        "因为不收拾房间，妈妈把他批评了一顿。",
+        "同学们把课文读了两遍。",
+        "他把这个问题认真地考虑了好几天。"
+      ],
+      "source": "2025-11 HSK 3.0 syllabus",
+      "sourceUrl": "https://www.chinesetest.cn/syllabus"
+    },
+    {
+      "no": 302,
+      "level": 4,
+      "category": "句子的类型",
+      "categoryName": "特殊句型",
+      "detail": "“把”字句2",
+      "content": "主语+把+宾语+状语+动词",
+      "examples": [
+        "你别把垃圾往地上扔。",
+        "请大家把说明书认真读一读。"
+      ],
+      "source": "2025-11 HSK 3.0 syllabus",
+      "sourceUrl": "https://www.chinesetest.cn/syllabus"
+    },
+    {
+      "no": 303,
+      "level": 4,
+      "category": "句子的类型",
+      "categoryName": "特殊句型",
+      "detail": "被动句2",
+      "content": "主语+叫/让+宾语+动词+其他成分",
+      "examples": [
+        "我的自行车让朋友借去了。",
+        "相机叫谁拿走了？"
+      ],
+      "source": "2025-11 HSK 3.0 syllabus",
+      "sourceUrl": "https://www.chinesetest.cn/syllabus"
+    },
+    {
+      "no": 304,
+      "level": 4,
+      "category": "句子的类型",
+      "categoryName": "特殊句型",
+      "detail": "兼语句2",
+      "content": "表爱憎义：主语+表扬/批评+宾语1+动词+宾语2",
+      "examples": [
+        "老师表扬我取得了好成绩。",
+        "警察表扬那个小伙子帮助了别人。",
+        "妈妈总是批评我不收拾房间。",
+        "经理批评我没带会议资料。"
+      ],
+      "source": "2025-11 HSK 3.0 syllabus",
+      "sourceUrl": "https://www.chinesetest.cn/syllabus"
+    },
+    {
+      "no": 305,
+      "level": 4,
+      "category": "句子的类型",
+      "categoryName": "特殊句型",
+      "detail": "兼语句2",
+      "content": "表称谓或认定义：主语+收/选+宾语1+做/当/为+宾语2",
+      "examples": [
+        "同学们选我做小组长。",
+        "大家想选他当队长。",
+        "张教授同意收我为学生。"
+      ],
+      "source": "2025-11 HSK 3.0 syllabus",
+      "sourceUrl": "https://www.chinesetest.cn/syllabus"
+    },
+    {
+      "no": 306,
+      "level": 4,
+      "category": "句子的类型",
+      "categoryName": "特殊句型",
+      "detail": "兼语句2",
+      "content": "表致使：主语+使/让+人称代词+动词短语",
+      "examples": [
+        "这件事使我改变了对她的印象。",
+        "那些美好的回忆让我永远难忘。"
+      ],
+      "source": "2025-11 HSK 3.0 syllabus",
+      "sourceUrl": "https://www.chinesetest.cn/syllabus"
+    },
+    {
+      "no": 307,
+      "level": 4,
+      "category": "句子的类型",
+      "categoryName": "特殊句型",
+      "detail": "比较句3",
+      "content": "A不如B（+形容词）",
+      "examples": [
+        "现在堵车，打车不如坐地铁快。",
+        "我觉得玩游戏不如看小说有意思。"
+      ],
+      "source": "2025-11 HSK 3.0 syllabus",
+      "sourceUrl": "https://www.chinesetest.cn/syllabus"
+    },
+    {
+      "no": 308,
+      "level": 4,
+      "category": "句子的类型",
+      "categoryName": "特殊句型",
+      "detail": "比较句3",
+      "content": "跟……相比",
+      "examples": [
+        "跟线下购物相比，上网买东西更符合年轻人的习惯。",
+        "跟其他公司相比，我们的产品不但便宜，而且服务也好。"
+      ],
+      "source": "2025-11 HSK 3.0 syllabus",
+      "sourceUrl": "https://www.chinesetest.cn/syllabus"
+    },
+    {
+      "no": 309,
+      "level": 4,
+      "category": "句子的类型",
+      "categoryName": "特殊句型",
+      "detail": "双重否定句",
+      "content": "用双重否定表示强调",
+      "examples": [
+        "没有学生不喜欢放假。",
+        "这么重要的内容老师不可能没讲过。"
+      ],
+      "source": "2025-11 HSK 3.0 syllabus",
+      "sourceUrl": "https://www.chinesetest.cn/syllabus"
+    },
+    {
+      "no": 310,
+      "level": 4,
+      "category": "句子的类型",
+      "categoryName": "复句",
+      "detail": "并列复句",
+      "content": "不是……，而是……",
+      "examples": [
+        "他不是不想帮忙，而是确实没时间。",
+        "我不是不爱喝咖啡，而是担心晚上睡不着。"
+      ],
+      "source": "2025-11 HSK 3.0 syllabus",
+      "sourceUrl": "https://www.chinesetest.cn/syllabus"
+    },
+    {
+      "no": 311,
+      "level": 4,
+      "category": "句子的类型",
+      "categoryName": "复句",
+      "detail": "并列复句",
+      "content": "既……，又/也……",
+      "examples": [
+        "这个牌子的奶茶既好喝，又健康。",
+        "我每天骑自行车上学，这样既能锻炼身体，也对环境保护有帮助。"
+      ],
+      "source": "2025-11 HSK 3.0 syllabus",
+      "sourceUrl": "https://www.chinesetest.cn/syllabus"
+    },
+    {
+      "no": 312,
+      "level": 4,
+      "category": "句子的类型",
+      "categoryName": "复句",
+      "detail": "并列复句",
+      "content": "一方面……，另一方面……",
+      "examples": [
+        "参加文化活动一方面可以增长知识，另一方面可以认识新的朋友。",
+        "想要解决大城市堵车的问题，一方面要提高公共交通服务质量，另一方面要让人们养成绿色出行的习惯。"
+      ],
+      "source": "2025-11 HSK 3.0 syllabus",
+      "sourceUrl": "https://www.chinesetest.cn/syllabus"
+    },
+    {
+      "no": 313,
+      "level": 4,
+      "category": "句子的类型",
+      "categoryName": "复句",
+      "detail": "承接复句",
+      "content": "首先……，其次……",
+      "examples": [
+        "选择职业的时候，应该首先了解自己的性格、能力，其次再考虑工资、收入等方面的问题。",
+        "我学汉语首先是因为对中国文化感兴趣，其次是为了获得更多的工作机会。"
+      ],
+      "source": "2025-11 HSK 3.0 syllabus",
+      "sourceUrl": "https://www.chinesetest.cn/syllabus"
+    },
+    {
+      "no": 314,
+      "level": 4,
+      "category": "句子的类型",
+      "categoryName": "复句",
+      "detail": "承接复句",
+      "content": "首先……，然后……",
+      "examples": [
+        "首先要找到一个合适的目标，然后坚持学习，这样才能学好中文。",
+        "校长首先对同学们表示欢迎，然后介绍了学校的一些基本情况。"
+      ],
+      "source": "2025-11 HSK 3.0 syllabus",
+      "sourceUrl": "https://www.chinesetest.cn/syllabus"
+    },
+    {
+      "no": 315,
+      "level": 4,
+      "category": "句子的类型",
+      "categoryName": "复句",
+      "detail": "承接复句",
+      "content": "……，于是……",
+      "examples": [
+        "人们喜欢一边喝咖啡，一边聊天儿，于是城市里的咖啡馆越来越多。",
+        "大家不断地鼓励我，于是我决定报名参加这个比赛。"
+      ],
+      "source": "2025-11 HSK 3.0 syllabus",
+      "sourceUrl": "https://www.chinesetest.cn/syllabus"
+    },
+    {
+      "no": 316,
+      "level": 4,
+      "category": "句子的类型",
+      "categoryName": "复句",
+      "detail": "递进复句",
+      "content": "……,甚至……",
+      "examples": [
+        "为了锻炼身体，我一有空就去健身房，甚至专门请了一个健身教练。",
+        "收到大学的入学通知，我高兴极了，甚至觉得自己是世界上最幸福的人。"
+      ],
+      "source": "2025-11 HSK 3.0 syllabus",
+      "sourceUrl": "https://www.chinesetest.cn/syllabus"
+    },
+    {
+      "no": 317,
+      "level": 4,
+      "category": "句子的类型",
+      "categoryName": "复句",
+      "detail": "递进复句",
+      "content": "不仅/不光……，还/而且……",
+      "examples": [
+        "我们学习生词，不仅要理解词语的意思，而且应该知道怎么使用。",
+        "这里不光有美丽的风景，还有各种少见的动物、植物。"
+      ],
+      "source": "2025-11 HSK 3.0 syllabus",
+      "sourceUrl": "https://www.chinesetest.cn/syllabus"
+    },
+    {
+      "no": 318,
+      "level": 4,
+      "category": "句子的类型",
+      "categoryName": "复句",
+      "detail": "递进复句",
+      "content": "……，并且……",
+      "examples": [
+        "经过四年的努力，他终于顺利毕业，并且有了一家自己的公司。",
+        "随着经济的发展，人们的生活水平提高了，并且对健康和生活质量的要求也越来越高。"
+      ],
+      "source": "2025-11 HSK 3.0 syllabus",
+      "sourceUrl": "https://www.chinesetest.cn/syllabus"
+    },
+    {
+      "no": 319,
+      "level": 4,
+      "category": "句子的类型",
+      "categoryName": "复句",
+      "detail": "递进复句",
+      "content": "连……也/都……，……更……",
+      "examples": [
+        "我有时候连老师说的话也听不懂，听广播就更难了。",
+        "受伤以后，他连走路都困难，踢足球更不可能了。"
+      ],
+      "source": "2025-11 HSK 3.0 syllabus",
+      "sourceUrl": "https://www.chinesetest.cn/syllabus"
+    },
+    {
+      "no": 320,
+      "level": 4,
+      "category": "句子的类型",
+      "categoryName": "复句",
+      "detail": "选择复句",
+      "content": "不是……，就是……",
+      "examples": [
+        "毕业以后，同学们不是留在中国继续学习，就是回国工作。",
+        "周末他不是在游泳馆游泳，就是在篮球场打篮球。"
+      ],
+      "source": "2025-11 HSK 3.0 syllabus",
+      "sourceUrl": "https://www.chinesetest.cn/syllabus"
+    },
+    {
+      "no": 321,
+      "level": 4,
+      "category": "句子的类型",
+      "categoryName": "复句",
+      "detail": "转折复句",
+      "content": "尽管……，但是/可是……",
+      "examples": [
+        "尽管收入不高，但是我对这份工作很满意。",
+        "尽管已经很晚了，可是她仍然在学习。"
+      ],
+      "source": "2025-11 HSK 3.0 syllabus",
+      "sourceUrl": "https://www.chinesetest.cn/syllabus"
+    },
+    {
+      "no": 322,
+      "level": 4,
+      "category": "句子的类型",
+      "categoryName": "复句",
+      "detail": "转折复句",
+      "content": "……，然而……",
+      "examples": [
+        "我知道那部电影很有意思，然而太忙了，一直没时间看。",
+        "她以为能轻松通过考试，然而成绩却不太好。"
+      ],
+      "source": "2025-11 HSK 3.0 syllabus",
+      "sourceUrl": "https://www.chinesetest.cn/syllabus"
+    },
+    {
+      "no": 323,
+      "level": 4,
+      "category": "句子的类型",
+      "categoryName": "复句",
+      "detail": "转折复句",
+      "content": "……，不过……",
+      "examples": [
+        "我很想参加你的生日晚会，不过我明天有考试，得好好复习。",
+        "他只学了三个月中文，不过已经说得不错了。"
+      ],
+      "source": "2025-11 HSK 3.0 syllabus",
+      "sourceUrl": "https://www.chinesetest.cn/syllabus"
+    },
+    {
+      "no": 324,
+      "level": 4,
+      "category": "句子的类型",
+      "categoryName": "复句",
+      "detail": "转折复句",
+      "content": "……X是X，就是/不过……",
+      "examples": [
+        "这些衣服便宜是便宜，就是感觉质量不太好。",
+        "小张这个人聪明是聪明，不过有时候比较懒。"
+      ],
+      "source": "2025-11 HSK 3.0 syllabus",
+      "sourceUrl": "https://www.chinesetest.cn/syllabus"
+    },
+    {
+      "no": 325,
+      "level": 4,
+      "category": "句子的类型",
+      "categoryName": "复句",
+      "detail": "假设复句",
+      "content": "……，否则……",
+      "examples": [
+        "你下了飞机记得给妈妈打个电话，否则她会一直担心你。",
+        "课后一定要经常复习，否则很快就会忘记。"
+      ],
+      "source": "2025-11 HSK 3.0 syllabus",
+      "sourceUrl": "https://www.chinesetest.cn/syllabus"
+    },
+    {
+      "no": 326,
+      "level": 4,
+      "category": "句子的类型",
+      "categoryName": "复句",
+      "detail": "假设复句",
+      "content": "要是……，就……",
+      "examples": [
+        "你要是想取得成功，就必须坚持到底。",
+        "要是人人都能节约用水，地球的环境就能得到更好的保护。"
+      ],
+      "source": "2025-11 HSK 3.0 syllabus",
+      "sourceUrl": "https://www.chinesetest.cn/syllabus"
+    },
+    {
+      "no": 327,
+      "level": 4,
+      "category": "句子的类型",
+      "categoryName": "复句",
+      "detail": "假设复句",
+      "content": "要是……，（就）……，否则……",
+      "examples": [
+        "要是你打算假期去旅游，就提前上网订票，否则到时候就买不到了。",
+        "要是你不常穿，最好就不要买，否则买了也是浪费。"
+      ],
+      "source": "2025-11 HSK 3.0 syllabus",
+      "sourceUrl": "https://www.chinesetest.cn/syllabus"
+    },
+    {
+      "no": 328,
+      "level": 4,
+      "category": "句子的类型",
+      "categoryName": "复句",
+      "detail": "条件复句",
+      "content": "不管……，都/也……",
+      "examples": [
+        "不管在什么地方，说话、办事都要有礼貌。",
+        "不管别人怎么说，我也不会改变主意。"
+      ],
+      "source": "2025-11 HSK 3.0 syllabus",
+      "sourceUrl": "https://www.chinesetest.cn/syllabus"
+    },
+    {
+      "no": 329,
+      "level": 4,
+      "category": "句子的类型",
+      "categoryName": "复句",
+      "detail": "条件复句",
+      "content": "无论……，都/也……",
+      "examples": [
+        "无论在多么紧张的情况下，他都表现得非常冷静。",
+        "无论遇到多大的困难，我们也不应该随便放弃。"
+      ],
+      "source": "2025-11 HSK 3.0 syllabus",
+      "sourceUrl": "https://www.chinesetest.cn/syllabus"
+    },
+    {
+      "no": 330,
+      "level": 4,
+      "category": "句子的类型",
+      "categoryName": "复句",
+      "detail": "因果复句",
+      "content": "既然……，就……",
+      "examples": [
+        "既然你这么喜欢小孩儿，毕业以后就当老师吧。",
+        "既然来了，就进屋喝杯茶吧。"
+      ],
+      "source": "2025-11 HSK 3.0 syllabus",
+      "sourceUrl": "https://www.chinesetest.cn/syllabus"
+    },
+    {
+      "no": 331,
+      "level": 4,
+      "category": "句子的类型",
+      "categoryName": "复句",
+      "detail": "因果复句",
+      "content": "（由于）……，因此……",
+      "examples": [
+        "由于您没带护照，因此不能办理银行卡。",
+        "我对京剧很感兴趣，因此报名参加了这次活动。"
+      ],
+      "source": "2025-11 HSK 3.0 syllabus",
+      "sourceUrl": "https://www.chinesetest.cn/syllabus"
+    },
+    {
+      "no": 332,
+      "level": 4,
+      "category": "句子的类型",
+      "categoryName": "复句",
+      "detail": "目的复句",
+      "content": "……，好……",
+      "examples": [
+        "我每天都给父母打电话，好让他们放心。",
+        "我们应该多鼓励他，好让他有信心。"
+      ],
+      "source": "2025-11 HSK 3.0 syllabus",
+      "sourceUrl": "https://www.chinesetest.cn/syllabus"
+    },
+    {
+      "no": 333,
+      "level": 4,
+      "category": "句子的类型",
+      "categoryName": "复句",
+      "detail": "让步复句",
+      "content": "即使……，也……",
+      "examples": [
+        "你即使干到明天早上，恐怕也干不完。",
+        "即使工作再忙，也要常回家看看父母。"
+      ],
+      "source": "2025-11 HSK 3.0 syllabus",
+      "sourceUrl": "https://www.chinesetest.cn/syllabus"
+    },
+    {
+      "no": 334,
+      "level": 4,
+      "category": "句子的类型",
+      "categoryName": "复句",
+      "detail": "让步复句",
+      "content": "就是……，也……",
+      "examples": [
+        "我今天晚上就是不睡觉，也必须解决这个问题。",
+        "你就是不同意，我也不会改变自己的决定。"
+      ],
+      "source": "2025-11 HSK 3.0 syllabus",
+      "sourceUrl": "https://www.chinesetest.cn/syllabus"
+    },
+    {
+      "no": 335,
+      "level": 4,
+      "category": "句子的类型",
+      "categoryName": "复句",
+      "detail": "紧缩复句",
+      "content": "无标记",
+      "examples": [
+        "你着急你先走吧。",
+        "站得高看得远。",
+        "他同意我不同意。"
+      ],
+      "source": "2025-11 HSK 3.0 syllabus",
+      "sourceUrl": "https://www.chinesetest.cn/syllabus"
+    },
+    {
+      "no": 336,
+      "level": 4,
+      "category": "句子的类型",
+      "categoryName": "复句",
+      "detail": "紧缩复句",
+      "content": "不……也……",
+      "examples": [
+        "今晚我不睡觉也要把作业写完。",
+        "你不喜欢做也得做。"
+      ],
+      "source": "2025-11 HSK 3.0 syllabus",
+      "sourceUrl": "https://www.chinesetest.cn/syllabus"
+    },
+    {
+      "no": 337,
+      "level": 4,
+      "category": "特殊表达法",
+      "categoryName": "数的表示法",
+      "detail": "",
+      "content": "概数表示法3：数词+来+量词",
+      "examples": [
+        "我们的宿舍楼有三百来间房。",
+        "书架上放着一百来本书。",
+        "这条大鱼估计有十来斤重。"
+      ],
+      "source": "2025-11 HSK 3.0 syllabus",
+      "sourceUrl": "https://www.chinesetest.cn/syllabus"
+    },
+    {
+      "no": 338,
+      "level": 4,
+      "category": "特殊表达法",
+      "categoryName": "数的表示法",
+      "detail": "",
+      "content": "用“大约、左右、前后”表示概数",
+      "examples": [
+        "客人大约下午两点到公司参观。",
+        "我的中文老师四十岁左右。",
+        "春节前后，很多商场有打折活动。"
+      ],
+      "source": "2025-11 HSK 3.0 syllabus",
+      "sourceUrl": "https://www.chinesetest.cn/syllabus"
+    },
+    {
+      "no": 339,
+      "level": 4,
+      "category": "特殊表达法",
+      "categoryName": "数的表示法",
+      "detail": "",
+      "content": "小数、分数、百分数、倍数的表示法",
+      "examples": [
+        "零点五、三分之一、百分之二十、两倍",
+        "老师听写了二十个汉字，每个汉字零点五分，一共十分。",
+        "我们班有三分之一的同学没去过长城。",
+        "跟去年相比，今年游客的数量减少了百分之二十。",
+        "我的收入比去年提高了两倍。"
+      ],
+      "source": "2025-11 HSK 3.0 syllabus",
+      "sourceUrl": "https://www.chinesetest.cn/syllabus"
+    },
+    {
+      "no": 340,
+      "level": 5,
+      "category": "语素",
+      "categoryName": "后缀",
+      "detail": "",
+      "content": "—头",
+      "examples": [
+        "那块石头上刻着一些汉字。",
+        "那本书里头是不是有一封信？"
+      ],
+      "source": "2025-11 HSK 3.0 syllabus",
+      "sourceUrl": "https://www.chinesetest.cn/syllabus"
+    },
+    {
+      "no": 341,
+      "level": 5,
+      "category": "词类",
+      "categoryName": "代词",
+      "detail": "指示代词",
+      "content": "彼此、如此、本",
+      "examples": [
+        "在日常交流中，我们应该尊重彼此。",
+        "他们已经认识很久了，对彼此的习惯非常了解。",
+        "这里的夏天异常炎热，年年如此。",
+        "很多人都没有想到乡村的变化如此巨大。",
+        "本规定自明日起正式实施。",
+        "本次列车开往北京西站。"
+      ],
+      "source": "2025-11 HSK 3.0 syllabus",
+      "sourceUrl": "https://www.chinesetest.cn/syllabus"
+    },
+    {
+      "no": 342,
+      "level": 5,
+      "category": "词类",
+      "categoryName": "量词",
+      "detail": "名量词",
+      "content": "册、朵、届、颗、匹、行、架、群、支、根、批、束、副、集、周",
+      "examples": [
+        "这册历史书讲述了古代中国的发展过程。",
+        "第一次见面时他送给了我一朵玫瑰花。",
+        "这届会议讨论了许多重要的话题。",
+        "城市夜晚的天空中几乎看不到几颗星星。",
+        "那匹马跑得特别快，赢得了这次比赛。",
+        "她在表格的最后一行写上了自己的名字。",
+        "那架飞机在空中飞行了很久，最终安全降落。",
+        "一群可爱的孩子正在舞台上表演节目。",
+        "这支队伍非常优秀，连续几年都获得了冠军。",
+        "他一不小心把一根筷子掉在了地上。",
+        "王经理正在培训这批新员工。",
+        "为了表示对朋友的欢迎，他特意买了一束花。",
+        "选来选去还是这副手套戴着最舒服。",
+        "别看书了，打开电视，看两集电视剧吧。",
+        "地球绕太阳一周需要一年。"
+      ],
+      "source": "2025-11 HSK 3.0 syllabus",
+      "sourceUrl": "https://www.chinesetest.cn/syllabus"
+    },
+    {
+      "no": 343,
+      "level": 5,
+      "category": "词类",
+      "categoryName": "量词",
+      "detail": "动量词",
+      "content": "眼",
+      "examples": [
+        "新娘看了一眼新郎，害羞得低下了头。"
+      ],
+      "source": "2025-11 HSK 3.0 syllabus",
+      "sourceUrl": "https://www.chinesetest.cn/syllabus"
+    },
+    {
+      "no": 344,
+      "level": 5,
+      "category": "词类",
+      "categoryName": "副词",
+      "detail": "程度副词",
+      "content": "过于、相当、较1、可2、格外、极其",
+      "examples": [
+        "他在面试时过于紧张，连话都说不清楚了。",
+        "过于追求完美反而会让人总是对现状不满意。",
+        "这次考试的题目相当难，很多同学都没有及格。",
+        "他的中文水平相当不错，可以和中国人流利对话。",
+        "如何才能在短期内较快地提高中文水平？",
+        "年轻人学习新事物的能力较强，能够很快适应新的环境。",
+        "那家公司今年推出的新产品可受欢迎了。",
+        "这部电影拍得可精彩了，你千万不能错过！",
+        "这家餐厅的服务态度格外热情，常常需要提前预约。",
+        "国庆假期的景区格外热闹，到处都是外地来的游客。",
+        "那天的天气极其恶劣，我们不得不取消旅行计划。",
+        "这次旅行给我留下了极其深刻的印象，尤其是当地的美食和历史。"
+      ],
+      "source": "2025-11 HSK 3.0 syllabus",
+      "sourceUrl": "https://www.chinesetest.cn/syllabus"
+    },
+    {
+      "no": 345,
+      "level": 5,
+      "category": "词类",
+      "categoryName": "副词",
+      "detail": "时间副词",
+      "content": "时刻、曾经、立刻、连忙、始终、早已、即将、急忙、渐渐、尽快、早晚",
+      "examples": [
+        "父母要时刻关心孩子的心理健康。",
+        "他提醒我旅行时一定要时刻注意自己的护照和钱包。",
+        "她曾经当过导游，在设计旅行线路方面很有经验。",
+        "王校长去年曾经来我们学校访问过。",
+        "为了迎接客人的到来，他一下班就立刻回家准备晚餐。",
+        "张教授刚说完，学生们就立刻认真地写起来。",
+        "妈妈连忙检查摔倒的孩子有没有受伤。",
+        "他连忙向交警解释自己并非故意违反交通规则。",
+        "最近一年，这套教材的销量始终保持增长。",
+        "无论如何，亲朋好友始终是你的依靠。",
+        "这里的乡村早已实现了现代化，不再是当年的样子。",
+        "科学家早已研发出治疗这种疾病的药物。",
+        "明天公司即将召开新品发布会，欢迎大家参加！",
+        "他们的婚礼即将在下个月举行。",
+        "听到消息后，她急忙收拾行李赶往机场。",
+        "车祸发生后，他急忙打电话叫救护车。",
+        "计算机技术渐渐成为各行各业的关键技术。",
+        "春天一到，气温就开始渐渐上升了。",
+        "如果您有任何问题，请尽快联系我。",
+        "医生建议他尽快接受手术治疗。",
+        "他们再这样一直吵下去，早晚会离婚的。",
+        "父母应该明白，孩子早晚是要独立生活的。"
+      ],
+      "source": "2025-11 HSK 3.0 syllabus",
+      "sourceUrl": "https://www.chinesetest.cn/syllabus"
+    },
+    {
+      "no": 346,
+      "level": 5,
+      "category": "词类",
+      "categoryName": "副词",
+      "detail": "频率副词",
+      "content": "老是、通常、时常",
+      "examples": [
+        "他最近老是熬夜，所以脸色很不好。",
+        "你出门老是忘记带钥匙，这个坏习惯一定要改！",
+        "旅行社通常在寒暑假生意更好。",
+        "中国的大学通常会为学生提供更换专业的机会。",
+        "他时常下班后去公园散步，顺便放松一下心情。",
+        "夫妻二人的工作都很忙，所以时常没有人做家务。"
+      ],
+      "source": "2025-11 HSK 3.0 syllabus",
+      "sourceUrl": "https://www.chinesetest.cn/syllabus"
+    },
+    {
+      "no": 347,
+      "level": 5,
+      "category": "词类",
+      "categoryName": "副词",
+      "detail": "方式副词",
+      "content": "尽量、亲自",
+      "examples": [
+        "冬天尽量少吃雪糕，容易着凉。",
+        "请大家尽量在本周五提交论文。",
+        "公司老板亲自参与了新产品的设计与开发。",
+        "这些点心是我亲自为你做的。"
+      ],
+      "source": "2025-11 HSK 3.0 syllabus",
+      "sourceUrl": "https://www.chinesetest.cn/syllabus"
+    },
+    {
+      "no": 348,
+      "level": 5,
+      "category": "词类",
+      "categoryName": "副词",
+      "detail": "关联副词",
+      "content": "便、一旦",
+      "examples": [
+        "会议一结束，我便赶回公司了。",
+        "这个学生很聪明，一教便懂。",
+        "一旦确定了目标，就不要放弃。",
+        "这次机会非常难得，一旦错过了，你会后悔的。"
+      ],
+      "source": "2025-11 HSK 3.0 syllabus",
+      "sourceUrl": "https://www.chinesetest.cn/syllabus"
+    },
+    {
+      "no": 349,
+      "level": 5,
+      "category": "词类",
+      "categoryName": "副词",
+      "detail": "情态副词",
+      "content": "似乎、仿佛",
+      "examples": [
+        "他似乎在犹豫要不要接受这份新工作。",
+        "这家便利店似乎两周前就关门了。",
+        "我们仿佛在哪儿见过似的。",
+        "他俩见面不打招呼，仿佛谁也不认识谁。"
+      ],
+      "source": "2025-11 HSK 3.0 syllabus",
+      "sourceUrl": "https://www.chinesetest.cn/syllabus"
+    },
+    {
+      "no": 350,
+      "level": 5,
+      "category": "词类",
+      "categoryName": "副词",
+      "detail": "语气副词",
+      "content": "毕竟、居然、反正、根本、果然、简直、绝对、的确、反而、白、刚好、可3",
+      "examples": [
+        "毕竟他刚来公司一个月，还需要时间适应。",
+        "他毕竟是个孩子，有些错误可以被原谅。",
+        "昨天我才发现新来的同事居然是我的邻居。",
+        "这么冷的天他居然没穿外套。",
+        "你要去就去吧，反正我肯定不会去。",
+        "反正我已经辞职了，今晚加班我是不会去的。",
+        "你不用再劝他了，他根本不会听。",
+        "我看根本没必要追求完美，世界上不存在完美的人和事。",
+        "她果然选择了自己最喜欢的文学专业。",
+        "他果然没有放弃，坚持完成了比赛。",
+        "这简直是在开玩笑！",
+        "画面里的竹子简直像真的一样。",
+        "高科技绝对会成为各行各业发展的重要因素。",
+        "老张这个人绝对可靠。",
+        "近年来城乡差距的确缩小了不少。",
+        "我今天上班的确迟到了，因为路上发生了交通事故。",
+        "道歉不会损害企业的形象，反而能够赢得消费者的信任。",
+        "我妈妈退休以后反而更忙了。",
+        "不用白费力气了，结果已经无法改变了。",
+        "妈妈的话白说了，孩子并没有听。",
+        "今天刚好有空儿，咱们去爬山吧。",
+        "我们去找他玩的时候，他刚好做完作业。",
+        "这么难得的机会，你可不能错过啊！",
+        "下周就要比赛了，咱们可得抓紧时间训练。"
+      ],
+      "source": "2025-11 HSK 3.0 syllabus",
+      "sourceUrl": "https://www.chinesetest.cn/syllabus"
+    },
+    {
+      "no": 351,
+      "level": 5,
+      "category": "词类",
+      "categoryName": "介词",
+      "detail": "引出时间、处所",
+      "content": "自从",
+      "examples": [
+        "自从和丈夫离了婚，她一个人去了很多地方旅行。",
+        "自从进入大学，每次与就业有关的讲座他都会参加。"
+      ],
+      "source": "2025-11 HSK 3.0 syllabus",
+      "sourceUrl": "https://www.chinesetest.cn/syllabus"
+    },
+    {
+      "no": 352,
+      "level": 5,
+      "category": "词类",
+      "categoryName": "介词",
+      "detail": "引出方向、路径",
+      "content": "朝、沿（着）",
+      "examples": [
+        "沿着这条路朝东走就是我们今晚要住的酒店。",
+        "冬天许多鸟都会朝南方温暖的地方飞去。",
+        "沿着这条高速公路一直开，就能到达那座城市。",
+        "老人沿着墙边种了很多花。",
+        "你沿着这个思路进行下去，就能找到解决问题的方法。"
+      ],
+      "source": "2025-11 HSK 3.0 syllabus",
+      "sourceUrl": "https://www.chinesetest.cn/syllabus"
+    },
+    {
+      "no": 353,
+      "level": 5,
+      "category": "词类",
+      "categoryName": "介词",
+      "detail": "引出对象",
+      "content": "替、同1、较2",
+      "examples": [
+        "希望这次采访能替我们宣传一下公司的新产品。",
+        "我出差期间，同事替我照顾我的宠物。",
+        "汉语同其他语言一样，有很多独特的表达方式。",
+        "这件事我得同父母谈谈，看看他们同意不同意。",
+        "今年的放假时间较去年稍有变化。",
+        "本月产品销量较上月增长百分之十五。"
+      ],
+      "source": "2025-11 HSK 3.0 syllabus",
+      "sourceUrl": "https://www.chinesetest.cn/syllabus"
+    },
+    {
+      "no": 354,
+      "level": 5,
+      "category": "词类",
+      "categoryName": "介词",
+      "detail": "引出凭借、依据",
+      "content": "凭",
+      "examples": [
+        "她凭这部电影成为了今年的最佳导演。",
+        "凭这张票，你可以免费参观这场展览。"
+      ],
+      "source": "2025-11 HSK 3.0 syllabus",
+      "sourceUrl": "https://www.chinesetest.cn/syllabus"
+    },
+    {
+      "no": 355,
+      "level": 5,
+      "category": "词类",
+      "categoryName": "介词",
+      "detail": "引出凭借、依据",
+      "content": "据",
+      "examples": [
+        "据我们掌握的数据，这个地区的石油资源十分丰富。",
+        "据我观察，这个问题不难解决。"
+      ],
+      "source": "2025-11 HSK 3.0 syllabus",
+      "sourceUrl": "https://www.chinesetest.cn/syllabus"
+    },
+    {
+      "no": 356,
+      "level": 5,
+      "category": "词类",
+      "categoryName": "介词",
+      "detail": "引出凭借、依据",
+      "content": "依据",
+      "examples": [
+        "法律的修改应当依据社会现实。",
+        "企业要依据消费者的需求研发新产品。"
+      ],
+      "source": "2025-11 HSK 3.0 syllabus",
+      "sourceUrl": "https://www.chinesetest.cn/syllabus"
+    },
+    {
+      "no": 357,
+      "level": 5,
+      "category": "词类",
+      "categoryName": "连词",
+      "detail": "连接词或词组",
+      "content": "以及、同2",
+      "examples": [
+        "他负责项目的设计、执行以及最终的总结工作。",
+        "我对这本书的内容以及作者还不太了解，你能介绍一下吗？",
+        "你同新来的同事一起去吧，顺便给他介绍一下公司的情况。",
+        "这项比赛要求孩子同家长一起参加。"
+      ],
+      "source": "2025-11 HSK 3.0 syllabus",
+      "sourceUrl": "https://www.chinesetest.cn/syllabus"
+    },
+    {
+      "no": 358,
+      "level": 5,
+      "category": "词类",
+      "categoryName": "连词",
+      "detail": "连接分句或句子",
+      "content": "从而、可见、假如、总之",
+      "examples": [
+        "学校更新了教学设备，从而为学生提供了更好的学习环境。",
+        "这次合作让我们加深了对彼此的了解，从而建立了深厚的友谊。",
+        "他每天都工作到很晚，可见他十分热爱这份工作。",
+        "他的演讲得到了热烈的掌声，可见大家都很支持他的观点。",
+        "假如让我重新选择，我还是会选择医学专业。",
+        "假如你有机会出国旅行，你最想去哪个国家？",
+        "一个人在国外生活，要自己照顾自己，还要学习当地的语言和文化，总之，挺不容易的。",
+        "你同意也好，不同意也好，总之，我一定要去北京。"
+      ],
+      "source": "2025-11 HSK 3.0 syllabus",
+      "sourceUrl": "https://www.chinesetest.cn/syllabus"
+    },
+    {
+      "no": 359,
+      "level": 5,
+      "category": "词类",
+      "categoryName": "助词",
+      "detail": "其他助词",
+      "content": "似的",
+      "examples": [
+        "她笑得像个孩子似的。",
+        "他们讨论得很激烈，像是要吵起来似的。"
+      ],
+      "source": "2025-11 HSK 3.0 syllabus",
+      "sourceUrl": "https://www.chinesetest.cn/syllabus"
+    },
+    {
+      "no": 360,
+      "level": 5,
+      "category": "短语",
+      "categoryName": "固定短语",
+      "detail": "四字格",
+      "content": "A来A去",
+      "examples": [
+        "我们争来争去，还是没找到最佳方案。",
+        "他工作很忙，经常在国内外飞来飞去。",
+        "我想来想去，决定先不告诉她这个坏消息。"
+      ],
+      "source": "2025-11 HSK 3.0 syllabus",
+      "sourceUrl": "https://www.chinesetest.cn/syllabus"
+    },
+    {
+      "no": 361,
+      "level": 5,
+      "category": "短语",
+      "categoryName": "固定短语",
+      "detail": "四字格",
+      "content": "A着A着",
+      "examples": [
+        "我今天太困了，写着写着作业就睡着了。",
+        "他走着走着，突然发现自己迷路了。"
+      ],
+      "source": "2025-11 HSK 3.0 syllabus",
+      "sourceUrl": "https://www.chinesetest.cn/syllabus"
+    },
+    {
+      "no": 362,
+      "level": 5,
+      "category": "短语",
+      "categoryName": "固定短语",
+      "detail": "四字格",
+      "content": "没A没B",
+      "examples": [
+        "你这样没日没夜地工作，身体早晚会出问题的。",
+        "这孩子说话没大没小，父母必须要好好教育。"
+      ],
+      "source": "2025-11 HSK 3.0 syllabus",
+      "sourceUrl": "https://www.chinesetest.cn/syllabus"
+    },
+    {
+      "no": 363,
+      "level": 5,
+      "category": "短语",
+      "categoryName": "固定短语",
+      "detail": "四字格",
+      "content": "说A就A",
+      "examples": [
+        "越来越多的年轻人选择说走就走的旅行。",
+        "他总是说干就干，从不浪费时间。"
+      ],
+      "source": "2025-11 HSK 3.0 syllabus",
+      "sourceUrl": "https://www.chinesetest.cn/syllabus"
+    },
+    {
+      "no": 364,
+      "level": 5,
+      "category": "短语",
+      "categoryName": "固定短语",
+      "detail": "其他",
+      "content": "不得了",
+      "examples": [
+        "他最近的表现好得不得了，老师都说他进步很大。",
+        "不得了了，厨房着火了！"
+      ],
+      "source": "2025-11 HSK 3.0 syllabus",
+      "sourceUrl": "https://www.chinesetest.cn/syllabus"
+    },
+    {
+      "no": 365,
+      "level": 5,
+      "category": "短语",
+      "categoryName": "固定短语",
+      "detail": "其他",
+      "content": "用不着",
+      "examples": [
+        "这点儿小病，用不着去医院。",
+        "这件事用不着大家都来帮忙，我自己就能完成。",
+        "我们还有时间，你现在用不着着急。"
+      ],
+      "source": "2025-11 HSK 3.0 syllabus",
+      "sourceUrl": "https://www.chinesetest.cn/syllabus"
+    },
+    {
+      "no": 366,
+      "level": 5,
+      "category": "固定格式",
+      "categoryName": "",
+      "detail": "",
+      "content": "从……来看",
+      "examples": [
+        "从这次的考试成绩来看，大家都付出了很多努力。",
+        "从长远来看，掌握一门外语对个人发展很有帮助。"
+      ],
+      "source": "2025-11 HSK 3.0 syllabus",
+      "sourceUrl": "https://www.chinesetest.cn/syllabus"
+    },
+    {
+      "no": 367,
+      "level": 5,
+      "category": "固定格式",
+      "categoryName": "",
+      "detail": "",
+      "content": "A的A，B的B",
+      "examples": [
+        "这些汉字写得大的大、小的小，一点儿也不整齐。",
+        "广场上孩子们跑的跑，跳的跳，热闹极了。"
+      ],
+      "source": "2025-11 HSK 3.0 syllabus",
+      "sourceUrl": "https://www.chinesetest.cn/syllabus"
+    },
+    {
+      "no": 368,
+      "level": 5,
+      "category": "固定格式",
+      "categoryName": "",
+      "detail": "",
+      "content": "（自）……以来",
+      "examples": [
+        "自改革开放以来，中国社会发生了巨大的改变。",
+        "外公去世以来，我时常梦到他。"
+      ],
+      "source": "2025-11 HSK 3.0 syllabus",
+      "sourceUrl": "https://www.chinesetest.cn/syllabus"
+    },
+    {
+      "no": 369,
+      "level": 5,
+      "category": "固定格式",
+      "categoryName": "",
+      "detail": "",
+      "content": "由……组成",
+      "examples": [
+        "本课程由理论学习和实践操作两部分内容组成。",
+        "项目团队由三位工程师组成。"
+      ],
+      "source": "2025-11 HSK 3.0 syllabus",
+      "sourceUrl": "https://www.chinesetest.cn/syllabus"
+    },
+    {
+      "no": 370,
+      "level": 5,
+      "category": "固定格式",
+      "categoryName": "",
+      "detail": "",
+      "content": "X也不是，Y也不是",
+      "examples": [
+        "马上就要面试了，他紧张得坐也不是，站也不是。",
+        "公司已经三个月没有发工资了，他走也不是，留也不是，不知道怎么办好。"
+      ],
+      "source": "2025-11 HSK 3.0 syllabus",
+      "sourceUrl": "https://www.chinesetest.cn/syllabus"
+    },
+    {
+      "no": 371,
+      "level": 5,
+      "category": "固定格式",
+      "categoryName": "",
+      "detail": "",
+      "content": "X也X不得，Y也Y不得",
+      "examples": [
+        "对这个孩子他实在没办法，打也打不得，说也说不得。",
+        "听到消息后，她哭也哭不得，笑也笑不得。"
+      ],
+      "source": "2025-11 HSK 3.0 syllabus",
+      "sourceUrl": "https://www.chinesetest.cn/syllabus"
+    },
+    {
+      "no": 372,
+      "level": 5,
+      "category": "固定格式",
+      "categoryName": "",
+      "detail": "",
+      "content": "X是它，Y也是它",
+      "examples": [
+        "好是它，坏也是它，你没有别的选择。",
+        "成功是它，失败也是它，这个决定我绝对不后悔。"
+      ],
+      "source": "2025-11 HSK 3.0 syllabus",
+      "sourceUrl": "https://www.chinesetest.cn/syllabus"
+    },
+    {
+      "no": 373,
+      "level": 5,
+      "category": "固定格式",
+      "categoryName": "",
+      "detail": "",
+      "content": "X着也是X着",
+      "examples": [
+        "闲着也是闲着，明天我准备把车库打扫一遍。",
+        "那辆旧车你很少开，放着也是放着，要不卖了吧。"
+      ],
+      "source": "2025-11 HSK 3.0 syllabus",
+      "sourceUrl": "https://www.chinesetest.cn/syllabus"
+    },
+    {
+      "no": 374,
+      "level": 5,
+      "category": "固定格式",
+      "categoryName": "",
+      "detail": "",
+      "content": "不管怎样说",
+      "examples": [
+        "不管怎么说，健康才是最重要的，要注意身体。",
+        "不管怎么说，用打骂的方法教育孩子是不对的。"
+      ],
+      "source": "2025-11 HSK 3.0 syllabus",
+      "sourceUrl": "https://www.chinesetest.cn/syllabus"
+    },
+    {
+      "no": 375,
+      "level": 5,
+      "category": "固定格式",
+      "categoryName": "",
+      "detail": "",
+      "content": "真有你/他/她的",
+      "examples": [
+        "真有你的，这么难的题目都做对了！",
+        "真有他的，一个人爬上了这么高的山！",
+        "真有她的，在这么吵的地方都能睡着！"
+      ],
+      "source": "2025-11 HSK 3.0 syllabus",
+      "sourceUrl": "https://www.chinesetest.cn/syllabus"
+    },
+    {
+      "no": 376,
+      "level": 5,
+      "category": "固定格式",
+      "categoryName": "",
+      "detail": "",
+      "content": "X什么X",
+      "examples": [
+        "吵什么吵，公共场所禁止大声说话！",
+        "玩什么玩，作业还没写完呢！"
+      ],
+      "source": "2025-11 HSK 3.0 syllabus",
+      "sourceUrl": "https://www.chinesetest.cn/syllabus"
+    },
+    {
+      "no": 377,
+      "level": 5,
+      "category": "固定格式",
+      "categoryName": "",
+      "detail": "",
+      "content": "什么X不X（的）",
+      "examples": [
+        "什么谢不谢的，我们之间不用这么客气。",
+        "什么麻烦不麻烦的，朋友之间互相帮忙是应该的。"
+      ],
+      "source": "2025-11 HSK 3.0 syllabus",
+      "sourceUrl": "https://www.chinesetest.cn/syllabus"
+    },
+    {
+      "no": 378,
+      "level": 5,
+      "category": "固定格式",
+      "categoryName": "",
+      "detail": "",
+      "content": "不X白不X",
+      "examples": [
+        "音乐会的门票是客户赠送的，咱们不听白不听。",
+        "这件衣服难得打折，不买白不买。"
+      ],
+      "source": "2025-11 HSK 3.0 syllabus",
+      "sourceUrl": "https://www.chinesetest.cn/syllabus"
+    },
+    {
+      "no": 379,
+      "level": 5,
+      "category": "固定格式",
+      "categoryName": "",
+      "detail": "",
+      "content": "X来X去，都是/就是……",
+      "examples": [
+        "听来听去，都是一些差不多的意见。",
+        "大家商量来商量去，就是想不出什么好办法。"
+      ],
+      "source": "2025-11 HSK 3.0 syllabus",
+      "sourceUrl": "https://www.chinesetest.cn/syllabus"
+    },
+    {
+      "no": 380,
+      "level": 5,
+      "category": "固定格式",
+      "categoryName": "",
+      "detail": "",
+      "content": "动词+什么（就）是什么",
+      "examples": [
+        "孩子长大了，不像以前，父母说什么就是什么。",
+        "工作要按照公司的规定执行，不能你想什么就是什么。"
+      ],
+      "source": "2025-11 HSK 3.0 syllabus",
+      "sourceUrl": "https://www.chinesetest.cn/syllabus"
+    },
+    {
+      "no": 381,
+      "level": 5,
+      "category": "句子成分",
+      "categoryName": "状语",
+      "detail": "",
+      "content": "多项状语",
+      "examples": [
+        "他为了锻炼身体每天早上在公园里跑步。",
+        "他昨天晚上一个人在图书馆认真地复习了三个小时。"
+      ],
+      "source": "2025-11 HSK 3.0 syllabus",
+      "sourceUrl": "https://www.chinesetest.cn/syllabus"
+    },
+    {
+      "no": 382,
+      "level": 5,
+      "category": "句子成分",
+      "categoryName": "补语",
+      "detail": "可能补语2",
+      "content": "动词+得/不得",
+      "examples": [
+        "伤害人的玩笑可开不得。",
+        "这院是出得还是出不得，得先问问医生的建议。",
+        "写论文这件事情急不得，你得多看多想。"
+      ],
+      "source": "2025-11 HSK 3.0 syllabus",
+      "sourceUrl": "https://www.chinesetest.cn/syllabus"
+    },
+    {
+      "no": 383,
+      "level": 5,
+      "category": "句子成分",
+      "categoryName": "补语",
+      "detail": "程度补语2",
+      "content": "形容词/心理动词+得+不得了",
+      "examples": [
+        "收到大学的录取通知书，她激动得不得了。",
+        "听到父亲被送去急诊的消息，她担心得不得了。"
+      ],
+      "source": "2025-11 HSK 3.0 syllabus",
+      "sourceUrl": "https://www.chinesetest.cn/syllabus"
+    },
+    {
+      "no": 384,
+      "level": 5,
+      "category": "句子成分",
+      "categoryName": "补语",
+      "detail": "趋向补语3",
+      "content": "趋向补语的引申用法：表示状态意义：动词/形容词+下来/下去/起来/过来/过去",
+      "examples": [
+        "听着窗外的雨声，我的心慢慢地平静下来了。",
+        "不知道是什么原因，他的声音渐渐低了下去。",
+        "该睡觉了，快把你的玩具收拾起来。",
+        "在医生们的努力下，病人终于醒过来了。",
+        "经过一天的长途旅行，大家都很累，一上车就纷纷睡过去了。"
+      ],
+      "source": "2025-11 HSK 3.0 syllabus",
+      "sourceUrl": "https://www.chinesetest.cn/syllabus"
+    },
+    {
+      "no": 385,
+      "level": 5,
+      "category": "句子成分",
+      "categoryName": "补语",
+      "detail": "状态补语2",
+      "content": "动词/形容词+得+动词短语",
+      "examples": [
+        "孩子们玩儿得忘了时间，直到天黑才回家。",
+        "面对自己喜欢的明星，他紧张得说不出话。"
+      ],
+      "source": "2025-11 HSK 3.0 syllabus",
+      "sourceUrl": "https://www.chinesetest.cn/syllabus"
+    },
+    {
+      "no": 386,
+      "level": 5,
+      "category": "句子成分",
+      "categoryName": "补语",
+      "detail": "状态补语2",
+      "content": "动词/形容词+得+主谓短语",
+      "examples": [
+        "他跑得全身是汗，终于按时到了公司。",
+        "天气热得大家都不想出门。"
+      ],
+      "source": "2025-11 HSK 3.0 syllabus",
+      "sourceUrl": "https://www.chinesetest.cn/syllabus"
+    },
+    {
+      "no": 387,
+      "level": 5,
+      "category": "句子成分",
+      "categoryName": "补语",
+      "detail": "状态补语2",
+      "content": "动词/形容词+得+固定短语",
+      "examples": [
+        "快上课了，他跑得上气不接下气。",
+        "为了准备年夜饭，她累得满头大汗。"
+      ],
+      "source": "2025-11 HSK 3.0 syllabus",
+      "sourceUrl": "https://www.chinesetest.cn/syllabus"
+    },
+    {
+      "no": 388,
+      "level": 5,
+      "category": "句子的类型",
+      "categoryName": "特殊句型",
+      "detail": "“有”字句3",
+      "content": "表示存在、具有：主语+有+着+宾语",
+      "examples": [
+        "尽管是兄弟，但是他们心里有着很深的矛盾。",
+        "两国之间有着长期友好的关系。"
+      ],
+      "source": "2025-11 HSK 3.0 syllabus",
+      "sourceUrl": "https://www.chinesetest.cn/syllabus"
+    },
+    {
+      "no": 389,
+      "level": 5,
+      "category": "句子的类型",
+      "categoryName": "特殊句型",
+      "detail": "“有”字句3",
+      "content": "表示附着：主语+动词+有+宾语",
+      "examples": [
+        "门关着，墙上挂有“暂停营业”的牌子。",
+        "这本书的第一页写有作者的名字。"
+      ],
+      "source": "2025-11 HSK 3.0 syllabus",
+      "sourceUrl": "https://www.chinesetest.cn/syllabus"
+    },
+    {
+      "no": 390,
+      "level": 5,
+      "category": "句子的类型",
+      "categoryName": "特殊句型",
+      "detail": "“把”字句3",
+      "content": "主语+把+宾语+一+动词",
+      "examples": [
+        "孩子把书包一扔，坐在地上哭了起来。",
+        "经理把任务一说，员工们就开始干活了。"
+      ],
+      "source": "2025-11 HSK 3.0 syllabus",
+      "sourceUrl": "https://www.chinesetest.cn/syllabus"
+    },
+    {
+      "no": 391,
+      "level": 5,
+      "category": "句子的类型",
+      "categoryName": "特殊句型",
+      "detail": "“把”字句3",
+      "content": "主语+把+宾语1+动词+宾语2",
+      "examples": [
+        "他把存款都买车了。",
+        "我把父母给的生活费借朋友了。"
+      ],
+      "source": "2025-11 HSK 3.0 syllabus",
+      "sourceUrl": "https://www.chinesetest.cn/syllabus"
+    },
+    {
+      "no": 392,
+      "level": 5,
+      "category": "句子的类型",
+      "categoryName": "特殊句型",
+      "detail": "连动句3",
+      "content": "前后两个动词性词语具有因果、转折、条件关系",
+      "examples": [
+        "她丈夫生病住院了。（因果）",
+        "王经理开会忘了带会议资料。（转折）",
+        "面对快速变化的形势，我们应该尽快制定方案应对风险。（条件）"
+      ],
+      "source": "2025-11 HSK 3.0 syllabus",
+      "sourceUrl": "https://www.chinesetest.cn/syllabus"
+    },
+    {
+      "no": 393,
+      "level": 5,
+      "category": "句子的类型",
+      "categoryName": "特殊句型",
+      "detail": "比较句4",
+      "content": "A+形容词+B+数量补语",
+      "examples": [
+        "他高我一头。",
+        "姐姐重我两公斤。",
+        "哥哥早我两年上学。"
+      ],
+      "source": "2025-11 HSK 3.0 syllabus",
+      "sourceUrl": "https://www.chinesetest.cn/syllabus"
+    },
+    {
+      "no": 394,
+      "level": 5,
+      "category": "句子的类型",
+      "categoryName": "特殊句型",
+      "detail": "被动句3",
+      "content": "主语+被/叫/让+宾语+给+动词+其他成分",
+      "examples": [
+        "我新买的衣服被他给洗坏了。",
+        "她的帽子叫风给吹跑了。",
+        "对不起，这些资料让我给搞乱了。"
+      ],
+      "source": "2025-11 HSK 3.0 syllabus",
+      "sourceUrl": "https://www.chinesetest.cn/syllabus"
+    },
+    {
+      "no": 395,
+      "level": 5,
+      "category": "句子的类型",
+      "categoryName": "复句",
+      "detail": "承接复句",
+      "content": "……，便……",
+      "examples": [
+        "领导还没讲完，他便提前离开了。",
+        "他看我心情不好，便陪我聊了半天。",
+        "我写完作业便和朋友一起出去玩儿了。"
+      ],
+      "source": "2025-11 HSK 3.0 syllabus",
+      "sourceUrl": "https://www.chinesetest.cn/syllabus"
+    },
+    {
+      "no": 396,
+      "level": 5,
+      "category": "句子的类型",
+      "categoryName": "复句",
+      "detail": "选择复句",
+      "content": "或是……，或是……",
+      "examples": [
+        "晚餐我或是吃面条儿，或是喝粥。",
+        "假期他或是去海边度假，或是去爬山。"
+      ],
+      "source": "2025-11 HSK 3.0 syllabus",
+      "sourceUrl": "https://www.chinesetest.cn/syllabus"
+    },
+    {
+      "no": 397,
+      "level": 5,
+      "category": "句子的类型",
+      "categoryName": "复句",
+      "detail": "假设复句",
+      "content": "一旦……，就……",
+      "examples": [
+        "一旦养成坏习惯，就很难改变。",
+        "孩子一旦发烧，就赶快送去医院。"
+      ],
+      "source": "2025-11 HSK 3.0 syllabus",
+      "sourceUrl": "https://www.chinesetest.cn/syllabus"
+    },
+    {
+      "no": 398,
+      "level": 5,
+      "category": "句子的类型",
+      "categoryName": "复句",
+      "detail": "假设复句",
+      "content": "假如……，（就）……",
+      "examples": [
+        "假如他们也同意，我们就按照计划开展工作。",
+        "假如有一天你当了校长，你会制定什么规则？"
+      ],
+      "source": "2025-11 HSK 3.0 syllabus",
+      "sourceUrl": "https://www.chinesetest.cn/syllabus"
+    },
+    {
+      "no": 399,
+      "level": 5,
+      "category": "句子的类型",
+      "categoryName": "复句",
+      "detail": "假设复句",
+      "content": "万一……，（就）……",
+      "examples": [
+        "万一他不配合，我们就要想其他办法。",
+        "万一失败了，你考虑过后果吗？"
+      ],
+      "source": "2025-11 HSK 3.0 syllabus",
+      "sourceUrl": "https://www.chinesetest.cn/syllabus"
+    },
+    {
+      "no": 400,
+      "level": 5,
+      "category": "句子的类型",
+      "categoryName": "复句",
+      "detail": "假设复句",
+      "content": "……，要不然/不然……",
+      "examples": [
+        "公司需要敢想敢干的年轻人，要不然就很难有发展。",
+        "还好我反应快，不然孩子就摔倒了。"
+      ],
+      "source": "2025-11 HSK 3.0 syllabus",
+      "sourceUrl": "https://www.chinesetest.cn/syllabus"
+    },
+    {
+      "no": 401,
+      "level": 5,
+      "category": "句子的类型",
+      "categoryName": "复句",
+      "detail": "因果复句",
+      "content": "……，因而……",
+      "examples": [
+        "她上课坚持认真听讲，因而成绩始终非常优秀。",
+        "我和他认识很多年了，因而很了解他的性格。"
+      ],
+      "source": "2025-11 HSK 3.0 syllabus",
+      "sourceUrl": "https://www.chinesetest.cn/syllabus"
+    },
+    {
+      "no": 402,
+      "level": 5,
+      "category": "句子的类型",
+      "categoryName": "复句",
+      "detail": "因果复句",
+      "content": "……，可见……",
+      "examples": [
+        "这个项目完成得如此顺利，可见团队的合作非常有效。",
+        "他每天都在图书馆学习，可见他对考试非常重视。"
+      ],
+      "source": "2025-11 HSK 3.0 syllabus",
+      "sourceUrl": "https://www.chinesetest.cn/syllabus"
+    },
+    {
+      "no": 403,
+      "level": 5,
+      "category": "句子的类型",
+      "categoryName": "复句",
+      "detail": "让步复句",
+      "content": "哪怕……，也……",
+      "examples": [
+        "哪怕时间再紧张，也要按时完成任务。",
+        "哪怕租金继续提高，也仍然有很多人愿意住在这里。"
+      ],
+      "source": "2025-11 HSK 3.0 syllabus",
+      "sourceUrl": "https://www.chinesetest.cn/syllabus"
+    },
+    {
+      "no": 404,
+      "level": 5,
+      "category": "句子的类型",
+      "categoryName": "复句",
+      "detail": "递进复句",
+      "content": "不但不/不但没有……，反而……",
+      "examples": [
+        "他不但不改正错误，反而继续犯更大的错误。",
+        "你这样做不但没有解决问题，反而增加了新问题。",
+        "火不但没有灭，反而越来越大了。"
+      ],
+      "source": "2025-11 HSK 3.0 syllabus",
+      "sourceUrl": "https://www.chinesetest.cn/syllabus"
+    },
+    {
+      "no": 405,
+      "level": 5,
+      "category": "句子的类型",
+      "categoryName": "复句",
+      "detail": "递进复句",
+      "content": "不是……，还/还是……",
+      "examples": [
+        "不是光有目标就可以，还要行动起来。",
+        "这个问题不是我一个人就能解决的，还是需要大家积极配合。"
+      ],
+      "source": "2025-11 HSK 3.0 syllabus",
+      "sourceUrl": "https://www.chinesetest.cn/syllabus"
+    },
+    {
+      "no": 406,
+      "level": 5,
+      "category": "句子的类型",
+      "categoryName": "复句",
+      "detail": "目的复句",
+      "content": "……，为的是……",
+      "examples": [
+        "他每天早起锻炼，为的是保持健康。",
+        "她每天都练习中文，为的是将来能够来中国留学。"
+      ],
+      "source": "2025-11 HSK 3.0 syllabus",
+      "sourceUrl": "https://www.chinesetest.cn/syllabus"
+    },
+    {
+      "no": 407,
+      "level": 5,
+      "category": "句子的类型",
+      "categoryName": "复句",
+      "detail": "紧缩复句",
+      "content": "没有……就没有……",
+      "examples": [
+        "没有老师的努力付出就没有我们今天的成绩。",
+        "没有汗水就没有收获。"
+      ],
+      "source": "2025-11 HSK 3.0 syllabus",
+      "sourceUrl": "https://www.chinesetest.cn/syllabus"
+    },
+    {
+      "no": 408,
+      "level": 5,
+      "category": "句子的类型",
+      "categoryName": "复句",
+      "detail": "紧缩复句",
+      "content": "不……不……",
+      "examples": [
+        "不尝不知道，这种水果的味道果然很独特。",
+        "毛病虽然不大，但还是应该修理一下，不修不安全。"
+      ],
+      "source": "2025-11 HSK 3.0 syllabus",
+      "sourceUrl": "https://www.chinesetest.cn/syllabus"
+    },
+    {
+      "no": 409,
+      "level": 5,
+      "category": "句子的类型",
+      "categoryName": "复句",
+      "detail": "紧缩复句",
+      "content": "再……也……",
+      "examples": [
+        "这首歌再听多少遍也不会烦。",
+        "困难再大也要坚持下去。"
+      ],
+      "source": "2025-11 HSK 3.0 syllabus",
+      "sourceUrl": "https://www.chinesetest.cn/syllabus"
+    }
+  ]
+}
