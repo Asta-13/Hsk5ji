@@ -43,6 +43,7 @@ self.addEventListener('fetch',function(e){
   }));
 });
 
+/* Navigation polish release: refreshed menu and HSK4 guidance. */
 /* Өдрийн сануулга (Web Push) */
 self.addEventListener('push',function(e){
   var d={};try{d=e.data?e.data.json():{}}catch(x){}
