@@ -1,0 +1,68 @@
+(function(){'use strict';
+var $=function(i){return document.getElementById(i)},EXAM=new Date(2027,0,9),KEY='hsk5-plan',D={},tab='read',timer;
+var now=new Date(),today=new Date(now.getFullYear(),now.getMonth(),now.getDate()),left=Math.max(0,Math.round((EXAM-today)/864e5));
+var tk=today.getFullYear()+'-'+(today.getMonth()+1)+'-'+today.getDate();
+var S={known:{},weak:{},read:{},gram:{},day:{}};try{S=Object.assign(S,JSON.parse(localStorage.getItem(KEY)||'{}'))}catch(e){}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
+function count(k){var d=S.day[tk]||(S.day[tk]={});d[k]=(d[k]||0)+1;save();head()}
+// шалгалтын өмнөх сүүлийн 5 хоногийг давталтад үлдээнэ
+function quota(total){return Math.ceil(total/Math.max(1,left-5))}
+function el(t,c,x){var e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e}
+function zh(t,c,x){var e=el(t,c,x);e.lang='zh-CN';return e}
+function btn(x,f,c){var b=el('button',c,x);b.addEventListener('click',f);return b}
+function shuf(a){a=a.slice();for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1)),t=a[i];a[i]=a[j];a[j]=t}return a}
+function say(t,rate){if(!window.speechSynthesis)return;speechSynthesis.cancel();var u=new SpeechSynthesisUtterance(t);u.lang='zh-CN';u.rate=rate||0.9;speechSynthesis.speak(u)}
+function options(card,opts,right,done){var bs=opts.map(function(o,i){return btn(o,function(){bs.forEach(function(b){b.disabled=true});bs[right].classList.add('ok');if(i!==right)bs[i].classList.add('no');done(i===right)},'opt')});bs.forEach(function(b){card.append(b)})}
+function head(){var d=S.day[tk]||{};$('head').textContent='1/9 хүртэл '+left+' хоног. Өнөөдөр: үг '+(d.word||0)+(D.words?'/'+quota(D.words.length):'')+' · дүрэм '+(d.gram||0)+' · сонсгол '+(d.listen||0)+'/4 · уншлага '+(d.read||0)+'/4'}
+function hdr(t){return el('small','',t)}
+function mcq(a,q,done){var c=el('div');c.append(zh('p','',q[0]));var ord=shuf([0,1,2,3]);options(c,ord.map(function(i){return q[1][i]}),ord.indexOf(q[2]),done);a.append(c);return c}
+function set(qs,a,done){var n=0,ok=0;qs.forEach(function(q){mcq(a,q,function(r){ok+=r?1:0;if(++n===qs.length)done(ok,n)})})}
+function item(key,i,label,open){var sc=S.read[key+i];return btn((sc!=null?'✓ '+sc+' · ':'')+label,function(){open(i)},'opt')}
+function back(f){return btn('← Жагсаалт',function(){clearInterval(timer);f()})}
+function clock(goal){var c=el('small'),sec=0;clearInterval(timer);timer=setInterval(function(){sec++;c.textContent='⏱ '+Math.floor(sec/60)+':'+('0'+sec%60).slice(-2)+' (зорилт '+goal+')'},1000);return c}
+function finish(key,i,kind){return function(ok,n){clearInterval(timer);S.read[key+i]=(n?ok+'/'+n:'');count(kind)}}
+function read(){var box=$('box');box.replaceChildren(hdr('1-р хэсэг · Үг нөхөх'));
+D.x.cloze.forEach(function(c,i){box.append(item('c',i,c[0].slice(0,14)+'…',cloze))});
+box.append(hdr('2-р хэсэг · Өгүүлбэр дараалуулах'));D.x.order.forEach(function(o,i){box.append(item('o',i,'Дараалал '+(i+1),order))});
+box.append(hdr('3-р хэсэг · Эх уншиж ойлгох'));D.read.forEach(function(p,i){box.append(item('r',i,p.t,passage))})}
+function passage(i){var p=D.read[i],a=el('article'),n=0,ok=0;a.append(clock('3:00'),zh('p','zh',p.z));
+p.q.forEach(function(q){var why=el('small'),c=mcq(a,q,function(r){why.textContent=q[3];ok+=r?1:0;if(++n===p.q.length)finish('r',i,'read')(ok,n)});c.append(why)});$('box').replaceChildren(back(read),a)}
+function cloze(i){var c=D.x.cloze[i],a=el('article');a.append(clock('1:30'),zh('p','zh',c[0]));
+set(c[1].map(function(b,k){return['①②③'.charAt(k),b[0],b[1]]}),a,finish('c',i,'read'));$('box').replaceChildren(back(read),a)}
+function order(i){var right=D.x.order[i],a=el('article'),picked=[],out=zh('p','zh'),res=el('p'),pool=el('div');
+function draw(){pool.replaceChildren.apply(pool,mix.map(function(s){var b=zh('button','opt',s);b.disabled=picked.indexOf(s)>-1;b.addEventListener('click',function(){picked.push(s);out.textContent=picked.join(' → ');draw();if(picked.length===right.length){var good=picked.join()===right.join();res.className=good?'ok':'no';res.textContent=good?'✓ Зөв':'✗ Зөв дараалал: '+right.join('，')+'。';finish('o',i,'read')(good?1:0,1)}});return b}))}
+var mix=shuf(right);draw();a.append(clock('1:30'),el('small','',' Өгүүлбэрүүдийг зөв дарааллаар нь дар.'),pool,out,res,btn('↺ Дахин',function(){order(i)}));$('box').replaceChildren(back(read),a)}
+function listen(){var box=$('box');box.replaceChildren(hdr(window.speechSynthesis?'1-р хэсэг · Харилцан яриа':'Энэ хөтөч дуу гаргаж чадахгүй байна.'));
+D.x.dialog.forEach(function(q,i){box.append(item('d',i,'Яриа '+(i+1),dialog))});box.append(hdr('2-р хэсэг · Урт сонсгол'));D.x.long.forEach(function(q,i){box.append(item('l',i,'Эх '+(i+1),long))})}
+function player(a,text){a.append(btn('🔊 Сонсох',function(){say(text.replace(/[男女]：/g,''))}),btn('🐢 Удаан',function(){say(text.replace(/[男女]：/g,''),0.65)}))}
+function reveal(a,text){var t=zh('p','zh',text);t.style.whiteSpace='pre-line';a.append(t)}
+function dialog(i){var d=D.x.dialog[i],a=el('article');player(a,d[0]);mcq(a,[d[1],d[2],d[3]],function(r){finish('d',i,'listen')(r?1:0,1);reveal(a,d[0])});
+$('box').replaceChildren(back(listen),a);if(i+1<D.x.dialog.length)$('box').append(btn('Дараагийнх →',function(){speechSynthesis.cancel();dialog(i+1)}))}
+function long(i){var l=D.x.long[i],a=el('article');player(a,l[0]);set(l[1],a,function(ok,n){finish('l',i,'listen')(ok,n);reveal(a,l[0])});$('box').replaceChildren(back(listen),a)}
+function write(){var box=$('box');box.replaceChildren(hdr('Хоёр даалгавар, нийт 40 минут. Жинхэнэ шалгалтад 1-рт нь 4 зураг өгнө.'));
+D.x.write.forEach(function(w,i){box.append(item('w',i,(w[0]==='图'?'Зураг: ':'Сэдэв: ')+w[1],essay))})}
+function essay(i){var w=D.x.write[i],a=el('article'),t=el('textarea'),n=el('small'),k='hsk5-essay'+i;t.rows=10;t.lang='zh-CN';try{t.value=localStorage.getItem(k)||''}catch(e){}
+function upd(){var c=(t.value.match(/[㐀-鿿，。！？、；：“”]/g)||[]).length;n.textContent=c+' / '+w[2]+' тэмдэгт';try{localStorage.setItem(k,t.value)}catch(e){}}
+t.addEventListener('input',upd);upd();a.append(clock(w[2]>100?'25:00':'15:00'),zh('p','zh',w[1]),t,n,el('p','','Шалгах: ① эхлэл–явдал–төгсгөл ② 因为…所以 / 虽然…但是 / 不但…而且 хэрэглэсэн үү ③ 了, 的, 得 зөв үү ④ мэдрэмжээ бичсэн үү'));
+a.append(btn('✓ Дууслаа',function(){finish('w',i,'write')(0,0);write()}));$('box').replaceChildren(back(write),a)}
+function word(){var weak=D.words.filter(function(x){return S.weak[x.h]}),fresh=D.words.filter(function(x){return !S.known[x.h]&&!S.weak[x.h]});
+var review=weak.length&&(!fresh.length||Math.random()<0.35),pool=review?weak:fresh,box=$('box');
+if(!pool.length){box.replaceChildren(el('p','','Бүх үгийг үзлээ.'));return}
+var w=pool[Math.floor(Math.random()*pool.length)],a=el('article'),ans=el('div');ans.hidden=true;
+ans.append(el('p','',w.p+' — '+w.m));var s=D.ex[w.h];if(s){ans.append(zh('p','zh',s[0]),el('p','',s[1]))}
+function mark(k){if(k){S.known[w.h]=1;delete S.weak[w.h]}else{S.weak[w.h]=1}count('word');word()}
+ans.append(btn('✓ Мэднэ',function(){mark(true)}),btn('✗ Мэдэхгүй',function(){mark(false)}));
+a.append(el('small','',(review?'Давталт':'Шинэ')+' · мэддэг '+Object.keys(S.known).length+' · сул '+weak.length),zh('div','big',w.h),btn('🔊',function(){say(w.h)}),btn('Харах',function(){ans.hidden=false}),ans);box.replaceChildren(a)}
+function gram(){var box=$('box'),todo=D.gram.filter(function(g){return !S.gram[g[1]]}),n=quota(D.gram.length);
+box.replaceChildren(el('small','','Өдөрт '+n+' дүрэм. Үлдсэн: '+todo.length+'/'+D.gram.length));
+todo.slice(0,n).forEach(function(g){var a=el('article');a.append(zh('h2','',g[1]),el('p','',g[2]),zh('p','zh',g[3]),el('p','',g[4]),btn('🔊',function(){say(g[3])}),btn('✓ Ойлгосон',function(){S.gram[g[1]]=1;count('gram');a.remove()}));box.append(a)})}
+function show(){clearInterval(timer);if(window.speechSynthesis)speechSynthesis.cancel();({read:read,listen:listen,write:write,word:word,gram:gram})[tab]()}
+document.querySelectorAll('nav button').forEach(function(b){b.addEventListener('click',function(){tab=b.dataset.tab;document.querySelectorAll('nav button').forEach(function(o){o.setAttribute('aria-pressed',o===b)});show()})});
+function get(f){return fetch('data/'+f).then(function(r){if(!r.ok)throw Error(f);return f.indexOf('.json')>0?r.json():r.text()})}
+head();$('box').textContent='Ачаалж байна…';
+Promise.all(['hsk5-reading.json','hsk5-words30.json','hsk-mongolian.json','examples.json','grammar.json','hsk5-exam.json'].map(get)).then(function(d){
+D.read=d[0];D.ex=d[3];var mn={};String(d[2]).split('|').forEach(function(l){var i=l.indexOf('=');if(i>0)mn[l.slice(0,i)]=l.slice(i+1)});
+D.x=d[5];D.words=String(d[1]).split(',').map(function(x){var p=x.split('|');return{h:p[0],p:p[1]||'',m:mn[p[0]]||''}}).filter(function(w){return w.m});
+D.gram=String(d[4]).split('\n').map(function(l){return l.split('|')}).filter(function(g){return g[0]==='5'&&g.length>4});
+head();show()}).catch(function(){$('box').textContent='Өгөгдөл ачаалж чадсангүй. Дахин нээнэ үү.'});
+})();
