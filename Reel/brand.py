@@ -164,7 +164,8 @@ def bumper_outro(im, d, t, line1, line2=None, kind='words'):
     for i, (s, c) in enumerate((('ХАДГАЛ', GOLD), ('ДАГА', SEAL), ('НАЙЗДАА ИЛГЭЭ', CYAN))):
         p = card(d, (180, 760 + i * 130, W - 180, 860 + i * 130), t, 0.35 + i * 0.22, fill='#10203d', line=c, radius=50, width=3)
         if p > 0.5: center(d, s, 786 + i * 130, mn(40), fade(c, p))
-    a3, _ = enter(t, 1.3, 0.4); center(d, BRAND_EN, 1135, mn(30), fade(GOLD, a3))\n    center(d, SITE, 1190, mn(36), fade(MUTED, a3))
+    a3, _ = enter(t, 1.3, 0.4); center(d, BRAND_EN, 1135, mn(30), fade(GOLD, a3))
+    center(d, SITE, 1190, mn(36), fade(MUTED, a3))
     mascot(im, t, 'cheer', pop=seg(t, 0.2, 0.8))
 
 
