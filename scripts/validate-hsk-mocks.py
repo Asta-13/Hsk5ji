@@ -112,6 +112,37 @@ if h5 and h5x:
     if len(h5.get("write", [])) < 4: errors.append("HSK5 writing prompts incomplete")
     if listen_q + 10 + 10 + 15 + 2 != 72: errors.append("HSK5 total must equal 72")
 
+h5v2 = load("data/hsk5-exam-2.json")
+h5xv2 = load("data/hsk5-3-mock-2.json")
+h5rv2 = load("data/hsk5-reading-2.json")
+if h5v2 and h5xv2:
+    dialogs = h5v2.get("dialog", []) + h5xv2.get("dialog", [])
+    long_audio = h5v2.get("long", []) + h5xv2.get("long", [])
+    listen_q = len(dialogs) + sum(len(x[1]) for x in long_audio)
+    if len(dialogs) != 19 or len(long_audio) != 5 or listen_q != 35:
+        errors.append(f"HSK5 Mock 2 listening must have 19 dialogs + 16 long questions; got {listen_q}")
+    for i, q in enumerate(dialogs): check_mcq(f"HSK5 Mock 2 dialog {i+1}", q[2], q[3])
+    for i, p in enumerate(long_audio):
+        for j, q in enumerate(p[1]): check_mcq(f"HSK5 Mock 2 long {i+1} q{j+1}", q[1], q[2])
+    cloze = h5v2.get("cloze", [])[:4]
+    if sum(len(x[1]) for x in cloze) < 10:
+        errors.append("HSK5 Mock 2 cloze bank must contain at least 10 items")
+    n = 0
+    for i, p in enumerate(cloze):
+        for j, q in enumerate(p[1]):
+            n += 1
+            if n <= 10: check_mcq(f"HSK5 Mock 2 cloze {i+1}.{j+1}", q[0], q[1])
+    order = h5v2.get("order", [])[:2]
+    if len(order) != 2 or any(len(x) != 5 for x in order):
+        errors.append("HSK5 Mock 2 ordering must have 2 groups of 5")
+    if len(h5rv2) < 5 or sum(len(p.get("q", [])[:3]) for p in h5rv2[:5]) != 15:
+        errors.append("HSK5 Mock 2 reading must provide 15 questions")
+    else:
+        for i, p in enumerate(h5rv2[:5]):
+            for j, q in enumerate(p.get("q", [])[:3]): check_mcq(f"HSK5 Mock 2 reading {i+1}.{j+1}", q[1], q[2])
+    if len(h5v2.get("write", [])) < 4:
+        errors.append("HSK5 Mock 2 writing prompts incomplete")
+
 # Check every repository JSON data file parses.
 for path in (ROOT / "data").glob("*.json"):
     try: json.loads(path.read_text(encoding="utf-8"))
