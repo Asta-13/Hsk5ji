@@ -1,5 +1,5 @@
 {
-  "source": "Official HSK syllabus 2025-11, vocabulary sequence 2001-2240",
+  "source": "Official HSK syllabus 2025-11, vocabulary sequence 2001-2280",
   "level": 5,
   "entries": [
     {
@@ -1920,6 +1920,326 @@
       "word": "单独",
       "pinyin": "dān dú",
       "mn": "ганцаараа, тусдаа",
+      "status": "added"
+    },
+    {
+      "no": 2241,
+      "level": 5,
+      "word": "单一",
+      "pinyin": "dān yī",
+      "mn": "дан, нэг төрлийн",
+      "status": "already-in-list"
+    },
+    {
+      "no": 2242,
+      "level": 5,
+      "word": "单元",
+      "pinyin": "dān yuán",
+      "mn": "нэгж, бүлэг; байрны блок",
+      "status": "added"
+    },
+    {
+      "no": 2243,
+      "level": 5,
+      "word": "胆小",
+      "pinyin": "dǎn xiǎo",
+      "mn": "хулчгар, аймхай",
+      "status": "already-in-list"
+    },
+    {
+      "no": 2244,
+      "level": 5,
+      "word": "淡",
+      "pinyin": "dàn",
+      "mn": "сул, бүдэг; амт багатай",
+      "status": "added"
+    },
+    {
+      "no": 2245,
+      "level": 5,
+      "word": "当地",
+      "pinyin": "dāng dì",
+      "mn": "тухайн орон нутаг, газар",
+      "status": "added"
+    },
+    {
+      "no": 2246,
+      "level": 5,
+      "word": "当年",
+      "pinyin": "dāng nián",
+      "mn": "тухайн жил; тэр үед",
+      "status": "already-in-list"
+    },
+    {
+      "no": 2247,
+      "level": 5,
+      "word": "当前",
+      "pinyin": "dāng qián",
+      "mn": "одоогийн, өнөөгийн; одоо",
+      "status": "already-in-list"
+    },
+    {
+      "no": 2248,
+      "level": 5,
+      "word": "当中",
+      "pinyin": "dāng zhōng",
+      "mn": "дунд нь, дотор нь",
+      "status": "added"
+    },
+    {
+      "no": 2249,
+      "level": 5,
+      "word": "挡",
+      "pinyin": "dǎng",
+      "mn": "хаах, халхлах, саад болох",
+      "status": "already-in-list"
+    },
+    {
+      "no": 2250,
+      "level": 5,
+      "word": "当",
+      "pinyin": "dàng",
+      "mn": "гэж үзэх, тооцох; ...-аар ажиллах",
+      "status": "added"
+    },
+    {
+      "no": 2251,
+      "level": 5,
+      "word": "当成",
+      "pinyin": "dàng chéng",
+      "mn": "... гэж үзэх, ... хэмээн тооцох",
+      "status": "added"
+    },
+    {
+      "no": 2252,
+      "level": 5,
+      "word": "当作",
+      "pinyin": "dàng zuò",
+      "mn": "... гэж үзэх, ... болгон ашиглах",
+      "status": "added"
+    },
+    {
+      "no": 2253,
+      "level": 5,
+      "word": "导演",
+      "pinyin": "dǎo yǎn",
+      "mn": "найруулах; найруулагч",
+      "status": "added"
+    },
+    {
+      "no": 2254,
+      "level": 5,
+      "word": "导致",
+      "pinyin": "dǎo zhì",
+      "mn": "шалтгаалах, хүргэх, бий болгох",
+      "status": "added"
+    },
+    {
+      "no": 2255,
+      "level": 5,
+      "word": "倒",
+      "pinyin": "dǎo",
+      "mn": "унах, хөмрөх;倒 (урвуу)",
+      "status": "added"
+    },
+    {
+      "no": 2256,
+      "level": 5,
+      "word": "到达",
+      "pinyin": "dào dá",
+      "mn": "хүрэх, очих",
+      "status": "added"
+    },
+    {
+      "no": 2257,
+      "level": 5,
+      "word": "到期",
+      "pinyin": "dào qī",
+      "mn": "хугацаа дуусах, хугацаа нь болох",
+      "status": "added"
+    },
+    {
+      "no": 2258,
+      "level": 5,
+      "word": "道理",
+      "pinyin": "dào lǐ",
+      "mn": "учир шалтгаан, зүй тогтол",
+      "status": "added"
+    },
+    {
+      "no": 2259,
+      "level": 5,
+      "word": "灯光",
+      "pinyin": "dēng guāng",
+      "mn": "гэрэлтүүлэг, гэрлийн тусгал",
+      "status": "added"
+    },
+    {
+      "no": 2260,
+      "level": 5,
+      "word": "登",
+      "pinyin": "dēng",
+      "mn": "авирах, гарах; бүртгэх",
+      "status": "added"
+    },
+    {
+      "no": 2261,
+      "level": 5,
+      "word": "登记",
+      "pinyin": "dēng jì",
+      "mn": "бүртгүүлэх, бүртгэх",
+      "status": "added"
+    },
+    {
+      "no": 2262,
+      "level": 5,
+      "word": "登录",
+      "pinyin": "dēng lù",
+      "mn": "нэвтрэх (системд)",
+      "status": "added"
+    },
+    {
+      "no": 2263,
+      "level": 5,
+      "word": "等待",
+      "pinyin": "děng dài",
+      "mn": "хүлээх",
+      "status": "added"
+    },
+    {
+      "no": 2264,
+      "level": 5,
+      "word": "等候",
+      "pinyin": "děng hòu",
+      "mn": "хүлээх, хүлээн зогсох",
+      "status": "already-in-list"
+    },
+    {
+      "no": 2265,
+      "level": 5,
+      "word": "等于",
+      "pinyin": "děng yú",
+      "mn": "тэнцүү байх, ...-тай адил",
+      "status": "added"
+    },
+    {
+      "no": 2266,
+      "level": 5,
+      "word": "低头",
+      "pinyin": "dī tóu",
+      "mn": "толгой бөхийлгөх",
+      "status": "added"
+    },
+    {
+      "no": 2267,
+      "level": 5,
+      "word": "的确",
+      "pinyin": "dí què",
+      "mn": "үнэхээр, гарцаагүй",
+      "status": "added"
+    },
+    {
+      "no": 2268,
+      "level": 5,
+      "word": "敌人",
+      "pinyin": "dí rén",
+      "mn": "дайсан",
+      "status": "added"
+    },
+    {
+      "no": 2269,
+      "level": 5,
+      "word": "地理",
+      "pinyin": "dì lǐ",
+      "mn": "газар зүй",
+      "status": "added"
+    },
+    {
+      "no": 2270,
+      "level": 5,
+      "word": "地面",
+      "pinyin": "dì miàn",
+      "mn": "газар, газрын гадаргуу",
+      "status": "added"
+    },
+    {
+      "no": 2271,
+      "level": 5,
+      "word": "地区",
+      "pinyin": "dì qū",
+      "mn": "бүс нутаг, газар орон",
+      "status": "added"
+    },
+    {
+      "no": 2272,
+      "level": 5,
+      "word": "地位",
+      "pinyin": "dì wèi",
+      "mn": "байр суурь, статус",
+      "status": "added"
+    },
+    {
+      "no": 2273,
+      "level": 5,
+      "word": "地下",
+      "pinyin": "dì xià",
+      "mn": "газар доорх; нууц",
+      "status": "added"
+    },
+    {
+      "no": 2274,
+      "level": 5,
+      "word": "地震",
+      "pinyin": "dì zhèn",
+      "mn": "газар хөдлөлт",
+      "status": "already-in-list"
+    },
+    {
+      "no": 2275,
+      "level": 5,
+      "word": "递",
+      "pinyin": "dì",
+      "mn": "дамжуулах, гардуулж өгөх",
+      "status": "already-in-list"
+    },
+    {
+      "no": 2276,
+      "level": 5,
+      "word": "点心",
+      "pinyin": "diǎn xin",
+      "mn": "зууш, амттан",
+      "status": "added"
+    },
+    {
+      "no": 2277,
+      "level": 5,
+      "word": "点赞",
+      "pinyin": "diǎn zàn",
+      "mn": "лайк дарах, таалагдсанаа илэрхийлэх",
+      "status": "added"
+    },
+    {
+      "no": 2278,
+      "level": 5,
+      "word": "电池",
+      "pinyin": "diàn chí",
+      "mn": "зай, батарей",
+      "status": "already-in-list"
+    },
+    {
+      "no": 2279,
+      "level": 5,
+      "word": "电动",
+      "pinyin": "diàn dòng",
+      "mn": "цахилгаан хөдөлгүүртэй",
+      "status": "added"
+    },
+    {
+      "no": 2280,
+      "level": 5,
+      "word": "电器",
+      "pinyin": "diàn qì",
+      "mn": "цахилгаан хэрэгсэл",
       "status": "added"
     }
   ],
