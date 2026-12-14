@@ -95,7 +95,7 @@
     function filterMenu(){
       var q=menuInput.value.trim().toLocaleLowerCase();
       var shown=0;
-      $('.tab[data-t],.tab.mi[href]',menuGrid).forEach(function(tab){
+      $$('.tab[data-t],.tab.mi[href]',menuGrid).forEach(function(tab){
         /* Never override the app's own hidden state (for example owner-only admin tab). */
         var available=!tab.hidden;
         var match=available&&(!q||(tab.textContent||'').toLocaleLowerCase().indexOf(q)>-1);
@@ -107,7 +107,7 @@
         var visible=group.tabs.some(function(id){var tab=$('.tab[data-t="'+id+'"]',menuGrid);return tab&&!tab.hidden&&!tab.classList.contains('menu-filter-hidden')});
         if(heading)heading.hidden=!visible;
       });
-      var extrasVisible=$('.tab.mi[href]',menuGrid).some(function(link){return !link.hidden&&!link.classList.contains('menu-filter-hidden')});
+      var extrasVisible=$$('.tab.mi[href]',menuGrid).some(function(link){return !link.hidden&&!link.classList.contains('menu-filter-hidden')});
       if(headings.extras)headings.extras.hidden=!extrasVisible;
       noResults.hidden=shown>0;
     }
