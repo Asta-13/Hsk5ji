@@ -7,7 +7,7 @@ const source = readFileSync(new URL('../src/app/08-server-offline-mistakes-effec
 const match = source.match(/function gSelect\(pool,limit\)\{[\s\S]*?\n  \}/);
 assert.ok(match, 'gSelect() exists');
 
-function select(pool, misses = {}, srs = [], favorites = []) {
+function select(pool, misses = {}, srs = [], favorites = [], limit = pool.length) {
   const context = {
     hasProfile: () => true,
     S: { profile: { miss: misses, fav: Object.fromEntries(favorites.map(h => [h, {}])) } },
@@ -15,7 +15,7 @@ function select(pool, misses = {}, srs = [], favorites = []) {
     srsDue: () => srs,
     Math
   };
-  return new vm.Script('(' + match[0].replace('function gSelect', 'function') + ')').runInNewContext(context)(pool, pool.length);
+  return new vm.Script('(' + match[0].replace('function gSelect', 'function') + ')').runInNewContext(context)(pool, limit);
 }
 
 test('adaptive game selection prioritizes due mistakes before due SRS words', () => {
