@@ -1,5 +1,5 @@
 {
-  "source": "Official HSK syllabus 2025-11, vocabulary sequence 2001-2160",
+  "source": "Official HSK syllabus 2025-11, vocabulary sequence 2001-2200",
   "level": 5,
   "entries": [
     {
@@ -1280,6 +1280,326 @@
       "word": "充分",
       "pinyin": "chōng fèn",
       "mn": "хангалттай, бүрэн",
+      "status": "added"
+    },
+    {
+      "no": 2161,
+      "level": 5,
+      "word": "充满",
+      "pinyin": "chōng mǎn",
+      "mn": "дүүрэн байх, дүүргэх",
+      "status": "added"
+    },
+    {
+      "no": 2162,
+      "level": 5,
+      "word": "充值",
+      "pinyin": "chōng zhí",
+      "mn": "данс, карт цэнэглэх; үлдэгдэл нэмэх",
+      "status": "added"
+    },
+    {
+      "no": 2163,
+      "level": 5,
+      "word": "充足",
+      "pinyin": "chōng zú",
+      "mn": "хангалттай, хүрэлцээтэй",
+      "status": "already-in-list"
+    },
+    {
+      "no": 2164,
+      "level": 5,
+      "word": "虫子",
+      "pinyin": "chóng zi",
+      "mn": "шавж, хорхой",
+      "status": "added"
+    },
+    {
+      "no": 2165,
+      "level": 5,
+      "word": "重复",
+      "pinyin": "chóng fù",
+      "mn": "давтах; давтагдах",
+      "status": "added"
+    },
+    {
+      "no": 2166,
+      "level": 5,
+      "word": "宠物",
+      "pinyin": "chǒng wù",
+      "mn": "гэрийн тэжээвэр амьтан",
+      "status": "added"
+    },
+    {
+      "no": 2167,
+      "level": 5,
+      "word": "抽",
+      "pinyin": "chōu",
+      "mn": "сугалах, татах; сорох",
+      "status": "added"
+    },
+    {
+      "no": 2168,
+      "level": 5,
+      "word": "丑",
+      "pinyin": "chǒu",
+      "mn": "муухай, үзэмжгүй; шороон үхэр жил",
+      "status": "already-in-list"
+    },
+    {
+      "no": 2169,
+      "level": 5,
+      "word": "臭",
+      "pinyin": "chòu",
+      "mn": "өмхий, муухай үнэртэй",
+      "status": "already-in-list"
+    },
+    {
+      "no": 2170,
+      "level": 5,
+      "word": "出版",
+      "pinyin": "chū bǎn",
+      "mn": "хэвлэн гаргах",
+      "status": "already-in-list"
+    },
+    {
+      "no": 2171,
+      "level": 5,
+      "word": "出色",
+      "pinyin": "chū sè",
+      "mn": "онцгой сайн, гарамгай",
+      "status": "added"
+    },
+    {
+      "no": 2172,
+      "level": 5,
+      "word": "出售",
+      "pinyin": "chū shòu",
+      "mn": "худалдах, борлуулах",
+      "status": "added"
+    },
+    {
+      "no": 2173,
+      "level": 5,
+      "word": "出席",
+      "pinyin": "chū xí",
+      "mn": "оролцох, хүрэлцэн ирэх",
+      "status": "added"
+    },
+    {
+      "no": 2174,
+      "level": 5,
+      "word": "出自",
+      "pinyin": "chū zì",
+      "mn": "...-аас гаралтай, ...-аас үүдэлтэй",
+      "status": "added"
+    },
+    {
+      "no": 2175,
+      "level": 5,
+      "word": "初",
+      "pinyin": "chū",
+      "mn": "эхлэл, анхны; эхэндээ",
+      "status": "added"
+    },
+    {
+      "no": 2176,
+      "level": 5,
+      "word": "初级",
+      "pinyin": "chū jí",
+      "mn": "анхан шатны",
+      "status": "added"
+    },
+    {
+      "no": 2177,
+      "level": 5,
+      "word": "初期",
+      "pinyin": "chū qī",
+      "mn": "эхний үе, эхэн үе",
+      "status": "already-in-list"
+    },
+    {
+      "no": 2178,
+      "level": 5,
+      "word": "除夕",
+      "pinyin": "chú xī",
+      "mn": "билгийн тооллын жилийн сүүлчийн орой",
+      "status": "already-in-list"
+    },
+    {
+      "no": 2179,
+      "level": 5,
+      "word": "处",
+      "pinyin": "chǔ",
+      "mn": "байрлуулах, зохицуулах; харьцах",
+      "status": "added"
+    },
+    {
+      "no": 2180,
+      "level": 5,
+      "word": "处理",
+      "pinyin": "chǔ lǐ",
+      "mn": "шийдвэрлэх, зохицуулах, боловсруулах",
+      "status": "added"
+    },
+    {
+      "no": 2181,
+      "level": 5,
+      "word": "处于",
+      "pinyin": "chǔ yú",
+      "mn": "... байдалд байх, ...-д орших",
+      "status": "added"
+    },
+    {
+      "no": 2182,
+      "level": 5,
+      "word": "处",
+      "pinyin": "chù",
+      "mn": "газар, байр; хэсэг",
+      "status": "added"
+    },
+    {
+      "no": 2183,
+      "level": 5,
+      "word": "传",
+      "pinyin": "chuán",
+      "mn": "дамжуулах, уламжлуулах; түгээх",
+      "status": "added"
+    },
+    {
+      "no": 2184,
+      "level": 5,
+      "word": "传播",
+      "pinyin": "chuán bō",
+      "mn": "түгээх, дэлгэрүүлэх",
+      "status": "added"
+    },
+    {
+      "no": 2185,
+      "level": 5,
+      "word": "传递",
+      "pinyin": "chuán dì",
+      "mn": "дамжуулах, хүргэх",
+      "status": "already-in-list"
+    },
+    {
+      "no": 2186,
+      "level": 5,
+      "word": "传说",
+      "pinyin": "chuán shuō",
+      "mn": "домог, яриа; домоглох",
+      "status": "added"
+    },
+    {
+      "no": 2187,
+      "level": 5,
+      "word": "传统",
+      "pinyin": "chuán tǒng",
+      "mn": "уламжлал; уламжлалт",
+      "status": "added"
+    },
+    {
+      "no": 2188,
+      "level": 5,
+      "word": "窗台",
+      "pinyin": "chuāng tái",
+      "mn": "цонхны тавцан",
+      "status": "added"
+    },
+    {
+      "no": 2189,
+      "level": 5,
+      "word": "床单",
+      "pinyin": "chuáng dān",
+      "mn": "орны даавуу",
+      "status": "added"
+    },
+    {
+      "no": 2190,
+      "level": 5,
+      "word": "创新",
+      "pinyin": "chuàng xīn",
+      "mn": "шинэ санаа гаргах, инновац хийх",
+      "status": "added"
+    },
+    {
+      "no": 2191,
+      "level": 5,
+      "word": "创业",
+      "pinyin": "chuàng yè",
+      "mn": "бизнес эхлүүлэх, компани байгуулах",
+      "status": "added"
+    },
+    {
+      "no": 2192,
+      "level": 5,
+      "word": "创造",
+      "pinyin": "chuàng zào",
+      "mn": "бүтээх, бий болгох",
+      "status": "added"
+    },
+    {
+      "no": 2193,
+      "level": 5,
+      "word": "创作",
+      "pinyin": "chuàng zuò",
+      "mn": "уран бүтээл туурвих; бүтээл",
+      "status": "added"
+    },
+    {
+      "no": 2194,
+      "level": 5,
+      "word": "词汇",
+      "pinyin": "cí huì",
+      "mn": "үгсийн сан, үгийн бүрдэл",
+      "status": "added"
+    },
+    {
+      "no": 2195,
+      "level": 5,
+      "word": "辞职",
+      "pinyin": "cí zhí",
+      "mn": "ажлаасаа гарах, огцрох",
+      "status": "already-in-list"
+    },
+    {
+      "no": 2196,
+      "level": 5,
+      "word": "此后",
+      "pinyin": "cǐ hòu",
+      "mn": "үүнээс хойш, түүнээс хойш",
+      "status": "already-in-list"
+    },
+    {
+      "no": 2197,
+      "level": 5,
+      "word": "此前",
+      "pinyin": "cǐ qián",
+      "mn": "үүнээс өмнө, түүнээс өмнө",
+      "status": "added"
+    },
+    {
+      "no": 2198,
+      "level": 5,
+      "word": "此时",
+      "pinyin": "cǐ shí",
+      "mn": "энэ үед, тухайн мөчид",
+      "status": "already-in-list"
+    },
+    {
+      "no": 2199,
+      "level": 5,
+      "word": "刺激",
+      "pinyin": "cì jī",
+      "mn": "өдөх, цочроох; өдөөлт",
+      "status": "added"
+    },
+    {
+      "no": 2200,
+      "level": 5,
+      "word": "从不",
+      "pinyin": "cóng bù",
+      "mn": "хэзээ ч ...-гүй, огт ...-даггүй",
       "status": "added"
     }
   ]
