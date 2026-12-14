@@ -594,3 +594,17 @@ img.tbzh{background:transparent;object-fit:cover;box-shadow:0 2px 8px rgba(0,0,0
 .ocline rt{font-size:.62rem;color:#7fe3ff}
 .ocgo{width:100%;text-align:left;background:none;border:0;border-bottom:1px solid var(--line);color:inherit;font:inherit;cursor:pointer}
 .ocsn{flex:1}
+
+/* ---------- Accessible, touch-first Hanzi scramble game ---------- */
+.sc-board{display:grid;gap:14px;width:100%;max-width:680px;margin:0 auto}
+.sc-answer{display:flex;justify-content:center;align-items:center;flex-wrap:wrap;gap:7px;min-height:72px;padding:12px;border:1px dashed var(--accent);border-radius:16px;background:var(--accent-soft)}
+.sc-bank{display:flex;justify-content:center;align-items:center;flex-wrap:wrap;gap:9px;padding:12px;border:1px solid var(--line);border-radius:16px;background:rgba(84,230,255,.035)}
+.sc-tile{display:grid;place-items:center;min-width:52px;min-height:54px;padding:7px 10px;border:1px solid var(--line);border-radius:12px;background:var(--surface);color:var(--fg);font-family:var(--font-han);font-size:1.55rem;font-weight:800;cursor:pointer;touch-action:manipulation;transition:transform .12s ease,border-color .12s ease,background .12s ease}
+.sc-tile:active{transform:scale(.95)}
+.sc-tile.placed{border-color:var(--accent);background:var(--accent-soft)}
+.sc-tile.ghost{opacity:.2;border-style:dashed}
+.sc-tile:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+.sc-placeholder{align-self:center;color:var(--muted);font-size:.9rem;text-align:center}
+.sc-actions{display:flex;justify-content:center;gap:8px;flex-wrap:wrap}
+.sc-sub{margin-top:5px;color:var(--muted);font:600 .92rem var(--font-body)}
+@media(max-width:420px){.sc-tile{min-width:46px;min-height:50px;font-size:1.35rem;padding:6px 8px}.sc-answer,.sc-bank{gap:6px;padding:9px}}

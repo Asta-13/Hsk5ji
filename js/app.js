@@ -34,6 +34,12 @@ var DATA=window.DATA;
     accNone:["Имэйл холбоогүй (хуучин нэр: {n}). Доор имэйлээ холбоно уу.","No email linked (old login: {n}). Link one below.","Email не привязан (прежний логин: {n}). Привяжите его ниже.","メール未登録（以前のログイン名：{n}）。下でメールを登録してください。"],
     speakErr:["Энэ төхөөрөмж хятад дуу хоолой дэмжихгүй байна.","This device has no Chinese voice","Это устройство не поддерживает китайский голос","この端末は中国語の音声に対応していません"],
     playTitle:["Тоглоом ба оноо","Games & XP","Игры и XP","ゲームとXP"],
+    gScramble:["🧩 Ханзны эвлүүлэг","🧩 Hanzi scramble","🧩 Собери иероглиф","🧩 漢字パズル"],
+    scTap:["Доорх ханзнуудыг зөв дарааллаар байрлуул","Arrange the characters in the correct order","Расставь иероглифы в правильном порядке","漢字を正しい順番に並べよう"],
+    scUndo:["Буцаах","Undo","Отменить","戻す"],
+    scReset:["Дахин эхлэх","Reset","Сбросить","やり直す"],
+    scCheck:["Шалгах","Check","Проверить","確認"],
+    scIncomplete:["Бүх хэсгийг байрлуулсны дараа шалгана уу.","Place every tile before checking.","Размести все части перед проверкой.","すべてのタイルを置いてから確認してください。"],
     gMean:["🎯 Утга тааруулах (10 асуулт)","🎯 Match the meaning (10 questions)","🎯 Подбери значение (10 вопросов)","🎯 意味を選ぼう（10問）"],
     gType:["⌨️ Утгыг хараад ханз бичих","⌨️ Type the Hanzi from its meaning","⌨️ Напиши иероглиф по значению","⌨️ 意味を見て漢字を入力"],
     typePlaceholder:["Хятад ханзаар бич…","Type the Chinese characters…","Введи иероглифы…","漢字を入力…"],
@@ -3585,7 +3591,7 @@ var DATA=window.DATA;
     return pool.filter(function(w,i,a){return w&&w.h&&w.m&&a.findIndex(function(x){return x&&x.h===w.h})===i})
       .map(function(w){return {w:w,rank:due[w.h]||0,noise:Math.random()}})
       .sort(function(a,b){return b.rank-a.rank||b.noise-a.noise})
-      .slice(0,Math.max(0,limit||pool.length)).map(function(x){return x.w});
+      .slice(0,Math.max(0,limit==null?pool.length:limit)).map(function(x){return x.w});
   }
   /* тоглоомын түвшин: «Авто» = миний түвшин ба нэг түвшин доош, эсвэл гараар сонгосон HSK түвшин */
   function plLvSel(){var v=0;try{v=+lget('hsk-pl')||0}catch(e){}return v>=1&&v<=6?v:0}
@@ -3599,6 +3605,7 @@ var DATA=window.DATA;
     }
     var P=gPool(),src;
     if(custom)src=shuf(custom).slice(0,10);
+    else if(mode==='scramble')src=gSelect(P.mine.length>=5?P.mine:P.all,40).filter(function(w){return Array.from(w.h||'').length>=2}).slice(0,10);
     else if(mode==='write'){
       var ms=hasProfile()?missMap():{},pool=(P.mine.length>=5?P.mine:P.all).filter(function(w){var n=Array.from(w.h).filter(function(c){return /[\u4e00-\u9fff]/.test(c)}).length;return n>=1&&n<=3});
       src=shuf(pool.filter(function(w){return ms[w.h]})).concat(shuf(pool.filter(function(w){return !ms[w.h]}))).slice(0,5);
@@ -3634,6 +3641,7 @@ var DATA=window.DATA;
     }
     $('plOpts').className='list m-'+GM.mode;
     $('plBuilt').textContent='';$('plBuilt').style.color='';
+    if(GM.mode==='scramble'){scrambleStart(q);return}
     if(GM.mode==='build'){sbStart(q);return}
     if(GM.mode==='match'){mcStart(q);return}
     if(GM.mode==='tone'){tnStart(q);return}
@@ -4235,6 +4243,7 @@ var DATA=window.DATA;
             setTimeout(function(){if(GM!==g)return;g.i++;nextQ()},1000);
           }
         }else{
+          gMiss(a.w);srsGrade(a.w.h,0);gMiss(b.w);srsGrade(b.w.h,0);cmb(false);
           m.lock=1;a.bad=b.bad=true;mcRender();
           setTimeout(function(){if(GM!==g)return;a.open=b.open=false;a.bad=b.bad=false;m.open=[];m.lock=0;mcRender()},850);
         }
@@ -4242,6 +4251,57 @@ var DATA=window.DATA;
       }
       mcRender();
     }
+  });
+
+
+  /* ---------- 🧩 Ханзны эвлүүлэг: утгыг хараад ханзны хэсгүүдийг зөв дарааллаар байрлуулах ---------- */
+  function scrambleStart(q){
+    var chars=Array.from(String(q.h||''));
+    if(chars.length<2){GM.i++;nextQ();return}
+    var tiles=chars.map(function(t,id){return {id:id,t:t}}),mixed=shuf(tiles.slice()),tries=0;
+    while(tries++<8&&mixed.map(function(x){return x.t}).join('')===q.h)mixed=shuf(tiles.slice());
+    GM.q=q;GM.lock=0;GM.scramble={tiles:mixed,placed:[],state:''};
+    $('plPrompt').innerHTML='<div class="sb-tr">'+esc(mn(q.m))+'</div><div class="sc-sub">'+esc(q.p||'')+'</div>';
+    scrambleRender();
+  }
+  function scrambleRender(){
+    var g=GM&&GM.scramble;if(!g)return;
+    var used={},by={},disabled=GM.lock?' disabled':'';
+    g.tiles.forEach(function(x){by[x.id]=x});
+    g.placed.forEach(function(id){used[id]=1});
+    var answer=g.placed.length?g.placed.map(function(id){return '<button type="button" class="sc-tile placed" data-sc-remove="'+id+'" lang="zh"'+disabled+'>'+esc(by[id].t)+'</button>'}).join(''):'<span class="sc-placeholder">'+esc(T('scTap'))+'</span>';
+    var bank=g.tiles.map(function(x){return used[x.id]?'<span class="sc-tile ghost" aria-hidden="true">'+esc(x.t)+'</span>':'<button type="button" class="sc-tile" data-sc-tile="'+x.id+'" lang="zh"'+disabled+'>'+esc(x.t)+'</button>'}).join('');
+    $('plOpts').innerHTML='<div class="sc-board"><div class="sc-answer" lang="zh">'+answer+'</div><div class="sc-bank">'+bank+'</div><div class="sc-actions"><button type="button" class="btn ghost small" data-sc-undo="1"'+disabled+'>'+esc(T('scUndo'))+'</button><button type="button" class="btn ghost small" data-sc-reset="1"'+disabled+'>'+esc(T('scReset'))+'</button><button type="button" class="btn small" data-sc-check="1"'+disabled+'>'+esc(T('scCheck'))+'</button></div></div>';
+  }
+  function scrambleCheck(){
+    var g=GM,sc=g&&g.scramble;if(!sc||g.lock)return;
+    if(sc.placed.length!==sc.tiles.length){$('plBuilt').textContent=T('scIncomplete');return}
+    var by={};sc.tiles.forEach(function(x){by[x.id]=x});
+    var answer=sc.placed.map(function(id){return by[id].t}).join(''),ok=answer===g.q.h;
+    g.lock=1;sc.state=ok?'ok':'no';cmb(ok);
+    $('plBuilt').style.color=ok?'var(--ok)':'var(--bad)';
+    $('plBuilt').innerHTML=(ok?'✓ ':'✗ ')+revHtml(g.q);
+    if(ok){
+      g.ok++;gCorrect(g.q);$('plScore').textContent=scoreTxt();
+      try{speak(g.q.h)}catch(e){}
+      setTimeout(function(){if(GM!==g)return;g.lock=0;g.i++;nextQ()},1000);
+    }else{
+      gMiss(g.q);srsGrade(g.q.h,0);$('plScore').textContent=scoreTxt();holdNext(g);
+    }
+    scrambleRender();
+  }
+  document.addEventListener('click',function(e){
+    var g=GM;if(!g||g.mode!=='scramble'||!g.scramble||g.lock||!e.target.closest)return;
+    var b=e.target.closest('[data-sc-tile],[data-sc-remove],[data-sc-undo],[data-sc-reset],[data-sc-check]');
+    if(!b)return;
+    if(b.hasAttribute('data-sc-tile')){
+      var id=+b.dataset.scTile;if(g.scramble.placed.indexOf(id)<0)g.scramble.placed.push(id);
+      scrambleRender();if(g.scramble.placed.length===g.scramble.tiles.length)scrambleCheck();return;
+    }
+    if(b.hasAttribute('data-sc-remove')){var rid=+b.dataset.scRemove;g.scramble.placed=g.scramble.placed.filter(function(x){return x!==rid});scrambleRender();return}
+    if(b.hasAttribute('data-sc-undo')){g.scramble.placed.pop();scrambleRender();return}
+    if(b.hasAttribute('data-sc-reset')){g.scramble.placed=[];$('plBuilt').textContent='';scrambleRender();return}
+    if(b.hasAttribute('data-sc-check')){scrambleCheck();return}
   });
 
   /* тоглоомын цэсийн товчнуудыг «дүрс + нэр» тайл болгоно */

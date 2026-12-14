@@ -556,6 +556,7 @@
             setTimeout(function(){if(GM!==g)return;g.i++;nextQ()},1000);
           }
         }else{
+          gMiss(a.w);srsGrade(a.w.h,0);gMiss(b.w);srsGrade(b.w.h,0);cmb(false);
           m.lock=1;a.bad=b.bad=true;mcRender();
           setTimeout(function(){if(GM!==g)return;a.open=b.open=false;a.bad=b.bad=false;m.open=[];m.lock=0;mcRender()},850);
         }
@@ -563,6 +564,57 @@
       }
       mcRender();
     }
+  });
+
+
+  /* ---------- 🧩 Ханзны эвлүүлэг: утгыг хараад ханзны хэсгүүдийг зөв дарааллаар байрлуулах ---------- */
+  function scrambleStart(q){
+    var chars=Array.from(String(q.h||''));
+    if(chars.length<2){GM.i++;nextQ();return}
+    var tiles=chars.map(function(t,id){return {id:id,t:t}}),mixed=shuf(tiles.slice()),tries=0;
+    while(tries++<8&&mixed.map(function(x){return x.t}).join('')===q.h)mixed=shuf(tiles.slice());
+    GM.q=q;GM.lock=0;GM.scramble={tiles:mixed,placed:[],state:''};
+    $('plPrompt').innerHTML='<div class="sb-tr">'+esc(mn(q.m))+'</div><div class="sc-sub">'+esc(q.p||'')+'</div>';
+    scrambleRender();
+  }
+  function scrambleRender(){
+    var g=GM&&GM.scramble;if(!g)return;
+    var used={},by={},disabled=GM.lock?' disabled':'';
+    g.tiles.forEach(function(x){by[x.id]=x});
+    g.placed.forEach(function(id){used[id]=1});
+    var answer=g.placed.length?g.placed.map(function(id){return '<button type="button" class="sc-tile placed" data-sc-remove="'+id+'" lang="zh"'+disabled+'>'+esc(by[id].t)+'</button>'}).join(''):'<span class="sc-placeholder">'+esc(T('scTap'))+'</span>';
+    var bank=g.tiles.map(function(x){return used[x.id]?'<span class="sc-tile ghost" aria-hidden="true">'+esc(x.t)+'</span>':'<button type="button" class="sc-tile" data-sc-tile="'+x.id+'" lang="zh"'+disabled+'>'+esc(x.t)+'</button>'}).join('');
+    $('plOpts').innerHTML='<div class="sc-board"><div class="sc-answer" lang="zh">'+answer+'</div><div class="sc-bank">'+bank+'</div><div class="sc-actions"><button type="button" class="btn ghost small" data-sc-undo="1"'+disabled+'>'+esc(T('scUndo'))+'</button><button type="button" class="btn ghost small" data-sc-reset="1"'+disabled+'>'+esc(T('scReset'))+'</button><button type="button" class="btn small" data-sc-check="1"'+disabled+'>'+esc(T('scCheck'))+'</button></div></div>';
+  }
+  function scrambleCheck(){
+    var g=GM,sc=g&&g.scramble;if(!sc||g.lock)return;
+    if(sc.placed.length!==sc.tiles.length){$('plBuilt').textContent=T('scIncomplete');return}
+    var by={};sc.tiles.forEach(function(x){by[x.id]=x});
+    var answer=sc.placed.map(function(id){return by[id].t}).join(''),ok=answer===g.q.h;
+    g.lock=1;sc.state=ok?'ok':'no';cmb(ok);
+    $('plBuilt').style.color=ok?'var(--ok)':'var(--bad)';
+    $('plBuilt').innerHTML=(ok?'✓ ':'✗ ')+revHtml(g.q);
+    if(ok){
+      g.ok++;gCorrect(g.q);$('plScore').textContent=scoreTxt();
+      try{speak(g.q.h)}catch(e){}
+      setTimeout(function(){if(GM!==g)return;g.lock=0;g.i++;nextQ()},1000);
+    }else{
+      gMiss(g.q);srsGrade(g.q.h,0);$('plScore').textContent=scoreTxt();holdNext(g);
+    }
+    scrambleRender();
+  }
+  document.addEventListener('click',function(e){
+    var g=GM;if(!g||g.mode!=='scramble'||!g.scramble||g.lock||!e.target.closest)return;
+    var b=e.target.closest('[data-sc-tile],[data-sc-remove],[data-sc-undo],[data-sc-reset],[data-sc-check]');
+    if(!b)return;
+    if(b.hasAttribute('data-sc-tile')){
+      var id=+b.dataset.scTile;if(g.scramble.placed.indexOf(id)<0)g.scramble.placed.push(id);
+      scrambleRender();if(g.scramble.placed.length===g.scramble.tiles.length)scrambleCheck();return;
+    }
+    if(b.hasAttribute('data-sc-remove')){var rid=+b.dataset.scRemove;g.scramble.placed=g.scramble.placed.filter(function(x){return x!==rid});scrambleRender();return}
+    if(b.hasAttribute('data-sc-undo')){g.scramble.placed.pop();scrambleRender();return}
+    if(b.hasAttribute('data-sc-reset')){g.scramble.placed=[];$('plBuilt').textContent='';scrambleRender();return}
+    if(b.hasAttribute('data-sc-check')){scrambleCheck();return}
   });
 
   /* тоглоомын цэсийн товчнуудыг «дүрс + нэр» тайл болгоно */
