@@ -2,7 +2,7 @@
 var $=function(i){return document.getElementById(i)},EXAM=new Date(2027,0,9),KEY='hsk5-plan',D={},tab='read',timer;
 var now=new Date(),today=new Date(now.getFullYear(),now.getMonth(),now.getDate()),left=Math.max(0,Math.round((EXAM-today)/864e5));
 var tk=today.getFullYear()+'-'+(today.getMonth()+1)+'-'+today.getDate();
-var S={known:{},weak:{},read:{},gram:{},day:{}};try{S=Object.assign(S,JSON.parse(localStorage.getItem(KEY)||'{}'))}catch(e){}
+var S={known:{},weak:{},review:{},weakGram:{},read:{},gram:{},day:{}};try{S=Object.assign(S,JSON.parse(localStorage.getItem(KEY)||'{}'))}catch(e){}
 function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
 function count(k){var d=S.day[tk]||(S.day[tk]={});d[k]=(d[k]||0)+1;save();head()}
 // шалгалтын өмнөх сүүлийн 5 хоногийг давталтад үлдээнэ
@@ -46,24 +46,55 @@ function essay(i){var w=D.x.write[i],a=el('article'),t=el('textarea'),n=el('smal
 function upd(){var c=(t.value.match(/[㐀-鿿，。！？、；：“”]/g)||[]).length;n.textContent=c+' / '+w[2]+' тэмдэгт';try{localStorage.setItem(k,t.value)}catch(e){}}
 t.addEventListener('input',upd);upd();a.append(clock(w[2]>100?'25:00':'15:00'),zh('p','zh',w[1]),t,n,el('p','','Шалгах: ① эхлэл–явдал–төгсгөл ② 因为…所以 / 虽然…但是 / 不但…而且 хэрэглэсэн үү ③ 了, 的, 得 зөв үү ④ мэдрэмжээ бичсэн үү'));
 a.append(btn('✓ Дууслаа',function(){finish('w',i,'write')(0,0);write()}));$('box').replaceChildren(back(write),a)}
-function word(){var weak=D.words.filter(function(x){return S.weak[x.h]}),fresh=D.words.filter(function(x){return !S.known[x.h]&&!S.weak[x.h]});
-var review=weak.length&&(!fresh.length||Math.random()<0.35),pool=review?weak:fresh,box=$('box');
-if(!pool.length){box.replaceChildren(el('p','','Бүх үгийг үзлээ.'));return}
-var w=pool[Math.floor(Math.random()*pool.length)],a=el('article'),ans=el('div');ans.hidden=true;
-ans.append(el('p','',w.p+' — '+w.m));var s=D.ex[w.h];if(s){ans.append(zh('p','zh',s[0]),el('p','',s[1]))}
-function mark(k){if(k){S.known[w.h]=1;delete S.weak[w.h]}else{S.weak[w.h]=1}count('word');word()}
-ans.append(btn('✓ Мэднэ',function(){mark(true)}),btn('✗ Мэдэхгүй',function(){mark(false)}));
-a.append(el('small','',(review?'Давталт':'Шинэ')+' · мэддэг '+Object.keys(S.known).length+' · сул '+weak.length),zh('div','big',w.h),btn('🔊',function(){say(w.h)}),btn('Харах',function(){ans.hidden=false}),ans);box.replaceChildren(a)}
-function gram(){var box=$('box'),todo=D.gram.filter(function(g){return !S.gram[g[1]]}),n=quota(D.gram.length);
-box.replaceChildren(el('small','','Өдөрт '+n+' дүрэм. Үлдсэн: '+todo.length+'/'+D.gram.length));
-todo.slice(0,n).forEach(function(g){var a=el('article');a.append(zh('h2','',g[1]),el('p','',g[2]),zh('p','zh',g[3]),el('p','',g[4]),btn('🔊',function(){say(g[3])}),btn('✓ Ойлгосон',function(){S.gram[g[1]]=1;count('gram');a.remove()}));box.append(a)})}
-function show(){clearInterval(timer);if(window.speechSynthesis)speechSynthesis.cancel();({read:read,listen:listen,write:write,word:word,gram:gram})[tab]()}
+function word(){
+S.review=S.review||{};
+var nowMs=Date.now(),due=D.words.filter(function(x){return S.review[x.h]&&S.review[x.h].due<=nowMs}),weak=D.words.filter(function(x){return S.weak[x.h]}),fresh=D.words.filter(function(x){return !S.review[x.h]&&!S.known[x.h]&&!S.weak[x.h]});
+var pool=due.length?due:(weak.length?weak:fresh),box=$('box');
+if(!pool.length){box.replaceChildren(el('p','','Өнөөдрийн шинэ болон давтах үгс дууслаа. Маргаашийн давталтаа хүлээгээрэй.'));return}
+var w=pool[Math.floor(Math.random()*pool.length)],a=el('article'),hint=el('p',''),result=el('p',''),opts=el('div'),answered=false;
+var choices=shuf([w].concat(shuf(D.words.filter(function(x){return x.h!==w.h&&x.m&&x.m!==w.m})).slice(0,3)));
+a.append(el('small','',(due.indexOf(w)>-1?'Хугацаа болсон давталт':weak.indexOf(w)>-1?'Сул үг':'Шинэ үг')+' · шинэ '+fresh.length+' · давтах '+(due.length+weak.length)));
+a.append(zh('div','big',w.h),el('p','',w.p||''));
+choices=shuf(choices);
+choices.forEach(function(x){var b=btn(x.m,function(){
+if(answered)return;answered=true;
+opts.querySelectorAll('button').forEach(function(z){z.disabled=true});
+var good=x.h===w.h;b.classList.add(good?'ok':'no');
+if(!good){opts.querySelectorAll('button').forEach(function(z){if(z.textContent===w.m)z.classList.add('ok')})}
+result.textContent=good?'✓ Зөв. Утгыг өгүүлбэрт нь хэрэглэж чадвал баттай сурсан гэсэн үг.':'✗ Зөв хариулт: '+w.m;
+hint.textContent=(D.ex[w.h]&&D.ex[w.h][0]?'Жишээ: '+D.ex[w.h][0]+' — '+D.ex[w.h][1]:'');
+var prev=S.review[w.h]||{level:0},level=good?Math.min(5,(prev.level||0)+1):0,days=[1,1,2,4,7,15];
+S.review[w.h]={level:level,due:Date.now()+days[level]*864e5,last:Date.now()};
+if(good){S.known[w.h]=1;delete S.weak[w.h]}else{S.weak[w.h]=1;delete S.known[w.h]}
+save();count('word');
+var next=btn('Дараагийн үг →',word);a.append(next);
+},'opt');opts.append(b)});
+a.append(el('small','','Монгол утгыг сонго:'),opts,result,hint);
+box.replaceChildren(a)
+}
+function syllabus(){var box=$('box');box.replaceChildren(el('h2','','HSK 3.0 · Албан ёсны HSK5 дүрэм ('+D.official.length+')'),el('p','exam-muted','2025 оны албан ёсны syllabus-ийн HSK5 түвшний бүтцийн жагсаалт. Эх жишээнүүдийг хадгалсан; Монгол тайлбаруудыг нягталж үе шаттай нэмнэ.'));D.official.forEach(function(g){var a=el('article','exam-card');a.append(el('small','exam-muted',(g.mnCategory||g.category)+' · '+(g.mnDetail||g.detail||'')),zh('p','zh',g.content),el('p','exam-muted',g.mnHint||''));(g.examples||[]).slice(0,2).forEach(function(x){a.append(zh('p','zh',x))});box.append(a)})}
+function gram(){
+var box=$('box'),todo=D.gram.filter(function(g){return !S.gram[g[1]]}),n=quota(D.gram.length);
+box.replaceChildren(el('small','','Өдөрт '+n+' дүрэм · үлдсэн '+todo.length+'/'+D.gram.length+' · утгыг нь сонгож шалгана'));
+todo.slice(0,n).forEach(function(g){
+var a=el('article'),choices=shuf([g].concat(shuf(D.gram.filter(function(x){return x[1]!==g[1]})).slice(0,3)));
+a.append(el('p','','Утга: '+g[2]),el('small','','Энэ утгад тохирох дүрмийн бүтцийг сонго.'));
+options(a,choices.map(function(x){return x[1]}),choices.indexOf(g),function(ok){
+var feedback=el('p','');
+feedback.className=ok?'ok':'no';
+feedback.textContent=(ok?'✓ Зөв. ':'✗ Зөв хариулт: '+g[1]+'. ')+g[2];
+a.append(feedback,zh('p','zh',g[3]),el('p','',g[4]),btn('✓ Сурсан — дараагийн дүрэм',function(){S.gram[g[1]]=1;if(!ok){S.weakGram=S.weakGram||{};S.weakGram[g[1]]=1}else if(S.weakGram)delete S.weakGram[g[1]];count('gram');a.remove()}));
+});
+box.append(a)
+})
+}
+function show(){clearInterval(timer);if(window.speechSynthesis)speechSynthesis.cancel();({read:read,listen:listen,write:write,word:word,gram:gram,syllabus:syllabus})[tab]()}
 document.querySelectorAll('nav button').forEach(function(b){b.addEventListener('click',function(){tab=b.dataset.tab;document.querySelectorAll('nav button').forEach(function(o){o.setAttribute('aria-pressed',o===b)});show()})});
 function get(f){return fetch('data/'+f).then(function(r){if(!r.ok)throw Error(f);return f.indexOf('.json')>0?r.json():r.text()})}
 head();$('box').textContent='Ачаалж байна…';
-Promise.all(['hsk5-reading.json','hsk5-words30.json','hsk-mongolian.json','examples.json','grammar.json','hsk5-exam.json'].map(get)).then(function(d){
+Promise.all(['hsk5-reading.json','hsk5-words30.json','hsk-mongolian.json','examples.json','grammar.json','hsk5-exam.json','hsk4-5-official-grammar.json'].map(get)).then(function(d){
 D.read=d[0];D.ex=d[3];var mn={};String(d[2]).split('|').forEach(function(l){var i=l.indexOf('=');if(i>0)mn[l.slice(0,i)]=l.slice(i+1)});
-D.x=d[5];D.words=String(d[1]).split(',').map(function(x){var p=x.split('|');return{h:p[0],p:p[1]||'',m:mn[p[0]]||''}}).filter(function(w){return w.m});
+D.x=d[5];D.official=d[6].items.filter(function(x){return x.level===5});D.words=String(d[1]).split(',').map(function(x){var p=x.split('|');return{h:p[0],p:p[1]||'',m:mn[p[0]]||''}}).filter(function(w){return w.m});
 D.gram=String(d[4]).split('\n').map(function(l){return l.split('|')}).filter(function(g){return g[0]==='5'&&g.length>4});
 head();show()}).catch(function(){$('box').textContent='Өгөгдөл ачаалж чадсангүй. Дахин нээнэ үү.'});
 })();
