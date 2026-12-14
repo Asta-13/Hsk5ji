@@ -11,7 +11,8 @@ function el(t,c,x){var e=document.createElement(t);if(c)e.className=c;if(x!=null
 function zh(t,c,x){var e=el(t,c,x);e.lang='zh-CN';return e}
 function btn(x,f,c){var b=el('button',c,x);b.addEventListener('click',f);return b}
 function shuf(a){a=a.slice();for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1)),t=a[i];a[i]=a[j];a[j]=t}return a}
-function say(t,rate){if(!window.speechSynthesis)return;speechSynthesis.cancel();var u=new SpeechSynthesisUtterance(t);u.lang='zh-CN';u.rate=rate||0.9;speechSynthesis.speak(u)}
+// өгүүлбэрээр нь хувааж уншина (урт текст тасрахгүй); 男/女 мөрийг өнгөөр ялгана
+function say(t,rate){if(!window.speechSynthesis)return;speechSynthesis.cancel();t.split('\n').forEach(function(line){var pitch=line.indexOf('男：')===0?0.7:line.indexOf('女：')===0?1.3:1;(line.replace(/^[男女]：/,'').match(/[^。！？]+[。！？]?/g)||[]).forEach(function(x){var u=new SpeechSynthesisUtterance(x);u.lang='zh-CN';u.rate=rate||0.9;u.pitch=pitch;speechSynthesis.speak(u)})})}
 function options(card,opts,right,done){var bs=opts.map(function(o,i){return btn(o,function(){bs.forEach(function(b){b.disabled=true});bs[right].classList.add('ok');if(i!==right)bs[i].classList.add('no');done(i===right)},'opt')});bs.forEach(function(b){card.append(b)})}
 function head(){var d=S.day[tk]||{};$('head').textContent='1/9 хүртэл '+left+' хоног. Өнөөдөр: үг '+(d.word||0)+(D.words?'/'+quota(D.words.length):'')+' · дүрэм '+(d.gram||0)+' · сонсгол '+(d.listen||0)+'/4 · уншлага '+(d.read||0)+'/4'}
 function hdr(t){return el('small','',t)}
@@ -34,7 +35,7 @@ function draw(){pool.replaceChildren.apply(pool,mix.map(function(s){var b=zh('bu
 var mix=shuf(right);draw();a.append(clock('1:30'),el('small','',' Өгүүлбэрүүдийг зөв дарааллаар нь дар.'),pool,out,res,btn('↺ Дахин',function(){order(i)}));$('box').replaceChildren(back(read),a)}
 function listen(){var box=$('box');box.replaceChildren(hdr(window.speechSynthesis?'1-р хэсэг · Харилцан яриа':'Энэ хөтөч дуу гаргаж чадахгүй байна.'));
 D.x.dialog.forEach(function(q,i){box.append(item('d',i,'Яриа '+(i+1),dialog))});box.append(hdr('2-р хэсэг · Урт сонсгол'));D.x.long.forEach(function(q,i){box.append(item('l',i,'Эх '+(i+1),long))})}
-function player(a,text){a.append(btn('🔊 Сонсох',function(){say(text.replace(/[男女]：/g,''))}),btn('🐢 Удаан',function(){say(text.replace(/[男女]：/g,''),0.65)}))}
+function player(a,text){a.append(btn('🔊 Сонсох',function(){say(text)}),btn('🐢 Удаан',function(){say(text,0.65)}))}
 function reveal(a,text){var t=zh('p','zh',text);t.style.whiteSpace='pre-line';a.append(t)}
 function dialog(i){var d=D.x.dialog[i],a=el('article');player(a,d[0]);mcq(a,[d[1],d[2],d[3]],function(r){finish('d',i,'listen')(r?1:0,1);reveal(a,d[0])});
 $('box').replaceChildren(back(listen),a);if(i+1<D.x.dialog.length)$('box').append(btn('Дараагийнх →',function(){speechSynthesis.cancel();dialog(i+1)}))}
