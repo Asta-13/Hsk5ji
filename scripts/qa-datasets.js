@@ -51,4 +51,51 @@ if(!examples||typeof examples!=='object'||Array.isArray(examples))throw new Erro
 for(const [word,pair] of Object.entries(examples)){
   if(!Array.isArray(pair)||pair.length!==2||pair.some(x=>typeof x!=='string'||!x.trim()))throw new Error('Malformed example for '+word);
 }
+
+function loadJson(p){return JSON.parse(read(p))}
+function requireText(value,label){if(typeof value!=='string'||!value.trim())throw new Error(label+': missing Mongolian text')}
+function requireNoCjk(value,label){if(/[\\u3400-\\u9fff]/u.test(value))throw new Error(label+': Chinese text remains in Mongolian field')}
+const hskDict=new Map(mongolian.map(entry=>{const i=entry.indexOf('=');return [entry.slice(0,i),entry.slice(i+1)]}));
+for(const [word,value] of hskDict){requireText(value,'hsk-mongolian '+word);if(/[“”]$/.test(value))throw new Error('Unclosed quote in Mongolian dictionary: '+word)}
+if(hskDict.get('床')!=='ор')throw new Error('HSK dictionary regression: 床 must be translated as ор');
+if(/аянга/.test(hskDict.get('电')||''))throw new Error('HSK dictionary regression: 电 must not be translated as lightning');
+if(!/утсаар ярих/.test(hskDict.get('打')||''))throw new Error('HSK dictionary regression: 打 must include the phone-call sense');
+const hanziMn=loadJson('data/hanzi-mn.json');
+const cnJp=loadJson('data/cn-jp.json');
+for(const row of cnJp){requireText(row.m,'cn-jp '+row.c);if(hanziMn[row.c]!==row.m)throw new Error('Mongolian character dictionaries differ for '+row.c)}
+const cedict=loadJson('data/cedict-mn.json');
+for(const [word,value] of Object.entries(cedict))requireText(value,'cedict-mn '+word);
+for(const [word,pair] of Object.entries(examples)){requireText(pair[1],'example translation '+word);if(/[“”]$/.test(pair[1]))throw new Error('Malformed quote in example translation: '+word)}
+const grammarRows=JSON.parse(read('data/grammar.json')).split(/\\r?\\n/).filter(Boolean);
+for(const [i,line] of grammarRows.entries()){const f=line.split('|');requireText(f[4],'grammar translation row '+(i+1));if(/мөн гадна гадил|япониар ярьдаг|нэг талаас .* зэрэг/iu.test(f[4]))throw new Error('Known grammar translation regression at row '+(i+1))}
+const official=loadJson('data/hsk4-5-official-grammar.json');
+for(const row of official.items){requireText(row.mnCategory,'official grammar category '+row.no);requireText(row.mnDetail,'official grammar detail '+row.no);requireText(row.mnHint,'official grammar hint '+row.no);requireNoCjk(row.mnCategory+' '+row.mnDetail+' '+row.mnHint,'official grammar Mongolian fields '+row.no)}
+const hsk4v=loadJson('data/hsk4-official-vocab.json');
+if(hsk4v.length!==1000)throw new Error('HSK4 official vocabulary expected 1000 entries');
+for(const row of hsk4v)requireText(row.translation,'HSK4 vocabulary '+row.word);
+const hsk5v=loadJson('data/hsk5-official-vocab-batch1.json');
+if(hsk5v.entries.length!==320)throw new Error('HSK5 audited vocabulary batch expected 320 entries');
+for(const row of hsk5v.entries)requireText(row.mn,'HSK5 vocabulary '+row.word);
+const book=loadJson('data/book-words.json');
+for(const row of book.w)requireText(row[3],'book vocabulary '+row[0]);
+const measures=loadJson('data/measure-words.json');
+for(const [word,row] of Object.entries(measures.measures))requireText(row.mn,'measure word '+word);
+const courses=loadJson('data/course-lessons.json');
+for(const [i,row] of courses.entries()){requireText(row.t,'course lesson title '+i);requireText(row.n,'course lesson explanation '+i);for(const [j,item] of (row.i||[]).entries()){if(!Array.isArray(item)||item.length<3)throw new Error('Malformed course item '+i+':'+j);requireText(item[2],'course item translation '+i+':'+j)}}
+const scenarios=loadJson('data/scenarios.json');
+for(const [i,row] of scenarios.entries()){if(!Array.isArray(row.z)||!Array.isArray(row.m)||row.z.length!==row.m.length)throw new Error('Scenario translation count mismatch '+i);for(const [j,m] of row.m.entries())requireText(m,'scenario translation '+i+':'+j)}
+const talks=loadJson('data/talk.json');
+for(const scene of talks.sc)for(const [i,turn] of scene.turns.entries()){requireText(turn.m,'talk '+scene.id+' turn '+i);for(const [j,option] of (turn.o||[]).entries())requireText(option.m,'talk '+scene.id+' option '+i+':'+j)}
+const graded=loadJson('data/graded-stories.json');
+for(const story of graded.stories){for(const [i,line] of story.lines.entries())requireText(line.m,'graded story '+story.id+' line '+i);for(const [i,v] of story.vocab.entries())requireText(v.m,'graded story '+story.id+' vocab '+i)}
+const stories=loadJson('data/stories.json');
+for(const story of stories.items)for(const [i,line] of story.lines.entries())requireText(line.mn,'story '+story.id+' line '+i);
+const world=loadJson('data/world.json');
+for(const row of world.items)requireText(row.mn,'world fact '+row.id);
+const worldDict=loadJson('data/world-dict.json');
+for(const [word,row] of Object.entries(worldDict))requireText(row[1],'world dictionary '+word);
+const falseFriends=loadJson('data/cn-jp-words.json');
+for(const row of falseFriends){requireText(row[2],'Chinese false friend '+row[0]);requireText(row[5],'Japanese false friend '+row[3])}
+
+console.log('Mongolian translation QA passed: '+hskDict.size+' HSK dictionary entries, '+Object.keys(hanziMn).length+' character glosses, '+Object.keys(cedict).length+' CEDICT entries, '+Object.keys(examples).length+' example translations, '+grammarRows.length+' grammar rows, '+official.items.length+' official grammar rows, '+hsk4v.length+' HSK4 and '+hsk5v.entries.length+' HSK5 vocabulary translations, '+book.w.length+' book words, '+courses.length+' lessons, '+scenarios.length+' dialogues, '+talks.sc.length+' role-play scenarios, '+world.items.length+' world facts.');
 console.log('Dataset structural QA passed: '+grammarCount+' grammar rows, '+grammarDuplicates+' duplicate grammar keys, '+Object.keys(words).length+' HSK levels, '+Object.keys(translations).length+' grammar translations, '+mongolian.length+' Mongolian dictionary rows, '+Object.keys(examples).length+' examples.');
