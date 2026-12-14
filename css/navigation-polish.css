@@ -1,0 +1,20 @@
+/* Refined app navigation: searchable links, touch targets and safe-area spacing */
+#menuSheet .mpanel{max-height:min(90dvh,920px);padding-bottom:calc(18px + env(safe-area-inset-bottom,0px))}
+#menuSheet .mgrid{align-items:stretch;gap:9px}
+#menuSheet .mgrid .tab.mi{min-height:76px;padding:11px;display:flex;flex-direction:row;align-items:center;gap:10px;text-decoration:none;min-width:0}
+#menuSheet .mgrid .tab.mi>svg{flex:0 0 22px}
+#menuSheet .mgrid .tab.mi .mit{display:grid;gap:3px;min-width:0}
+#menuSheet .mgrid .tab.mi .mit b{line-height:1.25;overflow-wrap:anywhere}
+#menuSheet .mgrid .tab.mi .mit small{line-height:1.35}
+#menuSheet .menu-search{width:100%;min-height:46px;padding:10px 13px;border:1px solid var(--line);border-radius:13px;background:var(--bg);color:var(--fg);font:inherit}
+#menuSheet .menu-search:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+#menuSheet .menu-group-title{grid-column:1/-1}
+#menuSheet .tab.mi.menu-filter-hidden{display:none!important}
+#menuSheet .tab.mi[href]{border-style:dashed}
+#menuSheet .tab.mi[aria-selected=true]{border-style:solid}
+.footbar{gap:9px;padding:8px;width:min(calc(100vw - 20px),620px)}
+.fbdraw{min-width:48px;justify-content:center;min-height:48px}
+.fbsearch{min-height:48px}
+#backToTop{z-index:24;bottom:calc(92px + env(safe-area-inset-bottom,0px));right:max(14px,env(safe-area-inset-right,0px));border:1px solid var(--line);border-radius:15px;background:var(--surface);color:var(--fg);box-shadow:0 8px 22px rgba(0,0,0,.18)}
+@media(max-width:380px){.footbar{width:calc(100vw - 16px);bottom:calc(7px + env(safe-area-inset-bottom,0px));gap:6px;padding:6px}.fbdraw{min-width:44px;min-height:46px}.fbsearch{min-height:46px;padding-inline:10px}}
+@media(prefers-reduced-motion:reduce){#menuSheet .mpanel{animation:none}.tab.mi{transition:none}}

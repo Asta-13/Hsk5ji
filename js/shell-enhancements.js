@@ -4,7 +4,7 @@
   'use strict';
   var $=function(s,root){return (root||document).querySelector(s)};
   var $$=function(s,root){return Array.prototype.slice.call((root||document).querySelectorAll(s))};
-  var menu=$('#menuSheet'),menuGrid=$('.mgrid',menu),menuInput=null,noResults=null;
+  var menu=$('#menuSheet'),menuGrid=$('.mgrid',menu),menuInput=null,noResults=null,externalHeading=null;
   var lang='mn';
   try{lang=localStorage.getItem('hsk-lang')||document.documentElement.lang||'mn'}catch(e){}
   var words={
@@ -68,10 +68,10 @@
       {id:'progress',tabs:['group','me','admin']}
     ];
     var navLabels={
-      mn:{learn:'СУРАХ',practice:'ДАСГАЛ',review:'ДАВТАХ · СОНСОХ',progress:'АХИЦ · ПРОФАЙЛ'},
-      en:{learn:'LEARN',practice:'PRACTICE',review:'REVIEW · LISTEN',progress:'PROGRESS · PROFILE'},
-      ru:{learn:'ОБУЧЕНИЕ',practice:'ПРАКТИКА',review:'ПОВТОРЕНИЕ · АУДИО',progress:'ПРОГРЕСС · ПРОФИЛЬ'},
-      ja:{learn:'学習',practice:'練習',review:'復習・リスニング',progress:'進捗・プロフィール'}
+      mn:{learn:'СУРАХ',practice:'ДАСГАЛ',review:'ДАВТАХ · СОНСОХ',progress:'АХИЦ · ПРОФАЙЛ',quick:'ТУСГАЙ ХЭСГҮҮД'},
+      en:{learn:'LEARN',practice:'PRACTICE',review:'REVIEW · LISTEN',progress:'PROGRESS · PROFILE',quick:'MORE TOOLS'},
+      ru:{learn:'ОБУЧЕНИЕ',practice:'ПРАКТИКА',review:'ПОВТОРЕНИЕ · АУДИО',progress:'ПРОГРЕСС · ПРОФИЛЬ',quick:'ДРУГИЕ РАЗДЕЛЫ'},
+      ja:{learn:'学習',practice:'練習',review:'復習・リスニング',progress:'進捗・プロフィール',quick:'その他のツール'}
     };
     var headings={};
     function organizeMenu(){
@@ -85,12 +85,16 @@
           if(tab)menuGrid.appendChild(tab);
         });
       });
+      if(!externalHeading){externalHeading=document.createElement('div');externalHeading.className='menu-group-title';externalHeading.dataset.navHeading='quick';}
+      externalHeading.textContent=(navLabels[lang]||navLabels.mn).quick;
+      menuGrid.appendChild(externalHeading);
+      $$('.tab.mi[href]',menuGrid).forEach(function(link){menuGrid.appendChild(link)});
     }
     organizeMenu();
     function filterMenu(){
       var q=menuInput.value.trim().toLocaleLowerCase();
       var shown=0;
-      $$('.tab[data-t]',menuGrid).forEach(function(tab){
+      $$('.tab.mi',menuGrid).forEach(function(tab){
         /* Never override the app's own hidden state (for example owner-only admin tab). */
         var available=!tab.hidden;
         var match=available&&(!q||(tab.textContent||'').toLocaleLowerCase().indexOf(q)>-1);
@@ -102,6 +106,8 @@
         var visible=group.tabs.some(function(id){var tab=$('.tab[data-t="'+id+'"]',menuGrid);return tab&&!tab.hidden&&!tab.classList.contains('menu-filter-hidden')});
         if(heading)heading.hidden=!visible;
       });
+      var hasQuick=$$('.tab.mi[href]',menuGrid).some(function(link){return !link.hidden&&!link.classList.contains('menu-filter-hidden')});
+      if(externalHeading)externalHeading.hidden=!hasQuick;
       noResults.hidden=shown>0;
     }
     function resetMenu(){
@@ -111,7 +117,7 @@
     menuInput.addEventListener('input',filterMenu);
     filterMenu();
     menu.addEventListener('click',function(e){
-      if(e.target.closest('[data-menuclose]')||e.target.closest('.tab[data-t]'))resetMenu();
+      if(e.target.closest('[data-menuclose]')||e.target.closest('.tab.mi'))resetMenu();
     });
     menu.addEventListener('keydown',function(e){
       if(e.key==='Escape'&&menuInput.value){e.stopPropagation();resetMenu();menuInput.blur()}
@@ -204,9 +210,9 @@
 
   /* Keyboard navigation inside the menu grid. */
   if(menuGrid)menuGrid.addEventListener('keydown',function(e){
-    var current=e.target.closest('.tab[data-t]');
+    var current=e.target.closest('.tab.mi');
     if(!current||['ArrowDown','ArrowUp','Home','End'].indexOf(e.key)<0)return;
-    var items=$$('.tab[data-t]',menuGrid).filter(function(x){return !x.hidden&&!x.classList.contains('menu-filter-hidden')});
+    var items=$$('.tab.mi',menuGrid).filter(function(x){return !x.hidden&&!x.classList.contains('menu-filter-hidden')});
     var at=items.indexOf(current);if(at<0||!items.length)return;
     e.preventDefault();
     var next=e.key==='Home'?0:e.key==='End'?items.length-1:e.key==='ArrowDown'?(at+1)%items.length:(at-1+items.length)%items.length;
