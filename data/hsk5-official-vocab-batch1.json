@@ -1,5 +1,5 @@
 {
-  "source": "Official HSK syllabus 2025-11, vocabulary sequence 2001-2280",
+  "source": "Official HSK syllabus 2025-11, vocabulary sequence 2001-2320",
   "level": 5,
   "entries": [
     {
@@ -2240,6 +2240,326 @@
       "word": "电器",
       "pinyin": "diàn qì",
       "mn": "цахилгаан хэрэгсэл",
+      "status": "added"
+    },
+    {
+      "no": 2281,
+      "level": 5,
+      "word": "电商",
+      "pinyin": "diàn shāng",
+      "mn": "цахим худалдаа",
+      "status": "added"
+    },
+    {
+      "no": 2282,
+      "level": 5,
+      "word": "电视台",
+      "pinyin": "diàn shì tái",
+      "mn": "телевизийн суваг, телевизийн станц",
+      "status": "added"
+    },
+    {
+      "no": 2283,
+      "level": 5,
+      "word": "电子版",
+      "pinyin": "diàn zǐ bǎn",
+      "mn": "цахим хувилбар",
+      "status": "already-in-list"
+    },
+    {
+      "no": 2284,
+      "level": 5,
+      "word": "调1",
+      "pinyin": "diào",
+      "mn": "шилжүүлэх, томилох; тохируулах",
+      "status": "added"
+    },
+    {
+      "no": 2285,
+      "level": 5,
+      "word": "调研",
+      "pinyin": "diào yán",
+      "mn": "судалгаа хийх, шинжлэх",
+      "status": "added"
+    },
+    {
+      "no": 2286,
+      "level": 5,
+      "word": "定期",
+      "pinyin": "dìng qī",
+      "mn": "тогтмол хугацаанд; хугацаатай",
+      "status": "added"
+    },
+    {
+      "no": 2287,
+      "level": 5,
+      "word": "丢失",
+      "pinyin": "diū shī",
+      "mn": "гээх, алдах",
+      "status": "added"
+    },
+    {
+      "no": 2288,
+      "level": 5,
+      "word": "动画",
+      "pinyin": "dòng huà",
+      "mn": "хүүхэлдэйн кино, анимейшн",
+      "status": "added"
+    },
+    {
+      "no": 2289,
+      "level": 5,
+      "word": "动人",
+      "pinyin": "dòng rén",
+      "mn": "сэтгэл хөдөлгөм",
+      "status": "added"
+    },
+    {
+      "no": 2290,
+      "level": 5,
+      "word": "动手",
+      "pinyin": "dòng shǒu",
+      "mn": "гар хүрэх, хийж эхлэх",
+      "status": "already-in-list"
+    },
+    {
+      "no": 2291,
+      "level": 5,
+      "word": "冻",
+      "pinyin": "dòng",
+      "mn": "хөлдөх, хөлдөөх",
+      "status": "already-in-list"
+    },
+    {
+      "no": 2292,
+      "level": 5,
+      "word": "洞",
+      "pinyin": "dòng",
+      "mn": "нүх, агуй",
+      "status": "already-in-list"
+    },
+    {
+      "no": 2293,
+      "level": 5,
+      "word": "豆腐",
+      "pinyin": "dòu fu",
+      "mn": "дүпү, шар буурцгийн бяслаг",
+      "status": "added"
+    },
+    {
+      "no": 2294,
+      "level": 5,
+      "word": "豆浆",
+      "pinyin": "dòu jiāng",
+      "mn": "шар буурцгийн сүү",
+      "status": "added"
+    },
+    {
+      "no": 2295,
+      "level": 5,
+      "word": "独立",
+      "pinyin": "dú lì",
+      "mn": "бие даасан; тусгаар тогтнох",
+      "status": "added"
+    },
+    {
+      "no": 2296,
+      "level": 5,
+      "word": "独特",
+      "pinyin": "dú tè",
+      "mn": "өвөрмөц, онцгой",
+      "status": "added"
+    },
+    {
+      "no": 2297,
+      "level": 5,
+      "word": "独自",
+      "pinyin": "dú zì",
+      "mn": "ганцаараа, өөрөө",
+      "status": "added"
+    },
+    {
+      "no": 2298,
+      "level": 5,
+      "word": "读音",
+      "pinyin": "dú yīn",
+      "mn": "дуудлага",
+      "status": "added"
+    },
+    {
+      "no": 2299,
+      "level": 5,
+      "word": "堵",
+      "pinyin": "dǔ",
+      "mn": "хаах, бөглөх; түгжрэл",
+      "status": "added"
+    },
+    {
+      "no": 2300,
+      "level": 5,
+      "word": "度",
+      "pinyin": "dù",
+      "mn": "градус; хэмжээ, зэрэг",
+      "status": "added"
+    },
+    {
+      "no": 2301,
+      "level": 5,
+      "word": "短处",
+      "pinyin": "duǎn chù",
+      "mn": "сул тал, дутагдал",
+      "status": "added"
+    },
+    {
+      "no": 2302,
+      "level": 5,
+      "word": "短期",
+      "pinyin": "duǎn qī",
+      "mn": "богино хугацаа, богино хугацааны",
+      "status": "added"
+    },
+    {
+      "no": 2303,
+      "level": 5,
+      "word": "断",
+      "pinyin": "duàn",
+      "mn": "таслах, салгах; тасрах",
+      "status": "added"
+    },
+    {
+      "no": 2304,
+      "level": 5,
+      "word": "堆",
+      "pinyin": "duī",
+      "mn": "овоолох; овоолго",
+      "status": "already-in-list"
+    },
+    {
+      "no": 2305,
+      "level": 5,
+      "word": "队伍",
+      "pinyin": "duì wu",
+      "mn": "баг, бүрэлдэхүүн, цуваа",
+      "status": "added"
+    },
+    {
+      "no": 2306,
+      "level": 5,
+      "word": "对比",
+      "pinyin": "duì bǐ",
+      "mn": "харьцуулах; харьцуулалт",
+      "status": "added"
+    },
+    {
+      "no": 2307,
+      "level": 5,
+      "word": "对待",
+      "pinyin": "duì dài",
+      "mn": "хандах, харьцах",
+      "status": "added"
+    },
+    {
+      "no": 2308,
+      "level": 5,
+      "word": "对手",
+      "pinyin": "duì shǒu",
+      "mn": "өрсөлдөгч, эсрэг тал",
+      "status": "added"
+    },
+    {
+      "no": 2309,
+      "level": 5,
+      "word": "对象",
+      "pinyin": "duì xiàng",
+      "mn": "объект, зорилтот зүйл; хос",
+      "status": "added"
+    },
+    {
+      "no": 2310,
+      "level": 5,
+      "word": "吨",
+      "pinyin": "dūn",
+      "mn": "тонн",
+      "status": "already-in-list"
+    },
+    {
+      "no": 2311,
+      "level": 5,
+      "word": "朵",
+      "pinyin": "duǒ",
+      "mn": "ширхэг (цэцэг, үүл зэрэг)",
+      "status": "already-in-list"
+    },
+    {
+      "no": 2312,
+      "level": 5,
+      "word": "躲",
+      "pinyin": "duǒ",
+      "mn": "нуугдах, зайлсхийх",
+      "status": "already-in-list"
+    },
+    {
+      "no": 2313,
+      "level": 5,
+      "word": "儿女",
+      "pinyin": "ér nǚ",
+      "mn": "үр хүүхэд, хөвгүүд охид",
+      "status": "already-in-list"
+    },
+    {
+      "no": 2314,
+      "level": 5,
+      "word": "二手",
+      "pinyin": "èr shǒu",
+      "mn": "хуучин, дамжуулан авсан",
+      "status": "added"
+    },
+    {
+      "no": 2315,
+      "level": 5,
+      "word": "二维码",
+      "pinyin": "èr wéi mǎ",
+      "mn": "QR код",
+      "status": "already-in-list"
+    },
+    {
+      "no": 2316,
+      "level": 5,
+      "word": "发表",
+      "pinyin": "fā biǎo",
+      "mn": "нийтлэх, илтгэх",
+      "status": "added"
+    },
+    {
+      "no": 2317,
+      "level": 5,
+      "word": "发布",
+      "pinyin": "fā bù",
+      "mn": "зарлах, нийтлэх, түгээх",
+      "status": "already-in-list"
+    },
+    {
+      "no": 2318,
+      "level": 5,
+      "word": "发达",
+      "pinyin": "fā dá",
+      "mn": "хөгжсөн, өндөр хөгжилтэй",
+      "status": "added"
+    },
+    {
+      "no": 2319,
+      "level": 5,
+      "word": "发挥",
+      "pinyin": "fā huī",
+      "mn": "ил гаргах, ашиглах; нөлөө үзүүлэх",
+      "status": "added"
+    },
+    {
+      "no": 2320,
+      "level": 5,
+      "word": "发明",
+      "pinyin": "fā míng",
+      "mn": "зохион бүтээх; шинэ бүтээл",
       "status": "added"
     }
   ],
