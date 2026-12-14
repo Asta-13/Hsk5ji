@@ -2,7 +2,10 @@
 'use strict';
 var root=document.getElementById('exam-box');
 if(!root)return;
-var base,extra,reading,section=0,remaining=0,interval=null,answers={},audioPlayed={},essayTexts=['',''],started=false,ended=false;\nvar launch=document.getElementById('exam-open'),practice=document.getElementById('box'),nav=document.querySelector('body nav');\nif(launch)launch.addEventListener('click',function(){launch.hidden=true;if(nav)nav.hidden=true;if(practice)practice.hidden=true;root.hidden=false;});\nfunction backToPractice(){clearInterval(interval);if(window.speechSynthesis)window.speechSynthesis.cancel();root.hidden=true;if(launch)launch.hidden=false;if(nav)nav.hidden=false;if(practice)practice.hidden=false;}
+var base,extra,reading,section=0,remaining=0,interval=null,answers={},audioPlayed={},essayTexts=['',''],started=false,ended=false;
+var launch=document.getElementById('exam-open'),practice=document.getElementById('box'),nav=document.querySelector('body nav');
+if(launch)launch.addEventListener('click',function(){launch.hidden=true;if(nav)nav.hidden=true;if(practice)practice.hidden=true;root.hidden=false;});
+function backToPractice(){clearInterval(interval);if(window.speechSynthesis)window.speechSynthesis.cancel();root.hidden=true;if(launch)launch.hidden=false;if(nav)nav.hidden=false;if(practice)practice.hidden=false;}
 var sections=[{name:'听力 · Сонсгол',seconds:25*60},{name:'阅读 · Уншлага',seconds:35*60},{name:'写作 · Бичих',seconds:40*60}];
 function el(tag,cls,txt){var n=document.createElement(tag);if(cls)n.className=cls;if(txt!==undefined)n.textContent=txt;return n}
 function btn(txt,fn,cls){var b=el('button',cls||'opt',txt);b.type='button';b.addEventListener('click',fn);return b}
