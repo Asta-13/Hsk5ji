@@ -58,6 +58,15 @@ function requireNoCjk(value,label){if(Array.from(value).some(ch=>ch.codePointAt(
 const hskDict=new Map(mongolian.map(entry=>{const i=entry.indexOf('=');return [entry.slice(0,i),entry.slice(i+1)]}));
 for(const [word,value] of hskDict){requireText(value,'hsk-mongolian '+word);if(/[“”]$/.test(value))throw new Error('Unclosed quote in Mongolian dictionary: '+word)}
 if(hskDict.get('床')!=='ор')throw new Error('HSK dictionary regression: 床 must be translated as ор');
+
+const hsk1=loadJson('data/hsk-words.json')['1'].split(',').map(x=>x.split('|'));
+if(hsk1.length!==516)throw new Error('HSK1 vocabulary expected 516 entries');
+for(const [word,pinyin] of hsk1){if(!word||!pinyin||!hskDict.has(word))throw new Error('HSK1 vocabulary missing pinyin/translation: '+word);if(/^[A-Z]/.test(pinyin))throw new Error('HSK1 pinyin must use lowercase: '+word);if(/\\s+r$/.test(pinyin))throw new Error('HSK1 erhua must attach r to the syllable: '+word)}
+for(const [word,pattern] of [['包子',/мантуу/],['唱',/дуулах/],['歌',/^дуу$/],['你们',/^та нар$/],['常',/байнга/],['子',/дагавар/]])if(!pattern.test(hskDict.get(word)||''))throw new Error('HSK1 vocabulary meaning regression: '+word);
+for(const word of ['南','零','里','唱','歌','二','新'])if(!examples[word]||examples[word].length!==2)throw new Error('HSK1 example regression: '+word);
+if(!/学校的南边/.test(examples['南'][0])||!/урд талд/.test(examples['南'][1]))throw new Error('南 example must express south, not west');
+if(!/零度/.test(examples['零'][0])||!/тэг хэм/.test(examples['零'][1]))throw new Error('零 example must express zero degrees');
+
 if(/аянга/.test(hskDict.get('电')||''))throw new Error('HSK dictionary regression: 电 must not be translated as lightning');
 if(!/утсаар ярих/.test(hskDict.get('打')||''))throw new Error('HSK dictionary regression: 打 must include the phone-call sense');
 const hanziMn=loadJson('data/hanzi-mn.json');
