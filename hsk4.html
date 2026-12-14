@@ -1,9 +1,34 @@
 <!doctype html>
 <html lang="mn"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#0c1725"><meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; connect-src 'self'; img-src 'self' data:; object-src 'none'; base-uri 'self'"><title>HSK4 бэлтгэл · HSK 3.0</title><link rel="stylesheet" href="css/cn-jp.css"><link rel="stylesheet" href="css/hsk4.css"><script src="js/hsk4.js" defer></script><script src="js/hsk4-exam.js" defer></script></head><body>
-<header><a href="index.html">← HSK 5жи</a><h1>HSK4 бэлтгэл</h1><p id="head">Мэдээлэл ачаалж байна…</p></header>
+<header class="h4-header"><a class="h4-back" href="index.html">← Нүүр хуудас</a><div class="h4-heading"><p class="h4-eyebrow">HSK 3.0 · ДУНД ТҮВШИН</p><h1>HSK4 бэлтгэл</h1><p id="head">Үгийн сан, дүрэм ачаалж байна…</p></div></header>
 <main>
-<section class="exam-note"><b>HSK 4 · 3.0</b><p>70 асуулт · ойролцоогоор 85 минут</p><small>听力 32 · 阅读 32 · 写作 6. Сонсгол ~20 мин · хариулт шилжүүлэх 5 мин · уншлага 30 мин · бичих 25 мин · хувийн мэдээлэл бөглөх 5 мин.</small><small class="source-note">Үгийн сан: HSK 3.0-ын HSK4 түвшний 1000 албан ёсны жагсаалтын мөр, 997 ялгаатай ханз толгой үг. 重、空、生 зэрэг олон дуудлагатай үгийг тусад нь давтана. Албан ёсны HSK4 дүрмийн 95 мөрийг тусдаа табаар оруулав. Монгол тайлбарын нягтруулалт үргэлжилнэ.</small><small><a href="https://www.chinesetest.cn/syllabus" target="_blank" rel="noopener">Албан ёсны HSK хөтөлбөр</a> · <a href="https://github.com/uranbekanarbaev/hsk-3.0-vocabulary-dataset" target="_blank" rel="noopener">Үгийн сангийн бүтэцчилсэн эх сурвалж</a></small></section>
-<nav aria-label="HSK4 дасгал"><button data-tab="word" aria-pressed="true">Үгийн сан</button><button data-tab="gram">Дүрэм</button><button data-tab="listen">Сонсгол</button><button data-tab="read">Уншлага</button><button data-tab="write">Бичих</button><button data-tab="official">Албан дүрэм</button></nav>
+<section class="exam-note h4-overview">
+  <div class="h4-overview-top"><span class="h4-pill">HSK 3.0</span><span class="h4-pill">1000 үгийн жагсаалт</span><span class="h4-pill">95 албан дүрмийн мөр</span></div>
+  <h2>Энэ хуудсыг хэрхэн ашиглах вэ?</h2>
+  <p>Доорх табаас сурах хэсгээ сонго. Эхлээд үгийн сангаа давтаж, дараа нь дүрмийн богино дасгал хийж, сонсох болон унших чадвараа шалгаарай.</p>
+  <div class="h4-guide">
+    <div><b>1 · Үгийн сан</b><span>Ханз, пиньинь, монгол утгыг сонгож цээжилнэ.</span></div>
+    <div><b>2 · Дүрмийн дасгал</b><span>Бүтцийн утгыг сонгоод жишээтэй нь харьцуулна.</span></div>
+    <div><b>3 · Сонсгол / Уншлага</b><span>Өгүүлбэрийг сонсох эсвэл уншаад утгыг танина.</span></div>
+    <div><b>4 · Бичих</b><span>Өгсөн бүтцээр өөрийн өгүүлбэр зохионо.</span></div>
+  </div>
+  <p class="h4-disclaimer">Тайлбар: богино дасгалын сан нь давтлагын зориулалттай. Албан ёсны 95 дүрмийн жагсаалтыг “Албан дүрэм” табаас үзнэ. Бүтэн сорил нь тусдаа Mock хэсэгт байна.</p>
+  <small><a href="https://www.chinesetest.cn/syllabus" target="_blank" rel="noopener">Албан ёсны HSK хөтөлбөр</a> · <a href="https://github.com/uranbekanarbaev/hsk-3.0-vocabulary-dataset" target="_blank" rel="noopener">Үгийн сангийн эх сурвалж</a></small>
+</section>
+<nav class="h4-tabs" aria-label="HSK4 сурах хэсгүүд">
+  <button data-tab="word" aria-pressed="true"><span>词汇</span><b>Үг цээжлэх</b></button>
+  <button data-tab="gram" aria-pressed="false"><span>语法</span><b>Дүрмийн дасгал</b></button>
+  <button data-tab="listen" aria-pressed="false"><span>听力</span><b>Сонсож ойлгох</b></button>
+  <button data-tab="read" aria-pressed="false"><span>阅读</span><b>Уншиж ойлгох</b></button>
+  <button data-tab="write" aria-pressed="false"><span>写作</span><b>Өгүүлбэр бичих</b></button>
+  <button data-tab="official" aria-pressed="false"><span>大纲</span><b>Албан дүрэм</b></button>
+</nav>
 <div id="box" aria-live="polite"></div>
-<label for="h4-mock-version">Mock хувилбар</label><select id="h4-mock-version"><option value="data/hsk4-3-mock.json">Mock 1</option><option value="data/hsk4-3-mock-2.json">Mock 2</option></select><button id="h4-exam-open" class="exam-launch" disabled>HSK4 бүтэн сорил эхлүүлэх · 70 асуулт</button><small class="h4-muted">Сонсгол нь браузерын TTS; бичих хэсгийн зурагт даалгаврыг текстээр дүрсэлсэн. Бичих ажлыг өөрөө шалгана.</small><div id="h4-exam-box" hidden></div><section class="exam-note exam-next"><b>模拟考试 · 2 хувилбар</b><p>Mock 1, Mock 2 · тус бүр 70 асуулттай хугацаатай HSK4 3.0 сорил.</p><small>Сонсгол TTS, зурагт даалгавар текстэн тайлбартай; бичих хэсгийг өөрөө үнэлнэ.</small></section>
+<section class="h4-mock-panel">
+  <div><span class="h4-eyebrow">模拟考试 · MOCK EXAM</span><h2>Бүтэн шалгалтаар өөрийгөө сорих</h2><p>70 асуулт · ойролцоогоор 85 минут · хоёр өөр хувилбар.</p></div>
+  <label for="h4-mock-version">Сорилын хувилбар<select id="h4-mock-version"><option value="data/hsk4-3-mock.json">Mock 1 · Эхний хувилбар</option><option value="data/hsk4-3-mock-2.json">Mock 2 · Хоёр дахь хувилбар</option></select></label>
+  <button id="h4-exam-open" class="exam-launch" disabled>Бүтэн сорил эхлүүлэх · 70 асуулт</button>
+  <small class="h4-muted">Сонсголыг браузерын хятад TTS-ээр уншуулна. Зурагт даалгаврыг текстээр тайлбарласан. Бичих ажлыг өөрөө үнэлнэ.</small>
+</section>
+<div id="h4-exam-box" hidden></div>
 </main></body></html>
