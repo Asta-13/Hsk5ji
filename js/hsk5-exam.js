@@ -40,13 +40,13 @@ var tasks=[base.write[0],base.write[3]],mins=[100,200];tasks.forEach(function(w,
 function advance(auto){if(window.speechSynthesis)window.speechSynthesis.cancel();clearInterval(interval);if(section<2){section++;remaining=sections[section].seconds;render();if(auto)note('Өмнөх хэсгийн хугацаа дууссан.');}else finish()}
 function render(){if(section===0)makeListening();else if(section===1)makeReading();else makeWriting();root.append(btn(section===2?'Шалгалтыг дуусгах':'Хэсгийг дуусгаж дараагийнх руу →',function(){if(confirm('Энэ хэсгийг дуусгаад дараагийн хэсэгт шилжих үү?'))advance(false)},'exam-next'));startClock()}
 function finish(){ended=true;clearInterval(interval);if(window.speechSynthesis)window.speechSynthesis.cancel();show();var total=0,correct=0,wrong=[],unanswered=0;
-function check(id,right,label){total++;if(answers[id]===undefined){unanswered++;wrong.push(label+' · хариулаагүй')}else if(answers[id]===right)correct++;else wrong.push(label+' · буруу')}
+function check(id,right,label,correctText){total++;if(answers[id]===undefined){unanswered++;wrong.push(label+' · хариулаагүй · зөв: '+correctText)}else if(answers[id]===right)correct++;else wrong.push(label+' · буруу · зөв: '+correctText)}
 var d=base.dialog.concat(extra.dialog),long=base.long.concat(extra.long),i=0;
-d.slice(0,19).forEach(function(x){i++;check('l'+i,x[3],'Сонсгол '+i)});
-long.forEach(function(x){x[1].forEach(function(q){i++;check('l'+i,q[2],'Сонсгол '+i)})});
-var n=0;base.cloze.slice(0,4).forEach(function(x){x[1].forEach(function(q){if(n<10){n++;check('r'+n,q[1],'Үг нөхөх '+n);}});});
-base.order.slice(0,2).forEach(function(lines,j){var a=answers['o'+j];for(var k=0;k<5;k++){total++;if(!a){unanswered++;wrong.push('Дараалал '+(j+1)+' · '+(k+1)+' байрлал')}else if(a[k]===k)correct++;else wrong.push('Дараалал '+(j+1)+' · '+(k+1)+' байрлал буруу')}});
-reading.slice(0,5).forEach(function(p){(p.q||[]).slice(0,3).forEach(function(q){n++;check('r'+n,q[2],'Уншлага '+n)})});
+d.slice(0,19).forEach(function(x){i++;check('l'+i,x[3],'Сонсгол '+i,x[2][x[3]])});
+long.forEach(function(x){x[1].forEach(function(q){i++;check('l'+i,q[2],'Сонсгол '+i,q[1][q[2]])})});
+var n=0;base.cloze.slice(0,4).forEach(function(x){x[1].forEach(function(q){if(n<10){n++;check('r'+n,q[1],'Үг нөхөх '+n,q[0][q[1]]);}});});
+base.order.slice(0,2).forEach(function(lines,j){var a=answers['o'+j];for(var k=0;k<5;k++){total++;if(!a){unanswered++;wrong.push('Дараалал '+(j+1)+' · '+(k+1)+' байрлал · зөв: '+lines[k])}else if(a[k]===k)correct++;else wrong.push('Дараалал '+(j+1)+' · '+(k+1)+' байрлал буруу · зөв: '+lines[k])}});
+reading.slice(0,5).forEach(function(p){(p.q||[]).slice(0,3).forEach(function(q){n++;check('r'+n,q[2],'Уншлага '+n,q[1][q[2]])})});
 var h=el('h2','','Шалгалтын дүн'),score=el('div','exam-score',correct+' / '+total);root.append(h,score,el('p','', 'Объектив хэсэг: '+Math.round(correct/total*100)+'% · Хариулаагүй: '+unanswered),el('p','exam-muted','Бичих 2 даалгаврыг автоматаар оноолоогүй. Доорх шалгуураар өөрөө шалгаарай.'));
 essayTexts.forEach(function(s,j){var c=countChars(s),min=j?200:100;root.append(el('p','', 'Бичих '+(j+1)+': '+c+' / '+min+' ханз '+(c>=min?'✓':'— дутуу')));var rubric=el('ul','exam-rubric');['Даалгаврын шаардлагыг бүрэн биелүүлсэн','Өгүүлбэрийн бүтэц, дараалал ойлгомжтой','Холбоос үгсийг зөв хэрэглэсэн','Дүрэм, үгийн сонголт, бичгийн алдаа шалгасан'].forEach(function(t){var li=el('li','');var cb=document.createElement('input');cb.type='checkbox';li.append(cb,document.createTextNode(t));rubric.append(li)});root.append(rubric)});
 if(wrong.length){root.append(el('h3','','Алдаатай болон хоосон асуултууд'));wrong.forEach(function(x){root.append(el('p','exam-muted',x))})}
