@@ -57,6 +57,32 @@ if h4:
     if 32 + 32 + len(w.get("sentences", [])) + 1 != 70:
         errors.append("HSK4 total must equal 70")
 
+h4v2 = load("data/hsk4-3-mock-2.json")
+if h4v2:
+    l = h4v2.get("listening", {})
+    r = h4v2.get("reading", {})
+    w = h4v2.get("writing", {})
+    dialogs = l.get("dialogs", [])
+    passages = l.get("passages", [])
+    if len(dialogs) != 14 or len(passages) != 6 or sum(len(x[1]) for x in passages) != 18:
+        errors.append("HSK4 Mock 2 listening structure must be 14 + 18 = 32")
+    for i, q in enumerate(dialogs):
+        if len(q) == 4: check_mcq(f"HSK4 Mock 2 dialog {i+1}", q[2], q[3])
+        else: errors.append(f"HSK4 Mock 2 dialog {i+1}: malformed row")
+    for i, p in enumerate(passages):
+        for j, q in enumerate(p[1]): check_mcq(f"HSK4 Mock 2 passage {i+1} q{j+1}", q[1], q[2])
+    cloze = r.get("cloze", [])
+    rp = r.get("passages", [])
+    gaps = r.get("gaps", [])
+    if len(cloze) != 10 or sum(len(x[1]) for x in rp) != 15 or len(gaps) != 7:
+        errors.append("HSK4 Mock 2 reading structure must be 10 + 15 + 7 = 32")
+    for i, q in enumerate(cloze): check_mcq(f"HSK4 Mock 2 cloze {i+1}", q[1], q[2])
+    for i, p in enumerate(rp):
+        for j, q in enumerate(p[1]): check_mcq(f"HSK4 Mock 2 reading passage {i+1} q{j+1}", q[1], q[2])
+    for i, q in enumerate(gaps): check_mcq(f"HSK4 Mock 2 gap {i+1}", q[1], q[2])
+    if len(w.get("sentences", [])) != 5 or not w.get("essay", {}).get("topic"):
+        errors.append("HSK4 Mock 2 writing prompts incomplete")
+
 h5 = load("data/hsk5-exam.json")
 h5x = load("data/hsk5-3-mock.json")
 h5r = load("data/hsk5-reading.json")
