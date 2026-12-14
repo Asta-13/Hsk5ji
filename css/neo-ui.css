@@ -594,3 +594,38 @@ img.tbzh{background:transparent;object-fit:cover;box-shadow:0 2px 8px rgba(0,0,0
 .ocline rt{font-size:.62rem;color:#7fe3ff}
 .ocgo{width:100%;text-align:left;background:none;border:0;border-bottom:1px solid var(--line);color:inherit;font:inherit;cursor:pointer}
 .ocsn{flex:1}
+
+
+/* Consistent treatment for the newer standalone learning destinations in the menu. */
+#menuSheet .mgrid .tab.mi[href]{
+  position:relative;display:flex;align-items:center;gap:12px;
+  min-height:82px;padding:14px 42px 14px 16px;
+  border:1px solid var(--line);border-radius:15px;
+  background:linear-gradient(135deg,color-mix(in srgb,var(--surface) 88%,var(--accent)),var(--surface));
+  color:var(--fg);text-decoration:none;line-height:1.45;
+  transition:border-color .16s ease,background .16s ease,transform .16s ease,box-shadow .16s ease;
+}
+#menuSheet .mgrid .tab.mi[href]::after{
+  content:"↗";position:absolute;right:15px;top:50%;transform:translateY(-50%);
+  color:var(--muted);font-size:1rem;font-weight:800;
+}
+#menuSheet .mgrid .tab.mi[href]:hover{
+  border-color:var(--accent);background:var(--accent-soft);
+  box-shadow:0 8px 24px -20px var(--accent);transform:translateY(-1px);
+}
+#menuSheet .mgrid .tab.mi[href]:focus-visible{
+  outline:3px solid color-mix(in srgb,var(--accent) 48%,transparent);outline-offset:2px;
+}
+#menuSheet .mgrid .tab.mi[href].menu-filter-hidden{display:none!important}
+#menuSheet .mgrid .tab.mi[href] .mit{display:grid;gap:3px;min-width:0}
+#menuSheet .mgrid .tab.mi[href] .mit b{font-size:.93rem;line-height:1.35}
+#menuSheet .mgrid .tab.mi[href] .mit small{font-size:.78rem;color:var(--muted);line-height:1.45}
+#menuSheet .mgrid .menu-group-title[data-nav-heading="extras"]{margin-top:16px}
+@media(max-width:520px){
+  #menuSheet .mgrid .tab.mi[href]{min-height:72px;padding:11px 38px 11px 13px}
+  #menuSheet .mgrid .tab.mi[href] .mit b{font-size:.88rem}
+}
+@media(prefers-reduced-motion:reduce){
+  #menuSheet .mgrid .tab.mi[href]{transition:none}
+  #menuSheet .mgrid .tab.mi[href]:hover{transform:none}
+}
