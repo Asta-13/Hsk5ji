@@ -1,0 +1,662 @@
+{
+  "source": "Official HSK syllabus 2025-11, vocabulary sequence 2001-2082",
+  "level": 5,
+  "entries": [
+    {
+      "no": 2001,
+      "level": 5,
+      "word": "哎",
+      "pinyin": "āi",
+      "mn": "аяа; гайхах, дуу алдах үед хэлэх аялга үг",
+      "status": "added"
+    },
+    {
+      "no": 2002,
+      "level": 5,
+      "word": "哎呀",
+      "pinyin": "āi yā",
+      "mn": "ёо; гайхах, харамсах, цочих үед хэлэх аялга үг",
+      "status": "added"
+    },
+    {
+      "no": 2003,
+      "level": 5,
+      "word": "唉",
+      "pinyin": "ài",
+      "mn": "харамссан, санаа алдсан аялга үг",
+      "status": "added"
+    },
+    {
+      "no": 2004,
+      "level": 5,
+      "word": "爱护",
+      "pinyin": "ài hù",
+      "mn": "хайрлан хамгаалах, гамнах",
+      "status": "added"
+    },
+    {
+      "no": 2005,
+      "level": 5,
+      "word": "安",
+      "pinyin": "ān",
+      "mn": "тайван; амар тайван байлгах",
+      "status": "added"
+    },
+    {
+      "no": 2006,
+      "level": 5,
+      "word": "安全带",
+      "pinyin": "ān quán dài",
+      "mn": "аюулгүйн бүс",
+      "status": "added"
+    },
+    {
+      "no": 2007,
+      "level": 5,
+      "word": "安慰",
+      "pinyin": "ān wèi",
+      "mn": "тайвшруулах, тайтгаруулах",
+      "status": "already-in-list"
+    },
+    {
+      "no": 2008,
+      "level": 5,
+      "word": "安装",
+      "pinyin": "ān zhuāng",
+      "mn": "суурилуулах, угсрах",
+      "status": "added"
+    },
+    {
+      "no": 2009,
+      "level": 5,
+      "word": "暗",
+      "pinyin": "àn",
+      "mn": "харанхуй, бүдэг",
+      "status": "added"
+    },
+    {
+      "no": 2010,
+      "level": 5,
+      "word": "熬夜",
+      "pinyin": "áo yè",
+      "mn": "шөнө орой болтол унтахгүй байх",
+      "status": "added"
+    },
+    {
+      "no": 2011,
+      "level": 5,
+      "word": "把握",
+      "pinyin": "bǎ wò",
+      "mn": "атгах, эзэмших; боломжийг ашиглах; итгэлтэй байх",
+      "status": "added"
+    },
+    {
+      "no": 2012,
+      "level": 5,
+      "word": "白",
+      "pinyin": "bái",
+      "mn": "цагаан; дэмий, үр дүнгүй (дайвар утга)",
+      "status": "added"
+    },
+    {
+      "no": 2013,
+      "level": 5,
+      "word": "半夜",
+      "pinyin": "bàn yè",
+      "mn": "шөнө дунд, шөнийн цаг",
+      "status": "added"
+    },
+    {
+      "no": 2014,
+      "level": 5,
+      "word": "傍晚",
+      "pinyin": "bàng wǎn",
+      "mn": "үдшийн бүрий, оройн бүрэнхий",
+      "status": "added"
+    },
+    {
+      "no": 2015,
+      "level": 5,
+      "word": "包裹",
+      "pinyin": "bāo guǒ",
+      "mn": "илгээмж, боодол; боох",
+      "status": "added"
+    },
+    {
+      "no": 2016,
+      "level": 5,
+      "word": "包含",
+      "pinyin": "bāo hán",
+      "mn": "агуулах, багтаах",
+      "status": "added"
+    },
+    {
+      "no": 2017,
+      "level": 5,
+      "word": "包括",
+      "pinyin": "bāo kuò",
+      "mn": "үүнд ... багтах, хамрах",
+      "status": "added"
+    },
+    {
+      "no": 2018,
+      "level": 5,
+      "word": "包装",
+      "pinyin": "bāo zhuāng",
+      "mn": "сав баглаа боодол; савлах",
+      "status": "already-in-list"
+    },
+    {
+      "no": 2019,
+      "level": 5,
+      "word": "薄",
+      "pinyin": "báo",
+      "mn": "нимгэн",
+      "status": "added"
+    },
+    {
+      "no": 2020,
+      "level": 5,
+      "word": "宝",
+      "pinyin": "bǎo",
+      "mn": "эрдэнэ, үнэт зүйл",
+      "status": "added"
+    },
+    {
+      "no": 2021,
+      "level": 5,
+      "word": "宝贝",
+      "pinyin": "bǎo bèi",
+      "mn": "эрдэнэ; хонгор минь",
+      "status": "added"
+    },
+    {
+      "no": 2022,
+      "level": 5,
+      "word": "宝贵",
+      "pinyin": "bǎo guì",
+      "mn": "үнэтэй, эрхэм нандин",
+      "status": "added"
+    },
+    {
+      "no": 2023,
+      "level": 5,
+      "word": "保",
+      "pinyin": "bǎo",
+      "mn": "хамгаалах, батлан даах",
+      "status": "added"
+    },
+    {
+      "no": 2024,
+      "level": 5,
+      "word": "保安",
+      "pinyin": "bǎo ān",
+      "mn": "харуул хамгаалалт; хамгаалалтын ажилтан",
+      "status": "added"
+    },
+    {
+      "no": 2025,
+      "level": 5,
+      "word": "保持",
+      "pinyin": "bǎo chí",
+      "mn": "хадгалах, хэвээр байлгах",
+      "status": "added"
+    },
+    {
+      "no": 2026,
+      "level": 5,
+      "word": "保存",
+      "pinyin": "bǎo cún",
+      "mn": "хадгалах, нөөцлөх",
+      "status": "added"
+    },
+    {
+      "no": 2027,
+      "level": 5,
+      "word": "保留",
+      "pinyin": "bǎo liú",
+      "mn": "үлдээх, хадгалж үлдэх",
+      "status": "added"
+    },
+    {
+      "no": 2028,
+      "level": 5,
+      "word": "保险",
+      "pinyin": "bǎo xiǎn",
+      "mn": "даатгал; аюулгүй, найдвартай",
+      "status": "added"
+    },
+    {
+      "no": 2029,
+      "level": 5,
+      "word": "保质期",
+      "pinyin": "bǎo zhì qī",
+      "mn": "хадгалах хугацаа, хүчинтэй хугацаа",
+      "status": "added"
+    },
+    {
+      "no": 2030,
+      "level": 5,
+      "word": "报到",
+      "pinyin": "bào dào",
+      "mn": "бүртгүүлэх, ирснээ мэдэгдэх",
+      "status": "added"
+    },
+    {
+      "no": 2031,
+      "level": 5,
+      "word": "报道",
+      "pinyin": "bào dào",
+      "mn": "мэдээлэх, сурвалжлах; мэдээ, сурвалжилга",
+      "status": "added"
+    },
+    {
+      "no": 2032,
+      "level": 5,
+      "word": "报告",
+      "pinyin": "bào gào",
+      "mn": "тайлагнах, илтгэх; тайлан, илтгэл",
+      "status": "added"
+    },
+    {
+      "no": 2033,
+      "level": 5,
+      "word": "报警",
+      "pinyin": "bào jǐng",
+      "mn": "цагдаад мэдэгдэх, дохиолол өгөх",
+      "status": "already-in-list"
+    },
+    {
+      "no": 2034,
+      "level": 5,
+      "word": "抱怨",
+      "pinyin": "bào yuàn",
+      "mn": "гомдоллох, гонгинох",
+      "status": "already-in-list"
+    },
+    {
+      "no": 2035,
+      "level": 5,
+      "word": "暴雨",
+      "pinyin": "bào yǔ",
+      "mn": "аадар бороо",
+      "status": "added"
+    },
+    {
+      "no": 2036,
+      "level": 5,
+      "word": "背",
+      "pinyin": "bèi",
+      "mn": "нуруу; үүрэх, ардаа авч явах; цээжлэх",
+      "status": "added"
+    },
+    {
+      "no": 2037,
+      "level": 5,
+      "word": "背后",
+      "pinyin": "bèi hòu",
+      "mn": "арын тал, цаана; нууцаар",
+      "status": "added"
+    },
+    {
+      "no": 2038,
+      "level": 5,
+      "word": "背景",
+      "pinyin": "bèi jǐng",
+      "mn": "арын дэвсгэр; гарал үүсэл, нөхцөл байдал",
+      "status": "added"
+    },
+    {
+      "no": 2039,
+      "level": 5,
+      "word": "被子",
+      "pinyin": "bèi zi",
+      "mn": "хөнжил",
+      "status": "added"
+    },
+    {
+      "no": 2040,
+      "level": 5,
+      "word": "本",
+      "pinyin": "běn",
+      "mn": "энэ, тухайн; үндсэн; номын тоологч",
+      "status": "added"
+    },
+    {
+      "no": 2041,
+      "level": 5,
+      "word": "本地",
+      "pinyin": "běn dì",
+      "mn": "орон нутаг, тухайн газар",
+      "status": "added"
+    },
+    {
+      "no": 2042,
+      "level": 5,
+      "word": "本领",
+      "pinyin": "běn lǐng",
+      "mn": "чадвар, авьяас",
+      "status": "added"
+    },
+    {
+      "no": 2043,
+      "level": 5,
+      "word": "本人",
+      "pinyin": "běn rén",
+      "mn": "өөрөө, тухайн хүн",
+      "status": "already-in-list"
+    },
+    {
+      "no": 2044,
+      "level": 5,
+      "word": "本质",
+      "pinyin": "běn zhì",
+      "mn": "мөн чанар, үндсэн шинж",
+      "status": "added"
+    },
+    {
+      "no": 2045,
+      "level": 5,
+      "word": "比分",
+      "pinyin": "bǐ fēn",
+      "mn": "онооны харьцаа",
+      "status": "added"
+    },
+    {
+      "no": 2046,
+      "level": 5,
+      "word": "比例",
+      "pinyin": "bǐ lì",
+      "mn": "харьцаа, хувь хэмжээ",
+      "status": "added"
+    },
+    {
+      "no": 2047,
+      "level": 5,
+      "word": "比喻",
+      "pinyin": "bǐ yù",
+      "mn": "зүйрлэл; зүйрлэн хэлэх",
+      "status": "added"
+    },
+    {
+      "no": 2048,
+      "level": 5,
+      "word": "彼此",
+      "pinyin": "bǐ cǐ",
+      "mn": "бие биенээ, харилцан",
+      "status": "already-in-list"
+    },
+    {
+      "no": 2049,
+      "level": 5,
+      "word": "必",
+      "pinyin": "bì",
+      "mn": "заавал, гарцаагүй",
+      "status": "already-in-list"
+    },
+    {
+      "no": 2050,
+      "level": 5,
+      "word": "必然",
+      "pinyin": "bì rán",
+      "mn": "зайлшгүй, гарцаагүй",
+      "status": "added"
+    },
+    {
+      "no": 2051,
+      "level": 5,
+      "word": "必需",
+      "pinyin": "bì xū",
+      "mn": "зайлшгүй хэрэгтэй, шаардлагатай",
+      "status": "already-in-list"
+    },
+    {
+      "no": 2052,
+      "level": 5,
+      "word": "必要",
+      "pinyin": "bì yào",
+      "mn": "шаардлагатай, хэрэгтэй",
+      "status": "added"
+    },
+    {
+      "no": 2053,
+      "level": 5,
+      "word": "毕竟",
+      "pinyin": "bì jìng",
+      "mn": "эцсийн эцэст, ямартай ч",
+      "status": "already-in-list"
+    },
+    {
+      "no": 2054,
+      "level": 5,
+      "word": "闭幕式",
+      "pinyin": "bì mù shì",
+      "mn": "хаалтын ёслол",
+      "status": "already-in-list"
+    },
+    {
+      "no": 2055,
+      "level": 5,
+      "word": "避免",
+      "pinyin": "bì miǎn",
+      "mn": "зайлсхийх, урьдчилан сэргийлэх",
+      "status": "added"
+    },
+    {
+      "no": 2056,
+      "level": 5,
+      "word": "变动",
+      "pinyin": "biàn dòng",
+      "mn": "өөрчлөлт; өөрчлөгдөх",
+      "status": "already-in-list"
+    },
+    {
+      "no": 2057,
+      "level": 5,
+      "word": "便",
+      "pinyin": "biàn",
+      "mn": "тэгээд, даруй; тохиромжтой (утгаас хамаарна)",
+      "status": "added"
+    },
+    {
+      "no": 2058,
+      "level": 5,
+      "word": "便利",
+      "pinyin": "biàn lì",
+      "mn": "тохиромжтой, дөхөм; хөнгөвчлөх",
+      "status": "already-in-list"
+    },
+    {
+      "no": 2059,
+      "level": 5,
+      "word": "便利店",
+      "pinyin": "biàn lì diàn",
+      "mn": "жижиг хүнсний дэлгүүр, convenience store",
+      "status": "added"
+    },
+    {
+      "no": 2060,
+      "level": 5,
+      "word": "标题",
+      "pinyin": "biāo tí",
+      "mn": "гарчиг",
+      "status": "added"
+    },
+    {
+      "no": 2061,
+      "level": 5,
+      "word": "标志",
+      "pinyin": "biāo zhì",
+      "mn": "тэмдэг, бэлгэ тэмдэг; илтгэх",
+      "status": "added"
+    },
+    {
+      "no": 2062,
+      "level": 5,
+      "word": "表达",
+      "pinyin": "biǎo dá",
+      "mn": "илэрхийлэх, илтгэх",
+      "status": "added"
+    },
+    {
+      "no": 2063,
+      "level": 5,
+      "word": "表面",
+      "pinyin": "biǎo miàn",
+      "mn": "гадаргуу; өнгөн тал",
+      "status": "added"
+    },
+    {
+      "no": 2064,
+      "level": 5,
+      "word": "表明",
+      "pinyin": "biǎo míng",
+      "mn": "илтгэх, тодорхой харуулах",
+      "status": "added"
+    },
+    {
+      "no": 2065,
+      "level": 5,
+      "word": "表情",
+      "pinyin": "biǎo qíng",
+      "mn": "нүүрний хувирал, царайны илэрхийлэл",
+      "status": "added"
+    },
+    {
+      "no": 2066,
+      "level": 5,
+      "word": "别",
+      "pinyin": "bié",
+      "mn": "салах, тусдаа байх; ялгах",
+      "status": "added"
+    },
+    {
+      "no": 2067,
+      "level": 5,
+      "word": "饼",
+      "pinyin": "bǐng",
+      "mn": "гурилан боов, хавтгай талх",
+      "status": "already-in-list"
+    },
+    {
+      "no": 2068,
+      "level": 5,
+      "word": "病房",
+      "pinyin": "bìng fáng",
+      "mn": "эмнэлгийн тасаг, өвчтөний өрөө",
+      "status": "added"
+    },
+    {
+      "no": 2069,
+      "level": 5,
+      "word": "病情",
+      "pinyin": "bìng qíng",
+      "mn": "өвчний байдал",
+      "status": "added"
+    },
+    {
+      "no": 2070,
+      "level": 5,
+      "word": "拨打",
+      "pinyin": "bō dǎ",
+      "mn": "утасны дугаар залгах",
+      "status": "added"
+    },
+    {
+      "no": 2071,
+      "level": 5,
+      "word": "玻璃",
+      "pinyin": "bō li",
+      "mn": "шил",
+      "status": "already-in-list"
+    },
+    {
+      "no": 2072,
+      "level": 5,
+      "word": "博物馆",
+      "pinyin": "bó wù guǎn",
+      "mn": "музей",
+      "status": "already-in-list"
+    },
+    {
+      "no": 2073,
+      "level": 5,
+      "word": "补充",
+      "pinyin": "bǔ chōng",
+      "mn": "нэмэх, нөхөх; нэмэлт",
+      "status": "added"
+    },
+    {
+      "no": 2074,
+      "level": 5,
+      "word": "不得了",
+      "pinyin": "bù dé liǎo",
+      "mn": "айхтар, тун их; асуудалтай байдал",
+      "status": "already-in-list"
+    },
+    {
+      "no": 2075,
+      "level": 5,
+      "word": "不符",
+      "pinyin": "bù fú",
+      "mn": "нийцэхгүй, тохирохгүй",
+      "status": "added"
+    },
+    {
+      "no": 2076,
+      "level": 5,
+      "word": "不利",
+      "pinyin": "bù lì",
+      "mn": "ашиггүй, таагүй; сөрөг",
+      "status": "already-in-list"
+    },
+    {
+      "no": 2077,
+      "level": 5,
+      "word": "不良",
+      "pinyin": "bù liáng",
+      "mn": "муу, зохисгүй",
+      "status": "already-in-list"
+    },
+    {
+      "no": 2078,
+      "level": 5,
+      "word": "不然",
+      "pinyin": "bù rán",
+      "mn": "эс бөгөөс, үгүй бол",
+      "status": "added"
+    },
+    {
+      "no": 2079,
+      "level": 5,
+      "word": "不幸",
+      "pinyin": "bú xìng",
+      "mn": "азгүй; золгүй явдал",
+      "status": "already-in-list"
+    },
+    {
+      "no": 2080,
+      "level": 5,
+      "word": "不要紧",
+      "pinyin": "bú yào jǐn",
+      "mn": "зүгээр, асуудалгүй",
+      "status": "added"
+    },
+    {
+      "no": 2081,
+      "level": 5,
+      "word": "不足",
+      "pinyin": "bù zú",
+      "mn": "дутагдалтай; хүрэлцэхгүй",
+      "status": "already-in-list"
+    },
+    {
+      "no": 2082,
+      "level": 5,
+      "word": "步行",
+      "pinyin": "bù xíng",
+      "mn": "явган явах",
+      "status": "added"
+    }
+  ]
+}
