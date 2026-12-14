@@ -67,13 +67,28 @@ const cedict=loadJson('data/cedict-mn.json');
 for(const [word,value] of Object.entries(cedict))requireText(value,'cedict-mn '+word);
 for(const [word,pair] of Object.entries(examples)){requireText(pair[1],'example translation '+word);if(/[“”]$/.test(pair[1]))throw new Error('Malformed quote in example translation: '+word)}
 const grammarRows=JSON.parse(read('data/grammar.json')).split(String.fromCharCode(10)).filter(Boolean);
+const jiRow=grammarRows.map(x=>x.split('|')).find(x=>x[0]==='1'&&x[1]==='几');
+if(!jiRow||!/ихэвчлэн/i.test(jiRow[2]))throw new Error('几 must not be described as an absolute under-10 rule');
+const heKuRow=grammarRows.map(x=>x.split('|')).find(x=>x[0]==='6'&&x[1]==='何苦');
+if(!heKuRow||/үнэ цэнэгүй/.test(heKuRow[2])||!/яах гэж/.test(heKuRow[2]))throw new Error('何苦 Mongolian explanation regression');
 for(const [i,line] of grammarRows.entries()){const f=line.split('|');requireText(f[4],'grammar translation row '+(i+1));if(/мөн гадна гадил|япониар ярьдаг|нэг талаас .* зэрэг/iu.test(f[4]))throw new Error('Known grammar translation regression at row '+(i+1))}
 const official=loadJson('data/hsk4-5-official-grammar.json');
 for(const row of official.items){requireText(row.mnCategory,'official grammar category '+row.no);requireText(row.mnDetail,'official grammar detail '+row.no);requireText(row.mnHint,'official grammar hint '+row.no);requireNoCjk(row.mnCategory+' '+row.mnDetail+' '+row.mnHint,'official grammar Mongolian fields '+row.no)}
 const hsk4v=loadJson('data/hsk4-official-vocab.json');
+function hsk4Translation(word,pinyin){const row=hsk4v.find(x=>x.word===word&&x.pinyin===pinyin);if(!row)throw new Error('Missing HSK4 homograph '+word+' '+pinyin);return row.translation}
+const chong=hsk4Translation('重','chóng'),zhong=hsk4Translation('重','zhòng');
+if(!/дахин|давтан/.test(chong)||/хүнд/.test(chong))throw new Error('HSK4 重 chóng must carry the repeat sense only');
+if(!/хүнд/.test(zhong)||/дахин|давтан/.test(zhong))throw new Error('HSK4 重 zhòng must carry the heavy/important sense only');
+const kong=hsk4Translation('空','kōng'),kong4=hsk4Translation('空','kòng');
+if(!/хоосон/.test(kong)||!/завтай|сул/.test(kong4))throw new Error('HSK4 空 readings need distinct Mongolian senses');
+const shengVerb=hsk4v.find(x=>x.word==='生'&&x.partOfSpeech==='动')?.translation||'';
+const shengAdj=hsk4v.find(x=>x.word==='生'&&x.partOfSpeech==='形、（副）')?.translation||'';
+if(!/төрөх|бий болох/.test(shengVerb)||!/түүхий|боловсруулаагүй/.test(shengAdj))throw new Error('HSK4 生 verb/adjective senses must be separated');
 if(hsk4v.length!==1000)throw new Error('HSK4 official vocabulary expected 1000 entries');
 for(const row of hsk4v)requireText(row.translation,'HSK4 vocabulary '+row.word);
 const hsk5v=loadJson('data/hsk5-official-vocab-batch1.json');
+const hsk5legacy=JSON.parse(read('data/hsk5-words30.json')).split(',').filter(Boolean);
+for(const [i,entry] of hsk5legacy.entries()){const p=entry.split('|');if(p.length!==2||!p[0].trim()||!p[1].trim())throw new Error('Malformed HSK5 legacy vocabulary row '+(i+1));if(/^[A-ZĀÁǍÀĒÉĚÈĪÍǏÌŌÓǑÒŪÚǓÙǕǗǙǛ]/.test(p[1]))throw new Error('Unexpected uppercase pinyin in HSK5 legacy vocabulary: '+entry);if(/\d/.test(p[1]))throw new Error('Tone number should not remain in HSK5 pinyin: '+entry)}
 if(hsk5v.entries.length!==320)throw new Error('HSK5 audited vocabulary batch expected 320 entries');
 for(const row of hsk5v.entries)requireText(row.mn,'HSK5 vocabulary '+row.word);
 const book=loadJson('data/book-words.json');
