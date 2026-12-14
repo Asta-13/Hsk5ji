@@ -97,3 +97,6 @@ Actions → улаан run → улаан алхамын лог. Дуу үүсг
 - Шаардлагатай GitHub Secrets: `CLOUDFLARE_API_TOKEN`, `CLOUDFLARE_ACCOUNT_ID`, `IG_ACCESS_TOKEN`, `IG_USER_ID`.
 - Давхар нийтлэлээс хамгаалж, өдөр/цагийн багц тус бүрээр publish record хадгална. Гараар ажиллуулахад `slot=1..4`, шаардлагатай бол `force=true` сонгоно.
 - Турших: `python Reel/make_carousel.py --out /tmp/hanzi-carousel --date 2026-12-14 --slot 1`; нийтлэхгүй шалгах: `python Reel/post_carousel_instagram.py /tmp/hanzi-carousel --date 2026-12-14 --slot 1 --dry-run`.
+
+
+Brand QA follow-up: verify the latest video/story/carousel lockup changes together before merge.
