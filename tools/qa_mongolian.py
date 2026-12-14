@@ -15,6 +15,14 @@ MOJIBAKE = re.compile(r"[\uFFFD]|Ã[\u0080-\u00BF]|Â[\u0080-\u00BF]|Ð[\u0080-\
 KNOWN_BAD = {
     "асуух тоглогч": "асуух сул үг гэх мэт утгаар засах",
     "танихтай": "таних, мэдэх гэж засах",
+    "хуучин бичлэг": "утгагүй тайлбарыг арилгах",
+    "хэрэм, ойролцоогоор": "ойролцоогоор гэж засах",
+    "дайллаа, дээш гэх": "хундага тулгах гэж засах",
+    "нөгөөдүүр жил": "нөгөө жил гэж засах",
+    "тэвчин хийх": "тууштай хийх гэж засах",
+    "банш (зутан)": "хятад банш гэж засах",
+    "орлогын тасалбар": "нэвтрэх тасалбар гэж засах",
+    "ноутбүк": "зөөврийн компьютер гэж засах",
 }
 
 def read_json(name):
@@ -43,6 +51,25 @@ def main():
             vocab.add(hanzi)
     if malformed_vocab:
         errors.append(f"{malformed_vocab} malformed HSK source entries")
+
+    # Regression checks for previously identified tone/reading mismatches.
+    expected_pinyin = {
+        "1": {"打": "dǎ / dá", "跑": "pǎo", "说": "shuō"},
+        "2": {"不一会儿": "bù yíhuìr", "称": "chēng / chèn", "得": "de / dé", "句": "jù"},
+        "3": {"厂": "chǎng", "调": "tiáo / diào", "合": "hé", "化": "huà"},
+    }
+    for level, expected in expected_pinyin.items():
+        level_words = {}
+        for item in str(words.get(level, "")).split(","):
+            if "|" not in item:
+                continue
+            hanzi, pinyin = (part.strip() for part in item.split("|", 1))
+            level_words[hanzi] = pinyin
+        for hanzi, pinyin in expected.items():
+            if level_words.get(hanzi) != pinyin:
+                errors.append(
+                    f"pinyin regression: HSK{level} {hanzi} expected {pinyin}, got {level_words.get(hanzi)}"
+                )
 
     # Extend the expected key set with the HSK 3.0 level-specific decks.
     hsk4_official = read_json("hsk4-official-vocab.json")
