@@ -68,7 +68,7 @@ for(const [word,value] of Object.entries(cedict))requireText(value,'cedict-mn '+
 for(const [word,pair] of Object.entries(examples)){requireText(pair[1],'example translation '+word);if(/[“”]$/.test(pair[1]))throw new Error('Malformed quote in example translation: '+word)}
 const grammarRows=JSON.parse(read('data/grammar.json')).split(String.fromCharCode(10)).filter(Boolean);
 const jiRow=grammarRows.map(x=>x.split('|')).find(x=>x[0]==='1'&&x[1]==='几');
-if(!jiRow||!/ихэвчлэн/.test(jiRow[2]))throw new Error('几 must not be described as an absolute under-10 rule');
+if(!jiRow||!/ихэвчлэн/i.test(jiRow[2]))throw new Error('几 must not be described as an absolute under-10 rule');
 const heKuRow=grammarRows.map(x=>x.split('|')).find(x=>x[0]==='6'&&x[1]==='何苦');
 if(!heKuRow||/үнэ цэнэгүй/.test(heKuRow[2])||!/яах гэж/.test(heKuRow[2]))throw new Error('何苦 Mongolian explanation regression');
 for(const [i,line] of grammarRows.entries()){const f=line.split('|');requireText(f[4],'grammar translation row '+(i+1));if(/мөн гадна гадил|япониар ярьдаг|нэг талаас .* зэрэг/iu.test(f[4]))throw new Error('Known grammar translation regression at row '+(i+1))}
