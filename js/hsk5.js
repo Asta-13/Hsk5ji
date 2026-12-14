@@ -72,7 +72,7 @@ var next=btn('Дараагийн үг →',word);a.append(next);
 a.append(el('small','','Монгол утгыг сонго:'),opts,result,hint);
 box.replaceChildren(a)
 }
-function gram(){
+function syllabus(){var box=$('box');box.replaceChildren(el('h2','','HSK 3.0 · Албан ёсны HSK5 дүрэм ('+D.official.length+')'),el('p','exam-muted','2025 оны албан ёсны syllabus-ийн HSK5 түвшний бүтцийн жагсаалт. Эх жишээнүүдийг хадгалсан; Монгол тайлбаруудыг нягталж үе шаттай нэмнэ.'));D.official.forEach(function(g){var a=el('article','exam-card');a.append(el('small','exam-muted',(g.categoryName||g.category)+' · '+(g.detail||'')),zh('p','zh',g.content));(g.examples||[]).slice(0,2).forEach(function(x){a.append(zh('p','zh',x))});box.append(a)})}\nfunction gram(){
 var box=$('box'),todo=D.gram.filter(function(g){return !S.gram[g[1]]}),n=quota(D.gram.length);
 box.replaceChildren(el('small','','Өдөрт '+n+' дүрэм · үлдсэн '+todo.length+'/'+D.gram.length+' · утгыг нь сонгож шалгана'));
 todo.slice(0,n).forEach(function(g){
@@ -87,13 +87,13 @@ a.append(feedback,zh('p','zh',g[3]),el('p','',g[4]),btn('✓ Сурсан — д
 box.append(a)
 })
 }
-function show(){clearInterval(timer);if(window.speechSynthesis)speechSynthesis.cancel();({read:read,listen:listen,write:write,word:word,gram:gram})[tab]()}
+function show(){clearInterval(timer);if(window.speechSynthesis)speechSynthesis.cancel();({read:read,listen:listen,write:write,word:word,gram:gram,syllabus:syllabus})[tab]()}
 document.querySelectorAll('nav button').forEach(function(b){b.addEventListener('click',function(){tab=b.dataset.tab;document.querySelectorAll('nav button').forEach(function(o){o.setAttribute('aria-pressed',o===b)});show()})});
 function get(f){return fetch('data/'+f).then(function(r){if(!r.ok)throw Error(f);return f.indexOf('.json')>0?r.json():r.text()})}
 head();$('box').textContent='Ачаалж байна…';
-Promise.all(['hsk5-reading.json','hsk5-words30.json','hsk-mongolian.json','examples.json','grammar.json','hsk5-exam.json'].map(get)).then(function(d){
+Promise.all(['hsk5-reading.json','hsk5-words30.json','hsk-mongolian.json','examples.json','grammar.json','hsk5-exam.json','hsk4-5-official-grammar.json'].map(get)).then(function(d){
 D.read=d[0];D.ex=d[3];var mn={};String(d[2]).split('|').forEach(function(l){var i=l.indexOf('=');if(i>0)mn[l.slice(0,i)]=l.slice(i+1)});
-D.x=d[5];D.words=String(d[1]).split(',').map(function(x){var p=x.split('|');return{h:p[0],p:p[1]||'',m:mn[p[0]]||''}}).filter(function(w){return w.m});
+D.x=d[5];D.official=d[6].items.filter(function(x){return x.level===5});D.words=String(d[1]).split(',').map(function(x){var p=x.split('|');return{h:p[0],p:p[1]||'',m:mn[p[0]]||''}}).filter(function(w){return w.m});
 D.gram=String(d[4]).split('\n').map(function(l){return l.split('|')}).filter(function(g){return g[0]==='5'&&g.length>4});
 head();show()}).catch(function(){$('box').textContent='Өгөгдөл ачаалж чадсангүй. Дахин нээнэ үү.'});
 })();
