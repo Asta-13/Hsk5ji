@@ -39,3 +39,8 @@ test('favorites receive priority over ordinary random questions', () => {
   const ordered = select(pool, {}, [], ['朋友']);
   assert.equal(ordered[0].h, '朋友');
 });
+
+test('adaptive game selection respects an explicit zero-question limit', () => {
+  const pool = [{ h: '普通', m: 'энгийн' }, { h: '学习', m: 'сурах' }];
+  assert.deepEqual(Array.from(select(pool, {}, [], [], 0), x => x.h), []);
+});
