@@ -7,7 +7,7 @@ const read = (p) => readFileSync(new URL('../' + p, import.meta.url), 'utf8');
 
 test('Hanzi carousel content is concise and complete', () => {
   const items = JSON.parse(read('Reel/carousel-content.json'));
-  assert.ok(items.length >= 8);
+  assert.ok(items.length >= 100, 'The curated carousel library must contain at least 100 lessons');
   const ids = new Set();
   for (const item of items) {
     assert.ok(item.id && !ids.has(item.id), item.id);
@@ -20,7 +20,10 @@ test('Hanzi carousel content is concise and complete', () => {
     assert.ok(item.hook && item.hook.length < 100, item.id + ':hook');
     assert.ok(item.quiz_question && item.quiz_question.length < 100, item.id + ':quiz_question');
     assert.equal(item.quiz_options.length, 3, item.id + ':quiz_options');
-    assert.ok(item.quiz_answer >= 0 && item.quiz_answer <= 2, item.id + ':quiz_answer');
+    assert.ok(Number.isInteger(item.quiz_answer) && item.quiz_answer >= 0 && item.quiz_answer <= 2, item.id + ':quiz_answer');
+    assert.ok(item.quiz_options.every(option => typeof option === 'string' && option.trim()), item.id + ':empty quiz option');
+    assert.equal(new Set(item.quiz_options).size, 3, item.id + ':duplicate quiz options');
+    assert.ok(typeof item.quiz_explanation === 'string' && item.quiz_explanation.trim(), item.id + ':quiz_explanation');
   }
 });
 
@@ -40,7 +43,7 @@ test('Four daily slots render four different lessons', () => {
 });
 
 test('Carousel Python modules compile', () => {
-  execFileSync('python3', ['-m', 'py_compile', 'Reel/make_carousel.py', 'Reel/post_carousel_instagram.py'], {
+  execFileSync('python3', ['-m', 'py_compile', 'Reel/make_carousel.py', 'Reel/post_carousel_instagram.py', 'Reel/brand.py'], {
     cwd: new URL('..', import.meta.url), stdio: 'pipe'
   });
 });
