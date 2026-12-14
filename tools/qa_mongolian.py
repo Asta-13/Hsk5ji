@@ -44,6 +44,17 @@ def main():
     if malformed_vocab:
         errors.append(f"{malformed_vocab} malformed HSK source entries")
 
+    # Extend the expected key set with the HSK 3.0 level-specific decks.
+    hsk4_official = read_json("hsk4-official-vocab.json")
+    for row in hsk4_official:
+        if row.get("word"):
+            vocab.add(row["word"])
+    hsk5_deck = read_json("hsk5-words30.json")
+    for item in hsk5_deck.split(","):
+        headword = item.split("|", 1)[0].strip()
+        if headword:
+            vocab.add(headword)
+
     translations = {}
     malformed = 0
     duplicates = []
