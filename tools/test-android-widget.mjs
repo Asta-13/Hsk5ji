@@ -30,4 +30,8 @@ const gameCenter = fs.readFileSync(path.join(root, 'js/game-center.js'), 'utf8')
 for (const mode of ['quiz', 'puzzle', 'memory', 'sentence', 'knight']) assert.ok(gameCenter.includes("'" + mode + "'"), 'missing Game Center mode: ' + mode);
 assert.ok(fs.existsSync(path.join(root, 'css/game-center.css')), 'missing Game Center stylesheet');
 assert.match(fs.readFileSync(path.join(root, 'index.html'), 'utf8'), /id="gameCenter"/);
+const integration = fs.readFileSync(path.join(root, 'android/integrate-widget.mjs'), 'utf8');
+for (const token of ['HskSearchWidgetProvider', 'HskDrawWidgetProvider', 'hsk_widget_search_info', 'hsk_widget_draw_info']) assert.ok(integration.includes(token), 'widget integration missing ' + token);
+for (const file of ['android/widget/src/mn/hsk5ji/app/widget/HskSearchWidgetProvider.java', 'android/widget/src/mn/hsk5ji/app/widget/HskDrawWidgetProvider.java', 'android/widget/res/layout/hsk_widget_search.xml', 'android/widget/res/layout/hsk_widget_draw.xml', 'android/widget/res/xml/hsk_widget_search_info.xml', 'android/widget/res/xml/hsk_widget_draw_info.xml']) assert.ok(fs.existsSync(path.join(root, file)), 'missing ' + file);
+assert.ok(fs.readFileSync(path.join(root, 'js/app.js'), 'utf8').includes("new URLSearchParams(location.search).get('widget')"), 'widget deep links missing');
 console.log(`Android widget checks passed: ${feed.words.length} vocabulary entries, 3 responsive layouts, resize support, and actions.`);
