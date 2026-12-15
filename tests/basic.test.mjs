@@ -23,6 +23,8 @@ test('Hanzi collection search supports multiple terms separated by spaces, comma
   assert.deepEqual(Array.from(fn('我今天想去学校。')), ['我今天想去学校。']);
   assert.match(src, /terms\.forEach\(function\(term,ti\)/, 'Олон хайлтын үгийг тус бүрээр хайхгүй байна');
   assert.match(src, /found\[id\]/, 'Давхардсан үр дүнг нэгтгэхгүй байна');
+  assert.match(src, /var phrase=src\.filter/, 'Бүтэн өгүүлбэрээр эхэлж хайхгүй байна');
+  assert.match(src, /if\(q&&phrase\.length\)/, 'Бүтэн өгүүлбэрийн үр дүнг давуу эрэмбэлэхгүй байна');
 });
 
 test('esc() HTML тэмдэгтүүдийг escape хийнэ', () => {
