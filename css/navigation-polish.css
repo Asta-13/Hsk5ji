@@ -27,3 +27,10 @@
 #menuSheet .mgrid .tab.mi[href]{min-height:70px}
 
 #menuSheet .tab.mi.menu-filter-hidden{display:none!important}
+
+/* Native-feeling in-app back control; hidden until an internal route exists. */
+.nav-back{display:inline-flex;align-items:center;justify-content:center;flex:0 0 44px;width:44px;min-width:44px;height:44px;min-height:44px;padding:0;border:1px solid rgba(84,230,255,.28);border-radius:13px;background:rgba(84,230,255,.08);color:var(--accent);font:700 1.35rem/1 var(--font-body);cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+.nav-back:active{transform:translateX(-2px)}
+.nav-back:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.nav-back[hidden]{display:none!important}
+@media(prefers-reduced-motion:reduce){.nav-back{transition:none}}
