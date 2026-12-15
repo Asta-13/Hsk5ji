@@ -95,13 +95,13 @@ jobs:
           const fs = require('node:fs');
           const file = process.argv[2];
           let source = fs.readFileSync(file, 'utf8');
-          const jdk = /(const|let|var) jdkPath = await configureJdk\\(prompt\\);/;
-          const sdk = /(const|let|var) sdkPath = await configAndroidSdk\\(prompt\\);/;
-          if (!jdk.test(source) || !sdk.test(source)) {
-            throw new Error('Bubblewrap config prompt code changed; refusing an unsafe patch.');
+          const jdk = 'await configureJdk(prompt)';
+          const sdk = 'await configAndroidSdk(prompt)';
+          if (!source.includes(jdk) || !source.includes(sdk)) {
+            throw new Error('Bubblewrap config prompt calls changed; refusing an unsafe patch.');
           }
-          source = source.replace(jdk, '$1 jdkPath = process.env.JAVA_HOME || await configureJdk(prompt);');
-          source = source.replace(sdk, '$1 sdkPath = process.env.ANDROID_HOME || await configAndroidSdk(prompt);');
+          source = source.replace(jdk, 'process.env.JAVA_HOME');
+          source = source.replace(sdk, 'process.env.ANDROID_HOME');
           fs.writeFileSync(file, source);
           console.log('Bubblewrap CI now uses the runner JDK/SDK environment without interactive prompts:', file);
           NODE
