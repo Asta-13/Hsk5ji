@@ -18,3 +18,10 @@
 #backToTop{z-index:24;bottom:calc(92px + env(safe-area-inset-bottom,0px));right:max(14px,env(safe-area-inset-right,0px));border:1px solid var(--line);border-radius:15px;background:var(--surface);color:var(--fg);box-shadow:0 8px 22px rgba(0,0,0,.18)}
 @media(max-width:380px){.footbar{width:calc(100vw - 16px);bottom:calc(7px + env(safe-area-inset-bottom,0px));gap:6px;padding:6px}.fbdraw{min-width:44px;min-height:46px}.fbsearch{min-height:46px;padding-inline:10px}}
 @media(prefers-reduced-motion:reduce){#menuSheet .mpanel{animation:none}.tab.mi{transition:none}}
+
+.menu-search-wrap{display:grid;gap:5px;margin:12px 0 8px}
+.menu-search-label{font-size:.74rem;font-weight:750;color:var(--muted);letter-spacing:.04em}
+#menuSheet .menu-group-title{margin:9px 2px 0;padding:4px 2px 0;font-size:.72rem;line-height:1.35;font-weight:850;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+#menuSheet .menu-search-empty{margin:8px 0;padding:14px;border:1px dashed var(--line);border-radius:12px;color:var(--muted);text-align:center}
+#menuSheet .tab.mi[hidden],#menuSheet .menu-group-title[hidden]{display:none!important}
+#menuSheet .mgrid .tab.mi[href]{min-height:70px}
