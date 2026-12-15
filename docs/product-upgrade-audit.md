@@ -146,3 +146,5 @@ Scope: repository structure, startup loading, cache, mobile/PWA and content reli
 ### Limits of this audit
 - Static repository tests and Supabase advisors do not replace browser/device testing. iOS Safari, Android TWA, microphone permissions, and actual local Ollama connectivity still require manual verification using the checklist.
 - Automated Mongolian QA checks coverage, encoding, and known regressions; it does not certify every translation as linguistically perfect.
+
+- Final PWA cache hash after the HSK4/Miku asset updates: hsk-1aaa3f5d; the generated-asset sync workflow completed successfully.
