@@ -496,5 +496,32 @@ test('root learning dataset edits refresh both the Service Worker hash and gener
   const versionWorkflow = read('.github/workflows/sw-version-check.yml');
   const syncWorkflow = read('.github/workflows/sync-generated-assets.yml');
   assert.match(versionWorkflow, /data\/\*\.json/);
-  assert.match(syncWorkflow, /data\/\*\.json/);
+  assert.equal((syncWorkflow.match(/data\/\*\.json/g) || []).length, 2);
+});
+
+
+test('lessons 21–30 include translated grammar examples and complete vocabulary', () => {
+  const lessons = JSON.parse(read('data/course-lessons.json')).slice(20, 30);
+  const translations = JSON.parse(read('data/course-translations.json'));
+  assert.equal(lessons.length, 10);
+  for (const lesson of lessons) {
+    assert.ok(lesson.t && lesson.n && lesson.i.length >= 3, lesson.t);
+    assert.ok(Array.isArray(lesson.e) && lesson.e.length >= 4, lesson.t + ' examples');
+    for (const key of [lesson.t, lesson.n, ...lesson.i.map(x => x[2]), ...lesson.e.map(x => x[2])]) {
+      assert.ok(Array.isArray(translations[key]) && translations[key].length === 3, 'missing translation: ' + key);
+    }
+  }
+});
+
+test('advanced beginner grammar lessons distinguish comparisons, aspect, 把, 被 and 越来越', () => {
+  const lessons = JSON.parse(read('data/course-lessons.json'));
+  assert.match(lessons[20].n, /比/);
+  assert.match(lessons[21].n, /过/);
+  assert.match(lessons[22].n, /可以/);
+  assert.match(lessons[23].n, /一边/);
+  assert.match(lessons[27].n, /把/);
+  assert.match(lessons[28].n, /被/);
+  assert.match(lessons[29].n, /越来越/);
+  assert.ok(lessons[29].e.some(x => x[0] === '你越练习，发音越好。'));
+  assert.ok(!lessons[29].i.some(x => x[0] === '他一回家就睡觉'));
 });
