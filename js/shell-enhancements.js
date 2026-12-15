@@ -8,10 +8,10 @@
   var lang='mn';
   try{lang=localStorage.getItem('hsk-lang')||document.documentElement.lang||'mn'}catch(e){}
   var words={
-    mn:{menu:'Хэсэг хайх…',empty:'Тохирох хэсэг олдсонгүй',offline:'Интернэт холболтгүй байна',online:'Интернэт холболт сэргэлээ',top:'Дээш буцах'},
-    en:{menu:'Find a section…',empty:'No matching sections',offline:'You are offline',online:'Connection restored',top:'Back to top'},
-    ru:{menu:'Найти раздел…',empty:'Разделы не найдены',offline:'Нет подключения к интернету',online:'Подключение восстановлено',top:'Наверх'},
-    ja:{menu:'セクションを検索…',empty:'一致する項目がありません',offline:'オフラインです',online:'接続が復旧しました',top:'ページの先頭へ'}
+    mn:{menu:'Хэсэг хайх…',empty:'Тохирох хэсэг олдсонгүй',offline:'Интернэт холболтгүй байна',online:'Интернэт холболт сэргэлээ',top:'Дээш буцах',back:'Буцах'},
+    en:{menu:'Find a section…',empty:'No matching sections',offline:'You are offline',online:'Connection restored',top:'Back to top',back:'Back'},
+    ru:{menu:'Найти раздел…',empty:'Разделы не найдены',offline:'Нет подключения к интернету',online:'Подключение восстановлено',top:'Наверх',back:'Назад'},
+    ja:{menu:'セクションを検索…',empty:'一致する項目がありません',offline:'オフラインです',online:'接続が復旧しました',top:'ページの先頭へ',back:'戻る'}
   };
   var W=words[lang]||words.mn;
 
@@ -146,7 +146,7 @@
     lang=this.value;W=words[lang]||words.mn;organizeMenu();
     if(menuInput){menuInput.placeholder=W.menu;menuInput.setAttribute('aria-label',W.menu)}
     if(noResults)noResults.textContent=W.empty;
-    topBtn.setAttribute('aria-label',W.top);topBtn.title=W.top;
+    topBtn.setAttribute('aria-label',W.top);topBtn.title=W.top;backButton.setAttribute('aria-label',W.back);backButton.title=W.back;
     if(status&&status.dataset.state==='offline')showStatus('● '+W.offline,'offline',true);
   });
 
@@ -167,24 +167,74 @@
     }
   });
 
-  /* URL-backed tab navigation: browser Back/Forward now follows in-app navigation. */
+  /* URL-backed navigation: each in-app tab is a real history entry.
+     Seed the first route with replaceState so Android Back returns to the previous
+     in-app tab instead of closing the standalone PWA on the first press. */
   var routeTabs=['today','words','hsk','gram','book','play','learn','cards','list','group','me','admin','media'];
-  var restoringRoute=false;
+  var routeHistory=[],routeIndex=0,restoringRoute=false;
   function tabButton(id){return $('.tab[data-t="'+id+'"]')}
+  function selectedRoute(){
+    var active=$('.tab[data-t][aria-selected="true"]');
+    return active&&routeTabs.indexOf(active.dataset.t)>-1?active.dataset.t:'today';
+  }
   function routeId(){var id=(location.hash||'').replace(/^#/,'').split(/[?&]/)[0];return routeTabs.indexOf(id)>-1?id:''}
+  function updateBackButton(){
+    if(!backButton)return;
+    backButton.hidden=routeIndex<1;
+    backButton.disabled=routeIndex<1;
+  }
+  var backButton=document.createElement('button');
+  backButton.type='button';backButton.id='navBackBtn';backButton.className='nav-back';
+  backButton.textContent='←';backButton.setAttribute('aria-label',W.back);backButton.title=W.back;
+  backButton.hidden=true;
+  if(topbar){var menuButton=$('#menuBtn');if(menuButton)topbar.insertBefore(backButton,menuButton)}
+  backButton.addEventListener('click',function(){if(routeIndex>0)history.back()});
   function writeRoute(id,replace){
     if(!id||routeTabs.indexOf(id)<0)return;
     var url=location.pathname+location.search+'#'+id;
-    try{history[replace?'replaceState':'pushState']({hskTab:id},'',url)}catch(e){}
+    if(replace){
+      routeHistory[routeIndex]=id;
+      var state=Object.assign({},history.state||{},{hskTab:id,hskNavIndex:routeIndex});
+      try{history.replaceState(state,'',url)}catch(e){}
+    }else{
+      routeHistory=routeHistory.slice(0,routeIndex+1);
+      if(routeHistory[routeIndex]!==id){
+        routeHistory.push(id);routeIndex=routeHistory.length-1;
+        var nextState=Object.assign({},history.state||{},{hskTab:id,hskNavIndex:routeIndex});
+        try{history.pushState(nextState,'',url)}catch(e){}
+      }
+    }
+    updateBackButton();
   }
-  function applyRoute(){
-    var id=routeId(),tab=id&&tabButton(id);
-    if(!tab||tab.hidden)return;
+  function applyRoute(event){
+    var id=routeId();
+    if(!id&&event&&event.state&&routeTabs.indexOf(event.state.hskTab)>-1)id=event.state.hskTab;
+    if(!id)id=selectedRoute();
+    var tab=tabButton(id);
+    if(!tab||tab.hidden){id='today';tab=tabButton(id)}
+    if(!tab)return;
     restoringRoute=true;
     if(tab.getAttribute('aria-selected')!=='true')tab.click();
     restoringRoute=false;
+    if(event&&event.type==='popstate'){
+      var stateIndex=event.state&&Number.isInteger(event.state.hskNavIndex)?event.state.hskNavIndex:-1;
+      if(stateIndex>=0&&stateIndex<routeHistory.length)routeIndex=stateIndex;
+      else{
+        var found=routeHistory.lastIndexOf(id);
+        if(found>=0)routeIndex=found;
+        else{routeHistory=[id];routeIndex=0}
+      }
+    }
+    if(!routeHistory.length){routeHistory=[id];routeIndex=0}
+    /* Keep deep links and legacy #guest links canonical. */
+    if(routeId()!==id)writeRoute(id,true);
+    else if(!history.state||history.state.hskTab!==id){
+      var state=Object.assign({},history.state||{},{hskTab:id,hskNavIndex:routeIndex});
+      try{history.replaceState(state,'',location.pathname+location.search+'#'+id)}catch(e){}
+    }
+    updateBackButton();
   }
-  /* Observe selected-tab changes, including internal shortcuts and contextual links. */
+  /* Observe selected-tab changes, including menu choices and contextual shortcuts. */
   var routeTabObserver=new MutationObserver(function(records){
     if(restoringRoute)return;
     records.forEach(function(record){
@@ -197,17 +247,24 @@
   $$('.tab[data-t]').forEach(function(tab){routeTabObserver.observe(tab,{attributes:true,attributeFilter:['aria-selected']})});
   window.addEventListener('popstate',applyRoute);
   window.addEventListener('hashchange',applyRoute);
-  /* Wait until the boot overlay disappears so app.js has registered its tab handlers. */
+  /* Start every session with a valid in-app history entry, including a cold PWA launch. */
   var bootNode=$('#boot');
+  function initializeRoute(){
+    if(routeHistory.length)return;
+    var id=routeId()||selectedRoute();
+    routeHistory=[id];routeIndex=0;
+    writeRoute(id,true);
+    applyRoute();
+  }
   if(bootNode){
     var bootObserver=new MutationObserver(function(){
-      if(!$('#boot')){bootObserver.disconnect();applyRoute()}
+      if(!$('#boot')){bootObserver.disconnect();initializeRoute()}
     });
     bootObserver.observe(document.body,{childList:true});
-    window.setTimeout(function(){if($('#boot'))return;bootObserver.disconnect();applyRoute()},14000);
+    window.setTimeout(function(){if($('#boot'))return;bootObserver.disconnect();initializeRoute()},14000);
   }else if(document.readyState==='loading'){
-    document.addEventListener('DOMContentLoaded',applyRoute,{once:true});
-  }else applyRoute();
+    document.addEventListener('DOMContentLoaded',initializeRoute,{once:true});
+  }else initializeRoute();
 
   /* Keyboard navigation inside the menu grid. */
   if(menuGrid)menuGrid.addEventListener('keydown',function(e){
