@@ -104,10 +104,11 @@
       }
       start.disabled=true;
       navigator.mediaDevices.getUserMedia({audio:true}).then(function(s){
-        stream=s;chunks=[];recorder=new MediaRecorder(stream);
+        stream=s;chunks=[];recorder=new MediaRecorder(stream);var activeRecorder=recorder;
+        if(next)next.disabled=true;
         recorder.ondataavailable=function(e){if(e.data&&e.data.size)chunks.push(e.data)};
         recorder.onstop=function(){
-          var blob=new Blob(chunks,{type:recorder.mimeType||'audio/webm'});clearAudio();audioUrl=URL.createObjectURL(blob);
+          var blob=new Blob(chunks,{type:activeRecorder.mimeType||(chunks[0]&&chunks[0].type)||'audio/webm'});chunks=[];recorder=null;clearAudio();audioUrl=URL.createObjectURL(blob);
           var audio=root.querySelector('[data-sp-audio]');if(audio){audio.src=audioUrl;audio.hidden=false}
           if(stream){stream.getTracks().forEach(function(track){track.stop()});stream=null}
           if(status)status.textContent='Бичлэг бэлэн. Өөрийн яриаг сонсоод дахин бичих эсвэл дараагийн даалгаварт шилжиж болно.';
