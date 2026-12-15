@@ -396,3 +396,26 @@ test('PWA manifest colors match the app shell and all shortcut icons exist', () 
     for (const icon of shortcut.icons || []) assert.ok(existsSync(icon.src), 'missing shortcut icon: ' + icon.src);
   }
 });
+
+
+test('HSK4 tabs support accessible tab semantics, keyboard navigation and URL history', () => {
+  const html = read('hsk4.html');
+  const js = read('js/hsk4.js');
+  assert.match(html, /role="tablist"/);
+  assert.match(html, /role="tab" aria-controls="box"/);
+  assert.match(html, /role="tabpanel" aria-labelledby="tab-word"/);
+  assert.match(js, /function validTab\(id\)/);
+  assert.match(js, /ArrowRight/);
+  assert.match(js, /ArrowLeft/);
+  assert.match(js, /e\.key==='Home'/);
+  assert.match(js, /e\.key==='End'/);
+  assert.match(js, /history\.pushState/);
+  assert.match(js, /addEventListener\('popstate',applyHash\)/);
+  assert.match(js, /setAttribute\('aria-selected',String\(active\)\)/);
+});
+
+test('HSK4 practice shows safe empty states when word or grammar datasets are empty', () => {
+  const js = read('js/hsk4.js');
+  assert.match(js, /if\(!WORDS\.length\)/);
+  assert.match(js, /if\(!GRAM\.length\)/);
+});

@@ -15,15 +15,15 @@
   <p class="h4-disclaimer">Тайлбар: богино дасгалын сан нь давтлагын зориулалттай. Албан ёсны 95 дүрмийн жагсаалтыг “Албан дүрэм” табаас үзнэ. Бүтэн сорил нь тусдаа Mock хэсэгт байна.</p>
   <small><a href="https://www.chinesetest.cn/syllabus" target="_blank" rel="noopener">Албан ёсны HSK хөтөлбөр</a> · <a href="https://github.com/uranbekanarbaev/hsk-3.0-vocabulary-dataset" target="_blank" rel="noopener">Үгийн сангийн эх сурвалж</a></small>
 </section>
-<nav class="h4-tabs" aria-label="HSK4 сурах хэсгүүд">
-  <button data-tab="word" aria-pressed="true"><span>词汇</span><b>Үг цээжлэх</b></button>
-  <button data-tab="gram" aria-pressed="false"><span>语法</span><b>Дүрмийн дасгал</b></button>
-  <button data-tab="listen" aria-pressed="false"><span>听力</span><b>Сонсож ойлгох</b></button>
-  <button data-tab="read" aria-pressed="false"><span>阅读</span><b>Уншиж ойлгох</b></button>
-  <button data-tab="write" aria-pressed="false"><span>写作</span><b>Өгүүлбэр бичих</b></button>
-  <button data-tab="official" aria-pressed="false"><span>大纲</span><b>Албан дүрэм</b></button>
+<nav class="h4-tabs" role="tablist" aria-orientation="horizontal" aria-label="HSK4 сурах хэсгүүд">
+  <button id="tab-word" role="tab" aria-controls="box" aria-selected="true" tabindex="0" data-tab="word" aria-pressed="true"><span>词汇</span><b>Үг цээжлэх</b></button>
+  <button id="tab-gram" role="tab" aria-controls="box" aria-selected="false" tabindex="-1" data-tab="gram" aria-pressed="false"><span>语法</span><b>Дүрмийн дасгал</b></button>
+  <button id="tab-listen" role="tab" aria-controls="box" aria-selected="false" tabindex="-1" data-tab="listen" aria-pressed="false"><span>听力</span><b>Сонсож ойлгох</b></button>
+  <button id="tab-read" role="tab" aria-controls="box" aria-selected="false" tabindex="-1" data-tab="read" aria-pressed="false"><span>阅读</span><b>Уншиж ойлгох</b></button>
+  <button id="tab-write" role="tab" aria-controls="box" aria-selected="false" tabindex="-1" data-tab="write" aria-pressed="false"><span>写作</span><b>Өгүүлбэр бичих</b></button>
+  <button id="tab-official" role="tab" aria-controls="box" aria-selected="false" tabindex="-1" data-tab="official" aria-pressed="false"><span>大纲</span><b>Албан дүрэм</b></button>
 </nav>
-<div id="box" aria-live="polite"></div>
+<div id="box" role="tabpanel" aria-labelledby="tab-word" tabindex="0" aria-live="polite"></div>
 <section class="h4-mock-panel">
   <div><span class="h4-eyebrow">模拟考试 · MOCK EXAM</span><h2>Бүтэн шалгалтаар өөрийгөө сорих</h2><p>70 асуулт · ойролцоогоор 85 минут · хоёр өөр хувилбар.</p></div>
   <label for="h4-mock-version">Сорилын хувилбар<select id="h4-mock-version"><option value="data/hsk4-3-mock.json">Mock 1 · Эхний хувилбар</option><option value="data/hsk4-3-mock-2.json">Mock 2 · Хоёр дахь хувилбар</option></select></label>
