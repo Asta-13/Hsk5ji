@@ -71,6 +71,24 @@ jobs:
       - name: Bubblewrap суулгах, Android SDK тохируулах
         run: |
           npm install -g @bubblewrap/cli
+
+      - name: Increase Bubblewrap Gradle output buffer
+        run: |
+          CORE_UTIL="$(npm root -g)/@bubblewrap/core/dist/lib/util.js"
+          test -f "$CORE_UTIL" || { echo "::error::Bubblewrap core util.js not found: $CORE_UTIL"; exit 1; }
+          node - "$CORE_UTIL" <<'NODE'
+          const fs = require('node:fs');
+          const file = process.argv[2];
+          let source = fs.readFileSync(file, 'utf8');
+          const pattern = /execFilePromise\\(cmd,\\s*args,\\s*\\{([^}]*)\\}\\)/;
+          if (!pattern.test(source)) {
+            throw new Error('Bubblewrap Gradle execFile call changed; refusing an unsafe patch.');
+          }
+          source = source.replace(pattern, (_, options) =>
+            `execFilePromise(cmd, args, {${options}, maxBuffer: 32 * 1024 * 1024})`);
+          fs.writeFileSync(file, source);
+          console.log('Bubblewrap Gradle output buffer raised to 32 MiB.');
+          NODE
           # Android runner SDK-г бодитоор ашиглаж, Bubblewrap-д шаарддаг bin root-ийг mirror хэлбэрээр үүсгэнэ.
           REAL_SDK="$ANDROID_HOME"
           SDK="$HOME/bw-sdk"
