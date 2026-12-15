@@ -926,7 +926,16 @@ var DATA=window.DATA;
   }
   tabs.forEach(function(b){b.addEventListener('click',function(){showTab(b.dataset.t)})});
   function tbTitleUpdate(){var t=$('tbTitle'),a=document.querySelector('#menuSheet .tab[aria-selected="true"] b');if(t)t.textContent=a?a.textContent:''}
-  function openMenu(){if(!hasProfile()&&!isGuest()){showTab('today');return}$('menuSheet').hidden=false;document.body.classList.add('menuopen');$('menuBtn').setAttribute('aria-expanded','true');var a=document.querySelector('#menuSheet .tab[aria-selected="true"]')||document.querySelector('#menuSheet .tab');a&&a.focus()}
+  function filterMenu(){
+    var input=$('menuSearch'),empty=$('menuSearchEmpty');if(!input)return;
+    var q=(input.value||'').trim().toLocaleLowerCase(),items=Array.prototype.slice.call(document.querySelectorAll('#menuSheet .tab.mi')),any=false;
+    items.forEach(function(item){var show=!q||item.textContent.toLocaleLowerCase().indexOf(q)>-1;item.classList.toggle('menu-filter-hidden',!show);if(show&&!item.hidden)any=true});
+    Array.prototype.forEach.call(document.querySelectorAll('#menuSheet .menu-group-title'),function(head){var node=head.nextElementSibling,show=false;while(node&&!node.classList.contains('menu-group-title')){if(node.classList.contains('tab')&&!node.classList.contains('menu-filter-hidden')&&!node.hidden)show=true;node=node.nextElementSibling}head.hidden=!show});
+    if(empty)empty.hidden=any;
+  }
+  var menuSearch=$('menuSearch');if(menuSearch)menuSearch.addEventListener('input',filterMenu);
+  function resetMenuSearch(){if(menuSearch){menuSearch.value='';filterMenu()}}
+  function openMenu(){if(!hasProfile()&&!isGuest()){showTab('today');return}$('menuSheet').hidden=false;document.body.classList.add('menuopen');$('menuBtn').setAttribute('aria-expanded','true');resetMenuSearch();if(menuSearch)menuSearch.focus();else{var a=document.querySelector('#menuSheet .tab[aria-selected="true"]')||document.querySelector('#menuSheet .tab');a&&a.focus()}}
   function closeMenu(){var m=$('menuSheet');if(m&&!m.hidden){m.hidden=true;document.body.classList.remove('menuopen');$('menuBtn').setAttribute('aria-expanded','false')}}
   $('menuBtn').addEventListener('click',function(){$('menuSheet').hidden?openMenu():closeMenu()});
   document.addEventListener('click',function(e){if(e.target.closest('[data-menuclose]'))closeMenu()});
