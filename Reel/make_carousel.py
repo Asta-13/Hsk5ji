@@ -129,8 +129,8 @@ def render(item, outdir):
     center(d, item["pinyin"], 505, font(FONT_MN, 36), CYAN)
     center(d, item["meaning"], 580, font(FONT_MNB, 32), FG)
     panel(d, (120, 760, 960, 1005))
-    center(d, "ӨНӨӨДРИЙН НЭГ ОЙЛГОЛТ", 825, font(FONT_MNB, 25), GOLD)
-    center(d, "Нэг ханз · Нэг утга · Нэг жишээ", 895, font(FONT_MN, 27), FG)
+    center(d, "ӨНӨӨДРИЙН САНАМЖ", 825, font(FONT_MNB, 25), GOLD)
+    paragraph(d, item.get("hook", "Энэ ханзыг чи өмнө нь харж байсан уу?"), 885, font(FONT_MNB, 29), max_width=760, gap=18, centered=True)
     im.save(os.path.join(outdir, "slide-01.png"), optimize=True)
 
     # Slide 2: structure / memory
@@ -156,10 +156,15 @@ def render(item, outdir):
 
     # Slide 4: one takeaway + soft CTA
     im, d = base(item, 4)
-    center(d, "САНАЖ АВАХ НЭГ ЗҮЙЛ", 220, font(FONT_MNB, 30), GOLD)
-    panel(d, (100, 365, 980, 860))
-    paragraph(d, item["tip"], 500, font(FONT_MNB, 31), max_width=790, gap=25)
-    center(d, "ХАДГАЛААД ДАХИН ДАВТААРАЙ", 940, font(FONT_MNB, 27), CYAN)
+    center(d, "ЖИЖИГ СОРИЛ", 220, font(FONT_MNB, 30), GOLD)
+    panel(d, (100, 340, 980, 900))
+    paragraph(d, item.get("quiz_question", item["tip"]), 410, font(FONT_MNB, 31), max_width=790, gap=22, centered=True)
+    options = item.get("quiz_options", [])
+    oy = 590
+    for idx, option in enumerate(options[:3]):
+        d.rounded_rectangle((170, oy + idx * 88, 910, oy + 65 + idx * 88), 26, fill="#1B3157", outline=CARD_LINE, width=2)
+        paragraph(d, f"{chr(65 + idx)}. {option}", oy + 14 + idx * 88, font(FONT_MN, 24), max_width=670, gap=10)
+    center(d, "ХАРИУЛТАА COMMENT-Д БИЧЭЭРЭЙ", 990, font(FONT_MNB, 25), CYAN)
     im.save(os.path.join(outdir, "slide-04.png"), optimize=True)
 
 def main():
