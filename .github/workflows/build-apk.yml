@@ -103,6 +103,10 @@ jobs:
           BUBBLEWRAP_KEY_PASSWORD: ${{ secrets.KEYSTORE_PASSWORD }}
         run: |
           bubblewrap update --skipVersionUpgrade --manifest=./twa-manifest.json
+          # Bubblewrap update may regenerate its config; reassert the runner's known JDK/SDK paths before build.
+          mkdir -p ~/.bubblewrap
+          printf '{"jdkPath":"%s","androidSdkPath":"%s"}' "$JAVA_HOME" "$ANDROID_HOME" > ~/.bubblewrap/config.json
+          node -e "const c=require(process.env.HOME+'/.bubblewrap/config.json'); if(c.jdkPath!==process.env.JAVA_HOME || c.androidSdkPath!==process.env.ANDROID_HOME) process.exit(1); console.log('Bubblewrap JDK/SDK config verified.')"
           node ./integrate-widget.mjs
           bubblewrap build --skipPwaValidation --manifest=./twa-manifest.json
           ls -la *.apk *.aab
