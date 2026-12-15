@@ -525,3 +525,37 @@ test('advanced beginner grammar lessons distinguish comparisons, aspect, 把, �
   assert.ok(lessons[29].e.some(x => x[0] === '你越练习，发音越好。'));
   assert.ok(!lessons[29].i.some(x => x[0] === '他一回家就睡觉'));
 });
+
+
+test('lessons 31–40 include translated contextual examples and complete vocabulary', () => {
+  const lessons = JSON.parse(read('data/course-lessons.json')).slice(30, 40);
+  const translations = JSON.parse(read('data/course-translations.json'));
+  assert.equal(lessons.length, 10);
+  for (const lesson of lessons) {
+    assert.ok(lesson.t && lesson.n && lesson.i.length >= 3, lesson.t);
+    assert.ok(Array.isArray(lesson.e) && lesson.e.length >= 3, lesson.t + ' examples');
+    for (const key of [lesson.t, lesson.n, ...lesson.i.map(x => x[2]), ...lesson.e.map(x => x[2])]) {
+      assert.ok(Array.isArray(translations[key]) && translations[key].length === 3, 'missing translation: ' + key);
+    }
+  }
+});
+
+test('lessons 31–40 correct key conjunctions, idioms and daily-use phrases', () => {
+  const lessons = JSON.parse(read('data/course-lessons.json'));
+  assert.match(lessons[30].n, /不但/);
+  assert.match(lessons[35].n, /即使/);
+  assert.match(lessons[36].n, /恭喜发财/);
+  assert.match(lessons[37].n, /тогтсон утгатай/);
+  assert.ok(lessons[38].i.some(x => x[0] === '我吃面包，喝牛奶'));
+  assert.ok(lessons[39].i.some(x => x[0] === '我可以试穿吗？'));
+});
+
+
+test('daily routine and shopping examples use natural Chinese verbs', () => {
+  const lessons = JSON.parse(read('data/course-lessons.json'));
+  assert.ok(lessons[38].i.some(x => x[0] === '我吃面包，喝牛奶'));
+  assert.ok(lessons[38].e.some(x => x[0] === '我吃面包，喝牛奶。'));
+  assert.ok(lessons[39].i.some(x => x[0] === '我可以试穿吗？'));
+  assert.match(lessons[38].n, /吃面包/);
+  assert.match(lessons[38].n, /喝牛奶/);
+});
