@@ -38,4 +38,8 @@ jobs:
           assert '#hsk5ji' in caption
           print('Carousel QA OK:', slides)
           PY
+      - name: Verify generated app bundle matches source modules
+        run: node scripts/build-app.mjs --check
+      - name: Check runtime JavaScript syntax
+        run: find js -type f -name '*.js' ! -path 'js/vendor/*' -print0 | xargs -0 -n1 node --check
       - run: node --test tests/*.test.mjs
