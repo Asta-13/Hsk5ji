@@ -25,4 +25,9 @@ for (const file of [
   'android/widget/res/xml/hsk_widget_info.xml',
   'android/integrate-widget.mjs'
 ]) assert.ok(fs.existsSync(path.join(root, file)), `missing ${file}`);
+
+const gameCenter = fs.readFileSync(path.join(root, 'js/game-center.js'), 'utf8');
+for (const mode of ['quiz', 'puzzle', 'memory', 'sentence', 'knight']) assert.ok(gameCenter.includes("'" + mode + "'"), 'missing Game Center mode: ' + mode);
+assert.ok(fs.existsSync(path.join(root, 'css/game-center.css')), 'missing Game Center stylesheet');
+assert.match(fs.readFileSync(path.join(root, 'index.html'), 'utf8'), /id="gameCenter"/);
 console.log(`Android widget checks passed: ${feed.words.length} vocabulary entries, 3 responsive layouts, resize support, and actions.`);
