@@ -16,6 +16,7 @@ on:
     branches: [main]
     paths:
       - 'src/app/**'
+      - 'data/*.json'
       - 'index.html'
       - 'css/**'
       - 'manifest.json'
