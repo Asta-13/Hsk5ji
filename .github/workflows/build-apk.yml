@@ -144,6 +144,11 @@ jobs:
           printf '{"jdkPath":"%s","androidSdkPath":"%s"}' "$JAVA_HOME" "$ANDROID_HOME" > ~/.bubblewrap/config.json
           node -e "const c=require(process.env.HOME+'/.bubblewrap/config.json'); if(c.jdkPath!==process.env.JAVA_HOME || c.androidSdkPath!==process.env.ANDROID_HOME) process.exit(1); console.log('Bubblewrap JDK/SDK config verified.')"
           node ./integrate-widget.mjs
+          # repo1.maven.org returned HTTP 429 during the CI build; use a mirror for the generated Gradle project.
+          find . -type f \\( -name '*.gradle' -o -name '*.gradle.kts' \\) -print0 | xargs -0 -r sed -i 's#https://repo1.maven.org/maven2#https://maven.aliyun.com/repository/central#g'
+          if grep -R -n 'repo1.maven.org/maven2' --include='*.gradle' --include='*.gradle.kts' .; then
+            echo "::error::Maven Central rate-limit URL still present in Gradle files"; exit 1
+          fi
           bubblewrap build --skipPwaValidation --manifest=./twa-manifest.json
           ls -la *.apk *.aab
           test -s app/src/main/java/mn/hsk5ji/app/widget/HskWidgetProvider.java
