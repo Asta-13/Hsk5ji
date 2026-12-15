@@ -15,7 +15,9 @@ for (const token of ['AppWidgetProvider', 'ACTION_KNOWN', 'ACTION_REVIEW', 'ACTI
 }
 const info = fs.readFileSync(path.join(root, 'android/widget/res/xml/hsk_widget_info.xml'), 'utf8');
 assert.match(info, /android:resizeMode="horizontal\|vertical"/);
-assert.match(info, /android:minResizeHeight="60dp"/);
+assert.match(info, /android:minResizeHeight="100dp"/);
+assert.match(info, /android:targetCellWidth="4"/);
+assert.match(info, /android:minWidth="250dp"/);
 for (const file of [
   'android/widget/res/layout/hsk_widget_small.xml',
   'android/widget/res/layout/hsk_widget_wide.xml',
