@@ -496,7 +496,7 @@ test('root learning dataset edits refresh both the Service Worker hash and gener
   const versionWorkflow = read('.github/workflows/sw-version-check.yml');
   const syncWorkflow = read('.github/workflows/sync-generated-assets.yml');
   assert.match(versionWorkflow, /data\/\*\.json/);
-  assert.match(syncWorkflow, /data\/\*\.json/);
+  assert.equal((syncWorkflow.match(/data\/\*\.json/g) || []).length, 2);
 });
 
 
