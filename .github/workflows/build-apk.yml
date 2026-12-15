@@ -25,6 +25,18 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
+      - name: Native widget source and feed checks
+        run: |
+          node tools/test-android-widget.mjs
+          python3 - <<'PY'
+          import json, pathlib, xml.etree.ElementTree as ET
+          root = pathlib.Path('.')
+          json.loads((root / 'data/widget/daily.json').read_text(encoding='utf-8'))
+          for p in (root / 'android/widget/res').rglob('*.xml'):
+              ET.parse(p)
+          print('Widget JSON and Android resource XML are valid.')
+          PY
+
       - name: Secrets шалгах
         run: |
           [ -n "$KS_B64" ] || { echo "::error::ANDROID_KEYSTORE_B64 secret алга"; exit 1; }
@@ -80,6 +92,7 @@ jobs:
           BUBBLEWRAP_KEY_PASSWORD: ${{ secrets.KEYSTORE_PASSWORD }}
         run: |
           bubblewrap update --skipVersionUpgrade --manifest=./twa-manifest.json
+          node ./integrate-widget.mjs
           bubblewrap build --skipPwaValidation --manifest=./twa-manifest.json
           ls -la *.apk *.aab\n          test -s app/src/main/java/mn/hsk5ji/app/widget/HskWidgetProvider.java
 
