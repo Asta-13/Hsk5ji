@@ -128,6 +128,12 @@ jobs:
         if: steps.gap.outputs.skip != 'true' && steps.make.outputs.skipped != 'true'
         run: python3 Reel/organize.py daily reels-out --keep-days 3
 
+      - name: Build website video catalog
+        if: steps.gap.outputs.skip != 'true' && steps.make.outputs.skipped != 'true'
+        env:
+          REPO: ${{ github.repository }}
+        run: python3 Reel/publish_media_manifest.py reels-out --repo "$REPO" --limit 60
+
       - name: Publish to reels branch
         if: steps.gap.outputs.skip != 'true' && steps.make.outputs.skipped != 'true'
         working-directory: reels-out
@@ -142,3 +148,24 @@ jobs:
           git add -A
           git commit -q -m "Words5"
           git push -q --force "https://x-access-token:${GH_TOKEN}@github.com/${REPO}.git" HEAD:refs/heads/reels
+
+      - name: Publish catalog to website
+        if: steps.gap.outputs.skip != 'true' && steps.make.outputs.skipped != 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REPO: ${{ github.repository }}
+        run: |
+          set -euo pipefail
+          rm -rf site-out
+          git clone -q --depth 1 "https://x-access-token:${GH_TOKEN}@github.com/${REPO}.git" site-out
+          cp reels-out/media-auto.json site-out/data/media-auto.json
+          cd site-out
+          git config user.name "reel-bot"
+          git config user.email "reel-bot@users.noreply.github.com"
+          git add data/media-auto.json
+          if git diff --cached --quiet; then
+            echo "Website catalog unchanged"
+            exit 0
+          fi
+          git commit -q -m "chore: publish generated HSK videos to website"
+          git push -q origin HEAD:main
