@@ -137,7 +137,9 @@
       else{
         try{
           var u=new URL(raw);
-          if(u.protocol==='https:'&&u.hostname==='pub-1ae429bce1a042c0bd81524ad2671773.r2.dev'&&/^\/(media|video)\/[^\/\\<>"'?#]+$/.test(u.pathname)&&!u.search&&!u.hash)src=u.href;
+          var r2=u.protocol==='https:'&&u.hostname==='pub-1ae429bce1a042c0bd81524ad2671773.r2.dev'&&/^\/(media|video)\/[^\/\\<>"'?#]+$/.test(u.pathname)&&!u.search&&!u.hash;
+          var gh=u.protocol==='https:'&&u.hostname==='raw.githubusercontent.com'&&/^\/Asta-13\/Hsk5ji\/reels\/days\/\d{4}-\d{2}-\d{2}\/(words5|reel|grammar|scene|story)-[A-Za-z0-9_.-]+\.mp4$/.test(u.pathname)&&!u.search&&!u.hash;
+          if(r2||gh)src=u.href;
         }catch(e){}
       }
       if(src){
@@ -147,7 +149,7 @@
           : '<div class="mplayer-pro" id="mPlayer"><video class="mvid" id="mVid" playsinline preload="metadata" src="'+esc(src)+'"></video><div class="mp-controls"><button type="button" class="mp-btn" data-mp-play aria-label="Play">▶</button><button type="button" class="mp-btn" data-mp-back aria-label="Back 10 seconds">−10</button><button type="button" class="mp-btn" data-mp-forward aria-label="Forward 10 seconds">+10</button><span class="mp-time" data-mp-time>0:00 / 0:00</span><input class="mp-seek" data-mp-seek type="range" min="0" max="1000" value="0" aria-label="Seek"><button type="button" class="mp-btn" data-mp-speed>1×</button><button type="button" class="mp-btn" data-mp-full aria-label="Fullscreen">⛶</button></div></div>';
       }
     }
-    return '';
+    return '<div class="media-source-error"><b>Энэ бичлэгийн холбоос танигдсангүй.</b><span>Видео эх сурвалжийг шинэчлэх шаардлагатай.</span></div>';
   }
   function renderMedia(){
     var box=$('mBody');if(!box)return;
