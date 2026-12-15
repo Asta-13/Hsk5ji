@@ -5,14 +5,14 @@
   "launcherName": "HSK",
   "display": "standalone",
   "orientation": "portrait",
-  "themeColor": "#1F3F8F",
-  "themeColorDark": "#1F3F8F",
-  "navigationColor": "#1F3F8F",
-  "navigationColorDark": "#1F3F8F",
+  "themeColor": "#081321",
+  "themeColorDark": "#081321",
+  "navigationColor": "#081321",
+  "navigationColorDark": "#081321",
   "navigationDividerColor": "#00000000",
   "navigationDividerColorDark": "#00000000",
-  "backgroundColor": "#1F3F8F",
-  "startUrl": "/Hsk5ji/index.html",
+  "backgroundColor": "#081321",
+  "startUrl": "/Hsk5ji/index.html#today",
   "fullScopeUrl": "https://asta-13.github.io/Hsk5ji/",
   "iconUrl": "https://asta-13.github.io/Hsk5ji/icon-512.png",
   "maskableIconUrl": "https://asta-13.github.io/Hsk5ji/icon-maskable-512.png",
@@ -30,7 +30,32 @@
   "isChromeOSOnly": false,
   "isMetaQuest": false,
   "minSdkVersion": 24,
-  "shortcuts": [],
+  "shortcuts": [
+    {
+      "name": "Өнөөдрийн хичээл",
+      "shortName": "Өнөөдөр",
+      "url": "/Hsk5ji/index.html#today",
+      "chosenIconUrl": "https://asta-13.github.io/Hsk5ji/icons/hz-hi.png"
+    },
+    {
+      "name": "HSK5 шалгалтын бэлтгэл",
+      "shortName": "HSK5",
+      "url": "/Hsk5ji/hsk5.html",
+      "chosenIconUrl": "https://asta-13.github.io/Hsk5ji/icons/hz-hi.png"
+    },
+    {
+      "name": "HSK4 шалгалтын бэлтгэл",
+      "shortName": "HSK4",
+      "url": "/Hsk5ji/hsk4.html",
+      "chosenIconUrl": "https://asta-13.github.io/Hsk5ji/icons/hz-hi.png"
+    },
+    {
+      "name": "Флаш карт · Давтлага",
+      "shortName": "Карт",
+      "url": "/Hsk5ji/index.html#cards",
+      "chosenIconUrl": "https://asta-13.github.io/Hsk5ji/icons/hz-hi.png"
+    }
+  ],
   "generatorApp": "bubblewrap-cli",
   "signingKey": {
     "path": "./hsk5ji.keystore",
