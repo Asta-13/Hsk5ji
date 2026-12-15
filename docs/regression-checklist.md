@@ -72,3 +72,7 @@ Use this checklist before merging changes that affect startup, navigation, data,
 - [ ] Temporarily block a required dictionary request; verify the UI reports the missing knowledge base rather than silently answering without site data.
 - [ ] Confirm browser requests to the AI API remain on localhost and no voice/text is sent to a third-party endpoint.
 - [ ] Open Miku Laoshi once online, then verify its page, styles, and engine are available offline.
+
+## HSK4 navigation
+- Switch through all six HSK4 sections, then use in-card back actions to return to vocabulary.
+- Confirm the visible selected tab always matches the rendered section.
