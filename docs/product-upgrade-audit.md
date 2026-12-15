@@ -148,3 +148,13 @@ Scope: repository structure, startup loading, cache, mobile/PWA and content reli
 - Automated Mongolian QA checks coverage, encoding, and known regressions; it does not certify every translation as linguistically perfect.
 
 - Final PWA cache hash after the HSK4/Miku asset updates: hsk-1aaa3f5d; the generated-asset sync workflow completed successfully.
+
+
+## PWA install polish follow-up (2026-12-15)
+
+- Static inspection found the Web App Manifest still used the legacy blue `#1F3F8F` for install splash and browser theme, while the current app shell declares `#081321`.
+- Updated manifest `background_color` and `theme_color` to match the current HTML theme-color.
+- Added regression coverage that checks manifest/app theme consistency, standalone mode, Mongolian locale, app scope, and existence of every manifest and shortcut icon.
+- Corrected literal escaped newline sequences in the visual-design section of `docs/regression-checklist.md`, restoring the checklist as separate readable items.
+- These changes affect install metadata and QA documentation only; no learning data, user progress, authentication, Supabase schema, Android package identity, or media behavior was changed.
+- Real iOS/Android install splash appearance still requires device testing.
