@@ -164,6 +164,15 @@ test('navigation listeners initialize once at startup, not inside a keydown call
   assert.match(shell.slice(routeInit), /addEventListener\('popstate',applyRoute\)/);
 });
 
+
+test('HSK4 internal navigation updates the active visible tab button', () => {
+  const html = read('hsk4.html');
+  const js = read('js/hsk4.js');
+  assert.match(html, /<nav class="h4-tabs"/);
+  assert.match(js, /querySelectorAll\('\.h4-tabs \[data-tab\]'\)/);
+  assert.doesNotMatch(js, /querySelectorAll\('\.h4-nav \[data-tab\]'\)/);
+});
+
 test('navigation group labels support all four app languages', () => {
   const shell = read('js/shell-enhancements.js');
   for (const label of ['СУРАХ','ДАСГАЛ','LEARN','PRACTICE','ОБУЧЕНИЕ','ПРАКТИКА','学習','練習']) {
