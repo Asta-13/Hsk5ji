@@ -152,6 +152,18 @@ test('navigation: grouped menu, URL history, keyboard flow and reduced-motion tr
 });
 
 
+
+test('navigation listeners initialize once at startup, not inside a keydown callback', () => {
+  const shell = read('js/shell-enhancements.js');
+  const keydown = shell.indexOf("document.addEventListener('keydown',function(e){");
+  const routeInit = shell.indexOf("/* URL-backed tab navigation: browser Back/Forward now follows in-app navigation. */");
+  assert.ok(keydown >= 0 && routeInit > keydown, 'keyboard and route handlers exist in expected order');
+  const close = shell.indexOf('  });', keydown);
+  assert.ok(close >= 0 && close < routeInit, 'keyboard shortcut listener must close before route observers are registered');
+  assert.match(shell.slice(routeInit), /new MutationObserver/);
+  assert.match(shell.slice(routeInit), /addEventListener\('popstate',applyRoute\)/);
+});
+
 test('navigation group labels support all four app languages', () => {
   const shell = read('js/shell-enhancements.js');
   for (const label of ['СУРАХ','ДАСГАЛ','LEARN','PRACTICE','ОБУЧЕНИЕ','ПРАКТИКА','学習','練習']) {
