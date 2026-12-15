@@ -6,9 +6,10 @@ This is a native Android App Widget integrated into the Bubblewrap-generated TWA
 
 - Responsive compact and wide layouts; Android users can resize the widget from 2×2 up to larger home-screen sizes.
 - Daily Chinese word, pinyin, Mongolian meaning and an example sentence.
-- **Мэдлээ** opens the PWA and grades the current HSK word as known in the canonical SRS profile.
-- **Давтах** grades the current HSK word for immediate repetition, then opens Flashcards.
+- **Мэдлээ** immediately advances the widget to the next word, then opens the PWA to grade the previous word as known in the canonical SRS profile.
+- **Давтах** keeps the current word visible, grades it as missed, and opens the Flashcards / review area.
 - Widget grading is passed through a one-shot deep-link payload and consumed by the same SRS logic used by website Flashcards.
+- The feed and current index are cached locally, so next-word navigation also works when the feed has already been downloaded.
 - Refresh action fetches the latest JSON feed; last successful word remains available offline.
 - Inexact periodic refresh is scheduled every 12 hours. Android controls the exact execution time to preserve battery.
 
