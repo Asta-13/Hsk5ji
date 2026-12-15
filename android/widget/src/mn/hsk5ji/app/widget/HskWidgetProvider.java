@@ -161,7 +161,7 @@ public class HskWidgetProvider extends AppWidgetProvider {
         views.setTextViewText(R.id.widget_level, "HSK " + p.getInt("level", 5));
         String day = today();
         int known = p.getString("known_day", "").equals(day) ? p.getInt("known_today", 0) : 0;
-        views.setTextViewText(R.id.widget_progress, "Мэднэ / Дахин · SRS-д бүртгэнэ");
+        views.setTextViewText(R.id.widget_progress, "Өнөөдөр " + known + " үг мэдсэн · дараагийн үг");
         views.setTextViewText(R.id.widget_status, p.getBoolean("feed_ok", false)
                 ? "Өдрийн үг · шинэчлэгдсэн" : "Offline · хадгалсан үг");
         if (wide) {
