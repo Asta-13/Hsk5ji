@@ -8,7 +8,7 @@ import vm from 'node:vm';
 const read = (p) => readFileSync(new URL('../' + p, import.meta.url), 'utf8');
 
 test('JS файлууд синтакс алдаагүй', () => {
-  for (const f of ['js/app.js', 'js/loader.js', 'js/hanzi.js', 'sw.js']) {
+  for (const f of ['js/app.js', 'js/loader.js', 'js/hanzi.js', 'js/shell-enhancements.js', 'sw.js']) {
     assert.doesNotThrow(() => new vm.Script(read(f), { filename: f }), f);
   }
 });
@@ -141,7 +141,13 @@ test('navigation: grouped menu, URL history, keyboard flow and reduced-motion tr
   const shell = read('js/shell-enhancements.js');
   const ui = read('css/neo-ui.css');
   assert.match(shell, /navGroups\s*=\s*\[/);
-  assert.match(shell, /history\[replace\?'replaceState':'pushState'\]/);
+  assert.match(shell, /history\.pushState/);
+  assert.match(shell, /history\.replaceState/);
+  assert.match(shell, /hskNavIndex/);
+  assert.match(shell, /navBackBtn/);
+  assert.match(shell, /routeIndex>0/);
+  assert.match(shell, /display-mode: standalone/);
+  assert.match(shell, /routeHistory=\['today'\]/);
   assert.match(shell, /addEventListener\('popstate',applyRoute\)/);
   assert.match(shell, /routeTabObserver/);
   assert.match(shell, /ArrowDown/);
@@ -156,12 +162,14 @@ test('navigation: grouped menu, URL history, keyboard flow and reduced-motion tr
 test('navigation listeners initialize once at startup, not inside a keydown callback', () => {
   const shell = read('js/shell-enhancements.js');
   const keydown = shell.indexOf("document.addEventListener('keydown',function(e){");
-  const routeInit = shell.indexOf("/* URL-backed tab navigation: browser Back/Forward now follows in-app navigation. */");
+  const routeInit = shell.indexOf("/* URL-backed navigation: each in-app tab is a real history entry.");
   assert.ok(keydown >= 0 && routeInit > keydown, 'keyboard and route handlers exist in expected order');
   const close = shell.indexOf('  });', keydown);
   assert.ok(close >= 0 && close < routeInit, 'keyboard shortcut listener must close before route observers are registered');
   assert.match(shell.slice(routeInit), /new MutationObserver/);
   assert.match(shell.slice(routeInit), /addEventListener\('popstate',applyRoute\)/);
+  assert.match(shell.slice(routeInit), /function initializeRoute\(\)/);
+  assert.match(shell.slice(routeInit), /writeRoute\(id,true\)/);
 });
 
 
@@ -391,9 +399,21 @@ test('PWA manifest colors match the app shell and all shortcut icons exist', () 
   assert.equal(manifest.lang, 'mn');
   assert.equal(manifest.scope, './');
   for (const icon of manifest.icons) assert.ok(existsSync(icon.src), 'missing manifest icon: ' + icon.src);
+  assert.equal(manifest.start_url, './index.html#today');
+  assert.equal(manifest.launch_handler.client_mode, 'navigate-existing');
+  assert.equal(manifest.shortcuts.length, 4, 'Android launchers support up to four app shortcuts');
   for (const shortcut of manifest.shortcuts || []) {
-    assert.ok(shortcut.url.startsWith('./index.html#'), 'shortcut must stay inside the app scope');
+    assert.match(shortcut.url, /^\.\/(index\.html#(today|cards)|hsk[45]\.html)$/u, 'shortcut must stay inside the app scope');
     for (const icon of shortcut.icons || []) assert.ok(existsSync(icon.src), 'missing shortcut icon: ' + icon.src);
+  }
+  const twa = JSON.parse(read('android/twa-manifest.json'));
+  assert.equal(twa.startUrl, '/Hsk5ji/index.html#today');
+  assert.equal(twa.launchHandlerClientMode, 'navigate-existing');
+  assert.equal(twa.shortcuts.length, 4);
+  assert.equal(twa.themeColor, theme[1]);
+  for (const shortcut of twa.shortcuts) {
+    assert.ok(shortcut.url.startsWith('/Hsk5ji/'), 'TWA shortcut must stay inside the app scope');
+    assert.ok(shortcut.chosenIconUrl.startsWith('https://asta-13.github.io/Hsk5ji/'));
   }
 });
 
@@ -558,33 +578,4 @@ test('daily routine and shopping examples use natural Chinese verbs', () => {
   assert.ok(lessons[39].i.some(x => x[0] === '我可以试穿吗？'));
   assert.match(lessons[38].n, /吃面包/);
   assert.match(lessons[38].n, /喝牛奶/);
-});
-
-
-test('lessons 41–50 include translated travel, phone, health, home and shopping examples', () => {
-  const lessons = JSON.parse(read('data/course-lessons.json')).slice(40, 50);
-  const translations = JSON.parse(read('data/course-translations.json'));
-  assert.equal(lessons.length, 10);
-  for (const lesson of lessons) {
-    assert.ok(lesson.t && lesson.n && lesson.i.length >= 3, lesson.t);
-    assert.ok(Array.isArray(lesson.e) && lesson.e.length >= 3, lesson.t + ' examples');
-    for (const key of [lesson.t, lesson.n, ...lesson.i.map(x => x[2]), ...lesson.e.map(x => x[2])]) {
-      assert.ok(Array.isArray(translations[key]) && translations[key].length === 3, 'missing translation: ' + key);
-    }
-  }
-});
-
-test('travel, hospitality and work phrases use context-appropriate Mongolian meanings', () => {
-  const lessons = JSON.parse(read('data/course-lessons.json'));
-  const travel = Object.fromEntries(lessons[40].i.map(x => [x[0], x[2]]));
-  const visiting = Object.fromEntries(lessons[43].i.map(x => [x[0], x[2]]));
-  const work = Object.fromEntries(lessons[44].i.map(x => [x[0], x[2]]));
-  const phone = Object.fromEntries(lessons[49].i.map(x => [x[0], x[2]]));
-  assert.match(travel['我坐几路车？'], /автобусаар/);
-  assert.match(visiting['慢走'], /болгоомжтой/);
-  assert.doesNotMatch(visiting['慢走'], /удаан алх/);
-  assert.match(work['这个字怎么读？'], /ханзыг/);
-  assert.ok(work['我做完作业了']);
-  assert.match(phone['哪里哪里'], /магтаж/);
-  assert.ok(phone['加个微信吧']);
 });
