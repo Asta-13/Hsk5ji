@@ -1,7 +1,22 @@
 (function () {
   'use strict';
 
-  var API = 'http://127.0.0.1:8787';
+  var DEFAULT_API = 'http://127.0.0.1:8787';
+  function validApiBase(value) {
+    try {
+      var url = new URL(String(value || '').trim());
+      var local = url.protocol === 'http:' &&
+        (url.hostname === '127.0.0.1' || url.hostname === 'localhost');
+      var tailnet = url.protocol === 'https:' &&
+        url.hostname.toLowerCase().endsWith('.ts.net');
+      if ((!local && !tailnet) || url.username || url.password ||
+          (url.pathname !== '/' && url.pathname !== '') || url.search || url.hash) return '';
+      return url.origin;
+    } catch (_) { return ''; }
+  }
+  var savedApi = '';
+  try { savedApi = localStorage.getItem('mikuApiBase') || ''; } catch (_) {}
+  var API = validApiBase(savedApi) || DEFAULT_API;
   var $ = function (id) { return document.getElementById(id); };
   var history = [], busy = false, knowledgeReady = false;
   var db = {
@@ -9,6 +24,24 @@
     grammarTranslations: {}, lessons: [], ocrPages: [], library: {},
     docs: [], counts: {}
   };
+
+  function configureRemoteApi() {
+    var field = $('apiBase');
+    var save = $('saveApi');
+    if (!field || !save) return;
+    field.value = API;
+    save.addEventListener('click', function () {
+      var next = validApiBase(field.value);
+      if (!next) {
+        setStatus('bad', '● HTTPS .ts.net эсвэл local API URL оруулна уу');
+        return;
+      }
+      API = next;
+      try { localStorage.setItem('mikuApiBase', API); } catch (_) {}
+      setStatus('', 'Холболтыг шалгаж байна…');
+      health();
+    });
+  }
 
   function setStatus(cls, value) {
     $('status').className = 'status ' + cls;
@@ -305,7 +338,7 @@
       var count = ' · Knowledge ' + db.counts.documents + ' хэсэг';
       setStatus('ok', '● Local AI · ' + data.default_model + count);
     } catch (error) {
-      setStatus('bad', '● API offline · 127.0.0.1:8787');
+      setStatus('bad', '● API offline · ' + API);
     }
   }
 
@@ -395,6 +428,7 @@
     }
   });
 
+  configureRemoteApi();
   health();
   setInterval(health, 25000);
 })();
