@@ -106,6 +106,22 @@ jobs:
           console.log('Bubblewrap CI now uses the runner JDK/SDK environment without interactive prompts:', file);
           NODE
 
+      - name: Configure Android SDK mirror
+        run: |
+          REAL_SDK="$ANDROID_HOME"
+          SDK="$HOME/bw-sdk"
+          SDKMANAGER="$REAL_SDK/cmdline-tools/latest/bin/sdkmanager"
+          test -x "$SDKMANAGER" || { echo "::error::sdkmanager олдсонгүй: $SDKMANAGER"; exit 1; }
+          yes | "$SDKMANAGER" --sdk_root="$REAL_SDK" --licenses >/dev/null || true
+          "$SDKMANAGER" --sdk_root="$REAL_SDK" "platforms;android-36" "platform-tools" "build-tools;36.0.0"
+          test -f "$REAL_SDK/platforms/android-36/android.jar" || { echo "::error::android.jar байхгүй"; exit 1; }
+          mkdir -p "$SDK/bin"
+          for p in platforms build-tools platform-tools licenses; do
+            ln -sfn "$REAL_SDK/$p" "$SDK/$p"
+          done
+          echo "Android SDK mirror ready: $SDK"
+          ls -la "$SDK/platforms/android-36"
+
       - name: Keystore бэлтгэх
         working-directory: android
         run: |
