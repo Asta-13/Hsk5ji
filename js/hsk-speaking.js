@@ -12,7 +12,7 @@
     function stopMedia(){
       if(timer){clearInterval(timer);timer=null}
       if(window.speechSynthesis)window.speechSynthesis.cancel();
-      if(recorder&&recorder.state!=='inactive'){try{recorder.stop()}catch(e){}}
+      if(recorder&&recorder.state!=='inactive'){recorder.onstop=null;try{recorder.stop()}catch(e){}}
       if(stream){stream.getTracks().forEach(function(track){track.stop()});stream=null}
     }
     function clearAudio(){
@@ -97,7 +97,7 @@
       timerText();
     }
     function startRecord(index){
-      var status=root.querySelector('[data-sp-status]'),start=root.querySelector('[data-sp-record]'),stop=root.querySelector('[data-sp-stop]');
+      var status=root.querySelector('[data-sp-status]'),start=root.querySelector('[data-sp-record]'),stop=root.querySelector('[data-sp-stop]'),next=root.querySelector('[data-sp-next]');
       if(!navigator.mediaDevices||!navigator.mediaDevices.getUserMedia||typeof MediaRecorder==='undefined'){
         if(status)status.textContent='Энэ хөтөч микрофон бичлэг дэмжихгүй байна. Бусад бичлэгийн апп ашиглаад амаар хариулж болно.';return;
       }
@@ -111,11 +111,11 @@
           if(stream){stream.getTracks().forEach(function(track){track.stop()});stream=null}
           if(status)status.textContent='Бичлэг бэлэн. Өөрийн яриаг сонсоод дахин бичих эсвэл дараагийн даалгаварт шилжиж болно.';
           if(start){start.disabled=false;start.textContent='🎙 Дахин бичих'}
-          if(stop)stop.hidden=true;
+          if(stop)stop.hidden=true;if(next)next.disabled=false;
         };
         recorder.start();if(stop)stop.hidden=false;if(status)status.textContent='Бичиж байна… Яриагаа дуусгаад зогсоох товчийг дар.';
       }).catch(function(err){
-        start.disabled=false;if(status)status.textContent=err&&err.name==='NotAllowedError'?'Микрофоны зөвшөөрөл өгөөгүй байна. Хөтчийн тохиргооноос зөвшөөрнө үү.':'Микрофон нээж чадсангүй. Дахин оролдоно уу.';
+        start.disabled=false;if(next)next.disabled=false;if(status)status.textContent=err&&err.name==='NotAllowedError'?'Микрофоны зөвшөөрөл өгөөгүй байна. Хөтчийн тохиргооноос зөвшөөрнө үү.':'Микрофон нээж чадсангүй. Дахин оролдоно уу.';
       });
     }
     function stopRecord(){
