@@ -1806,6 +1806,35 @@ var DATA=window.DATA;
     else m[h]=[0,addD(1)];
   }
 
+  /* ---------- Game Center -> canonical XP / SRS bridge ---------- */
+  window.HSK5jiGameBridge = {
+    progress: function () {
+      var xp = Number((S.profile && S.profile.xp) || 0);
+      return { xp: xp, level: Math.floor(Math.sqrt(xp / 20)) + 1, streak: Number((S.profile && S.profile.streak) || 0), ready: hasProfile() };
+    },
+    finish: function (sessionId, points, words) {
+      if (!hasProfile()) return { ok: false, reason: 'profile' };
+      var id = String(sessionId || '');
+      if (!id) return { ok: false, reason: 'session' };
+      var key = 'hsk-game-rewarded-v1', seen = [];
+      try { seen = JSON.parse(localStorage.getItem(key) || '[]'); } catch (e) {}
+      if (!Array.isArray(seen)) seen = [];
+      if (seen.indexOf(id) >= 0) return { ok: true, duplicate: true, progress: this.progress() };
+      var unique = {}, count = 0;
+      (Array.isArray(words) ? words : []).forEach(function (w) {
+        if (!w || !w.h || unique[w.h]) return;
+        unique[w.h] = 1; count++;
+        try { gCorrect({ h: w.h, p: w.p || hP(w.h), m: w.m || hM(w.h) }); } catch (e) {}
+      });
+      if (count) { try { hkFlush(); } catch (e) {} }
+      var reward = Math.max(0, Math.min(250, Math.round(Number(points) || 0)));
+      if (reward) addXp(reward);
+      seen.push(id);
+      try { localStorage.setItem(key, JSON.stringify(seen.slice(-80))); } catch (e) {}
+      return { ok: true, awarded: reward, words: count, progress: this.progress() };
+    }
+  };
+
   /* ---------- Android widget -> shared HSK SRS bridge ---------- */
   (function consumeWidgetGrade(){
     try{
