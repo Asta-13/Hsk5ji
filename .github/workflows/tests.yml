@@ -12,6 +12,17 @@ jobs:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with: { node-version: 20 }
+      - name: Validate Android widget sources and vocabulary feed
+        run: |
+          node tools/test-android-widget.mjs
+          python - <<'PY'
+          import json, pathlib, xml.etree.ElementTree as ET
+          root = pathlib.Path('.')
+          json.loads((root / 'data/widget/daily.json').read_text(encoding='utf-8'))
+          for p in (root / 'android/widget/res').rglob('*.xml'):
+              ET.parse(p)
+          print('Android widget resources validated.')
+          PY
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
