@@ -559,3 +559,31 @@ test('daily routine and shopping examples use natural Chinese verbs', () => {
   assert.match(lessons[38].n, /吃面包/);
   assert.match(lessons[38].n, /喝牛奶/);
 });
+
+
+test('lessons 41–50 include translated travel, phone, health, home and shopping examples', () => {
+  const lessons = JSON.parse(read('data/course-lessons.json')).slice(40, 50);
+  const translations = JSON.parse(read('data/course-translations.json'));
+  assert.equal(lessons.length, 10);
+  for (const lesson of lessons) {
+    assert.ok(lesson.t && lesson.n && lesson.i.length >= 3, lesson.t);
+    assert.ok(Array.isArray(lesson.e) && lesson.e.length >= 3, lesson.t + ' examples');
+    for (const key of [lesson.t, lesson.n, ...lesson.i.map(x => x[2]), ...lesson.e.map(x => x[2])]) {
+      assert.ok(Array.isArray(translations[key]) && translations[key].length === 3, 'missing translation: ' + key);
+    }
+  }
+});
+
+test('travel, hospitality and work phrases use context-appropriate Mongolian meanings', () => {
+  const lessons = JSON.parse(read('data/course-lessons.json'));
+  const travel = Object.fromEntries(lessons[40].i.map(x => [x[0], x[2]]));
+  const visiting = Object.fromEntries(lessons[43].i.map(x => [x[0], x[2]]));
+  const work = Object.fromEntries(lessons[44].i.map(x => [x[0], x[2]]));
+  const phone = Object.fromEntries(lessons[49].i.map(x => [x[0], x[2]]));
+  assert.match(travel['我坐几路车？'], /автобусаар/);
+  assert.match(visiting['慢走'], /болгоомжтой/);
+  assert.match(work['这个字怎么读？'], /ханзыг/);
+  assert.ok(work['我做完作业了']);
+  assert.match(phone['哪里哪里'], /магтаж/);
+  assert.ok(phone['加个微信吧']);
+});
