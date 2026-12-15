@@ -12,7 +12,7 @@
     function stopMedia(){
       if(timer){clearInterval(timer);timer=null}
       if(window.speechSynthesis)window.speechSynthesis.cancel();
-      if(recorder&&recorder.state!=='inactive'){recorder.onstop=null;try{recorder.stop()}catch(e){}}
+      if(recorder&&recorder.state!=='inactive'){recorder.onstop=null;recorder.ondataavailable=null;try{recorder.stop()}catch(e){}}
       if(stream){stream.getTracks().forEach(function(track){track.stop()});stream=null}
       chunks=[];recorder=null;
     }
