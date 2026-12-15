@@ -18,8 +18,9 @@ test('Hanzi collection search supports multiple terms separated by spaces, comma
   const m = src.match(/function searchTerms\(q\)\{[\s\S]*?\n  \}/);
   assert.ok(m, 'searchTerms() олдсонгүй');
   const fn = new vm.Script('(' + m[0].replace('function searchTerms', 'function') + ')').runInNewContext();
-  assert.deepEqual(Array.from(fn('你好, 谢谢\\n再见；朋友')), ['你好', '谢谢', '再见', '朋友']);
+  assert.deepEqual(Array.from(fn('你好, 谢谢\n再见；朋友')), ['你好', '谢谢', '再见', '朋友']);
   assert.deepEqual(Array.from(fn('hello hello, world')), ['hello', 'world']);
+  assert.deepEqual(Array.from(fn('我今天想去学校。')), ['我今天想去学校。']);
   assert.match(src, /terms\.forEach\(function\(term,ti\)/, 'Олон хайлтын үгийг тус бүрээр хайхгүй байна');
   assert.match(src, /found\[id\]/, 'Давхардсан үр дүнг нэгтгэхгүй байна');
 });
