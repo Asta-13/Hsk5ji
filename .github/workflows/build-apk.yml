@@ -97,3 +97,35 @@ jobs:
           tag_name: apk-${{ github.run_number }}
           name: HSK Android APK (build ${{ github.run_number }})
           files: android/app-release-signed.apk
+          make_latest: true
+
+      - name: README дээр хамгийн сүүлийн APK хувилбарыг шинэчлэх
+        if: ${{ inputs.publish }}
+        env:
+          BUILD_NUMBER: ${{ github.run_number }}
+          RELEASE_URL: https://github.com/Asta-13/Hsk5ji/releases/tag/apk-${{ github.run_number }}
+        run: |
+          python3 - <<'PY'
+          import os, re
+          from pathlib import Path
+          path = Path("README.md")
+          content = path.read_text(encoding="utf-8")
+          block = (
+              "<!-- APK-LATEST-RELEASE:START -->\n"
+              f"**Сүүлд нийтэлсэн build:** [apk-{os.environ['BUILD_NUMBER']}]({os.environ['RELEASE_URL']}) "
+              f"(GitHub Actions build #{os.environ['BUILD_NUMBER']}). Автоматаар шинэчлэгдсэн.\n"
+              "<!-- APK-LATEST-RELEASE:END -->"
+          )
+          pattern = r"<!-- APK-LATEST-RELEASE:START -->.*?<!-- APK-LATEST-RELEASE:END -->"
+          updated, count = re.subn(pattern, lambda _: block, content, flags=re.S)
+          if count != 1:
+              raise SystemExit("README APK release markers missing or duplicated")
+          path.write_text(updated, encoding="utf-8")
+          PY
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add README.md
+          if ! git diff --cached --quiet; then
+            git commit -m "docs: update latest Android APK build link"
+            git push
+          fi
