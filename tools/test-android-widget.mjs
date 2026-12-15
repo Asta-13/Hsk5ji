@@ -1,0 +1,22 @@
+import assert from 'node:assert/strict';
+import fs from 'node:fs';
+import path from 'node:path';
+
+const root = process.cwd();
+const feed = JSON.parse(fs.readFileSync(path.join(root, 'data/widget/daily.json'), 'utf8'));
+assert.equal(feed.schema, 1);
+assert.ok(Array.isArray(feed.words) && feed.words.length >= 5, 'widget feed needs at least five words');
+for (const [i, word] of feed.words.entries()) {
+  for (const key of ['word', 'pinyin', 'mn']) assert.ok(typeof word[key] === 'string' && word[key].trim(), `word[${i}].${key} is required`);
+}
+const provider = fs.readFileSync(path.join(root, 'android/widget/src/mn/hsk5ji/app/widget/HskWidgetProvider.java'), 'utf8');
+for (const token of ['AppWidgetProvider', 'ACTION_KNOWN', 'ACTION_REVIEW', 'ACTION_REFRESH', 'HttpURLConnection', 'onAppWidgetOptionsChanged']) {
+  assert.ok(provider.includes(token), `native provider missing ${token}`);
+}
+for (const file of [
+  'android/widget/res/layout/hsk_widget_small.xml',
+  'android/widget/res/layout/hsk_widget_wide.xml',
+  'android/widget/res/xml/hsk_widget_info.xml',
+  'android/integrate-widget.mjs'
+]) assert.ok(fs.existsSync(path.join(root, file)), `missing ${file}`);
+console.log(`Android widget checks passed: ${feed.words.length} vocabulary entries, responsive layouts, actions, and integration script.`);
