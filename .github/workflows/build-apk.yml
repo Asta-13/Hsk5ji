@@ -89,6 +89,22 @@ jobs:
           fs.writeFileSync(file, source);
           console.log('Bubblewrap Gradle output buffer raised to 32 MiB:', file);
           NODE
+          CLI_CONFIG="$(find "$(npm root -g)" -path '*/@bubblewrap/cli/dist/lib/config.js' -print -quit)"
+          test -n "$CLI_CONFIG" && test -f "$CLI_CONFIG" || { echo "::error::Bubblewrap CLI config.js not found"; exit 1; }
+          node - "$CLI_CONFIG" <<'NODE'
+          const fs = require('node:fs');
+          const file = process.argv[2];
+          let source = fs.readFileSync(file, 'utf8');
+          const jdk = 'const jdkPath = await configureJdk(prompt);';
+          const sdk = 'const sdkPath = await configAndroidSdk(prompt);';
+          if (!source.includes(jdk) || !source.includes(sdk)) {
+            throw new Error('Bubblewrap config prompt code changed; refusing an unsafe patch.');
+          }
+          source = source.replace(jdk, 'const jdkPath = process.env.JAVA_HOME || await configureJdk(prompt);');
+          source = source.replace(sdk, 'const sdkPath = process.env.ANDROID_HOME || await configAndroidSdk(prompt);');
+          fs.writeFileSync(file, source);
+          console.log('Bubblewrap CI now uses the runner JDK/SDK environment without interactive prompts:', file);
+          NODE
 
       - name: Keystore бэлтгэх
         working-directory: android
