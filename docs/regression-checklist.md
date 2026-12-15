@@ -76,3 +76,8 @@ Use this checklist before merging changes that affect startup, navigation, data,
 ## HSK4 navigation
 - Switch through all six HSK4 sections, then use in-card back actions to return to vocabulary.
 - Confirm the visible selected tab always matches the rendered section.
+
+## First ten beginner lessons
+- Review lesson titles, Mongolian explanations, Hanzi, pinyin, and meanings.
+- Check tone examples, initials/finals, core vocabulary, stroke-order guidance, colour words, and family-side distinctions.
+- Confirm no empty or duplicate Hanzi entries appear within a lesson.
