@@ -462,3 +462,39 @@ test('beginner sentence examples expose the shared speech action next to the Han
   assert.match(source, /lesson-example-pinyin/);
   assert.match(source, /lesson-example-meaning/);
 });
+
+
+test('lessons 11–20 include translated contextual examples and complete vocabulary', () => {
+  const lessons = JSON.parse(read('data/course-lessons.json')).slice(10, 20);
+  const translations = JSON.parse(read('data/course-translations.json'));
+  assert.equal(lessons.length, 10);
+  for (const lesson of lessons) {
+    assert.ok(lesson.t && lesson.n && lesson.i.length >= 4, lesson.t);
+    assert.ok(Array.isArray(lesson.e) && lesson.e.length >= 4, lesson.t + ' examples');
+    for (const key of [lesson.t, lesson.n, ...lesson.i.map(x => x[2]), ...lesson.e.map(x => x[2])]) {
+      assert.ok(Array.isArray(translations[key]) && translations[key].length === 3, 'missing translation: ' + key);
+    }
+    const hanzi = new Set(lesson.i.map(x => x[0]));
+    assert.equal(hanzi.size, lesson.i.length, 'duplicate Hanzi in ' + lesson.t);
+  }
+});
+
+test('weather, question particles and restaurant lessons use context-accurate vocabulary', () => {
+  const lessons = JSON.parse(read('data/course-lessons.json'));
+  const questions = Object.fromEntries(lessons[12].i.map(x => [x[0], x[2]]));
+  const weather = Object.fromEntries(lessons[16].i.map(x => [x[0], x[2]]));
+  const restaurant = Object.fromEntries(lessons[18].i.map(x => [x[0], x[2]]));
+  assert.match(questions['吗'], /тийм\/үгүй/);
+  assert.match(questions['呢'], /буцааж асуух/);
+  assert.ok(weather['晴天'] && weather['阴天']);
+  assert.equal(weather['山'], undefined);
+  assert.ok(restaurant['请给我一份菜单']);
+});
+
+
+test('root learning dataset edits refresh both the Service Worker hash and generated assets', () => {
+  const versionWorkflow = read('.github/workflows/sw-version-check.yml');
+  const syncWorkflow = read('.github/workflows/sync-generated-assets.yml');
+  assert.match(versionWorkflow, /data\/\*\.json/);
+  assert.match(syncWorkflow, /data\/\*\.json/);
+});
