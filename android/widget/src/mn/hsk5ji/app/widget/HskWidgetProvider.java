@@ -44,7 +44,7 @@ public class HskWidgetProvider extends AppWidgetProvider {
         refreshFeed(context);
     }
 
-    @Override public void onReceive(Context context, Intent intent) {
+    @Override public void onAppWidgetOptionsChanged(Context context, AppWidgetManager manager, int appWidgetId, android.os.Bundle newOptions) {\n        render(context, manager, appWidgetId);\n    }\n\n    @Override public void onReceive(Context context, Intent intent) {
         super.onReceive(context, intent);
         if (intent == null || intent.getAction() == null) return;
         String action = intent.getAction();
