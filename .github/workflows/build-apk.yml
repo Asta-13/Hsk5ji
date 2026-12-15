@@ -156,7 +156,7 @@ jobs:
             android/app-release-bundle.aab
 
       - name: GitHub Release
-        if: ${{ github.event_name != 'workflow_dispatch' || inputs.publish }}
+        if: ${{ (github.event_name == 'push' && github.ref == 'refs/heads/main') || (github.event_name == 'workflow_dispatch' && inputs.publish) }}
         uses: softprops/action-gh-release@v2
         with:
           tag_name: apk-${{ github.run_number }}
@@ -165,7 +165,7 @@ jobs:
           make_latest: true
 
       - name: README дээр хамгийн сүүлийн APK хувилбарыг шинэчлэх
-        if: ${{ github.event_name != 'workflow_dispatch' || inputs.publish }}
+        if: ${{ github.event_name == 'push' && github.ref == 'refs/heads/main' }}
         env:
           BUILD_NUMBER: ${{ github.run_number }}
           RELEASE_URL: https://github.com/Asta-13/Hsk5ji/releases/tag/apk-${{ github.run_number }}

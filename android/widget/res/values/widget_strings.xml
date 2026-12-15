@@ -2,4 +2,8 @@
 <resources>
     <string name="hsk_widget_name">HSK5ji · Өдрийн үг</string>
     <string name="hsk_widget_description">Өдрийн хятад үг, pinyin, монгол тайлбар болон давтлага.</string>
+    <string name="hsk_widget_search_name">HSK5ji · Үг хайх</string>
+    <string name="hsk_widget_search_description">Ханз, pinyin эсвэл Монгол утгаар шууд хайх.</string>
+    <string name="hsk_widget_draw_name">HSK5ji · Ханз зурах</string>
+    <string name="hsk_widget_draw_description">Хуруугаараа ханз зурж таньж хайх.</string>
 </resources>
