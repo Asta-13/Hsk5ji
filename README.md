@@ -2,6 +2,19 @@
 
 GitHub Pages + Supabase дээр ажилладаг PWA (vanilla JS).
 
+## Android апп (TWA)
+
+[![Latest Android APK](https://img.shields.io/github/v/release/Asta-13/Hsk5ji?label=Android%20APK&display_name=tag)](https://github.com/Asta-13/Hsk5ji/releases/latest)
+
+- **[Хамгийн сүүлийн APK татах](https://github.com/Asta-13/Hsk5ji/releases/latest/download/app-release-signed.apk)** — энэ холбоос шинэ хувилбар бүрээр автоматаар хамгийн сүүлийн APK-г татна.
+- [Бүх хувилбар / Release history](https://github.com/Asta-13/Hsk5ji/releases)
+
+<!-- APK-LATEST-RELEASE:START -->
+**Сүүлд нийтэлсэн build:** Одоогоор бүртгэгдээгүй. Build Android APK workflow-г publish=true тохиргоотой ажиллуулахад энд автоматаар шинэчлэгдэнэ.
+<!-- APK-LATEST-RELEASE:END -->
+
+APK-г Android утсандаа суулгасны дараа Home Screen дээр удаан дарах → **Widgets** → **HSK5ji** хэсгээс widget-ээ сонгоно.
+
 ## Бүтэц
 | Зам | Юу вэ |
 |---|---|
