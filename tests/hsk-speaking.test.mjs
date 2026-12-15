@@ -47,6 +47,7 @@ test('HSK4 and HSK5 pages load the shared speaking engine, styles and mounts', (
   }
   const sw = read('sw.js');
   assert.match(sw, /js\/hsk-speaking\.js/);
+  assert.match(sw, /css\/hsk-speaking\.css/);
   assert.match(sw, /data\/hsk4-speaking\.json/);
   assert.match(sw, /data\/hsk5-speaking\.json/);
 });
