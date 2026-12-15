@@ -8,7 +8,7 @@ import vm from 'node:vm';
 const read = (p) => readFileSync(new URL('../' + p, import.meta.url), 'utf8');
 
 test('JS файлууд синтакс алдаагүй', () => {
-  for (const f of ['js/app.js', 'js/loader.js', 'js/hanzi.js', 'sw.js']) {
+  for (const f of ['js/app.js', 'js/loader.js', 'js/hanzi.js', 'js/shell-enhancements.js', 'sw.js']) {
     assert.doesNotThrow(() => new vm.Script(read(f), { filename: f }), f);
   }
 });
@@ -141,7 +141,7 @@ test('navigation: grouped menu, URL history, keyboard flow and reduced-motion tr
   const shell = read('js/shell-enhancements.js');
   const ui = read('css/neo-ui.css');
   assert.match(shell, /navGroups\s*=\s*\[/);
-  assert.match(shell, /history\[replace\?'replaceState':'pushState'\]/);
+  assert.match(shell, /history\.pushState/);\n  assert.match(shell, /history\.replaceState/);\n  assert.match(shell, /hskNavIndex/);\n  assert.match(shell, /navBackBtn/);\n  assert.match(shell, /routeIndex>0/);
   assert.match(shell, /addEventListener\('popstate',applyRoute\)/);
   assert.match(shell, /routeTabObserver/);
   assert.match(shell, /ArrowDown/);
@@ -156,7 +156,7 @@ test('navigation: grouped menu, URL history, keyboard flow and reduced-motion tr
 test('navigation listeners initialize once at startup, not inside a keydown callback', () => {
   const shell = read('js/shell-enhancements.js');
   const keydown = shell.indexOf("document.addEventListener('keydown',function(e){");
-  const routeInit = shell.indexOf("/* URL-backed tab navigation: browser Back/Forward now follows in-app navigation. */");
+  const routeInit = shell.indexOf("/* URL-backed navigation: each in-app tab is a real history entry.");
   assert.ok(keydown >= 0 && routeInit > keydown, 'keyboard and route handlers exist in expected order');
   const close = shell.indexOf('  });', keydown);
   assert.ok(close >= 0 && close < routeInit, 'keyboard shortcut listener must close before route observers are registered');
@@ -391,9 +391,19 @@ test('PWA manifest colors match the app shell and all shortcut icons exist', () 
   assert.equal(manifest.lang, 'mn');
   assert.equal(manifest.scope, './');
   for (const icon of manifest.icons) assert.ok(existsSync(icon.src), 'missing manifest icon: ' + icon.src);
+  assert.equal(manifest.start_url, './index.html#today');
+  assert.equal(manifest.shortcuts.length, 4, 'Android launchers support up to four app shortcuts');
   for (const shortcut of manifest.shortcuts || []) {
-    assert.ok(shortcut.url.startsWith('./index.html#'), 'shortcut must stay inside the app scope');
+    assert.match(shortcut.url, /^\.\/(index\.html#(today|cards)|hsk[45]\.html)$/u, 'shortcut must stay inside the app scope');
     for (const icon of shortcut.icons || []) assert.ok(existsSync(icon.src), 'missing shortcut icon: ' + icon.src);
+  }
+  const twa = JSON.parse(read('android/twa-manifest.json'));
+  assert.equal(twa.startUrl, '/Hsk5ji/index.html#today');
+  assert.equal(twa.shortcuts.length, 4);
+  assert.equal(twa.themeColor, theme[1]);
+  for (const shortcut of twa.shortcuts) {
+    assert.ok(shortcut.url.startsWith('/Hsk5ji/'), 'TWA shortcut must stay inside the app scope');
+    assert.ok(shortcut.chosenIconUrl.startsWith('https://asta-13.github.io/Hsk5ji/'));
   }
 });
 
