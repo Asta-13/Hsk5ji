@@ -14,6 +14,7 @@
       if(window.speechSynthesis)window.speechSynthesis.cancel();
       if(recorder&&recorder.state!=='inactive'){recorder.onstop=null;try{recorder.stop()}catch(e){}}
       if(stream){stream.getTracks().forEach(function(track){track.stop()});stream=null}
+      chunks=[];recorder=null;
     }
     function clearAudio(){
       if(audioUrl){URL.revokeObjectURL(audioUrl);audioUrl=''}
