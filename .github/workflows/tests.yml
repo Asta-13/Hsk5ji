@@ -51,6 +51,10 @@ jobs:
           PY
       - name: Verify generated app bundle matches source modules
         run: node scripts/build-app.mjs --check
+      - name: Recompute service worker cache version
+        run: node scripts/sw-version.mjs
+      - name: Validate workflow video catalog builder
+        run: python -m py_compile Reel/publish_media_manifest.py
       - name: Check runtime JavaScript syntax
         run: find js -type f -name '*.js' ! -path 'js/vendor/*' -print0 | xargs -0 -n1 node --check
       - run: node --test tests/*.test.mjs
