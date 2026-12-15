@@ -8,10 +8,22 @@ const read = (p) => readFileSync(new URL('../' + p, import.meta.url), 'utf8');
 test('Hanzi carousel content is concise and complete', () => {
   const items = JSON.parse(read('Reel/carousel-content.json'));
   assert.ok(items.length >= 100, 'The curated carousel library must contain at least 100 lessons');
+  const hskWords = JSON.parse(read('data/hsk-words.json'));
+  const officialLevel = new Map();
+  for (const [level, blob] of Object.entries(hskWords)) {
+    for (const entry of blob.split(',')) officialLevel.set(entry.split('|')[0], Number(level));
+  }
   const ids = new Set();
+  const hanzi = new Set();
   for (const item of items) {
     assert.ok(item.id && !ids.has(item.id), item.id);
     ids.add(item.id);
+    assert.ok(!hanzi.has(item.hanzi), item.id + ':duplicate hanzi');
+    hanzi.add(item.hanzi);
+    if (item.id.startsWith('vocab-')) {
+      const level = officialLevel.get(item.hanzi);
+      assert.equal(item.level, level ? 'HSK ' + level : '日常', item.id + ':HSK level mismatch');
+    }
     for (const key of ['series','level','hanzi','pinyin','meaning','breakdown','example','example_pinyin','example_mn','tip','caption']) {
       assert.ok(typeof item[key] === 'string' && item[key].trim(), item.id + ':' + key);
     }
