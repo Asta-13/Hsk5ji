@@ -549,3 +549,13 @@ test('lessons 31–40 correct key conjunctions, idioms and daily-use phrases', (
   assert.ok(lessons[38].i.some(x => x[0] === '我吃面包，喝牛奶'));
   assert.ok(lessons[39].i.some(x => x[0] === '我可以试穿吗？'));
 });
+
+
+test('daily routine and shopping examples use natural Chinese verbs', () => {
+  const lessons = JSON.parse(read('data/course-lessons.json'));
+  assert.ok(lessons[38].i.some(x => x[0] === '我吃面包，喝牛奶'));
+  assert.ok(lessons[38].e.some(x => x[0] === '我吃面包，喝牛奶。'));
+  assert.ok(lessons[39].i.some(x => x[0] === '我可以试穿吗？'));
+  assert.match(lessons[38].n, /吃面包/);
+  assert.match(lessons[38].n, /喝牛奶/);
+});
