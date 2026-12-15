@@ -33,7 +33,7 @@ test('Miku loads the HSK5ji sources and refuses to answer with an empty knowledg
   }
   assert.match(js, /knowledgeReady = db\.counts\.hsk > 0 && db\.counts\.documents > 0/);
   assert.match(js, /if \(!knowledgeReady\)/);
-  assert.match(js, /HSK5ji мэдлэгийн сан бүрэн ачаалагдаагүй/);
+  assert.match(js, /HSK5ji-ийн мэдлэгийн сан бүрэн ачаалагдаагүй/);
   assert.match(read('miku-laoshi.html'), /AI-ийн тайлбар алдаатай байж болно/);
 });
 
