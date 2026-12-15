@@ -33,6 +33,7 @@
 <link rel="stylesheet" href="css/neo-ui.css">
 <link rel="stylesheet" href="css/game-center.css">
 <link rel="stylesheet" href="css/game-center-online.css">
+<link rel="stylesheet" href="css/chess-tactics.css">
 <link rel="stylesheet" href="css/navigation-polish.css">
 <link rel="stylesheet" href="css/hanzi-collection.css">
 <style>
@@ -199,7 +200,9 @@
     <div class="prog"><i id="plXpBar"></i></div>
     <div class="hint" id="plXp"></div>
   </div>
+  <nav class="play-hub-nav" aria-label="Тоглоомын хэсэг"><button type="button" data-play-jump="gameCenterOnline">🌐 Онлайн</button><button type="button" data-play-jump="chessTactics">♟ Шатар</button><button type="button" data-play-jump="gameCenter">🎮 Тоглоом</button><button type="button" data-play-jump="plMenu">📚 HSK дасгал</button></nav>
   <section id="gameCenterOnline" aria-label="Online Arena"></section>
+  <section id="chessTactics" aria-label="Chess Tactics"></section>
   <div class="card" id="gameCenter" aria-live="polite"><div class="hint">Тоглоомын төвийг ачаалж байна…</div></div>
   <div class="card" id="plMenu">
     <div class="hint" id="plRes"></div>
@@ -208,18 +211,16 @@
     <div class="chips" id="plLv"></div>
     <button class="btn" type="button" data-talk="1" data-i18n="talkBtn"></button>
     <button class="btn" type="button" data-story-open="1" data-i18n="storyBtn"></button>
-    <button class="btn" type="button" data-game="scramble" data-i18n="gScramble"></button>
-    <button class="btn" type="button" data-game="mean" data-i18n="gMean"></button>
+    <div class="label play-tools-title">HSK тусгай дасгалууд</div>
+    <div class="play-tools-grid">
     <button class="btn" type="button" data-game="type" data-i18n="gType"></button>
     <button class="btn" type="button" data-game="listen" data-i18n="gListen"></button>
     <button class="btn" type="button" data-game="dictation" data-i18n="gDictation"></button>
     <button class="btn" type="button" data-game="tone" data-i18n="gTone"></button>
     <button class="btn" type="button" data-game="cloze" data-i18n="gCloze"></button>
-    <button class="btn" type="button" data-game="build" data-i18n="gBuild"></button>
-    <button class="btn" type="button" data-game="match" data-i18n="gMatch"></button>
     <button class="btn" type="button" data-game="write" data-i18n="gWrite"></button>
     <button class="btn" type="button" data-game="speak" data-i18n="gSpeak"></button>
-    <button class="btn" type="button" data-game="sprint" data-i18n="gSprint"></button>
+    </div>
     <button class="chip" type="button" id="fxTog" aria-pressed="true" data-i18n="fxTog"></button>
     <button class="btn" type="button" data-exam="open" data-i18n="exBtn"></button>
   </div>
@@ -558,6 +559,7 @@
 <script src="js/loader.js"></script>
 <script src="js/game-center.js"></script>
 <script src="js/game-center-online.js"></script>
+<script src="js/chess-tactics.js"></script>
 <script src="js/sw-register.js"></script>
 <script src="js/shell-enhancements.js" defer></script>
 <script src="js/today-lite.js" defer></script>
