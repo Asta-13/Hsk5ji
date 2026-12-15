@@ -2,7 +2,7 @@
 'use strict';
 var root=document.getElementById('chessTactics');if(!root)return;
 var files='abcdefgh',glyph={K:'♔',Q:'♕',R:'♖',B:'♗',N:'♘',P:'♙',k:'♚',q:'♛',r:'♜',b:'♝',n:'♞',p:'♟︎','.':''};
-var dirs={n:[-33,-31,-18,-14,14,18,31,33],b:[-17,-15,15,17],r:[-16,-1,1,16],q:[-17,-15,-1,1,15,17],k:[-17,-16,-15,-1,1,15,16,17]};
+var dirs={n:[-33,-31,-18,-14,14,18,31,33],b:[-17,-15,15,17],r:[-16,-1,1,16],q:[-17,-16,-15,-1,1,15,16,17],k:[-17,-16,-15,-1,1,15,16,17]};
 var on=function(i){return i>=0&&i<128&&!(i&0x88)},side=function(p){return !p||p==='.'?0:p===p.toUpperCase()?1:-1},sq=function(i){return files[i&7]+(8-(i>>4))},idx=function(s){return (8-Number(s[1]))*16+files.indexOf(s[0])},key=function(m){return sq(m[0])+sq(m[1])+m[2]};
 function fen(f){var a=f.split(/\s+/),b=Array(128).fill('.');a[0].split('/').forEach(function(row,r){var c=0;for(var p of row){if(/[1-8]/.test(p))c+=+p;else b[r*16+c++]=p}});if(b.filter(function(p){return p==='K'}).length!==1||b.filter(function(p){return p==='k'}).length!==1)throw Error('FEN king');return {b,t:a[1]==='w'?1:-1,c:a[2]==='-'?0:(a[2].includes('K')?1:0)|(a[2].includes('Q')?2:0)|(a[2].includes('k')?4:0)|(a[2].includes('q')?8:0),ep:a[3]==='-'?-1:idx(a[3]),half:+a[4]||0,full:+a[5]||1};}
 function attacked(s,target,by){for(var f=0;f<128;f++){if(!on(f)||side(s.b[f])!==by)continue;var p=s.b[f].toLowerCase();if(p==='p'){if(target===f-16*by-1||target===f-16*by+1)return true;continue}for(var d of (dirs[p]||dirs.k)){for(var t=f+d;on(t);t+=d){if(t===target)return true;if(s.b[t]!=='.'||p==='n'||p==='k')break}}}return false}
