@@ -74,7 +74,7 @@ test('lessons 11–20 have complete unique vocabulary and practical sentence exa
       seen.add(item[0]);
     }
     for (const [hanzi, pinyin, meaning] of lesson.e) {
-      assert.ok(/[\\u3400-\\u9fff]/u.test(hanzi), hanzi);
+      assert.ok(/[\u3400-\u9fff]/u.test(hanzi), hanzi);
       assert.ok(/[a-zāáǎàōóǒòēéěèīíǐìūúǔùǖǘǚǜü]/i.test(pinyin), pinyin);
       assert.ok(meaning && meaning.trim(), lesson.t + ' example meaning');
     }
