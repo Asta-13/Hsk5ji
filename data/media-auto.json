@@ -1,6 +1,70 @@
 {
   "items": [
     {
+      "id": "workflow-2026-12-16-words5-0061",
+      "kind": "video",
+      "level": 3,
+      "title": "📚 Өнөөдрийн хэрэгтэй үгс · HSK 3 · 61/200",
+      "titleZh": "汉字老师 · HSK 视频课",
+      "srcType": "file",
+      "src": "https://raw.githubusercontent.com/Asta-13/Hsk5ji/reels/days/2026-12-16/words5-0061.mp4",
+      "lines": [
+        {
+          "zh": "调查",
+          "mn": "судлах, судалгаа",
+          "pinyin": "diào chá"
+        },
+        {
+          "zh": "调整",
+          "mn": "тохируулах",
+          "pinyin": "tiáo zhěng"
+        },
+        {
+          "zh": "订",
+          "mn": "захиалах, тогтоох",
+          "pinyin": "dìng"
+        },
+        {
+          "zh": "发展",
+          "mn": "хөгжил, хөгжих",
+          "pinyin": "fā zhǎn"
+        },
+        {
+          "zh": "防",
+          "mn": "хамгаалах, урьдчилан сэргийлэх",
+          "pinyin": "fáng"
+        },
+        {
+          "zh": "放到",
+          "mn": "тавих, байрлуулах",
+          "pinyin": "fàng dào"
+        },
+        {
+          "zh": "飞行",
+          "mn": "нисэх, нислэг",
+          "pinyin": "fēi xíng"
+        },
+        {
+          "zh": "分别",
+          "mn": "тус тусдаа, салах",
+          "pinyin": "fēn bié"
+        },
+        {
+          "zh": "分组",
+          "mn": "бүлэглэх, бүлэгт хуваах",
+          "pinyin": "fēn zǔ"
+        },
+        {
+          "zh": "否定",
+          "mn": "үгүйсгэх",
+          "pinyin": "fǒu dìng"
+        }
+      ],
+      "auto": false,
+      "workflow": true,
+      "createdAt": "2026-12-16"
+    },
+    {
       "id": "workflow-2026-12-16-words5-0060",
       "kind": "video",
       "level": 3,
@@ -667,5 +731,5 @@
       "createdAt": "2026-12-14"
     }
   ],
-  "updated_at": "2026-12-15T20:30:34.611390+00:00"
+  "updated_at": "2026-12-15T23:55:51.939563+00:00"
 }
