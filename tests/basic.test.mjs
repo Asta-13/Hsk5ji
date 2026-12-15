@@ -146,7 +146,8 @@ test('navigation: grouped menu, URL history, keyboard flow and reduced-motion tr
   assert.match(shell, /hskNavIndex/);
   assert.match(shell, /navBackBtn/);
   assert.match(shell, /routeIndex>0/);
-  assert.match(shell, /display-mode: standalone/);\n  assert.match(shell, /routeHistory=\['today'\]/);
+  assert.match(shell, /display-mode: standalone/);
+  assert.match(shell, /routeHistory=\['today'\]/);
   assert.match(shell, /addEventListener\('popstate',applyRoute\)/);
   assert.match(shell, /routeTabObserver/);
   assert.match(shell, /ArrowDown/);
@@ -396,14 +397,16 @@ test('PWA manifest colors match the app shell and all shortcut icons exist', () 
   assert.equal(manifest.lang, 'mn');
   assert.equal(manifest.scope, './');
   for (const icon of manifest.icons) assert.ok(existsSync(icon.src), 'missing manifest icon: ' + icon.src);
-  assert.equal(manifest.start_url, './index.html#today');\n  assert.equal(manifest.launch_handler.client_mode, 'navigate-existing');
+  assert.equal(manifest.start_url, './index.html#today');
+  assert.equal(manifest.launch_handler.client_mode, 'navigate-existing');
   assert.equal(manifest.shortcuts.length, 4, 'Android launchers support up to four app shortcuts');
   for (const shortcut of manifest.shortcuts || []) {
     assert.match(shortcut.url, /^\.\/(index\.html#(today|cards)|hsk[45]\.html)$/u, 'shortcut must stay inside the app scope');
     for (const icon of shortcut.icons || []) assert.ok(existsSync(icon.src), 'missing shortcut icon: ' + icon.src);
   }
   const twa = JSON.parse(read('android/twa-manifest.json'));
-  assert.equal(twa.startUrl, '/Hsk5ji/index.html#today');\n  assert.equal(twa.launchHandlerClientMode, 'navigate-existing');
+  assert.equal(twa.startUrl, '/Hsk5ji/index.html#today');
+  assert.equal(twa.launchHandlerClientMode, 'navigate-existing');
   assert.equal(twa.shortcuts.length, 4);
   assert.equal(twa.themeColor, theme[1]);
   for (const shortcut of twa.shortcuts) {
