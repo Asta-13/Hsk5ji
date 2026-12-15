@@ -1,3 +1,4 @@
+// HSK4 navigation: keyboard-accessible tabs with shareable section URLs.
 (function(){'use strict';
 var $=function(id){return document.getElementById(id)},box=$('box'),tab='word',DATA=null,GRAM=[],WORDS=[],OFFICIAL=[],DICT={},timer=null;
 var KEY='hsk4-study-v1',S={seen:{},wrong:{},known:{},gramSeen:{}};try{S=Object.assign(S,JSON.parse(localStorage.getItem(KEY)||'{}'))}catch(e){}
