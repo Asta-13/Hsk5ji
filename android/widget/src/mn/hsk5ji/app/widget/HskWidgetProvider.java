@@ -1,0 +1,189 @@
+package mn.hsk5ji.app.widget;
+
+import mn.hsk5ji.app.R;
+
+import android.app.AlarmManager;
+import android.app.PendingIntent;
+import android.appwidget.AppWidgetManager;
+import android.appwidget.AppWidgetProvider;
+import android.content.ComponentName;
+import android.content.Context;
+import android.content.Intent;
+import android.content.SharedPreferences;
+import android.net.Uri;
+import android.os.Build;
+import android.widget.RemoteViews;
+
+import org.json.JSONArray;
+import org.json.JSONObject;
+
+import java.io.BufferedReader;
+import java.io.InputStream;
+import java.io.InputStreamReader;
+import java.net.HttpURLConnection;
+import java.net.URL;
+import java.nio.charset.StandardCharsets;
+import java.text.SimpleDateFormat;
+import java.util.Date;
+import java.util.Locale;
+import java.util.TimeZone;
+import java.util.concurrent.ExecutorService;
+import java.util.concurrent.Executors;
+
+public class HskWidgetProvider extends AppWidgetProvider {
+    public static final String ACTION_KNOWN = "mn.hsk5ji.widget.KNOWN";
+    public static final String ACTION_REVIEW = "mn.hsk5ji.widget.REVIEW";
+    public static final String ACTION_REFRESH = "mn.hsk5ji.widget.REFRESH";
+    public static final String ACTION_AUTO_REFRESH = "mn.hsk5ji.widget.AUTO_REFRESH";
+    private static final String PREFS = "hsk_widget_state";
+    private static final String FEED = "https://asta-13.github.io/Hsk5ji/data/widget/daily.json";
+    private static final String SITE = "https://asta-13.github.io/Hsk5ji/";
+    private static final ExecutorService IO = Executors.newSingleThreadExecutor();
+
+    @Override public void onUpdate(Context context, AppWidgetManager manager, int[] ids) {
+        scheduleRefresh(context);
+        for (int id : ids) render(context, manager, id);
+        refreshFeed(context);
+    }
+
+    @Override public void onAppWidgetOptionsChanged(Context context, AppWidgetManager manager, int appWidgetId, android.os.Bundle newOptions) {
+        render(context, manager, appWidgetId);
+    }
+
+    @Override public void onReceive(Context context, Intent intent) {
+        super.onReceive(context, intent);
+        if (intent == null || intent.getAction() == null) return;
+        String action = intent.getAction();
+        if (ACTION_KNOWN.equals(action)) {
+            SharedPreferences p = context.getSharedPreferences(PREFS, Context.MODE_PRIVATE);
+            String today = today();
+            String savedDay = p.getString("known_day", "");
+            int count = savedDay.equals(today) ? p.getInt("known_today", 0) : 0;
+            p.edit().putString("known_day", today).putInt("known_today", count + 1)
+                    .putInt("known_total", p.getInt("known_total", 0) + 1).apply();
+            refreshAll(context);
+        } else if (ACTION_REVIEW.equals(action)) {
+            open(context, "index.html#cards");
+        } else if (ACTION_REFRESH.equals(action) || ACTION_AUTO_REFRESH.equals(action)) {
+            refreshFeed(context);
+        }
+    }
+
+    private static void refreshAll(Context context) {
+        AppWidgetManager manager = AppWidgetManager.getInstance(context);
+        int[] ids = manager.getAppWidgetIds(new ComponentName(context, HskWidgetProvider.class));
+        for (int id : ids) render(context, manager, id);
+    }
+
+    private static void refreshFeed(Context context) {
+        IO.execute(() -> {
+            HttpURLConnection connection = null;
+            try {
+                connection = (HttpURLConnection) new URL(FEED).openConnection();
+                connection.setConnectTimeout(6500);
+                connection.setReadTimeout(6500);
+                connection.setRequestProperty("Accept", "application/json");
+                connection.setRequestProperty("User-Agent", "HSK5ji-Android-Widget/1.0");
+                int code = connection.getResponseCode();
+                if (code < 200 || code >= 300) throw new IllegalStateException("HTTP " + code);
+                StringBuilder body = new StringBuilder();
+                try (InputStream in = connection.getInputStream();
+                     BufferedReader reader = new BufferedReader(new InputStreamReader(in, StandardCharsets.UTF_8))) {
+                    String line;
+                    while ((line = reader.readLine()) != null) body.append(line);
+                }
+                JSONObject root = new JSONObject(body.toString());
+                JSONArray words = root.optJSONArray("words");
+                if (words == null || words.length() == 0) throw new IllegalStateException("Empty vocabulary feed");
+                String day = today();
+                int index = Math.floorMod(day.hashCode(), words.length());
+                JSONObject word = words.getJSONObject(index);
+                SharedPreferences p = context.getSharedPreferences(PREFS, Context.MODE_PRIVATE);
+                p.edit().putString("word", word.optString("word", "学习"))
+                        .putString("pinyin", word.optString("pinyin", "xué xí"))
+                        .putString("mn", word.optString("mn", "суралцах"))
+                        .putString("example", word.optString("example", ""))
+                        .putString("example_mn", word.optString("exampleMn", ""))
+                        .putInt("level", word.optInt("level", 5))
+                        .putString("feed_day", day)
+                        .putString("updated", root.optString("updatedAt", day))
+                        .putBoolean("feed_ok", true).apply();
+            } catch (Exception ignored) {
+                context.getSharedPreferences(PREFS, Context.MODE_PRIVATE).edit()
+                        .putBoolean("feed_ok", false).apply();
+            } finally {
+                if (connection != null) connection.disconnect();
+            }
+            refreshAll(context);
+        });
+    }
+
+    private static void render(Context context, AppWidgetManager manager, int id) {
+        SharedPreferences p = context.getSharedPreferences(PREFS, Context.MODE_PRIVATE);
+        boolean small = manager.getAppWidgetOptions(id).getInt(
+                AppWidgetManager.OPTION_APPWIDGET_MIN_WIDTH, 180) < 180;
+        int layout = small ? R.layout.hsk_widget_small : R.layout.hsk_widget_wide;
+        RemoteViews views = new RemoteViews(context.getPackageName(), layout);
+        views.setTextViewText(R.id.widget_word, p.getString("word", "学习"));
+        views.setTextViewText(R.id.widget_pinyin, p.getString("pinyin", "xué xí"));
+        views.setTextViewText(R.id.widget_meaning, p.getString("mn", "суралцах"));
+        views.setTextViewText(R.id.widget_level, "HSK " + p.getInt("level", 5));
+        String day = today();
+        int known = p.getString("known_day", "").equals(day) ? p.getInt("known_today", 0) : 0;
+        views.setTextViewText(R.id.widget_progress, "Widget-д өнөөдөр " + known + " үг тэмдэглэсэн");
+        views.setTextViewText(R.id.widget_status, p.getBoolean("feed_ok", false) ? "Өдрийн үг · шинэчлэгдсэн" : "Offline · хадгалсан үг");
+        if (!small) {
+            views.setTextViewText(R.id.widget_example, p.getString("example", "Өдөр бүр бага багаар давтаарай."));
+            views.setTextViewText(R.id.widget_example_mn, p.getString("example_mn", "Тогтмол давтах нь үр дүнтэй."));
+        }
+        views.setOnClickPendingIntent(R.id.widget_root, activityPending(context, "index.html#today", 1));
+        views.setOnClickPendingIntent(R.id.widget_known, broadcastPending(context, ACTION_KNOWN, id, 2));
+        views.setOnClickPendingIntent(R.id.widget_review, activityPending(context, "index.html#cards", 3));
+        views.setOnClickPendingIntent(R.id.widget_refresh, broadcastPending(context, ACTION_REFRESH, id, 4));
+        manager.updateAppWidget(id, views);
+    }
+
+    private static PendingIntent activityPending(Context c, String path, int request) {
+        Intent i = new Intent(Intent.ACTION_VIEW, Uri.parse(SITE + path));
+        i.setPackage(c.getPackageName());
+        i.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_CLEAR_TOP);
+        return PendingIntent.getActivity(c, request, i, flags());
+    }
+
+    private static PendingIntent broadcastPending(Context c, String action, int id, int request) {
+        Intent i = new Intent(c, HskWidgetProvider.class);
+        i.setAction(action);
+        i.putExtra(AppWidgetManager.EXTRA_APPWIDGET_ID, id);
+        return PendingIntent.getBroadcast(c, request + id, i, flags());
+    }
+
+    private static int flags() {
+        return PendingIntent.FLAG_UPDATE_CURRENT | (Build.VERSION.SDK_INT >= 23 ? PendingIntent.FLAG_IMMUTABLE : 0);
+    }
+
+    private static void open(Context c, String path) {
+        try {
+            Intent i = new Intent(Intent.ACTION_VIEW, Uri.parse(SITE + path));
+            i.setPackage(c.getPackageName());
+            i.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
+            c.startActivity(i);
+        } catch (Exception ignored) { }
+    }
+
+    private static void scheduleRefresh(Context c) {
+        AlarmManager alarm = (AlarmManager) c.getSystemService(Context.ALARM_SERVICE);
+        if (alarm == null) return;
+        Intent i = new Intent(c, HskWidgetProvider.class).setAction(ACTION_AUTO_REFRESH);
+        PendingIntent pi = PendingIntent.getBroadcast(c, 92015, i, flags());
+        long interval = AlarmManager.INTERVAL_HALF_DAY;
+        long first = System.currentTimeMillis() + 60L * 60L * 1000L;
+        if (Build.VERSION.SDK_INT >= 23) alarm.setInexactRepeating(AlarmManager.RTC, first, interval, pi);
+        else alarm.setInexactRepeating(AlarmManager.RTC, first, interval, pi);
+    }
+
+    private static String today() {
+        SimpleDateFormat f = new SimpleDateFormat("yyyy-MM-dd", Locale.US);
+        f.setTimeZone(TimeZone.getDefault());
+        return f.format(new Date());
+    }
+}

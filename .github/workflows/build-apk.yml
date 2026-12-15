@@ -5,6 +5,18 @@ name: Build Android APK
 #   ANDROID_KEYSTORE_B64 — hsk5ji.keystore-ийн base64
 #   KEYSTORE_PASSWORD    — keystore-ийн нууц үг (key password-тай ижил)
 on:
+  push:
+    branches:
+      - 'feat/android-home-widget'
+    paths:
+      - 'android/**'
+      - 'data/widget/**'
+      - '.github/workflows/build-apk.yml'
+  pull_request:
+    paths:
+      - 'android/**'
+      - 'data/widget/**'
+      - '.github/workflows/build-apk.yml'
   workflow_dispatch:
     inputs:
       publish:
@@ -24,6 +36,18 @@ jobs:
       KS_PASS: ${{ secrets.KEYSTORE_PASSWORD }}
     steps:
       - uses: actions/checkout@v4
+
+      - name: Native widget source and feed checks
+        run: |
+          node tools/test-android-widget.mjs
+          python3 - <<'PY'
+          import json, pathlib, xml.etree.ElementTree as ET
+          root = pathlib.Path('.')
+          json.loads((root / 'data/widget/daily.json').read_text(encoding='utf-8'))
+          for p in (root / 'android/widget/res').rglob('*.xml'):
+              ET.parse(p)
+          print('Widget JSON and Android resource XML are valid.')
+          PY
 
       - name: Secrets шалгах
         run: |
@@ -80,8 +104,10 @@ jobs:
           BUBBLEWRAP_KEY_PASSWORD: ${{ secrets.KEYSTORE_PASSWORD }}
         run: |
           bubblewrap update --skipVersionUpgrade --manifest=./twa-manifest.json
+          node ./integrate-widget.mjs
           bubblewrap build --skipPwaValidation --manifest=./twa-manifest.json
           ls -la *.apk *.aab
+          test -s app/src/main/java/mn/hsk5ji/app/widget/HskWidgetProvider.java
 
       - uses: actions/upload-artifact@v4
         with:

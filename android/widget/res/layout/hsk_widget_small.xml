@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/widget_root" android:layout_width="match_parent" android:layout_height="match_parent"
+    android:orientation="vertical" android:padding="12dp" android:background="@drawable/hsk_widget_bg">
+    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:gravity="center_vertical">
+        <TextView android:id="@+id/widget_level" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:text="HSK 5" android:textColor="#9EB3C8" android:textSize="10sp" android:textStyle="bold"/>
+        <TextView android:id="@+id/widget_status" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Өдрийн үг" android:textColor="#8EA5BB" android:textSize="9sp"/>
+    </LinearLayout>
+    <TextView android:id="@+id/widget_word" android:layout_width="match_parent" android:layout_height="0dp" android:layout_weight="1" android:gravity="center_vertical" android:text="把握" android:textColor="#FFFFFF" android:textSize="34sp" android:textStyle="bold" android:fontFamily="sans"/>
+    <TextView android:id="@+id/widget_pinyin" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="bǎ wò" android:textColor="#9DB7D0" android:textSize="12sp"/>
+    <TextView android:id="@+id/widget_meaning" android:layout_width="match_parent" android:layout_height="wrap_content" android:maxLines="2" android:ellipsize="end" android:text="боломжийг ашиглах" android:textColor="#FFFFFF" android:textSize="12sp"/>
+    <TextView android:id="@+id/widget_progress" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="6dp" android:text="Өнөөдөр 0 үг тэмдэглэсэн" android:textColor="#8EA5BB" android:textSize="9sp"/>
+    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="8dp" android:orientation="horizontal">
+        <TextView android:id="@+id/widget_known" android:layout_width="0dp" android:layout_height="34dp" android:layout_weight="1" android:gravity="center" android:background="@drawable/hsk_widget_button" android:text="✓ Мэдлээ" android:textColor="#DDF6EA" android:textSize="11sp" android:textStyle="bold"/>
+        <TextView android:id="@+id/widget_review" android:layout_width="0dp" android:layout_height="34dp" android:layout_weight="1" android:layout_marginStart="6dp" android:gravity="center" android:background="@drawable/hsk_widget_button_alt" android:text="Давтах →" android:textColor="#DCEBFA" android:textSize="11sp" android:textStyle="bold"/>
+        <TextView android:id="@+id/widget_refresh" android:layout_width="34dp" android:layout_height="34dp" android:layout_marginStart="6dp" android:gravity="center" android:background="@drawable/hsk_widget_button_alt" android:text="↻" android:textColor="#DCEBFA" android:textSize="17sp"/>
+    </LinearLayout>
+</LinearLayout>
