@@ -490,3 +490,11 @@ test('weather, question particles and restaurant lessons use context-accurate vo
   assert.equal(weather['山'], undefined);
   assert.ok(restaurant['请给我一份菜单']);
 });
+
+
+test('root learning dataset edits refresh both the Service Worker hash and generated assets', () => {
+  const versionWorkflow = read('.github/workflows/sw-version-check.yml');
+  const syncWorkflow = read('.github/workflows/sync-generated-assets.yml');
+  assert.match(versionWorkflow, /data\/\*\.json/);
+  assert.match(syncWorkflow, /data\/\*\.json/);
+});
