@@ -357,3 +357,21 @@ test('cedict mongolian glosses', () => {
   assert.ok(Object.keys(j).length > 1000);
   assert.match(read('js/hanzi-collection.js'), /cedict-mn\.json/);
 });
+
+
+test('PWA manifest colors match the app shell and all shortcut icons exist', () => {
+  const manifest = JSON.parse(read('manifest.json'));
+  const html = read('index.html');
+  const theme = html.match(/<meta name="theme-color" content="([^"]+)"/);
+  assert.ok(theme, 'index.html theme-color meta exists');
+  assert.equal(manifest.theme_color, theme[1], 'installed app theme must match browser theme');
+  assert.equal(manifest.background_color, theme[1], 'installed splash background must match app shell');
+  assert.equal(manifest.display, 'standalone');
+  assert.equal(manifest.lang, 'mn');
+  assert.equal(manifest.scope, './');
+  for (const icon of manifest.icons) assert.ok(existsSync(icon.src), 'missing manifest icon: ' + icon.src);
+  for (const shortcut of manifest.shortcuts || []) {
+    assert.ok(shortcut.url.startsWith('./index.html#'), 'shortcut must stay inside the app scope');
+    for (const icon of shortcut.icons || []) assert.ok(existsSync(icon.src), 'missing shortcut icon: ' + icon.src);
+  }
+});
