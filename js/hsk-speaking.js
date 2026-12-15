@@ -93,7 +93,7 @@
       phase='answer';clearAudio();
       var item=taskList[taskIndex];
       root.innerHTML='<div class="sp-head"><div><b>Хариултын хэсэг</b><small>HSK'+level+' · '+esc(item.section)+'</small></div><div class="sp-timer-wrap"><small data-sp-phase>Шалгалт дуусахад</small><span class="sp-clock" data-sp-clock>'+fmt(remaining)+'</span></div></div>'+
-        '<div class="sp-progress"><i style="width:'+Math.round((taskIndex/taskList.length)*100)+'%"></i></div>'+taskMarkup(item,taskIndex);
+        '<div class="sp-progress sp-progress-'+(taskIndex+1)+'"><i></i></div>'+taskMarkup(item,taskIndex);
       timerText();
     }
     function startRecord(index){
