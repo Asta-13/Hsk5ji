@@ -32,6 +32,8 @@ assert.ok(fs.existsSync(path.join(root, 'css/game-center.css')), 'missing Game C
 assert.ok(!gameCenter.includes("'memory'"), 'redundant Memory Match mode should stay removed');
 assert.ok(gameCenter.includes('sentenceTokens'), 'Sentence Builder must tokenize meaningful Chinese words');
 assert.ok(gameCenter.includes('HSK5jiGameBridge'), 'Game Center must use the canonical profile XP bridge');
+assert.ok(gameCenter.includes('S.finished=true') && gameCenter.includes('progress.level'), 'game result must award once and show the profile level');
+assert.ok(gameCenter.includes('data-sentence-hint') && gameCenter.includes('S.score-5'), 'Sentence Builder hint must have a visible XP cost');
 const xpBridge = fs.readFileSync(path.join(root, 'src/app/04-words-srs-community-admin.js'), 'utf8');
 for (const token of ['window.HSK5jiGameBridge', 'function (sessionId, points, words)', 'addXp(reward)', 'gCorrect({ h: w.h']) assert.ok(xpBridge.includes(token), 'canonical game XP bridge missing ' + token);
 assert.match(fs.readFileSync(path.join(root, 'index.html'), 'utf8'), /id="gameCenter"/);
