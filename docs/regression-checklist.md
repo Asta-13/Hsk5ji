@@ -43,6 +43,15 @@ Use this checklist before merging changes that affect startup, navigation, data,
 - [ ] Compare before/after using the same browser, cache state, and connection.
 - [ ] Confirm feature-specific datasets are not downloaded earlier than required after any lazy-loading change.
 
+## HSK 3.0 speaking practice
+- [ ] HSK4 speaking practice has 2 listen-and-retell tasks, 1 picture-description task, and 2 question-answer tasks.
+- [ ] HSK5 speaking practice has the same 3-section / 5-task structure.
+- [ ] Preparation and response timers add up to the displayed 20-minute (HSK4) / 23-minute (HSK5) duration.
+- [ ] Browser TTS is clearly labeled as synthetic, not official exam audio.
+- [ ] Microphone permission denial is handled without blocking practice.
+- [ ] Recordings can be replayed locally and are not uploaded; microphone tracks and object URLs are cleaned up on exit.
+- [ ] Speaking page, styles, and datasets load after one successful online visit when offline.
+
 ## Merge gate
 - [ ] GitHub Actions content and PWA shell checks pass on the latest PR head SHA.
 - [ ] Static shell QA confirms local assets, manifest icons, standalone metadata, viewport safe-area support, and CSS structure.
