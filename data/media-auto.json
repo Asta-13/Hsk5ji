@@ -1,6 +1,70 @@
 {
   "items": [
     {
+      "id": "workflow-2026-12-15-words5-0058",
+      "kind": "video",
+      "level": 3,
+      "title": "📚 Өнөөдрийн хэрэгтэй үгс · HSK 3 · 58/200",
+      "titleZh": "汉字老师 · HSK 视频课",
+      "srcType": "file",
+      "src": "https://raw.githubusercontent.com/Asta-13/Hsk5ji/reels/days/2026-12-15/words5-0058.mp4",
+      "lines": [
+        {
+          "zh": "运输",
+          "mn": "тээвэрлэлт",
+          "pinyin": "yùn shū"
+        },
+        {
+          "zh": "整天",
+          "mn": "өдөржин, бүтэн өдөр",
+          "pinyin": "zhěng tiān"
+        },
+        {
+          "zh": "证",
+          "mn": "баталгаа, гэрчилгээ",
+          "pinyin": "zhèng"
+        },
+        {
+          "zh": "顿",
+          "mn": "удаа",
+          "pinyin": "dùn"
+        },
+        {
+          "zh": "银",
+          "mn": "мөнгө",
+          "pinyin": "yín"
+        },
+        {
+          "zh": "安装",
+          "mn": "суурилуулах, угсрах",
+          "pinyin": "ān zhuāng"
+        },
+        {
+          "zh": "把握",
+          "mn": "атгах, эзэмших; боломжийг ашиглах; итгэлтэй байх",
+          "pinyin": "bǎ wò"
+        },
+        {
+          "zh": "办理",
+          "mn": "хийх, зохицуулах",
+          "pinyin": "bàn lǐ"
+        },
+        {
+          "zh": "保存",
+          "mn": "хадгалах, нөөцлөх",
+          "pinyin": "bǎo cún"
+        },
+        {
+          "zh": "报",
+          "mn": "мэдээлэх, сонин",
+          "pinyin": "bào"
+        }
+      ],
+      "auto": false,
+      "workflow": true,
+      "createdAt": "2026-12-15"
+    },
+    {
       "id": "workflow-2026-12-15-words5-0057",
       "kind": "video",
       "level": 3,
@@ -132,7 +196,7 @@
       "id": "workflow-2026-12-15-scene-0014",
       "kind": "video",
       "level": 2,
-      "title": "🎬 交换手机号 — Утасны дугаар солилцох",
+      "title": "Ярианы дасгал · 🎬 交换手机号 — Утасны дугаар солилцох",
       "titleZh": "汉字老师 · HSK 视频课",
       "srcType": "file",
       "src": "https://raw.githubusercontent.com/Asta-13/Hsk5ji/reels/days/2026-12-15/scene-0014.mp4",
@@ -465,7 +529,7 @@
       "id": "workflow-2026-12-14-scene-0013",
       "kind": "video",
       "level": 2,
-      "title": "🎬 看医生 — Эмчид үзүүлэх",
+      "title": "Ярианы дасгал · 🎬 看医生 — Эмчид үзүүлэх",
       "titleZh": "汉字老师 · HSK 视频课",
       "srcType": "file",
       "src": "https://raw.githubusercontent.com/Asta-13/Hsk5ji/reels/days/2026-12-14/scene-0013.mp4",
@@ -798,7 +862,7 @@
       "id": "workflow-2026-12-13-scene-0012",
       "kind": "video",
       "level": 2,
-      "title": "🎬 酒店入住 — Зочид буудалд бүртгүүлэх",
+      "title": "Ярианы дасгал · 🎬 酒店入住 — Зочид буудалд бүртгүүлэх",
       "titleZh": "汉字老师 · HSK 视频课",
       "srcType": "file",
       "src": "https://raw.githubusercontent.com/Asta-13/Hsk5ji/reels/days/2026-12-13/scene-0012.mp4",
@@ -808,5 +872,5 @@
       "createdAt": "2026-12-13"
     }
   ],
-  "updated_at": "2026-12-15T11:20:26.097Z"
+  "updated_at": "2026-12-15T13:30:52.030034+00:00"
 }
