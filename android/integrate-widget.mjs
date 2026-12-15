@@ -54,7 +54,7 @@ if (!xml.includes(receiverName)) {
   xml = xml.replace('</application>', receiver + '    </application>');
 }
 if (!xml.includes('android.permission.INTERNET')) {
-  xml = xml.replace('</manifest>', '    <uses-permission android:name="android.permission.INTERNET" />\\n</manifest>');
+  xml = xml.replace('</manifest>', '    <uses-permission android:name="android.permission.INTERNET" />\n</manifest>');
 }
 fs.writeFileSync(manifest, xml);
 console.log('Native HSK5ji widget integrated into Bubblewrap Android project.');
