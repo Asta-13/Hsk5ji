@@ -453,3 +453,12 @@ test('beginner lesson notes teach third-tone sandhi, aspirated initials, ü spel
   assert.match(lessons[3].n, /两个人/);
   assert.match(lessons[9].n, /外公\/外婆/);
 });
+
+
+test('beginner sentence examples expose the shared speech action next to the Hanzi', () => {
+  const source = read('src/app/11-pinyin-and-init.js');
+  assert.match(source, /lesson-example-main/);
+  assert.match(source, /data-speak=.*esc\(x\[0\]\)/);
+  assert.match(source, /lesson-example-pinyin/);
+  assert.match(source, /lesson-example-meaning/);
+});
