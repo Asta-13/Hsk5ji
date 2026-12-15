@@ -74,41 +74,21 @@ jobs:
 
       - name: Increase Bubblewrap Gradle output buffer
         run: |
-          CORE_UTIL="$(npm root -g)/@bubblewrap/core/dist/lib/util.js"
-          test -f "$CORE_UTIL" || { echo "::error::Bubblewrap core util.js not found: $CORE_UTIL"; exit 1; }
+          CORE_UTIL="$(find "$(npm root -g)" -path '*/@bubblewrap/core/dist/lib/util.js' -print -quit)"
+          test -n "$CORE_UTIL" && test -f "$CORE_UTIL" || { echo "::error::Bubblewrap core util.js not found"; exit 1; }
           node - "$CORE_UTIL" <<'NODE'
           const fs = require('node:fs');
           const file = process.argv[2];
           let source = fs.readFileSync(file, 'utf8');
-          const pattern = /execFilePromise\\(cmd,\\s*args,\\s*\\{([^}]*)\\}\\)/;
+          const pattern = /execFilePromise\(cmd,\s*args,\s*\{([^}]*)\}\)/;
           if (!pattern.test(source)) {
             throw new Error('Bubblewrap Gradle execFile call changed; refusing an unsafe patch.');
           }
           source = source.replace(pattern, (_, options) =>
             `execFilePromise(cmd, args, {${options}, maxBuffer: 32 * 1024 * 1024})`);
           fs.writeFileSync(file, source);
-          console.log('Bubblewrap Gradle output buffer raised to 32 MiB.');
+          console.log('Bubblewrap Gradle output buffer raised to 32 MiB:', file);
           NODE
-          # Android runner SDK-г бодитоор ашиглаж, Bubblewrap-д шаарддаг bin root-ийг mirror хэлбэрээр үүсгэнэ.
-          REAL_SDK="$ANDROID_HOME"
-          SDK="$HOME/bw-sdk"
-          SDKMANAGER="$REAL_SDK/cmdline-tools/latest/bin/sdkmanager"
-          test -x "$SDKMANAGER" || { echo "::error::sdkmanager олдсонгүй: $SDKMANAGER"; exit 1; }
-          yes | "$SDKMANAGER" --sdk_root="$REAL_SDK" --licenses >/dev/null || true
-          "$SDKMANAGER" --sdk_root="$REAL_SDK" "platforms;android-36" "platform-tools" "build-tools;36.0.0"
-          test -f "$REAL_SDK/platforms/android-36/android.jar" || { echo "::error::android.jar байхгүй"; exit 1; }
-          # Bubblewrap config болон Gradle нэг SDK mirror ашиглана; SDK packages symlink-ээр эх SDK руу заана.
-          mkdir -p "$SDK/bin"
-          for p in platforms build-tools platform-tools licenses; do
-            ln -sfn "$REAL_SDK/$p" "$SDK/$p"
-          done
-          echo "--- SDK mirror:"; ls -la "$SDK"
-          echo "--- android-36 package:"; ls -la "$SDK/platforms/android-36"
-          mkdir -p ~/.bubblewrap
-          printf '{"jdkPath":"%s","androidSdkPath":"%s"}' "$JAVA_HOME" "$SDK" > ~/.bubblewrap/config.json
-          echo "ANDROID_HOME=$SDK" >> "$GITHUB_ENV"
-          echo "ANDROID_SDK_ROOT=$SDK" >> "$GITHUB_ENV"
-          echo "SDK configured: $SDK"
 
       - name: Keystore бэлтгэх
         working-directory: android
