@@ -33,6 +33,8 @@ test('speaking practice records locally and does not upload voice recordings', (
   assert.match(engine, /new MediaRecorder/);
   assert.match(engine, /URL\.createObjectURL/);
   assert.match(engine, /URL\.revokeObjectURL/);
+  assert.match(engine, /if\(next\)next\.disabled=true/);
+  assert.match(engine, /chunks=\[\];recorder=null/);
   assert.doesNotMatch(engine, /fetch\([^)]*(?:audio|record|voice)|XMLHttpRequest|sendBeacon/);
   assert.match(engine, /браузерын TTS бөгөөд албан ёсны шалгалтын аудио биш/);
 });
