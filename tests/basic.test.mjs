@@ -440,6 +440,7 @@ test('first ten beginner lessons include accurate structure and contextual sente
     }
   }
   assert.match(source, /lesson-examples/);
+  assert.match(source, /data-speak=/);
   assert.match(app, /lesson-examples/);
   assert.match(read('css/neo-ui.css'), /\.lesson-example-hanzi/);
 });
