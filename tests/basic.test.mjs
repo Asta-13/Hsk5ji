@@ -582,6 +582,7 @@ test('travel, hospitality and work phrases use context-appropriate Mongolian mea
   const phone = Object.fromEntries(lessons[49].i.map(x => [x[0], x[2]]));
   assert.match(travel['我坐几路车？'], /автобусаар/);
   assert.match(visiting['慢走'], /болгоомжтой/);
+  assert.doesNotMatch(visiting['慢走'], /удаан алх/);
   assert.match(work['这个字怎么读？'], /ханзыг/);
   assert.ok(work['我做完作业了']);
   assert.match(phone['哪里哪里'], /магтаж/);
