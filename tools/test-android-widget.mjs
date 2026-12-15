@@ -35,4 +35,11 @@ for (const token of ['HskSearchWidgetProvider', 'HskDrawWidgetProvider', 'hsk_wi
 for (const file of ['android/widget/src/mn/hsk5ji/app/widget/HskSearchWidgetProvider.java', 'android/widget/src/mn/hsk5ji/app/widget/HskDrawWidgetProvider.java', 'android/widget/res/layout/hsk_widget_search.xml', 'android/widget/res/layout/hsk_widget_draw.xml', 'android/widget/res/xml/hsk_widget_search_info.xml', 'android/widget/res/xml/hsk_widget_draw_info.xml']) assert.ok(fs.existsSync(path.join(root, file)), 'missing ' + file);
 assert.ok(fs.readFileSync(path.join(root, 'js/app.js'), 'utf8').includes("new URLSearchParams(location.search).get('widget')"), 'widget deep links missing');
 assert.ok(fs.readFileSync(path.join(root, 'js/app.js'), 'utf8').endsWith(fs.readFileSync(path.join(root, 'src/app/999-widget-entry.js'), 'utf8')), 'generated app bundle is not synced with widget entry source');
+
+const learningSource = fs.readFileSync(path.join(root, 'src/app/04-words-srs-community-admin.js'), 'utf8');
+for (const token of ['HSK 5 · Утга сонгох', 'function h5qStart()', 'function h5qAnswer(index)', 'srsGrade(q.word.h,2)', 'missAdd({h:q.word.h', "params.get('widget')!=='grade'", 'history.replaceState']) {
+  assert.ok(learningSource.includes(token), 'HSK5 quiz / widget SRS bridge missing ' + token);
+}
+assert.ok(provider.includes('widget=grade&h='), 'native widget actions must send a one-shot SRS grade to the PWA');
+
 console.log(`Android widget checks passed: ${feed.words.length} vocabulary entries, 3 responsive layouts, resize support, and actions.`);

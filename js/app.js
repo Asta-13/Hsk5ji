@@ -1805,6 +1805,77 @@ var DATA=window.DATA;
     else if(g===1)m[h]=[o[0],addD(Math.max(1,Math.floor(SRSI[o[0]]/2)))];
     else m[h]=[0,addD(1)];
   }
+
+  /* ---------- Android widget -> shared HSK SRS bridge ---------- */
+  (function consumeWidgetGrade(){
+    try{
+      var params=new URLSearchParams(location.search);
+      if(params.get('widget')!=='grade')return;
+      var h=params.get('h')||'',g=Number(params.get('g'));
+      if(!h||!hskLookup(h)||[0,1,2].indexOf(g)<0)return;
+      if(hasProfile()){
+        srsGrade(h,g);
+        if(g===2){if(!S.profile.hk)S.profile.hk={};S.profile.hk[h]=1;hkDirty++}
+        else{var it=hskLookup(h);missAdd({h:h,p:hP(h,it&&it.p),m:hM(h)});hkDirty++}
+        hkFlush();
+        try{toast(g===2?'Widget · Мэддэг үгэнд нэмлээ':'Widget · Давтах жагсаалтад нэмлээ',g===2?'cheer':'think')}catch(e){}
+      }
+      params.delete('widget');params.delete('h');params.delete('g');
+      var clean=location.pathname+(params.toString()?'?'+params.toString():'')+location.hash;
+      history.replaceState(history.state,'',clean);
+    }catch(e){}
+  })();
+
+  /* ---------- HSK 5 four-choice Mongolian meaning quiz ---------- */
+  var H5Q={items:[],i:0,ok:0,answered:false,active:false,seen:{}};
+  function h5qPick(list,n){var a=list.slice();for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1)),t=a[i];a[i]=a[j];a[j]=t}return a.slice(0,n)}
+  function h5qMount(){
+    var deck=$('deck');if(!deck||$('hsk5Quiz'))return;
+    var wrap=document.createElement('section');wrap.id='hsk5Quiz';wrap.className='card';
+    wrap.style.cssText='margin-bottom:12px;border:1px solid var(--line);';
+    wrap.innerHTML='<div class="between" style="align-items:center;gap:10px;flex-wrap:wrap"><div><b>🎯 HSK 5 · Утга сонгох</b><div class="hint">Хятад үгэнд тохирох Монгол утгыг 4 сонголтоос ол.</div></div><button type="button" class="btn small" id="h5qStart">Эхлэх</button></div><div id="h5qBody" hidden aria-live="polite" style="margin-top:12px"></div>';
+    deck.parentNode.insertBefore(wrap,deck);
+    $('h5qStart').addEventListener('click',function(){h5qStart()});
+    wrap.addEventListener('click',function(e){var b=e.target.closest('[data-h5q]');if(!b||H5Q.answered||!H5Q.active)return;h5qAnswer(b.dataset.h5q)});
+  }
+  function h5qStart(){
+    var pool=hskPool().filter(function(x){return x.l===5&&hM(x.h)});
+    var due=srsDue(),dueSet={};due.forEach(function(h){dueSet[h]=1});
+    pool.sort(function(a,b){return (dueSet[b.h]?1:0)-(dueSet[a.h]?1:0)});
+    var fresh=pool.filter(function(x){return !H5Q.seen[x.h]});
+    H5Q.items=h5qPick(fresh.length>=10?fresh:pool,10);H5Q.i=0;H5Q.ok=0;H5Q.active=true;H5Q.answered=false;
+    $('h5qStart').textContent='Дахин эхлэх';h5qRender();
+  }
+  function h5qRender(){
+    var box=$('h5qBody');if(!box)return;box.hidden=false;
+    if(H5Q.i>=H5Q.items.length){
+      box.innerHTML='<div style="text-align:center;padding:12px 4px"><div class="label">Үр дүн</div><div style="font-size:30px;font-weight:850">'+H5Q.ok+' / '+H5Q.items.length+'</div><p class="hint">Зөв хариулсан үгс давтлагын хуваарьт бүртгэгдлээ.</p><button type="button" class="btn" id="h5qAgain">Дахин дасгал хийх</button></div>';
+      $('h5qAgain').onclick=h5qStart;return;
+    }
+    var w=H5Q.items[H5Q.i],correct=hM(w.h),others=h5qPick(hskPool().filter(function(x){return x.l===5&&x.h!==w.h&&hM(x.h)&&hM(x.h)!==correct}).map(function(x){return hM(x.h)}).filter(function(m,i,a){return a.indexOf(m)===i}),3);
+    var opts=h5qPick([correct].concat(others),4);
+    H5Q.current={word:w,correct:correct,opts:opts};H5Q.answered=false;
+    box.innerHTML='<div class="between"><span class="badge">HSK 5 · '+(H5Q.i+1)+' / '+H5Q.items.length+'</span><span class="hint">Зөв: '+H5Q.ok+'</span></div><div class="bar" style="margin:10px 0"><i style="width:'+Math.round(H5Q.i/H5Q.items.length*100)+'%"></i></div><div style="text-align:center;padding:12px 4px"><div lang="zh" style="font-family:var(--font-han);font-size:clamp(36px,9vw,54px);font-weight:850">'+esc(w.h)+'</div><div class="hint" style="font-size:16px;margin-top:4px">'+esc(hP(w.h,w.p))+'</div><div class="hint" style="margin-top:8px">Зөв Монгол утгыг сонго</div></div><div style="display:grid;grid-template-columns:1fr 1fr;gap:8px">'+opts.map(function(m,i){return '<button type="button" class="btn ghost" data-h5q="'+i+'" style="min-height:58px;white-space:normal;line-height:1.35">'+esc(m)+'</button>'}).join('')+'</div><div id="h5qFeedback" class="hint" style="margin-top:10px;min-height:24px"></div>';
+    H5Q.current.correctIndex=opts.indexOf(correct);
+  }
+  function h5qAnswer(index){
+    var q=H5Q.current;if(!q)return;H5Q.answered=true;H5Q.seen[q.word.h]=1;
+    var ok=Number(index)===q.correctIndex;
+    if(ok){
+      H5Q.ok++;srsGrade(q.word.h,2);
+      if(hasProfile()){if(!S.profile.hk)S.profile.hk={};S.profile.hk[q.word.h]=1;hkDirty++;if(hkDirty>=3)hkFlush()}
+      try{gCorrect({h:q.word.h,p:q.word.p,m:q.correct})}catch(e){}
+    }else{
+      srsGrade(q.word.h,0);missAdd({h:q.word.h,p:q.word.p,m:q.correct});hkDirty++;
+      try{gMiss({h:q.word.h,p:q.word.p,m:q.correct})}catch(e){}
+    }
+    var buttons=document.querySelectorAll('#h5qBody [data-h5q]');
+    buttons.forEach(function(b){var n=Number(b.dataset.h5q);b.disabled=true;if(n===q.correctIndex){b.style.background='var(--ok)';b.style.color='#fff'}else if(n===Number(index)&&!ok){b.style.background='var(--bad)';b.style.color='#fff'}});
+    $('h5qFeedback').textContent=ok?'✓ Зөв! '+q.correct:'✗ Зөв хариулт: '+q.correct;
+    $('h5qFeedback').style.color=ok?'var(--ok)':'var(--bad)';
+    setTimeout(function(){H5Q.i++;h5qRender();if(H5Q.i>=H5Q.items.length)hkFlush()},850);
+  }
+  h5qMount();
   function ids(m){
     if(m==='hsk')return hskIds();
     if(m==='srs')return srsDue().map(function(h){return 'h:'+h});

@@ -136,7 +136,7 @@ public class HskWidgetProvider extends AppWidgetProvider {
         views.setTextViewText(R.id.widget_level, "HSK " + p.getInt("level", 5));
         String day = today();
         int known = p.getString("known_day", "").equals(day) ? p.getInt("known_today", 0) : 0;
-        views.setTextViewText(R.id.widget_progress, "Өнөөдөр " + known + " үг тэмдэглэсэн");
+        views.setTextViewText(R.id.widget_progress, "Мэднэ / Дахин · SRS-д бүртгэнэ");
         views.setTextViewText(R.id.widget_status, p.getBoolean("feed_ok", false)
                 ? "Өдрийн үг · шинэчлэгдсэн" : "Offline · хадгалсан үг");
         if (wide) {
@@ -144,8 +144,14 @@ public class HskWidgetProvider extends AppWidgetProvider {
             views.setTextViewText(R.id.widget_example_mn, p.getString("example_mn", "Тогтмол давтах нь үр дүнтэй."));
         }
         views.setOnClickPendingIntent(R.id.widget_root, activityPending(context, "index.html#today", 1));
-        views.setOnClickPendingIntent(R.id.widget_known, broadcastPending(context, ACTION_KNOWN, id, 2));
-        views.setOnClickPendingIntent(R.id.widget_review, activityPending(context, "index.html#cards", 3));
+        String currentWord = p.getString("word", "学习");
+        // Open the installed TWA with a one-shot grade payload. The web app applies
+        // the grade to its canonical SRS profile and removes the query immediately.
+        String encodedWord = Uri.encode(currentWord);
+        views.setOnClickPendingIntent(R.id.widget_known,
+                activityPending(context, "index.html?widget=grade&h=" + encodedWord + "&g=2#cards", 2 + id));
+        views.setOnClickPendingIntent(R.id.widget_review,
+                activityPending(context, "index.html?widget=grade&h=" + encodedWord + "&g=0#cards", 3 + id));
         views.setOnClickPendingIntent(R.id.widget_refresh, broadcastPending(context, ACTION_REFRESH, id, 4));
         manager.updateAppWidget(id, views);
     }

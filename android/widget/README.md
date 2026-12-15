@@ -6,8 +6,9 @@ This is a native Android App Widget integrated into the Bubblewrap-generated TWA
 
 - Responsive compact and wide layouts; Android users can resize the widget from 2×2 up to larger home-screen sizes.
 - Daily Chinese word, pinyin, Mongolian meaning and an example sentence.
-- **Мэдлээ** action increments a widget-local daily counter.
-- **Давтах** opens the PWA flashcards route.
+- **Мэдлээ** opens the PWA and grades the current HSK word as known in the canonical SRS profile.
+- **Давтах** grades the current HSK word for immediate repetition, then opens Flashcards.
+- Widget grading is passed through a one-shot deep-link payload and consumed by the same SRS logic used by website Flashcards.
 - Refresh action fetches the latest JSON feed; last successful word remains available offline.
 - Inexact periodic refresh is scheduled every 12 hours. Android controls the exact execution time to preserve battery.
 
@@ -34,7 +35,7 @@ The GitHub Actions APK workflow performs this integration automatically after `b
 
 ## Progress scope (important)
 
-The “Өнөөдөр N үг тэмдэглэсэн” counter is **widget-local** and counts taps on “Мэдлээ”. It is not yet the learner's complete HSK5ji website/SRS progress because TWA web storage is sandboxed from native Android SharedPreferences. The widget does not claim to sync the website's full study history.
+The widget does not read Android SharedPreferences as if they were browser storage. Instead, each grading action opens the verified TWA with a short-lived URL payload (`widget=grade`, word, grade). The web app validates the word against its HSK dictionary, applies the grade through the existing SRS functions, flushes the profile, and removes the payload from browser history. If the app is offline, the grade cannot be committed until the site can load; the widget keeps its daily word cached and remains usable for opening the app.
 
 ## Install and pin
 
