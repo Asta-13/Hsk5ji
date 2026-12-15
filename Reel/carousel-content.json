@@ -29,7 +29,7 @@
   {
     "id": "xiu",
     "series": "汉字拆解",
-    "level": "HSK 2",
+    "level": "HSK 1",
     "hanzi": "休",
     "pinyin": "xiū",
     "meaning": "амрах",
@@ -131,7 +131,7 @@
   {
     "id": "bu",
     "series": "汉字拆解",
-    "level": "HSK 2",
+    "level": "HSK 1",
     "hanzi": "不",
     "pinyin": "bù",
     "meaning": "үгүй · биш",
@@ -187,7 +187,7 @@
   {
     "id": "yijing",
     "series": "近义词辨析",
-    "level": "HSK 4",
+    "level": "HSK 2",
     "hanzi": "已经",
     "pinyin": "yǐ jīng",
     "meaning": "аль хэдийн",
@@ -214,7 +214,7 @@
   {
     "id": "yiban",
     "series": "近义词辨析",
-    "level": "HSK 4",
+    "level": "HSK 2",
     "hanzi": "一般 / 通常",
     "pinyin": "yì bān / tōng cháng",
     "meaning": "ерөнхийдөө · ихэвчлэн",
@@ -289,7 +289,7 @@
   {
     "id": "vocab-12",
     "series": "高频词汇",
-    "level": "HSK 3",
+    "level": "HSK 2",
     "hanzi": "安静",
     "pinyin": "ānjìng",
     "meaning": "нам гүм, чимээгүй",
@@ -361,7 +361,7 @@
   {
     "id": "vocab-15",
     "series": "高频词汇",
-    "level": "HSK 2",
+    "level": "HSK 1",
     "hanzi": "比",
     "pinyin": "bǐ",
     "meaning": "-аас/-ээс илүү; харьцуулах",
@@ -385,7 +385,7 @@
   {
     "id": "vocab-16",
     "series": "高频词汇",
-    "level": "HSK 2",
+    "level": "HSK 1",
     "hanzi": "别",
     "pinyin": "bié",
     "meaning": "битгий; бусад",
@@ -409,7 +409,7 @@
   {
     "id": "vocab-17",
     "series": "高频词汇",
-    "level": "HSK 4",
+    "level": "HSK 2",
     "hanzi": "不但",
     "pinyin": "bùdàn",
     "meaning": "зөвхөн ... биш",
@@ -433,7 +433,7 @@
   {
     "id": "vocab-18",
     "series": "高频词汇",
-    "level": "HSK 3",
+    "level": "HSK 2",
     "hanzi": "才",
     "pinyin": "cái",
     "meaning": "дөнгөж; сая; зөвхөн",
@@ -481,7 +481,7 @@
   {
     "id": "vocab-20",
     "series": "高频词汇",
-    "level": "HSK 3",
+    "level": "HSK 2",
     "hanzi": "差不多",
     "pinyin": "chàbuduō",
     "meaning": "бараг адил; ойролцоо",
@@ -505,7 +505,7 @@
   {
     "id": "vocab-21",
     "series": "高频词汇",
-    "level": "HSK 2",
+    "level": "HSK 1",
     "hanzi": "常常",
     "pinyin": "chángcháng",
     "meaning": "байнга, ойр ойрхон",
@@ -529,7 +529,7 @@
   {
     "id": "vocab-22",
     "series": "高频词汇",
-    "level": "HSK 2",
+    "level": "HSK 4",
     "hanzi": "迟到",
     "pinyin": "chídào",
     "meaning": "хоцрох",
@@ -577,7 +577,7 @@
   {
     "id": "vocab-24",
     "series": "高频词汇",
-    "level": "HSK 2",
+    "level": "HSK 5",
     "hanzi": "聪明",
     "pinyin": "cōngming",
     "meaning": "ухаалаг",
@@ -601,7 +601,7 @@
   {
     "id": "vocab-25",
     "series": "高频词汇",
-    "level": "HSK 2",
+    "level": "HSK 3",
     "hanzi": "当然",
     "pinyin": "dāngrán",
     "meaning": "мэдээж",
@@ -625,7 +625,7 @@
   {
     "id": "vocab-26",
     "series": "高频词汇",
-    "level": "HSK 3",
+    "level": "HSK 4",
     "hanzi": "担心",
     "pinyin": "dānxīn",
     "meaning": "санаа зовох",
@@ -649,7 +649,7 @@
   {
     "id": "vocab-27",
     "series": "高频词汇",
-    "level": "HSK 3",
+    "level": "HSK 2",
     "hanzi": "发现",
     "pinyin": "fāxiàn",
     "meaning": "олж мэдэх, анзаарах",
@@ -697,7 +697,7 @@
   {
     "id": "vocab-29",
     "series": "高频词汇",
-    "level": "HSK 3",
+    "level": "HSK 2",
     "hanzi": "放心",
     "pinyin": "fàngxīn",
     "meaning": "санаа амрах",
@@ -721,7 +721,7 @@
   {
     "id": "vocab-30",
     "series": "高频词汇",
-    "level": "HSK 2",
+    "level": "HSK 4",
     "hanzi": "附近",
     "pinyin": "fùjìn",
     "meaning": "ойр орчим",
@@ -745,7 +745,7 @@
   {
     "id": "vocab-31",
     "series": "高频词汇",
-    "level": "HSK 4",
+    "level": "HSK 2",
     "hanzi": "改变",
     "pinyin": "gǎibiàn",
     "meaning": "өөрчлөх, өөрчлөгдөх",
@@ -769,7 +769,7 @@
   {
     "id": "vocab-32",
     "series": "高频词汇",
-    "level": "HSK 3",
+    "level": "HSK 4",
     "hanzi": "感兴趣",
     "pinyin": "gǎn xìngqù",
     "meaning": "сонирхолтой байх",
@@ -793,7 +793,7 @@
   {
     "id": "vocab-33",
     "series": "高频词汇",
-    "level": "HSK 3",
+    "level": "HSK 2",
     "hanzi": "刚才",
     "pinyin": "gāngcái",
     "meaning": "саяхан, түрүүн",
@@ -865,7 +865,7 @@
   {
     "id": "vocab-36",
     "series": "高频词汇",
-    "level": "HSK 2",
+    "level": "HSK 1",
     "hanzi": "还是",
     "pinyin": "háishi",
     "meaning": "эсвэл; хэвээрээ",
@@ -889,7 +889,7 @@
   {
     "id": "vocab-37",
     "series": "高频词汇",
-    "level": "HSK 2",
+    "level": "HSK 3",
     "hanzi": "害怕",
     "pinyin": "hàipà",
     "meaning": "айх",
@@ -913,7 +913,7 @@
   {
     "id": "vocab-38",
     "series": "高频词汇",
-    "level": "HSK 3",
+    "level": "HSK 2",
     "hanzi": "后来",
     "pinyin": "hòulái",
     "meaning": "дараа нь, хожим",
@@ -961,7 +961,7 @@
   {
     "id": "vocab-40",
     "series": "高频词汇",
-    "level": "HSK 3",
+    "level": "HSK 2",
     "hanzi": "机会",
     "pinyin": "jīhuì",
     "meaning": "боломж",
@@ -985,7 +985,7 @@
   {
     "id": "vocab-41",
     "series": "高频词汇",
-    "level": "HSK 2",
+    "level": "HSK 1",
     "hanzi": "记得",
     "pinyin": "jìde",
     "meaning": "санах",
@@ -1009,7 +1009,7 @@
   {
     "id": "vocab-42",
     "series": "高频词汇",
-    "level": "HSK 3",
+    "level": "HSK 2",
     "hanzi": "检查",
     "pinyin": "jiǎnchá",
     "meaning": "шалгах",
@@ -1057,7 +1057,7 @@
   {
     "id": "vocab-44",
     "series": "高频词汇",
-    "level": "HSK 2",
+    "level": "HSK 3",
     "hanzi": "简单",
     "pinyin": "jiǎndān",
     "meaning": "энгийн, хялбар",
@@ -1081,7 +1081,7 @@
   {
     "id": "vocab-45",
     "series": "高频词汇",
-    "level": "HSK 2",
+    "level": "HSK 1",
     "hanzi": "见面",
     "pinyin": "jiànmiàn",
     "meaning": "уулзах",
@@ -1129,7 +1129,7 @@
   {
     "id": "vocab-47",
     "series": "高频词汇",
-    "level": "HSK 1",
+    "level": "HSK 3",
     "hanzi": "开始",
     "pinyin": "kāishǐ",
     "meaning": "эхлэх",
@@ -1177,7 +1177,7 @@
   {
     "id": "vocab-49",
     "series": "高频词汇",
-    "level": "HSK 3",
+    "level": "HSK 4",
     "hanzi": "了解",
     "pinyin": "liǎojiě",
     "meaning": "ойлгох, мэдэж авах",
@@ -1201,7 +1201,7 @@
   {
     "id": "vocab-50",
     "series": "高频词汇",
-    "level": "HSK 2",
+    "level": "HSK 1",
     "hanzi": "马上",
     "pinyin": "mǎshàng",
     "meaning": "даруй, яг одоо",
@@ -1225,7 +1225,7 @@
   {
     "id": "vocab-51",
     "series": "高频词汇",
-    "level": "HSK 2",
+    "level": "HSK 1",
     "hanzi": "明白",
     "pinyin": "míngbai",
     "meaning": "ойлгох, ойлгомжтой",
@@ -1249,7 +1249,7 @@
   {
     "id": "vocab-52",
     "series": "高频词汇",
-    "level": "HSK 3",
+    "level": "HSK 2",
     "hanzi": "努力",
     "pinyin": "nǔlì",
     "meaning": "хичээх; хичээл зүтгэл",
@@ -1297,7 +1297,7 @@
   {
     "id": "vocab-54",
     "series": "高频词汇",
-    "level": "HSK 3",
+    "level": "HSK 2",
     "hanzi": "清楚",
     "pinyin": "qīngchu",
     "meaning": "тодорхой, ойлгомжтой",
@@ -1321,7 +1321,7 @@
   {
     "id": "vocab-55",
     "series": "高频词汇",
-    "level": "HSK 3",
+    "level": "HSK 2",
     "hanzi": "认为",
     "pinyin": "rènwéi",
     "meaning": "гэж үзэх, бодох",
@@ -1369,7 +1369,7 @@
   {
     "id": "vocab-57",
     "series": "高频词汇",
-    "level": "HSK 2",
+    "level": "HSK 1",
     "hanzi": "认真",
     "pinyin": "rènzhēn",
     "meaning": "нухацтай, хичээнгүй",
@@ -1465,7 +1465,7 @@
   {
     "id": "vocab-61",
     "series": "高频词汇",
-    "level": "HSK 3",
+    "level": "HSK 2",
     "hanzi": "提高",
     "pinyin": "tígāo",
     "meaning": "дээшлүүлэх, сайжруулах",
@@ -1537,7 +1537,7 @@
   {
     "id": "vocab-64",
     "series": "高频词汇",
-    "level": "HSK 2",
+    "level": "HSK 3",
     "hanzi": "需要",
     "pinyin": "xūyào",
     "meaning": "хэрэгтэй байх, шаардах",
@@ -1561,7 +1561,7 @@
   {
     "id": "vocab-65",
     "series": "高频词汇",
-    "level": "HSK 3",
+    "level": "HSK 4",
     "hanzi": "选择",
     "pinyin": "xuǎnzé",
     "meaning": "сонгох, сонголт",
@@ -1633,7 +1633,7 @@
   {
     "id": "vocab-68",
     "series": "高频词汇",
-    "level": "HSK 4",
+    "level": "HSK 2",
     "hanzi": "影响",
     "pinyin": "yǐngxiǎng",
     "meaning": "нөлөөлөх; нөлөө",
@@ -1681,7 +1681,7 @@
   {
     "id": "vocab-70",
     "series": "高频词汇",
-    "level": "HSK 3",
+    "level": "HSK 4",
     "hanzi": "遇到",
     "pinyin": "yùdào",
     "meaning": "таарах, учрах",
@@ -1705,7 +1705,7 @@
   {
     "id": "vocab-71",
     "series": "高频词汇",
-    "level": "HSK 3",
+    "level": "HSK 2",
     "hanzi": "越",
     "pinyin": "yuè",
     "meaning": "улам ...-х тусам",
@@ -1729,7 +1729,7 @@
   {
     "id": "vocab-72",
     "series": "高频词汇",
-    "level": "HSK 3",
+    "level": "HSK 2",
     "hanzi": "照顾",
     "pinyin": "zhàogù",
     "meaning": "асрах, халамжлах",
@@ -1753,7 +1753,7 @@
   {
     "id": "vocab-73",
     "series": "高频词汇",
-    "level": "HSK 2",
+    "level": "HSK 1",
     "hanzi": "重要",
     "pinyin": "zhòngyào",
     "meaning": "чухал",
@@ -1801,7 +1801,7 @@
   {
     "id": "vocab-75",
     "series": "高频词汇",
-    "level": "HSK 3",
+    "level": "HSK 2",
     "hanzi": "主要",
     "pinyin": "zhǔyào",
     "meaning": "гол, үндсэн",
@@ -1873,7 +1873,7 @@
   {
     "id": "vocab-78",
     "series": "高频词汇",
-    "level": "HSK 3",
+    "level": "HSK 1",
     "hanzi": "最好",
     "pinyin": "zuìhǎo",
     "meaning": "хамгийн сайн; тэгсэн нь дээр",
@@ -1897,7 +1897,7 @@
   {
     "id": "vocab-79",
     "series": "高频词汇",
-    "level": "HSK 4",
+    "level": "HSK 3",
     "hanzi": "按照",
     "pinyin": "ànzhào",
     "meaning": "дагуу, ёсоор",
@@ -1945,7 +1945,7 @@
   {
     "id": "vocab-81",
     "series": "高频词汇",
-    "level": "HSK 4",
+    "level": "HSK 3",
     "hanzi": "保证",
     "pinyin": "bǎozhèng",
     "meaning": "батлах, баталгаа өгөх",
@@ -1969,7 +1969,7 @@
   {
     "id": "vocab-82",
     "series": "高频词汇",
-    "level": "HSK 2",
+    "level": "HSK 3",
     "hanzi": "比较",
     "pinyin": "bǐjiào",
     "meaning": "харьцангуй; харьцуулах",
@@ -1993,7 +1993,7 @@
   {
     "id": "vocab-83",
     "series": "高频词汇",
-    "level": "HSK 4",
+    "level": "HSK 3",
     "hanzi": "标准",
     "pinyin": "biāozhǔn",
     "meaning": "стандарт, жишиг",
@@ -2065,7 +2065,7 @@
   {
     "id": "vocab-86",
     "series": "高频词汇",
-    "level": "HSK 4",
+    "level": "HSK 3",
     "hanzi": "复杂",
     "pinyin": "fùzá",
     "meaning": "нарийн төвөгтэй",
@@ -2089,7 +2089,7 @@
   {
     "id": "vocab-87",
     "series": "高频词汇",
-    "level": "HSK 3",
+    "level": "HSK 2",
     "hanzi": "国际",
     "pinyin": "guójì",
     "meaning": "олон улсын",
@@ -2137,7 +2137,7 @@
   {
     "id": "vocab-89",
     "series": "高频词汇",
-    "level": "HSK 4",
+    "level": "HSK 3",
     "hanzi": "坚持",
     "pinyin": "jiānchí",
     "meaning": "тууштай үргэлжлүүлэх",
@@ -2161,7 +2161,7 @@
   {
     "id": "vocab-90",
     "series": "高频词汇",
-    "level": "HSK 3",
+    "level": "HSK 4",
     "hanzi": "解释",
     "pinyin": "jiěshì",
     "meaning": "тайлбарлах",
@@ -2185,7 +2185,7 @@
   {
     "id": "vocab-91",
     "series": "高频词汇",
-    "level": "HSK 4",
+    "level": "HSK 3",
     "hanzi": "经验",
     "pinyin": "jīngyàn",
     "meaning": "туршлага",
@@ -2209,7 +2209,7 @@
   {
     "id": "vocab-92",
     "series": "高频词汇",
-    "level": "HSK 3",
+    "level": "HSK 5",
     "hanzi": "礼貌",
     "pinyin": "lǐmào",
     "meaning": "эелдэг, боловсон",
@@ -2257,7 +2257,7 @@
   {
     "id": "vocab-94",
     "series": "高频词汇",
-    "level": "HSK 4",
+    "level": "HSK 2",
     "hanzi": "目的",
     "pinyin": "mùdì",
     "meaning": "зорилго",
@@ -2281,7 +2281,7 @@
   {
     "id": "vocab-95",
     "series": "高频词汇",
-    "level": "HSK 4",
+    "level": "HSK 5",
     "hanzi": "耐心",
     "pinyin": "nàixīn",
     "meaning": "тэвчээр",
@@ -2305,7 +2305,7 @@
   {
     "id": "vocab-96",
     "series": "高频词汇",
-    "level": "HSK 5",
+    "level": "HSK 3",
     "hanzi": "判断",
     "pinyin": "pànduàn",
     "meaning": "дүгнэх, шийдэх",
@@ -2353,7 +2353,7 @@
   {
     "id": "vocab-98",
     "series": "高频词汇",
-    "level": "HSK 3",
+    "level": "HSK 2",
     "hanzi": "提高",
     "pinyin": "tígāo",
     "meaning": "дээшлүүлэх, сайжруулах",
@@ -2377,7 +2377,7 @@
   {
     "id": "vocab-99",
     "series": "高频词汇",
-    "level": "HSK 4",
+    "level": "HSK 3",
     "hanzi": "支持",
     "pinyin": "zhīchí",
     "meaning": "дэмжих",
