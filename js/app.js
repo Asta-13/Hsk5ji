@@ -924,6 +924,17 @@ var DATA=window.DATA;
     if(n==='book')renderBook();
     if(n==='media')renderMedia();else mediaStop();
   }
+  /* Android home-screen quick widgets: open the correct HSK tool after the app initializes. */
+  try {
+    var widgetLaunch = new URLSearchParams(location.search).get('widget');
+    if (widgetLaunch === 'search' || widgetLaunch === 'draw') {
+      showTab('hsk');
+      setTimeout(function() {
+        if (widgetLaunch === 'draw') { var drawButton = $('hwOpen'); if (drawButton) drawButton.click(); }
+        else { var searchInput = $('hskQ'); if (searchInput) searchInput.focus({preventScroll:true}); }
+      }, 280);
+    }
+  } catch (widgetLaunchError) {}
   tabs.forEach(function(b){b.addEventListener('click',function(){showTab(b.dataset.t)})});
   function tbTitleUpdate(){var t=$('tbTitle'),a=document.querySelector('#menuSheet .tab[aria-selected="true"] b');if(t)t.textContent=a?a.textContent:''}
   function filterMenu(){
