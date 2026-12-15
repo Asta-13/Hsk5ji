@@ -419,3 +419,46 @@ test('HSK4 practice shows safe empty states when word or grammar datasets are em
   assert.match(js, /if\(!WORDS\.length\)/);
   assert.match(js, /if\(!GRAM\.length\)/);
 });
+
+
+test('first ten beginner lessons include accurate structure and contextual sentence examples', () => {
+  const lessons = JSON.parse(read('data/course-lessons.json'));
+  const translations = JSON.parse(read('data/course-translations.json'));
+  const source = read('src/app/11-pinyin-and-init.js');
+  const app = read('js/app.js');
+  assert.ok(lessons.length >= 10);
+  for (const lesson of lessons.slice(0, 10)) {
+    assert.ok(lesson.t && lesson.n && Array.isArray(lesson.i) && lesson.i.length >= 4, lesson.t);
+    assert.ok(Array.isArray(lesson.e) && lesson.e.length >= 2, lesson.t + ' examples');
+    for (const [hanzi, pinyin, meaning] of lesson.e) {
+      assert.ok(/[\u3400-\u9fff]/u.test(hanzi), hanzi);
+      assert.ok(/[a-zāáǎàōóǒòēéěèīíǐìūúǔùǖǘǚǜü]/i.test(pinyin), pinyin);
+      assert.ok(meaning && Array.isArray(translations[meaning]) && translations[meaning].length === 3, meaning);
+    }
+    for (const key of [lesson.t, lesson.n, ...lesson.i.map(x => x[2])]) {
+      assert.ok(Array.isArray(translations[key]) && translations[key].length === 3, 'missing course translation: ' + key);
+    }
+  }
+  assert.match(source, /lesson-examples/);
+  assert.match(source, /data-speak=/);
+  assert.match(app, /lesson-examples/);
+  assert.match(read('css/neo-ui.css'), /\.lesson-example-hanzi/);
+});
+
+test('beginner lesson notes teach third-tone sandhi, aspirated initials, ü spelling and 两 vs 二', () => {
+  const lessons = JSON.parse(read('data/course-lessons.json'));
+  assert.match(lessons[0].n, /nǐ hǎo → ní hǎo/);
+  assert.match(lessons[1].n, / амьсгал/);
+  assert.match(lessons[2].n, /ju, qu, xu/);
+  assert.match(lessons[3].n, /两个人/);
+  assert.match(lessons[9].n, /外公\/外婆/);
+});
+
+
+test('beginner sentence examples expose the shared speech action next to the Hanzi', () => {
+  const source = read('src/app/11-pinyin-and-init.js');
+  assert.match(source, /lesson-example-main/);
+  assert.match(source, /data-speak=.*esc\(x\[0\]\)/);
+  assert.match(source, /lesson-example-pinyin/);
+  assert.match(source, /lesson-example-meaning/);
+});

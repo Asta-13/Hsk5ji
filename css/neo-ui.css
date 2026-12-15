@@ -642,3 +642,14 @@ img.tbzh{background:transparent;object-fit:cover;box-shadow:0 2px 8px rgba(0,0,0
   #menuSheet .mgrid .tab.mi[href]{transition:none}
   #menuSheet .mgrid .tab.mi[href]:hover{transform:none}
 }
+
+
+/* Contextual sentence examples in beginner lessons. */
+.lesson-examples{margin:14px 0 8px;padding:12px;border:1px solid var(--line);border-radius:12px;background:var(--surface)}
+.lesson-examples>b{display:block;margin-bottom:7px;font-size:.92rem}
+.lesson-example{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:9px 0;border-top:1px solid var(--line)}
+.lesson-example-main{min-width:0;flex:1}
+.lesson-example:first-of-type{border-top:0}
+.lesson-example-hanzi{font-size:1.08rem;font-weight:750;line-height:1.7}
+.lesson-example-pinyin{font-size:.86rem;color:var(--muted);margin-top:2px;overflow-wrap:anywhere}
+.lesson-example-meaning{font-size:.9rem;line-height:1.55;margin-top:3px}
