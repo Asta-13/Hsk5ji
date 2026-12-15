@@ -5,6 +5,18 @@ name: Build Android APK
 #   ANDROID_KEYSTORE_B64 — hsk5ji.keystore-ийн base64
 #   KEYSTORE_PASSWORD    — keystore-ийн нууц үг (key password-тай ижил)
 on:
+  push:
+    branches:
+      - 'feat/android-home-widget'
+    paths:
+      - 'android/**'
+      - 'data/widget/**'
+      - '.github/workflows/build-apk.yml'
+  pull_request:
+    paths:
+      - 'android/**'
+      - 'data/widget/**'
+      - '.github/workflows/build-apk.yml'
   workflow_dispatch:
     inputs:
       publish:
