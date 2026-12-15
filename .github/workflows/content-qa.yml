@@ -11,6 +11,8 @@ on:
       - 'css/neo-ui.css'
       - 'js/loader.js'
       - 'js/app.js'
+      - 'src/app/**'
+      - 'scripts/build-app.mjs'
       - 'js/shell-enhancements.js'
       - 'js/learning-tools.js'
       - 'js/study-session.js'
@@ -35,6 +37,8 @@ on:
       - 'css/style.css'
       - 'js/loader.js'
       - 'js/app.js'
+      - 'src/app/**'
+      - 'scripts/build-app.mjs'
       - 'js/shell-enhancements.js'
       - 'sw.js'
       - 'tools/qa_frontend.py'
@@ -62,5 +66,9 @@ jobs:
         run: node --check js/study-session.js
       - name: Check Learning Lab JavaScript syntax
         run: node --check js/learning-lab.js
+      - name: Verify generated app bundle matches source modules
+        run: node scripts/build-app.mjs --check
+      - name: Check all non-vendor runtime JavaScript syntax
+        run: find js -type f -name '*.js' ! -path 'js/vendor/*' -print0 | xargs -0 -n1 node --check
       - name: Check main application JavaScript syntax
         run: node --check js/app.js
