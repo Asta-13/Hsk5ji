@@ -252,8 +252,18 @@
   function initializeRoute(){
     if(routeHistory.length)return;
     var id=routeId()||selectedRoute();
-    routeHistory=[id];routeIndex=0;
-    writeRoute(id,true);
+    var standalone=!!(window.matchMedia&&window.matchMedia('(display-mode: standalone)').matches)||!!navigator.standalone;
+    if(standalone&&id!=='today'){
+      /* A launcher shortcut should have a safe in-app Back destination. */
+      routeHistory=['today'];routeIndex=0;
+      writeRoute('today',true);
+      routeHistory.push(id);routeIndex=1;
+      var deepState=Object.assign({},history.state||{},{hskTab:id,hskNavIndex:routeIndex});
+      try{history.pushState(deepState,'',location.pathname+location.search+'#'+id)}catch(e){}
+    }else{
+      routeHistory=[id];routeIndex=0;
+      writeRoute(id,true);
+    }
     applyRoute();
   }
   if(bootNode){
