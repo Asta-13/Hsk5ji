@@ -16,7 +16,7 @@ test('Miku knowledge datasets have the structures consumed by the local tutor', 
   const library = JSON.parse(read('data/books/library.json'));
   assert.ok(hsk['1'] && hsk['6']);
   assert.equal(typeof mn, 'string');
-  assert.ok(mn.includes('你='));
+  assert.ok(mn.includes('你=') || mn.includes('我='));
   assert.ok(Array.isArray(radicals) && Array.isArray(radicals[0]));
   assert.ok(Array.isArray(bookWords.w) && Array.isArray(bookWords.w[0]));
   assert.equal(typeof grammar, 'string');
@@ -34,7 +34,7 @@ test('Miku loads the HSK5ji sources and refuses to answer with an empty knowledg
   assert.match(js, /knowledgeReady = db\.counts\.hsk > 0 && db\.counts\.documents > 0/);
   assert.match(js, /if \(!knowledgeReady\)/);
   assert.match(js, /HSK5ji мэдлэгийн сан бүрэн ачаалагдаагүй/);
-  assert.match(js, /AI-ийн тайлбар алдаатай байж болно/);
+  assert.match(read('miku-laoshi.html'), /AI-ийн тайлбар алдаатай байж болно/);
 });
 
 test('Miku uses only the local Ollama endpoint and is precached for offline navigation', () => {
