@@ -62,7 +62,7 @@ function knight(){
 }
 function drawBoard(){
  document.getElementById('gc-step').textContent=S.found+' / 3 зорилт';document.getElementById('gc-clock').textContent='♞ Нүүдэл '+S.moves;
- document.getElementById('gc-stage').innerHTML='<div class="gc-board">'+S.board.map(function(w,i){var k=i===S.knight,done=S.targets.indexOf(i)<0;return '<button class="'+(k?'knight ':'')+(done?'done':'')+'" data-square="'+i+'" '+(done?'disabled':'')+'><b>'+(k?'♞':esc(w.h))+'</b><small>'+(!done?esc(w.m):'')+'</small></button>'}).join('')+'</div><p class="gc-targets">Зорилтууд: '+S.targets.map(function(i){return esc(S.board[i].m)}).join(' · ')+'</p>';
+ document.getElementById('gc-stage').innerHTML='<div class="gc-board">'+S.board.map(function(w,i){var k=i===S.knight,done=S.targets.indexOf(i)<0;return '<button class="'+(k?'knight ':'')+(done?'done':'')+'" data-square="'+i+'" '+'><b>'+(k?'♞':esc(w.h))+'</b><small>'+(!done?esc(w.m):'')+'</small></button>'}).join('')+'</div><p class="gc-targets">Зорилтууд: '+S.targets.map(function(i){return esc(S.board[i].m)}).join(' · ')+'</p>';
 }
 function legal(a,b){var x=Math.abs(a%5-b%5),y=Math.abs(Math.floor(a/5)-Math.floor(b/5));return (x===1&&y===2)||(x===2&&y===1)}
 function next(){S.i++;if(S.mode==='quiz')quiz();else if(S.mode==='puzzle')puzzle();else sentence()}
