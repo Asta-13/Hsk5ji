@@ -10,13 +10,17 @@ for (const [i, word] of feed.words.entries()) {
   for (const key of ['word', 'pinyin', 'mn']) assert.ok(typeof word[key] === 'string' && word[key].trim(), `word[${i}].${key} is required`);
 }
 const provider = fs.readFileSync(path.join(root, 'android/widget/src/mn/hsk5ji/app/widget/HskWidgetProvider.java'), 'utf8');
-for (const token of ['AppWidgetProvider', 'ACTION_KNOWN', 'ACTION_REVIEW', 'ACTION_REFRESH', 'HttpURLConnection', 'onAppWidgetOptionsChanged']) {
+for (const token of ['AppWidgetProvider', 'ACTION_KNOWN', 'ACTION_REVIEW', 'ACTION_REFRESH', 'HttpURLConnection', 'onAppWidgetOptionsChanged', 'hsk_widget_horizontal']) {
   assert.ok(provider.includes(token), `native provider missing ${token}`);
 }
+const info = fs.readFileSync(path.join(root, 'android/widget/res/xml/hsk_widget_info.xml'), 'utf8');
+assert.match(info, /android:resizeMode="horizontal\|vertical"/);
+assert.match(info, /android:minResizeHeight="60dp"/);
 for (const file of [
   'android/widget/res/layout/hsk_widget_small.xml',
   'android/widget/res/layout/hsk_widget_wide.xml',
+  'android/widget/res/layout/hsk_widget_horizontal.xml',
   'android/widget/res/xml/hsk_widget_info.xml',
   'android/integrate-widget.mjs'
 ]) assert.ok(fs.existsSync(path.join(root, file)), `missing ${file}`);
-console.log(`Android widget checks passed: ${feed.words.length} vocabulary entries, responsive layouts, actions, and integration script.`);
+console.log(`Android widget checks passed: ${feed.words.length} vocabulary entries, 3 responsive layouts, resize support, and actions.`);
