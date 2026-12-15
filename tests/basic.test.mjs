@@ -141,7 +141,11 @@ test('navigation: grouped menu, URL history, keyboard flow and reduced-motion tr
   const shell = read('js/shell-enhancements.js');
   const ui = read('css/neo-ui.css');
   assert.match(shell, /navGroups\s*=\s*\[/);
-  assert.match(shell, /history\.pushState/);\n  assert.match(shell, /history\.replaceState/);\n  assert.match(shell, /hskNavIndex/);\n  assert.match(shell, /navBackBtn/);\n  assert.match(shell, /routeIndex>0/);
+  assert.match(shell, /history\.pushState/);
+  assert.match(shell, /history\.replaceState/);
+  assert.match(shell, /hskNavIndex/);
+  assert.match(shell, /navBackBtn/);
+  assert.match(shell, /routeIndex>0/);
   assert.match(shell, /addEventListener\('popstate',applyRoute\)/);
   assert.match(shell, /routeTabObserver/);
   assert.match(shell, /ArrowDown/);
