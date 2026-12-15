@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="hsk_widget_name">HSK5ji · Өдрийн үг</string>
+    <string name="hsk_widget_description">Өдрийн хятад үг, pinyin, монгол тайлбар болон давтлага.</string>
+</resources>
