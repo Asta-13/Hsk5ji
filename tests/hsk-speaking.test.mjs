@@ -41,6 +41,7 @@ test('HSK4 and HSK5 pages load the shared speaking engine, styles and mounts', (
   for (const [page, level] of [['hsk4.html', 4], ['hsk5.html', 5]]) {
     const html = read(page);
     assert.match(html, /css\/hsk-speaking\.css/);
+    assert.match(html, /media-src 'self' blob:/);
     assert.match(html, /js\/hsk-speaking\.js/);
     assert.match(html, new RegExp('id="h' + level + '-speaking-open"'));
     assert.match(html, new RegExp('id="h' + level + '-speaking-box"'));
