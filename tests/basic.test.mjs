@@ -545,7 +545,7 @@ test('lessons 31–40 correct key conjunctions, idioms and daily-use phrases', (
   assert.match(lessons[30].n, /不但/);
   assert.match(lessons[35].n, /即使/);
   assert.match(lessons[36].n, /恭喜发财/);
-  assert.match(lessons[37].n, /固定/);
+  assert.match(lessons[37].n, /тогтсон утгатай/);
   assert.ok(lessons[38].i.some(x => x[0] === '我吃面包，喝牛奶'));
   assert.ok(lessons[39].i.some(x => x[0] === '我可以试穿吗？'));
 });
