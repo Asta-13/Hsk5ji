@@ -18,3 +18,10 @@
 #backToTop{z-index:24;bottom:calc(92px + env(safe-area-inset-bottom,0px));right:max(14px,env(safe-area-inset-right,0px));border:1px solid var(--line);border-radius:15px;background:var(--surface);color:var(--fg);box-shadow:0 8px 22px rgba(0,0,0,.18)}
 @media(max-width:380px){.footbar{width:calc(100vw - 16px);bottom:calc(7px + env(safe-area-inset-bottom,0px));gap:6px;padding:6px}.fbdraw{min-width:44px;min-height:46px}.fbsearch{min-height:46px;padding-inline:10px}}
 @media(prefers-reduced-motion:reduce){#menuSheet .mpanel{animation:none}.tab.mi{transition:none}}
+
+/* Native-feeling in-app back control; hidden until an internal route exists. */
+.nav-back{display:inline-flex;align-items:center;justify-content:center;flex:0 0 44px;width:44px;min-width:44px;height:44px;min-height:44px;padding:0;border:1px solid rgba(84,230,255,.28);border-radius:13px;background:rgba(84,230,255,.08);color:var(--accent);font:700 1.35rem/1 var(--font-body);cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+.nav-back:active{transform:translateX(-2px)}
+.nav-back:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.nav-back[hidden]{display:none!important}
+@media(prefers-reduced-motion:reduce){.nav-back{transition:none}}
