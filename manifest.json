@@ -2,7 +2,7 @@
   "name": "HSK бэлтгэл",
   "short_name": "HSK",
   "description": "HSK 1–6 шалгалтын бэлтгэл: үг, дүрэм, флаш карт, тоглоом",
-  "start_url": "./index.html",
+  "start_url": "./index.html#today",
   "scope": "./",
   "display": "standalone",
   "orientation": "portrait",
@@ -31,8 +31,9 @@
   ],
   "shortcuts": [
     {
-      "name": "Өнөөдрийн даалгавар",
+      "name": "Өнөөдрийн хичээл",
       "short_name": "Өнөөдөр",
+      "description": "Өдрийн зорилго, даалгавраа нээх",
       "url": "./index.html#today",
       "icons": [
         {
@@ -43,33 +44,36 @@
       ]
     },
     {
-      "name": "Флаш карт (давтлага)",
+      "name": "HSK5 шалгалтын бэлтгэл",
+      "short_name": "HSK5",
+      "description": "HSK5 үг, дүрэм, уншлага, сонсгол",
+      "url": "./hsk5.html",
+      "icons": [
+        {
+          "src": "icons/hz-hi.png",
+          "sizes": "256x256",
+          "type": "image/png"
+        }
+      ]
+    },
+    {
+      "name": "HSK4 шалгалтын бэлтгэл",
+      "short_name": "HSK4",
+      "description": "HSK4 үг, дүрэм, шалгалтын дасгал",
+      "url": "./hsk4.html",
+      "icons": [
+        {
+          "src": "icons/hz-hi.png",
+          "sizes": "256x256",
+          "type": "image/png"
+        }
+      ]
+    },
+    {
+      "name": "Флаш карт · Давтлага",
       "short_name": "Карт",
+      "description": "Үгсээ флаш картаар давтах",
       "url": "./index.html#cards",
-      "icons": [
-        {
-          "src": "icons/hz-hi.png",
-          "sizes": "256x256",
-          "type": "image/png"
-        }
-      ]
-    },
-    {
-      "name": "Тоглоом",
-      "short_name": "Тоглоом",
-      "url": "./index.html#play",
-      "icons": [
-        {
-          "src": "icons/hz-hi.png",
-          "sizes": "256x256",
-          "type": "image/png"
-        }
-      ]
-    },
-    {
-      "name": "Бичлэг · Дуу",
-      "short_name": "Бичлэг",
-      "url": "./index.html#media",
       "icons": [
         {
           "src": "icons/hz-hi.png",
