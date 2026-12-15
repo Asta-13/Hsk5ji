@@ -60,5 +60,6 @@
   "signingKey": {
     "path": "./hsk5ji.keystore",
     "alias": "hsk5ji"
-  }
+  },
+  "launchHandlerClientMode": "navigate-existing"
 }
