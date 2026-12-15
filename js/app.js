@@ -2991,6 +2991,7 @@ var DATA=window.DATA;
       if(forward)forward.addEventListener('click',function(){v.currentTime=Math.min(v.duration||v.currentTime+10,v.currentTime+10)});
       if(full)full.addEventListener('click',function(){var p=player;if(p.requestFullscreen)p.requestFullscreen();else if(v.webkitEnterFullscreen)v.webkitEnterFullscreen()});
       v.addEventListener('timeupdate',syncPlayer);v.addEventListener('loadedmetadata',syncPlayer);v.addEventListener('play',syncPlayer);v.addEventListener('pause',syncPlayer);v.addEventListener('ended',syncPlayer);
+      v.addEventListener('error',function(){var s=$('mPlayerStatus');if(s){var url=v.currentSrc||v.src;s.hidden=false;s.innerHTML='<b>Видео ачаалж чадсангүй.</b><span>Сүлжээ эсвэл эх файлын хандалтыг шалгана уу.</span><a href="'+esc(url)+'" target="_blank" rel="noopener noreferrer">Видео файлыг тусад нь нээх ↗</a>'}});v.addEventListener('loadeddata',function(){var s=$('mPlayerStatus');if(s)s.hidden=true});
       v.addEventListener('click',function(){if(v.paused)v.play().catch(function(){});else v.pause()});
     }
     if(v&&(it.lines||[]).some(function(l){return l.t!=null}))v.addEventListener('timeupdate',function(){
