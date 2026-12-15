@@ -125,3 +125,26 @@ Scope: repository structure, startup loading, cache, mobile/PWA and content reli
 - Added the new stylesheet to the service-worker precache and incremented its cache version to `hsk-v103` so returning PWA users can receive the updated design.
 - CI now checks the new stylesheet, font fallback stack, balanced CSS braces, and service-worker precache/version.
 - This redesign is isolated on `upgrade/neo-futuristic-redesign`; production is not changed until review and merge. Real-device rendering checks are still required.
+
+
+## Follow-up audit (2026-12-15)
+
+### Repository and automation
+- Main branch contained 667 tracked files at the time of review.
+- The latest main commit's reported GitHub Actions checks were green: deploy/build, content validation, dataset QA, service-worker sync, and scheduled words workflow.
+- Two older pull requests were not safe to merge as-is: the HSK4 UI branch had diverged from main and was not mergeable; the Miku knowledge-base branch was 30 commits behind and failed the service-worker hash regression test. Their relevant changes were ported onto a fresh branch and are being revalidated.
+- Miku's expanded local knowledge index uses HSK vocabulary, Mongolian translations, book vocabulary, grammar, grammar translations, course lessons, radicals, OCR pages, and library metadata. Required HSK/Mongolian files now fail visibly instead of silently allowing an empty knowledge index.
+- Miku's page, CSS, and engine are added to the service-worker core asset list. Large OCR/library JSON is fetched on demand and cached by the existing same-origin runtime strategy rather than increasing initial install payload.
+
+### Supabase read-only audit
+- Project status: ACTIVE_HEALTHY; PostgreSQL 17.11.
+- All 15 public tables reported RLS enabled.
+- The current Security Advisor reported three callable SECURITY DEFINER RPCs (claim_premium_trial, is_admin, join_class) and leaked-password protection disabled. The inspected function bodies check auth.uid() and set an empty search_path; these RPCs are part of the app's intended authenticated flows, so they were not revoked blindly.
+- The current Performance Advisor reported two unused indexes (push_subs_uid_idx, tasks_class_id_idx). They are informational candidates only; no index was dropped.
+- No production schema, policies, grants, account settings, or user records were modified.
+
+### Limits of this audit
+- Static repository tests and Supabase advisors do not replace browser/device testing. iOS Safari, Android TWA, microphone permissions, and actual local Ollama connectivity still require manual verification using the checklist.
+- Automated Mongolian QA checks coverage, encoding, and known regressions; it does not certify every translation as linguistically perfect.
+
+- Final PWA cache hash after the HSK4/Miku asset updates: hsk-1aaa3f5d; the generated-asset sync workflow completed successfully.

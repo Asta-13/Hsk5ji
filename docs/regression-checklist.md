@@ -58,3 +58,10 @@ Use this checklist before merging changes that affect startup, navigation, data,
 - [ ] No console errors or unhandled promise rejections in core flows.
 - [ ] No unreviewed content rewrite or deletion.
 - [ ] PR diff reviewed; production branch unchanged until explicit merge.
+
+## Miku Laoshi knowledge-base checks
+- [ ] Open Miku Laoshi with the local Ollama API online and verify HSK vocabulary and Mongolian dictionary load before asking a question.
+- [ ] Search an HSK word, grammar pattern, book word, radical, course lesson, and OCR page; confirm the source label matches the data used.
+- [ ] Temporarily block a required dictionary request; verify the UI reports the missing knowledge base rather than silently answering without site data.
+- [ ] Confirm browser requests to the AI API remain on localhost and no voice/text is sent to a third-party endpoint.
+- [ ] Open Miku Laoshi once online, then verify its page, styles, and engine are available offline.
