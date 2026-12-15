@@ -1,5 +1,7 @@
 package mn.hsk5ji.app.widget;
 
+import mn.hsk5ji.app.R;
+
 import android.app.AlarmManager;
 import android.app.PendingIntent;
 import android.appwidget.AppWidgetManager;
