@@ -94,3 +94,9 @@ Navigation: inside a card, tap a character/part/word to open its card as a new s
 5. Сайт PDF ном нээхдээ `data/books/ocr/<n>.json` байгаа эсэхийг өөрөө шалгаж, байвал иероглиф дарахад пиньинь, номын доторх хайлтыг идэвхжүүлнэ (`library.json`-д өөрчлөлт хэрэггүй; өөр газар байлгавал номд `"ocr"` талбар тавина).
 Performance: the collection grid is windowed (only visible rows + buffer are in the DOM, ~50 cards instead of thousands; scrolling a 7400-word grid at 4× CPU throttle went from 617 ms worst frame / 20.7k nodes to 150 ms / 8.9k). Draw-search: after picking a hanzi in the "draw" dialog, a card strip (the char, the exact word, related words) appears; tapping a card or "See all" opens the collection above the dialog.
 Draw-search candidates now show pinyin and a short meaning under each hanzi (HanziCollection.meta).
+
+## Learning Lab localization polish
+- The Today → Extra practice → Learning Lab menu now uses Mongolian-first names and descriptions for grammar practice, timed tests, learning analytics, and Teacher Hanzi.
+- English, Russian, and Japanese labels/descriptions are localized consistently.
+- This is copy-only: grammar questions, scoring, local result storage, learner progress, SRS, and backend records are unchanged.
+- Regression tests verify all four locale dictionaries and the menu's use of localized strings.
