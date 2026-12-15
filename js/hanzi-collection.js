@@ -6,10 +6,10 @@
   var $=function(s,r){return (r||document).querySelector(s)};
   var L='mn';try{L=localStorage.getItem('hsk-lang')||document.documentElement.lang||'mn'}catch(e){}
   var C={
-    mn:{menu:'Ханзны цуглуулга',menuD:'Бүх иероглиф карт болсон',title:'🃏 Ханзны цуглуулга',seen:'үзсэн',all:'Бүгд',ph:'Иероглиф, пиньинь хайх',words:'үг',wordsH:'Энэ ханзтай үгс',partsH:'Бүрдэл хэсэг',exH:'Жишээ',close:'Хаах',none:'Олдсонгүй',load:'Ачаалж байна…',more:'Дахин нэг',lvl:'HSK',modeC:'Ханз',modeW:'Үг',phW:'Үг, пиньинь, утга хайх',charsH:'Ханзнууд',chars:'ханз',res:'үр дүн',dict:'Толь (HSK-ээс гадуур)',clr:'Цэвэрлэх',back:'Буцах',menu:'Цэс',top:'Дээш',peek:'Карт',all:'Бүгдийг харах'},
-    en:{menu:'Hanzi collection',menuD:'Every character as a card',title:'🃏 Hanzi collection',seen:'seen',all:'All',ph:'Search character or pinyin',words:'words',wordsH:'Words with this character',partsH:'Components',exH:'Examples',close:'Close',none:'Nothing found',load:'Loading…',more:'More',lvl:'HSK',modeC:'Characters',modeW:'Words',phW:'Search word, pinyin, meaning',charsH:'Characters',chars:'chars',res:'results',dict:'Dictionary (outside HSK)',clr:'Clear',back:'Back',menu:'Menu',top:'Top',peek:'Cards',all:'See all'},
-    ru:{menu:'Коллекция иероглифов',menuD:'Каждый иероглиф — карточка',title:'🃏 Коллекция иероглифов',seen:'просмотрено',all:'Все',ph:'Иероглиф или пиньинь',words:'слов',wordsH:'Слова с этим иероглифом',partsH:'Составные части',exH:'Примеры',close:'Закрыть',none:'Ничего не найдено',load:'Загрузка…',more:'Ещё',lvl:'HSK',modeC:'Иероглифы',modeW:'Слова',phW:'Слово, пиньинь, значение',charsH:'Иероглифы',chars:'иер.',res:'результатов',dict:'Словарь (вне HSK)',clr:'Сброс',back:'Назад',menu:'Меню',top:'Вверх',peek:'Карточки',all:'Все'},
-    ja:{menu:'漢字コレクション',menuD:'すべての漢字をカードに',title:'🃏 漢字コレクション',seen:'閲覧済み',all:'すべて',ph:'漢字・ピンインで検索',words:'語',wordsH:'この漢字を含む単語',partsH:'構成要素',exH:'例文',close:'閉じる',none:'見つかりません',load:'読み込み中…',more:'もっと',lvl:'HSK',modeC:'漢字',modeW:'単語',phW:'単語・ピンイン・意味で検索',charsH:'漢字',chars:'字',res:'件',dict:'辞書 (HSK外)',clr:'クリア',back:'戻る',menu:'メニュー',top:'上へ',peek:'カード',all:'すべて'}
+    mn:{menu:'Ханзны цуглуулга',menuD:'Бүх иероглиф карт болсон',title:'🃏 Ханзны цуглуулга',seen:'үзсэн',all:'Бүгд',ph:'Иероглиф, пиньинь хайх',words:'үг',wordsH:'Энэ ханзтай үгс',partsH:'Бүрдэл хэсэг',exH:'Жишээ',close:'Хаах',none:'Олдсонгүй',load:'Ачаалж байна…',more:'Дахин нэг',lvl:'HSK',modeC:'Ханз',modeW:'Үг',phW:'Олон үгийг зай, таслал эсвэл мөрөөр салгаж хайх',charsH:'Ханзнууд',chars:'ханз',res:'үр дүн',dict:'Толь (HSK-ээс гадуур)',clr:'Цэвэрлэх',back:'Буцах',menu:'Цэс',top:'Дээш',peek:'Карт',all:'Бүгдийг харах'},
+    en:{menu:'Hanzi collection',menuD:'Every character as a card',title:'🃏 Hanzi collection',seen:'seen',all:'All',ph:'Search character or pinyin',words:'words',wordsH:'Words with this character',partsH:'Components',exH:'Examples',close:'Close',none:'Nothing found',load:'Loading…',more:'More',lvl:'HSK',modeC:'Characters',modeW:'Words',phW:'Separate multiple words with spaces, commas or new lines',charsH:'Characters',chars:'chars',res:'results',dict:'Dictionary (outside HSK)',clr:'Clear',back:'Back',menu:'Menu',top:'Top',peek:'Cards',all:'See all'},
+    ru:{menu:'Коллекция иероглифов',menuD:'Каждый иероглиф — карточка',title:'🃏 Коллекция иероглифов',seen:'просмотрено',all:'Все',ph:'Иероглиф или пиньинь',words:'слов',wordsH:'Слова с этим иероглифом',partsH:'Составные части',exH:'Примеры',close:'Закрыть',none:'Ничего не найдено',load:'Загрузка…',more:'Ещё',lvl:'HSK',modeC:'Иероглифы',modeW:'Слова',phW:'Разделяйте слова пробелом, запятой или новой строкой',charsH:'Иероглифы',chars:'иер.',res:'результатов',dict:'Словарь (вне HSK)',clr:'Сброс',back:'Назад',menu:'Меню',top:'Вверх',peek:'Карточки',all:'Все'},
+    ja:{menu:'漢字コレクション',menuD:'すべての漢字をカードに',title:'🃏 漢字コレクション',seen:'閲覧済み',all:'すべて',ph:'漢字・ピンインで検索',words:'語',wordsH:'この漢字を含む単語',partsH:'構成要素',exH:'例文',close:'閉じる',none:'見つかりません',load:'読み込み中…',more:'もっと',lvl:'HSK',modeC:'漢字',modeW:'単語',phW:'複数の語は空白・読点・改行で区切って検索',charsH:'漢字',chars:'字',res:'件',dict:'辞書 (HSK外)',clr:'クリア',back:'戻る',menu:'メニュー',top:'上へ',peek:'カード',all:'すべて'}
   };
   var T=C[L]||C.mn;
   var stk=[],curObj=null,prevOv='',HIDE_OLD_BANK=true,KEY='hsk-hzc-seen',KEYW='hsk-hzc-seenw',mode='c',RICH=['','common','common','rare','epic','legend','champ'];
@@ -66,13 +66,38 @@
     return o.c.indexOf(q)>=0||(qa!==''&&pa.indexOf(qa)===0)||(o.mn&&o.mn.toLowerCase().indexOf(q)>=0)||o.en.toLowerCase().indexOf(q)>=0;
   }
   function rank(o,q){var t=o.k==='w'?o.w:o.c;if(t===q)return 0;if(t.indexOf(q)===0)return 1;var pa=pyn(o.p);if(pa===q.replace(/[^a-z]/g,''))return 2;return 3}
+  function searchTerms(q){
+    return String(q||'').trim().toLowerCase().split(/[\s,，、;；|]+/).filter(Boolean).filter(function(v,i,a){return a.indexOf(v)===i});
+  }
   function apply(){
-    var q=flt.q.trim().toLowerCase();
-    list=(mode==='w'?D.words:D.arr).filter(function(o){return(!flt.lv||o.lv===flt.lv)&&hit(o,q)});
-    if(q){var rk=list.map(function(o,i){return[rank(o,q),i,o]});rk.sort(function(a,b){return a[0]-b[0]||a[1]-b[1]});list=rk.map(function(x){return x[2]})}
+    var q=flt.q.trim().toLowerCase(),terms=searchTerms(q),src=mode==='w'?D.words:D.arr;
+    var phrase=src.filter(function(o){return(!flt.lv||o.lv===flt.lv)&&hit(o,q)});
+    if(q&&phrase.length){
+      list=phrase.map(function(o,i){return[rank(o,q),i,o]});
+      list.sort(function(a,b){return a[0]-b[0]||a[1]-b[1]});
+      list=list.map(function(x){return x[2]});
+    }else if(terms.length>1){
+      var found={},ranked=[];
+      terms.forEach(function(term,ti){
+        src.forEach(function(o,oi){
+          if((!flt.lv||o.lv===flt.lv)&&hit(o,term)){
+            var id=sid(o),rk=rank(o,term);
+            if(!found[id]||ti<found[id].ti||(ti===found[id].ti&&rk<found[id].rk)){
+              found[id]={ti:ti,rk:rk,oi:oi,o:o};
+            }
+          }
+        });
+      });
+      ranked=Object.keys(found).map(function(k){return found[k]});
+      ranked.sort(function(a,b){return a.ti-b.ti||a.rk-b.rk||a.oi-b.oi});
+      list=ranked.map(function(x){return x.o});
+    }else{
+      list=phrase;
+      if(q){var rk=list.map(function(o,i){return[rank(o,q),i,o]});rk.sort(function(a,b){return a[0]-b[0]||a[1]-b[1]});list=rk.map(function(x){return x[2]})}
+    }
     win={a:0,b:0};geo.rowH=0;var gg=$('.hzc-grid',view);gg.innerHTML='';gg.style.paddingTop=gg.style.paddingBottom='';$('.hzc-scroll',view).scrollTop=0;renderWin(true,true);
-    $('.hzc-empty',view).hidden=list.length>0;stat();dictFill(q?flt.q.trim():'');
-    var rs=$('.hzc-res',view);rs.hidden=!q;if(q)$('.hzc-rt',rs).textContent='«'+flt.q.trim()+'» · '+list.length+' '+T.res;
+    $('.hzc-empty',view).hidden=list.length>0;stat();dictFill(terms.length===1?terms[0]:'');
+    var rs=$('.hzc-res',view);rs.hidden=!q;if(q)$('.hzc-rt',rs).textContent='«'+flt.q.trim()+'» · '+list.length+' '+T.res+(terms.length>1?' · '+terms.length+' хайлтын үг':'');
   }
   /* HSK-ээс гадуурх үг: CC-CEDICT (хуучин хайлтад байсан). Зөвхөн хайлт хийх үед ачаална. */
   var CDS_={},CDALL_=null,dictTok=0,CDMN=null,CDMNP=null;
