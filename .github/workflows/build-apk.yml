@@ -192,5 +192,5 @@ jobs:
           git add README.md
           if ! git diff --cached --quiet; then
             git commit -m "docs: update latest Android APK build link"
-            git push
+            git push origin HEAD:main
           fi
