@@ -27,3 +27,10 @@ test('menu search keeps grouped headings only when their group has visible items
   assert.match(logic, /head\.hidden=!show/);
   assert.match(logic, /empty\.hidden=any/);
 });
+
+
+test('generated app bundle includes the searchable menu implementation', () => {
+  const bundle = read('js/app.js');
+  assert.match(bundle, /function filterMenu\(/);
+  assert.match(bundle, /menuSearch\.addEventListener\('input',filterMenu\)/);
+});
