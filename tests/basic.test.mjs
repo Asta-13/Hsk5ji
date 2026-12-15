@@ -145,7 +145,8 @@ test('navigation: grouped menu, URL history, keyboard flow and reduced-motion tr
   assert.match(shell, /history\.replaceState/);
   assert.match(shell, /hskNavIndex/);
   assert.match(shell, /navBackBtn/);
-  assert.match(shell, /routeIndex>0/);\n  assert.match(shell, /display-mode: standalone/);\n  assert.match(shell, /routeHistory=\['today'\]/);
+  assert.match(shell, /routeIndex>0/);
+  assert.match(shell, /display-mode: standalone/);\n  assert.match(shell, /routeHistory=\['today'\]/);
   assert.match(shell, /addEventListener\('popstate',applyRoute\)/);
   assert.match(shell, /routeTabObserver/);
   assert.match(shell, /ArrowDown/);
