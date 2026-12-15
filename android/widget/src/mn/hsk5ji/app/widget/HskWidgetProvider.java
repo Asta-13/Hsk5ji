@@ -120,9 +120,15 @@ public class HskWidgetProvider extends AppWidgetProvider {
 
     private static void render(Context context, AppWidgetManager manager, int id) {
         SharedPreferences p = context.getSharedPreferences(PREFS, Context.MODE_PRIVATE);
-        boolean small = manager.getAppWidgetOptions(id).getInt(
-                AppWidgetManager.OPTION_APPWIDGET_MIN_WIDTH, 180) < 180;
-        int layout = small ? R.layout.hsk_widget_small : R.layout.hsk_widget_wide;
+        android.os.Bundle options = manager.getAppWidgetOptions(id);
+        int width = options.getInt(AppWidgetManager.OPTION_APPWIDGET_MIN_WIDTH, 110);
+        int height = options.getInt(AppWidgetManager.OPTION_APPWIDGET_MIN_HEIGHT, 110);
+        // Layout choice follows both dimensions so a resized 4x1 widget never receives
+        // the tall 4x2 layout and a narrow/tall widget remains readable.
+        boolean shortWide = width >= 180 && height < 110;
+        boolean wide = width >= 180 && height >= 110;
+        int layout = shortWide ? R.layout.hsk_widget_horizontal
+                : wide ? R.layout.hsk_widget_wide : R.layout.hsk_widget_small;
         RemoteViews views = new RemoteViews(context.getPackageName(), layout);
         views.setTextViewText(R.id.widget_word, p.getString("word", "学习"));
         views.setTextViewText(R.id.widget_pinyin, p.getString("pinyin", "xué xí"));
@@ -130,9 +136,10 @@ public class HskWidgetProvider extends AppWidgetProvider {
         views.setTextViewText(R.id.widget_level, "HSK " + p.getInt("level", 5));
         String day = today();
         int known = p.getString("known_day", "").equals(day) ? p.getInt("known_today", 0) : 0;
-        views.setTextViewText(R.id.widget_progress, "Widget-д өнөөдөр " + known + " үг тэмдэглэсэн");
-        views.setTextViewText(R.id.widget_status, p.getBoolean("feed_ok", false) ? "Өдрийн үг · шинэчлэгдсэн" : "Offline · хадгалсан үг");
-        if (!small) {
+        views.setTextViewText(R.id.widget_progress, "Өнөөдөр " + known + " үг тэмдэглэсэн");
+        views.setTextViewText(R.id.widget_status, p.getBoolean("feed_ok", false)
+                ? "Өдрийн үг · шинэчлэгдсэн" : "Offline · хадгалсан үг");
+        if (wide) {
             views.setTextViewText(R.id.widget_example, p.getString("example", "Өдөр бүр бага багаар давтаарай."));
             views.setTextViewText(R.id.widget_example_mn, p.getString("example_mn", "Тогтмол давтах нь үр дүнтэй."));
         }
@@ -145,7 +152,9 @@ public class HskWidgetProvider extends AppWidgetProvider {
 
     private static PendingIntent activityPending(Context c, String path, int request) {
         Intent i = new Intent(Intent.ACTION_VIEW, Uri.parse(SITE + path));
-        i.setPackage(c.getPackageName());
+        // Let Android resolve the verified app link to the installed TWA; forcing the
+        // package can make navigation silently fail when the generated launcher filter
+        // does not match a fragment/deep-link path.
         i.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_CLEAR_TOP);
         return PendingIntent.getActivity(c, request, i, flags());
     }
@@ -164,8 +173,7 @@ public class HskWidgetProvider extends AppWidgetProvider {
     private static void open(Context c, String path) {
         try {
             Intent i = new Intent(Intent.ACTION_VIEW, Uri.parse(SITE + path));
-            i.setPackage(c.getPackageName());
-            i.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
+            i.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_CLEAR_TOP);
             c.startActivity(i);
         } catch (Exception ignored) { }
     }
@@ -177,8 +185,7 @@ public class HskWidgetProvider extends AppWidgetProvider {
         PendingIntent pi = PendingIntent.getBroadcast(c, 92015, i, flags());
         long interval = AlarmManager.INTERVAL_HALF_DAY;
         long first = System.currentTimeMillis() + 60L * 60L * 1000L;
-        if (Build.VERSION.SDK_INT >= 23) alarm.setInexactRepeating(AlarmManager.RTC, first, interval, pi);
-        else alarm.setInexactRepeating(AlarmManager.RTC, first, interval, pi);
+        alarm.setInexactRepeating(AlarmManager.RTC, first, interval, pi);
     }
 
     private static String today() {
