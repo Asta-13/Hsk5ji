@@ -34,7 +34,7 @@ test('speaking practice records locally and does not upload voice recordings', (
   assert.match(engine, /URL\.createObjectURL/);
   assert.match(engine, /URL\.revokeObjectURL/);
   assert.doesNotMatch(engine, /fetch\([^)]*(?:audio|record|voice)|XMLHttpRequest|sendBeacon/);
-  assert.match(engine, /Браузерын TTS бөгөөд албан ёсны шалгалтын аудио биш/);
+  assert.match(engine, /браузерын TTS бөгөөд албан ёсны шалгалтын аудио биш/);
 });
 
 test('HSK4 and HSK5 pages load the shared speaking engine, styles and mounts', () => {
