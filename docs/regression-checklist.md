@@ -81,3 +81,7 @@ Use this checklist before merging changes that affect startup, navigation, data,
 - Review lesson titles, Mongolian explanations, Hanzi, pinyin, and meanings.
 - Check tone examples, initials/finals, core vocabulary, stroke-order guidance, colour words, and family-side distinctions.
 - Confirm no empty or duplicate Hanzi entries appear within a lesson.
+
+## First ten HSK5 grammar patterns
+- Check the Mongolian meaning and example translation for 宁可……也不……, 何况, 甚至, 未必, and 难怪.
+- Confirm each HSK5 grammar row has five non-empty fields and the first ten entries remain parseable.
