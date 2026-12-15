@@ -85,3 +85,7 @@ Use this checklist before merging changes that affect startup, navigation, data,
 ## First ten HSK5 grammar patterns
 - Check the Mongolian meaning and example translation for 宁可……也不……, 何况, 甚至, 未必, and 难怪.
 - Confirm each HSK5 grammar row has five non-empty fields and the first ten entries remain parseable.
+
+## First ten HSK5 vocabulary entries
+- Confirm each entry has Hanzi, pinyin, a Mongolian gloss, and a Chinese/Mongolian example pair.
+- Check that examples contain the target word and the translation preserves the intended usage.
