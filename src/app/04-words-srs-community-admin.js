@@ -240,13 +240,14 @@
     var q=H5Q.current;if(!q)return;H5Q.answered=true;H5Q.seen[q.word.h]=1;
     var ok=Number(index)===q.correctIndex;
     if(ok){
-      H5Q.ok++;srsGrade(q.word.h,2);
-      if(hasProfile()){if(!S.profile.hk)S.profile.hk={};S.profile.hk[q.word.h]=1;hkDirty++;if(hkDirty>=3)hkFlush()}
-      try{gCorrect({h:q.word.h,p:q.word.p,m:q.correct})}catch(e){}
+      H5Q.ok++;
+      try{gCorrect({h:q.word.h,p:q.word.p,m:q.correct})}catch(e){srsGrade(q.word.h,2)}
+      if(hasProfile()){if(!S.profile.hk)S.profile.hk={};S.profile.hk[q.word.h]=1;hkDirty++}
     }else{
-      srsGrade(q.word.h,0);missAdd({h:q.word.h,p:q.word.p,m:q.correct});hkDirty++;
-      try{gMiss({h:q.word.h,p:q.word.p,m:q.correct})}catch(e){}
+      try{gMiss({h:q.word.h,p:q.word.p,m:q.correct})}catch(e){missAdd({h:q.word.h,p:q.word.p,m:q.correct})}
+      srsGrade(q.word.h,0);hkDirty++;
     }
+    hkFlush();
     var buttons=document.querySelectorAll('#h5qBody [data-h5q]');
     buttons.forEach(function(b){var n=Number(b.dataset.h5q);b.disabled=true;if(n===q.correctIndex){b.style.background='var(--ok)';b.style.color='#fff'}else if(n===Number(index)&&!ok){b.style.background='var(--bad)';b.style.color='#fff'}});
     $('h5qFeedback').textContent=ok?'✓ Зөв! '+q.correct:'✗ Зөв хариулт: '+q.correct;
