@@ -41,3 +41,12 @@
 @media(max-width:480px){.h4-guide{grid-template-columns:1fr}.h4-tabs button{min-width:108px}.h4-options{grid-template-columns:1fr}.h4-mock-panel{padding:14px}}
 @media(min-width:760px){.h4-header{grid-template-columns:1fr auto;align-items:end}.h4-guide{grid-template-columns:repeat(4,1fr)}.h4-tabs{top:0}.h4-mock-panel{grid-template-columns:1fr minmax(210px,.6fr);align-items:center}.h4-mock-panel .exam-launch,.h4-mock-panel small{grid-column:1/-1}}
 @media(prefers-reduced-motion:reduce){.h4-tabs{scroll-behavior:auto}}
+
+/* All six HSK4 sections stay visible without horizontal swiping. */
+.h4-tabs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;overflow:visible;overscroll-behavior:auto;padding:9px 0 11px;margin:0 0 12px;scroll-snap-type:none}
+.h4-tabs button{min-width:0;width:100%;min-height:66px;white-space:normal;padding:9px 10px;scroll-snap-align:none}
+.h4-tabs button b{white-space:normal;line-height:1.3;overflow-wrap:anywhere}
+.h4-tabs button span{font-size:.68rem}
+@media(min-width:600px){.h4-tabs{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(min-width:980px){.h4-tabs{grid-template-columns:repeat(6,minmax(0,1fr))}}
+@media(max-width:360px){.h4-tabs{gap:6px}.h4-tabs button{min-height:62px;padding:8px}.h4-tabs button b{font-size:.76rem}}
