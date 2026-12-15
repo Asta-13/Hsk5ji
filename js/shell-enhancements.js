@@ -165,6 +165,7 @@
       var search=$('#gsQ');
       if(search){e.preventDefault();search.focus()}
     }
+  });
 
   /* URL-backed tab navigation: browser Back/Forward now follows in-app navigation. */
   var routeTabs=['today','words','hsk','gram','book','play','learn','cards','list','group','me','admin','media'];
@@ -248,5 +249,4 @@
     });
     panes.forEach(function(pane){paneObserver.observe(pane,{attributes:true,attributeFilter:['hidden']})});
   }
-  });
 })();
