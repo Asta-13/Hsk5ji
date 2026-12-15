@@ -431,7 +431,7 @@ test('first ten beginner lessons include accurate structure and contextual sente
     assert.ok(lesson.t && lesson.n && Array.isArray(lesson.i) && lesson.i.length >= 4, lesson.t);
     assert.ok(Array.isArray(lesson.e) && lesson.e.length >= 2, lesson.t + ' examples');
     for (const [hanzi, pinyin, meaning] of lesson.e) {
-      assert.ok(/[\\u3400-\\u9fff]/u.test(hanzi), hanzi);
+      assert.ok(/[\u3400-\u9fff]/u.test(hanzi), hanzi);
       assert.ok(/[a-zāáǎàōóǒòēéěèīíǐìūúǔùǖǘǚǜü]/i.test(pinyin), pinyin);
       assert.ok(meaning && Array.isArray(translations[meaning]) && translations[meaning].length === 3, meaning);
     }
