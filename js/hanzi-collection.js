@@ -67,7 +67,7 @@
   }
   function rank(o,q){var t=o.k==='w'?o.w:o.c;if(t===q)return 0;if(t.indexOf(q)===0)return 1;var pa=pyn(o.p);if(pa===q.replace(/[^a-z]/g,''))return 2;return 3}
   function searchTerms(q){
-    return String(q||'').trim().toLowerCase().split(/[\\s,，、;；|]+/).filter(Boolean).filter(function(v,i,a){return a.indexOf(v)===i});
+    return String(q||'').trim().toLowerCase().split(/[\s,，、;；|]+/).filter(Boolean).filter(function(v,i,a){return a.indexOf(v)===i});
   }
   function apply(){
     var q=flt.q.trim().toLowerCase(),terms=searchTerms(q),src=mode==='w'?D.words:D.arr;
