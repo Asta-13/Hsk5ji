@@ -74,22 +74,40 @@ jobs:
 
       - name: Increase Bubblewrap Gradle output buffer
         run: |
-          CORE_UTIL="$(npm root -g)/@bubblewrap/core/dist/lib/util.js"
-          test -f "$CORE_UTIL" || { echo "::error::Bubblewrap core util.js not found: $CORE_UTIL"; exit 1; }
+          CORE_UTIL="$(find "$(npm root -g)" -path '*/@bubblewrap/core/dist/lib/util.js' -print -quit)"
+          test -n "$CORE_UTIL" && test -f "$CORE_UTIL" || { echo "::error::Bubblewrap core util.js not found"; exit 1; }
           node - "$CORE_UTIL" <<'NODE'
           const fs = require('node:fs');
           const file = process.argv[2];
           let source = fs.readFileSync(file, 'utf8');
-          const pattern = /execFilePromise\\(cmd,\\s*args,\\s*\\{([^}]*)\\}\\)/;
+          const pattern = /execFilePromise\(cmd,\s*args,\s*\{([^}]*)\}\)/;
           if (!pattern.test(source)) {
             throw new Error('Bubblewrap Gradle execFile call changed; refusing an unsafe patch.');
           }
           source = source.replace(pattern, (_, options) =>
             `execFilePromise(cmd, args, {${options}, maxBuffer: 32 * 1024 * 1024})`);
           fs.writeFileSync(file, source);
-          console.log('Bubblewrap Gradle output buffer raised to 32 MiB.');
+          console.log('Bubblewrap Gradle output buffer raised to 32 MiB:', file);
           NODE
-          # Android runner SDK-г бодитоор ашиглаж, Bubblewrap-д шаарддаг bin root-ийг mirror хэлбэрээр үүсгэнэ.
+          CLI_CONFIG="$(find "$(npm root -g)" -path '*/@bubblewrap/cli/dist/lib/config.js' -print -quit)"
+          test -n "$CLI_CONFIG" && test -f "$CLI_CONFIG" || { echo "::error::Bubblewrap CLI config.js not found"; exit 1; }
+          node - "$CLI_CONFIG" <<'NODE'
+          const fs = require('node:fs');
+          const file = process.argv[2];
+          let source = fs.readFileSync(file, 'utf8');
+          const jdk = 'await configureJdk(prompt)';
+          const sdk = 'await configAndroidSdk(prompt)';
+          if (!source.includes(jdk) || !source.includes(sdk)) {
+            throw new Error('Bubblewrap config prompt calls changed; refusing an unsafe patch.');
+          }
+          source = source.replace(jdk, 'process.env.JAVA_HOME');
+          source = source.replace(sdk, 'process.env.ANDROID_HOME');
+          fs.writeFileSync(file, source);
+          console.log('Bubblewrap CI now uses the runner JDK/SDK environment without interactive prompts:', file);
+          NODE
+
+      - name: Configure Android SDK mirror
+        run: |
           REAL_SDK="$ANDROID_HOME"
           SDK="$HOME/bw-sdk"
           SDKMANAGER="$REAL_SDK/cmdline-tools/latest/bin/sdkmanager"
@@ -97,18 +115,12 @@ jobs:
           yes | "$SDKMANAGER" --sdk_root="$REAL_SDK" --licenses >/dev/null || true
           "$SDKMANAGER" --sdk_root="$REAL_SDK" "platforms;android-36" "platform-tools" "build-tools;36.0.0"
           test -f "$REAL_SDK/platforms/android-36/android.jar" || { echo "::error::android.jar байхгүй"; exit 1; }
-          # Bubblewrap config болон Gradle нэг SDK mirror ашиглана; SDK packages symlink-ээр эх SDK руу заана.
           mkdir -p "$SDK/bin"
           for p in platforms build-tools platform-tools licenses; do
             ln -sfn "$REAL_SDK/$p" "$SDK/$p"
           done
-          echo "--- SDK mirror:"; ls -la "$SDK"
-          echo "--- android-36 package:"; ls -la "$SDK/platforms/android-36"
-          mkdir -p ~/.bubblewrap
-          printf '{"jdkPath":"%s","androidSdkPath":"%s"}' "$JAVA_HOME" "$SDK" > ~/.bubblewrap/config.json
-          echo "ANDROID_HOME=$SDK" >> "$GITHUB_ENV"
-          echo "ANDROID_SDK_ROOT=$SDK" >> "$GITHUB_ENV"
-          echo "SDK configured: $SDK"
+          echo "Android SDK mirror ready: $SDK"
+          ls -la "$SDK/platforms/android-36"
 
       - name: Keystore бэлтгэх
         working-directory: android
@@ -122,7 +134,15 @@ jobs:
           BUBBLEWRAP_KEYSTORE_PASSWORD: ${{ secrets.KEYSTORE_PASSWORD }}
           BUBBLEWRAP_KEY_PASSWORD: ${{ secrets.KEYSTORE_PASSWORD }}
         run: |
+          # Explicitly select the SDK mirror created in the setup step; the setup action may restore ANDROID_HOME.
+          export ANDROID_HOME="$HOME/bw-sdk"
+          export ANDROID_SDK_ROOT="$HOME/bw-sdk"
+          test -f "$ANDROID_HOME/platforms/android-36/android.jar"
           bubblewrap update --skipVersionUpgrade --manifest=./twa-manifest.json
+          # Bubblewrap update may regenerate its config; reassert the runner's known JDK/SDK paths before build.
+          mkdir -p ~/.bubblewrap
+          printf '{"jdkPath":"%s","androidSdkPath":"%s"}' "$JAVA_HOME" "$ANDROID_HOME" > ~/.bubblewrap/config.json
+          node -e "const c=require(process.env.HOME+'/.bubblewrap/config.json'); if(c.jdkPath!==process.env.JAVA_HOME || c.androidSdkPath!==process.env.ANDROID_HOME) process.exit(1); console.log('Bubblewrap JDK/SDK config verified.')"
           node ./integrate-widget.mjs
           bubblewrap build --skipPwaValidation --manifest=./twa-manifest.json
           ls -la *.apk *.aab
@@ -172,5 +192,5 @@ jobs:
           git add README.md
           if ! git diff --cached --quiet; then
             git commit -m "docs: update latest Android APK build link"
-            git push
+            git push origin HEAD:main
           fi
