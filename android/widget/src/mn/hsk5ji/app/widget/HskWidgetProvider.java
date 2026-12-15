@@ -59,11 +59,23 @@ public class HskWidgetProvider extends AppWidgetProvider {
             String today = today();
             String savedDay = p.getString("known_day", "");
             int count = savedDay.equals(today) ? p.getInt("known_today", 0) : 0;
+            String current = p.getString("word", "学习");
+            String payload = "index.html?widget=grade&h=" + Uri.encode(current) + "&g=2#cards";
+            int next = p.getInt("feed_index", 0) + 1;
+            JSONArray words = storedWords(p);
+            if (words != null && words.length() > 0) {
+                next = Math.floorMod(next, words.length());
+                p.edit().putInt("feed_index", next).apply();
+                applyWord(context, words.optJSONObject(next));
+            }
             p.edit().putString("known_day", today).putInt("known_today", count + 1)
                     .putInt("known_total", p.getInt("known_total", 0) + 1).apply();
             refreshAll(context);
+            open(context, payload);
         } else if (ACTION_REVIEW.equals(action)) {
-            open(context, "index.html#cards");
+            SharedPreferences p = context.getSharedPreferences(PREFS, Context.MODE_PRIVATE);
+            String current = p.getString("word", "学习");
+            open(context, "index.html?widget=grade&h=" + Uri.encode(current) + "&g=0#cards");
         } else if (ACTION_REFRESH.equals(action) || ACTION_AUTO_REFRESH.equals(action)) {
             refreshFeed(context);
         }
@@ -96,18 +108,15 @@ public class HskWidgetProvider extends AppWidgetProvider {
                 JSONArray words = root.optJSONArray("words");
                 if (words == null || words.length() == 0) throw new IllegalStateException("Empty vocabulary feed");
                 String day = today();
-                int index = Math.floorMod(day.hashCode(), words.length());
-                JSONObject word = words.getJSONObject(index);
                 SharedPreferences p = context.getSharedPreferences(PREFS, Context.MODE_PRIVATE);
-                p.edit().putString("word", word.optString("word", "学习"))
-                        .putString("pinyin", word.optString("pinyin", "xué xí"))
-                        .putString("mn", word.optString("mn", "суралцах"))
-                        .putString("example", word.optString("example", ""))
-                        .putString("example_mn", word.optString("exampleMn", ""))
-                        .putInt("level", word.optInt("level", 5))
+                int index = p.getString("feed_day", "").equals(day)
+                        ? Math.floorMod(p.getInt("feed_index", 0), words.length())
+                        : Math.floorMod(day.hashCode(), words.length());
+                p.edit().putString("words_json", words.toString()).putInt("feed_index", index)
                         .putString("feed_day", day)
                         .putString("updated", root.optString("updatedAt", day))
                         .putBoolean("feed_ok", true).apply();
+                applyWord(context, words.optJSONObject(index));
             } catch (Exception ignored) {
                 context.getSharedPreferences(PREFS, Context.MODE_PRIVATE).edit()
                         .putBoolean("feed_ok", false).apply();
@@ -116,6 +125,22 @@ public class HskWidgetProvider extends AppWidgetProvider {
             }
             refreshAll(context);
         });
+    }
+
+    private static JSONArray storedWords(SharedPreferences p) {
+        try { return new JSONArray(p.getString("words_json", "[]")); }
+        catch (Exception ignored) { return null; }
+    }
+
+    private static void applyWord(Context context, JSONObject word) {
+        if (word == null) return;
+        context.getSharedPreferences(PREFS, Context.MODE_PRIVATE).edit()
+                .putString("word", word.optString("word", "学习"))
+                .putString("pinyin", word.optString("pinyin", "xué xí"))
+                .putString("mn", word.optString("mn", "суралцах"))
+                .putString("example", word.optString("example", ""))
+                .putString("example_mn", word.optString("exampleMn", ""))
+                .putInt("level", word.optInt("level", 5)).apply();
     }
 
     private static void render(Context context, AppWidgetManager manager, int id) {
@@ -149,9 +174,9 @@ public class HskWidgetProvider extends AppWidgetProvider {
         // the grade to its canonical SRS profile and removes the query immediately.
         String encodedWord = Uri.encode(currentWord);
         views.setOnClickPendingIntent(R.id.widget_known,
-                activityPending(context, "index.html?widget=grade&h=" + encodedWord + "&g=2#cards", 2 + id));
+                broadcastPending(context, ACTION_KNOWN, id, 2));
         views.setOnClickPendingIntent(R.id.widget_review,
-                activityPending(context, "index.html?widget=grade&h=" + encodedWord + "&g=0#cards", 3 + id));
+                broadcastPending(context, ACTION_REVIEW, id, 3));
         views.setOnClickPendingIntent(R.id.widget_refresh, broadcastPending(context, ACTION_REFRESH, id, 4));
         manager.updateAppWidget(id, views);
     }
