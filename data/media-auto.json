@@ -1,6 +1,70 @@
 {
   "items": [
     {
+      "id": "workflow-2026-12-16-words5-0060",
+      "kind": "video",
+      "level": 3,
+      "title": "📚 Өнөөдрийн хэрэгтэй үгс · HSK 3 · 60/200",
+      "titleZh": "汉字老师 · HSK 视频课",
+      "srcType": "file",
+      "src": "https://raw.githubusercontent.com/Asta-13/Hsk5ji/reels/days/2026-12-16/words5-0060.mp4",
+      "lines": [
+        {
+          "zh": "传",
+          "mn": "дамжуулах, уламжлуулах; түгээх",
+          "pinyin": "chuán"
+        },
+        {
+          "zh": "创造",
+          "mn": "бүтээх, бий болгох",
+          "pinyin": "chuàng zào"
+        },
+        {
+          "zh": "创作",
+          "mn": "уран бүтээл туурвих; бүтээл",
+          "pinyin": "chuàng zuò"
+        },
+        {
+          "zh": "从事",
+          "mn": "эрхлэх, ажиллах",
+          "pinyin": "cóng shì"
+        },
+        {
+          "zh": "存",
+          "mn": "хадгалах, байх",
+          "pinyin": "cún"
+        },
+        {
+          "zh": "大夫",
+          "mn": "эмч",
+          "pinyin": "dà fū"
+        },
+        {
+          "zh": "带动",
+          "mn": "уриалан дагуулах, идэвхжүүлэх",
+          "pinyin": "dài dòng"
+        },
+        {
+          "zh": "到达",
+          "mn": "хүрэх, очих",
+          "pinyin": "dào dá"
+        },
+        {
+          "zh": "得分",
+          "mn": "оноо авах",
+          "pinyin": "dé fēn"
+        },
+        {
+          "zh": "等待",
+          "mn": "хүлээх",
+          "pinyin": "děng dài"
+        }
+      ],
+      "auto": false,
+      "workflow": true,
+      "createdAt": "2026-12-16"
+    },
+    {
       "id": "workflow-2026-12-16-words5-0059",
       "kind": "video",
       "level": 3,
@@ -603,5 +667,5 @@
       "createdAt": "2026-12-14"
     }
   ],
-  "updated_at": "2026-12-15T16:56:18.595198+00:00"
+  "updated_at": "2026-12-15T20:30:34.611390+00:00"
 }
