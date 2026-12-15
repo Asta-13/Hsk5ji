@@ -1,0 +1,29 @@
+name: Temporary course lessons SW hash refresh
+on:
+  push:
+    branches:
+      - content/first-10-beginner-lessons-quality
+permissions:
+  contents: write
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: content/first-10-beginner-lessons-quality
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Refresh service worker version
+        run: |
+          node scripts/sw-version.mjs
+          if git diff --quiet -- sw.js; then
+            echo "Service worker version is already current."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add sw.js
+          git commit -m "chore: refresh service worker cache version"
+          git push origin HEAD:content/first-10-beginner-lessons-quality
