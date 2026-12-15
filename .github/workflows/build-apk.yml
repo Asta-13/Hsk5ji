@@ -94,7 +94,8 @@ jobs:
           bubblewrap update --skipVersionUpgrade --manifest=./twa-manifest.json
           node ./integrate-widget.mjs
           bubblewrap build --skipPwaValidation --manifest=./twa-manifest.json
-          ls -la *.apk *.aab\n          test -s app/src/main/java/mn/hsk5ji/app/widget/HskWidgetProvider.java
+          ls -la *.apk *.aab
+          test -s app/src/main/java/mn/hsk5ji/app/widget/HskWidgetProvider.java
 
       - uses: actions/upload-artifact@v4
         with:
