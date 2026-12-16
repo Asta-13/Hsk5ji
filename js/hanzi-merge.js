@@ -275,7 +275,7 @@ root.addEventListener('click', function (event) {
   var button = event.target.closest('button');
   if (!button || !root.contains(button)) return;
   if (button.hasAttribute('data-hm-start')) { start(); return; }
-  if (button.hasAttribute('data-hm-retry')) { state.loading = false; state.dataPromise = null; start(); return; }
+  if (button.hasAttribute('data-hm-retry')) { state.loading = false; state.dataPromise = null; root.innerHTML = state.homeHTML; start(); return; }
   if (button.hasAttribute('data-hm-exit')) {
     state.active = false; state.loading = false; state.phase = 'home';
     root.innerHTML = state.homeHTML;
