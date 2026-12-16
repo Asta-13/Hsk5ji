@@ -57,7 +57,7 @@ test('answer selection and round progression use the curated question bank', () 
     "fetch('./data/hanzi-merge-meanings.json'",
     'state.deck = shuffle(state.recipes).slice(0, 8)',
     'function makeBoard(recipe)',
-    'state.phase = \\'guess\\'',
+    "state.phase = 'guess'",
     "button.hasAttribute('data-hm-answer')",
     'state.correctWords.push({ h: word.h, p: word.p, m: word.m })',
     'bridge.finish(state.sessionId, state.score, state.correctWords)',
