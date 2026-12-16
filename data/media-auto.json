@@ -1,6 +1,70 @@
 {
   "items": [
     {
+      "id": "workflow-2026-12-16-words5-0062",
+      "kind": "video",
+      "level": 3,
+      "title": "📚 Өнөөдрийн хэрэгтэй үгс · HSK 3 · 62/200",
+      "titleZh": "汉字老师 · HSK 视频课",
+      "srcType": "file",
+      "src": "https://raw.githubusercontent.com/Asta-13/Hsk5ji/reels/days/2026-12-16/words5-0062.mp4",
+      "lines": [
+        {
+          "zh": "服装",
+          "mn": "хувцас",
+          "pinyin": "fú zhuāng"
+        },
+        {
+          "zh": "父亲",
+          "mn": "эцэг, аав",
+          "pinyin": "fù qīn"
+        },
+        {
+          "zh": "改进",
+          "mn": "сайжруулах",
+          "pinyin": "gǎi jìn"
+        },
+        {
+          "zh": "概念",
+          "mn": "ойлголт",
+          "pinyin": "gài niàn"
+        },
+        {
+          "zh": "赶",
+          "mn": "хөөх, гүйцэх, яарах",
+          "pinyin": "gǎn"
+        },
+        {
+          "zh": "赶到",
+          "mn": "яаран очих",
+          "pinyin": "gǎn dào"
+        },
+        {
+          "zh": "赶紧",
+          "mn": "яарах, түргэн",
+          "pinyin": "gǎn jǐn"
+        },
+        {
+          "zh": "告别",
+          "mn": "салах ёс гүйцэтгэх",
+          "pinyin": "gào bié"
+        },
+        {
+          "zh": "歌迷",
+          "mn": "дуучны шүтэн бишрэгч",
+          "pinyin": "gē mí"
+        },
+        {
+          "zh": "共同",
+          "mn": "нийтлэг, хамтын",
+          "pinyin": "gòng tóng"
+        }
+      ],
+      "auto": false,
+      "workflow": true,
+      "createdAt": "2026-12-16"
+    },
+    {
       "id": "workflow-2026-12-16-words5-0061",
       "kind": "video",
       "level": 3,
@@ -731,5 +795,5 @@
       "createdAt": "2026-12-14"
     }
   ],
-  "updated_at": "2026-12-15T23:55:51.939563+00:00"
+  "updated_at": "2026-12-16T03:30:19.233355+00:00"
 }
