@@ -1,6 +1,70 @@
 {
   "items": [
     {
+      "id": "workflow-2026-12-17-words5-0065",
+      "kind": "video",
+      "level": 3,
+      "title": "📚 Өнөөдрийн хэрэгтэй үгс · HSK 3 · 65/200",
+      "titleZh": "汉字老师 · HSK 视频课",
+      "srcType": "file",
+      "src": "https://raw.githubusercontent.com/Asta-13/Hsk5ji/reels/days/2026-12-17/words5-0065.mp4",
+      "lines": [
+        {
+          "zh": "旅馆",
+          "mn": "зочид буудал",
+          "pinyin": "lǚ guǎn"
+        },
+        {
+          "zh": "绿茶",
+          "mn": "ногоон цай",
+          "pinyin": "lǜ chá"
+        },
+        {
+          "zh": "乱",
+          "mn": "эмх замбараагүй",
+          "pinyin": "luàn"
+        },
+        {
+          "zh": "慢慢",
+          "mn": "аажуухан, удаанаар",
+          "pinyin": "màn màn"
+        },
+        {
+          "zh": "媒体",
+          "mn": "хэвлэл мэдээлэл",
+          "pinyin": "méi tǐ"
+        },
+        {
+          "zh": "美好",
+          "mn": "гайхамшигтай, сайхан",
+          "pinyin": "měi hǎo"
+        },
+        {
+          "zh": "母亲",
+          "mn": "эх, ээж",
+          "pinyin": "mǔ qīn"
+        },
+        {
+          "zh": "奶茶",
+          "mn": "сүүтэй цай",
+          "pinyin": "nǎi chá"
+        },
+        {
+          "zh": "难道",
+          "mn": "гэж үү",
+          "pinyin": "nán dào"
+        },
+        {
+          "zh": "年代",
+          "mn": "он жилүүд",
+          "pinyin": "nián dài"
+        }
+      ],
+      "auto": false,
+      "workflow": true,
+      "createdAt": "2026-12-17"
+    },
+    {
       "id": "workflow-2026-12-17-words5-0064",
       "kind": "video",
       "level": 3,
@@ -603,5 +667,5 @@
       "createdAt": "2026-12-15"
     }
   ],
-  "updated_at": "2026-12-16T16:31:44.831557+00:00"
+  "updated_at": "2026-12-16T19:55:44.241634+00:00"
 }
