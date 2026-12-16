@@ -5,7 +5,7 @@ if (!root) return;
 
 var KEY = 'hsk-hanzi-merge-v2';
 var state = {
-  active: false, loading: false, dataPromise: null, recipes: [], pairMap: {},
+  active: false, loading: false, loadToken: 0, dataPromise: null, recipes: [], pairMap: {},
   components: [], deck: [], roundIndex: 0, round: 0, board: [], selected: [],
   phase: 'home', score: 0, combo: 0, tower: 100, currentRecipe: null,
   mergedWord: null, options: [], correctWords: [], sessionId: '', homeHTML: '',
@@ -84,11 +84,14 @@ function start() {
   state.homeHTML = root.innerHTML;
   if (state.recipes.length) { begin(); return; }
   state.loading = true;
-  root.innerHTML = '<div class="hm-loading"><div class="hm-spinner"></div><h3>Hanzi Merge Arena бэлдэж байна…</h3><p>Ханз, утга, merge-ийн дүрмийг шалгаж байна.</p></div>';
+  var token = ++state.loadToken;
+  root.innerHTML = '<div class="hm-loading"><div class="hm-spinner"></div><h3>Hanzi Merge Arena бэлдэж байна…</h3><p>Ханз, утга, merge-ийн дүрмийг шалгаж байна.</p><button data-hm-exit>Буцах</button></div>';
   loadData().then(function () {
+    if (token !== state.loadToken) return;
     state.loading = false;
     begin();
   }).catch(function (error) {
+    if (token !== state.loadToken) return;
     state.loading = false;
     root.innerHTML = '<div class="hm-error"><h3>Тоглоомын өрөө үүсгэж чадсангүй</h3><p>Өгөгдөл ачаалахад алдаа гарлаа: ' +
       esc(error.message || 'unknown') + '</p><button data-hm-retry>Дахин оролдох</button><button data-hm-exit>Буцах</button></div>';
@@ -277,7 +280,7 @@ root.addEventListener('click', function (event) {
   if (button.hasAttribute('data-hm-start')) { start(); return; }
   if (button.hasAttribute('data-hm-retry')) { state.loading = false; state.dataPromise = null; root.innerHTML = state.homeHTML; start(); return; }
   if (button.hasAttribute('data-hm-exit')) {
-    state.active = false; state.loading = false; state.phase = 'home';
+    state.active = false; state.loading = false; state.loadToken++; state.phase = 'home';
     root.innerHTML = state.homeHTML;
     addCard();
     return;
