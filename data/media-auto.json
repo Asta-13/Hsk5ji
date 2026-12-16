@@ -1,6 +1,70 @@
 {
   "items": [
     {
+      "id": "workflow-2026-12-16-words5-0063",
+      "kind": "video",
+      "level": 3,
+      "title": "📚 Өнөөдрийн хэрэгтэй үгс · HSK 3 · 63/200",
+      "titleZh": "汉字老师 · HSK 视频课",
+      "srcType": "file",
+      "src": "https://raw.githubusercontent.com/Asta-13/Hsk5ji/reels/days/2026-12-16/words5-0063.mp4",
+      "lines": [
+        {
+          "zh": "观念",
+          "mn": "ойлголт",
+          "pinyin": "guān niàn"
+        },
+        {
+          "zh": "规范",
+          "mn": "хэм хэмжээ, жишиг",
+          "pinyin": "guī fàn"
+        },
+        {
+          "zh": "果然",
+          "mn": "үнэхээр, бодсоноор",
+          "pinyin": "guǒ rán"
+        },
+        {
+          "zh": "后年",
+          "mn": "нөгөө жил",
+          "pinyin": "hòu nián"
+        },
+        {
+          "zh": "集体",
+          "mn": "хамт олон; хамтач",
+          "pinyin": "jí tǐ"
+        },
+        {
+          "zh": "加快",
+          "mn": "түргэсгэх, хурдасгах",
+          "pinyin": "jiā kuài"
+        },
+        {
+          "zh": "交费",
+          "mn": "төлбөр төлөх",
+          "pinyin": "jiāo fèi"
+        },
+        {
+          "zh": "节约",
+          "mn": "хэмнэх",
+          "pinyin": "jié yuē"
+        },
+        {
+          "zh": "解决",
+          "mn": "шийдвэрлэх",
+          "pinyin": "jiě jué"
+        },
+        {
+          "zh": "仅仅",
+          "mn": "зөвхөн, дөнгөж",
+          "pinyin": "jǐn jǐn"
+        }
+      ],
+      "auto": false,
+      "workflow": true,
+      "createdAt": "2026-12-16"
+    },
+    {
       "id": "workflow-2026-12-16-words5-0062",
       "kind": "video",
       "level": 3,
@@ -252,6 +316,19 @@
           "pinyin": "chǔ lǐ"
         }
       ],
+      "auto": false,
+      "workflow": true,
+      "createdAt": "2026-12-16"
+    },
+    {
+      "id": "workflow-2026-12-16-scene-0015",
+      "kind": "video",
+      "level": 2,
+      "title": "Ярианы дасгал · 🎬 生日聚会邀请 — Төрсөн өдрийн урилга",
+      "titleZh": "汉字老师 · HSK 视频课",
+      "srcType": "file",
+      "src": "https://raw.githubusercontent.com/Asta-13/Hsk5ji/reels/days/2026-12-16/scene-0015.mp4",
+      "lines": [],
       "auto": false,
       "workflow": true,
       "createdAt": "2026-12-16"
@@ -795,5 +872,5 @@
       "createdAt": "2026-12-14"
     }
   ],
-  "updated_at": "2026-12-16T03:30:19.233355+00:00"
+  "updated_at": "2026-12-16T06:55:06.811571+00:00"
 }
