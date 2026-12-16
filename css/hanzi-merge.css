@@ -1,1 +1,33 @@
-#gameCenter .hm-wrap{padding:4px 0;color:var(--text)}#gameCenter .hm-head{display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:.68rem;font-weight:900;letter-spacing:.08em;color:var(--muted)}#gameCenter .hm-head button,#gameCenter .hm-controls button{border:1px solid var(--line);border-radius:10px;padding:9px 12px;background:var(--surface);color:inherit;font-weight:800}#gameCenter .hm-arena{margin:14px 0;padding:14px;border:1px solid var(--line);border-radius:16px;background:linear-gradient(135deg,#102b45,#17243b);color:#fff}#gameCenter .hm-arena>div:first-child{display:flex;justify-content:space-between;font-size:.75rem}#gameCenter .hm-arena>div:first-child b{font-size:1.15rem}#gameCenter .hm-tower{height:9px;margin:9px 0;background:#ffffff30;border-radius:20px;overflow:hidden}#gameCenter .hm-tower i{display:block;height:100%;background:#34d399;border-radius:20px;transition:width .3s}#gameCenter .hm-score{display:flex;justify-content:space-between;font-weight:900;font-size:.85rem}#gameCenter .hm-instruction{text-align:center;font-size:.83rem;margin:14px 0}#gameCenter .hm-board{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;padding:10px;border-radius:16px;background:#172b42}#gameCenter .hm-tile{aspect-ratio:1;min-width:0;border:1px solid #ffffff35;border-radius:12px;background:linear-gradient(145deg,#f8e9c8,#d9bd86);color:#1b2b3c;font:900 clamp(1.35rem,7vw,2.1rem) var(--font-han,serif);box-shadow:0 3px 0 #9c8053}#gameCenter .hm-tile.picked{outline:3px solid #34d399;transform:translateY(-2px);background:#d1fae5}#gameCenter .hm-controls{display:flex;justify-content:center;gap:10px;margin:12px 0}#gameCenter .hm-merge{background:#e8a82c!important;color:#241b0b!important;border:0!important;font-weight:1000!important;padding:11px 22px!important;border-radius:11px!important}#gameCenter .hm-message{text-align:center;min-height:42px;padding:10px;border-radius:10px;font-size:.83rem;background:var(--surface);border:1px solid var(--line)}#gameCenter .hm-message.good{color:#059669}#gameCenter .hm-message.bad{color:#dc6b35}#gameCenter .hm-guess{margin-top:14px;padding:14px;border:1px solid var(--line);border-radius:14px;text-align:center;background:var(--surface)}#gameCenter .hm-character{font:900 3.2rem var(--font-han,serif)}#gameCenter .hm-pinyin{color:var(--muted)}#gameCenter .hm-options{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:12px}#gameCenter .hm-options button{min-height:52px;padding:9px;border:1px solid var(--line);border-radius:10px;background:var(--surface);color:inherit;font-weight:800}#gameCenter .hm-result{text-align:center;padding:25px 8px}#gameCenter .hm-result>div{font-size:3rem}#gameCenter .hm-result strong{display:block;font-size:2.4rem;margin:12px}#gameCenter .hm-result button{margin:5px;padding:11px 16px;border:0;border-radius:11px;background:var(--accent,#668cff);color:#fff;font-weight:900}@media(max-width:370px){#gameCenter .hm-board{gap:5px;padding:7px}#gameCenter .hm-options{grid-template-columns:1fr}}
+#gameCenter .hm-wrap{padding:4px 0;color:var(--text)}
+#gameCenter .hm-head{display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:.68rem;font-weight:900;letter-spacing:.08em;color:var(--muted)}
+#gameCenter .hm-head button,#gameCenter .hm-controls button{border:1px solid var(--line);border-radius:10px;padding:9px 12px;background:var(--surface);color:inherit;font-weight:800}
+#gameCenter .hm-arena{margin:14px 0;padding:14px;border:1px solid var(--line);border-radius:16px;background:linear-gradient(135deg,#102b45,#17243b);color:#fff}
+#gameCenter .hm-arena>div:first-child{display:flex;justify-content:space-between;font-size:.75rem}
+#gameCenter .hm-arena>div:first-child b{font-size:1.15rem}
+#gameCenter .hm-tower{height:9px;margin:9px 0;background:#ffffff30;border-radius:20px;overflow:hidden}
+#gameCenter .hm-tower i{display:block;height:100%;background:#34d399;border-radius:20px;transition:width .3s}
+#gameCenter .hm-score{display:flex;justify-content:space-between;font-weight:900;font-size:.85rem}
+#gameCenter .hm-instruction{text-align:center;font-size:.83rem;margin:14px 0}
+#gameCenter .hm-board{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;padding:10px;border-radius:16px;background:#172b42}
+#gameCenter .hm-tile{aspect-ratio:1;min-width:0;border:1px solid #ffffff35;border-radius:12px;background:linear-gradient(145deg,#f8e9c8,#d9bd86);color:#1b2b3c;font:900 clamp(1.35rem,7vw,2.1rem) var(--font-han,serif);box-shadow:0 3px 0 #9c8053}
+#gameCenter .hm-tile.picked{outline:3px solid #34d399;transform:translateY(-2px);background:#d1fae5}
+#gameCenter .hm-controls{display:flex;justify-content:center;gap:10px;margin:12px 0}
+#gameCenter .hm-controls button:disabled{opacity:.42;cursor:not-allowed}
+#gameCenter .hm-merge{background:#e8a82c!important;color:#241b0b!important;border:0!important;font-weight:1000!important;padding:11px 22px!important;border-radius:11px!important}
+#gameCenter .hm-message{text-align:center;min-height:42px;padding:10px;border-radius:10px;font-size:.83rem;background:var(--surface);border:1px solid var(--line)}
+#gameCenter .hm-guess{margin-top:14px;padding:14px;border:1px solid var(--line);border-radius:14px;text-align:center;background:var(--surface)}
+#gameCenter .hm-character{font:900 3.2rem var(--font-han,serif)}
+#gameCenter .hm-pinyin{color:var(--muted);font-size:1.05rem}
+#gameCenter .hm-options{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:12px}
+#gameCenter .hm-options button{min-height:52px;padding:9px;border:1px solid var(--line);border-radius:10px;background:var(--surface);color:inherit;font-weight:800}
+#gameCenter .hm-answer-result{display:grid;gap:7px;justify-items:center;margin:14px 0}
+#gameCenter .hm-answer-result b{font-size:1.15rem}
+#gameCenter .hm-answer-result small{color:var(--muted)}
+#gameCenter .hm-next,#gameCenter .hm-result button,#gameCenter .hm-error button{margin:5px;padding:11px 16px;border:0;border-radius:11px;background:var(--accent,#668cff);color:#fff;font-weight:900}
+#gameCenter .hm-result{text-align:center;padding:25px 8px}
+#gameCenter .hm-result>div{font-size:3rem}
+#gameCenter .hm-result strong{display:block;font-size:2.4rem;margin:12px}
+#gameCenter .hm-loading,#gameCenter .hm-error{text-align:center;padding:28px 12px}
+#gameCenter .hm-spinner{width:28px;height:28px;border:3px solid var(--line);border-top-color:var(--accent,#668cff);border-radius:50%;margin:0 auto 12px;animation:hm-spin .8s linear infinite}
+@keyframes hm-spin{to{transform:rotate(360deg)}}
+@media(max-width:370px){#gameCenter .hm-board{gap:5px;padding:7px}#gameCenter .hm-options{grid-template-columns:1fr}}

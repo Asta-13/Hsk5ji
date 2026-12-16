@@ -1,23 +1,312 @@
-(function(){
+(function () {
 'use strict';
-var root=document.getElementById('gameCenter');if(!root)return;
-var KEY='hsk-hanzi-merge-v1',state={active:false,board:[],selected:[],score:0,combo:0,tower:100,round:0,recipes:[],words:[],target:null,finished:false,correctWords:[],homeHTML:''};
-var $=function(s){return root.querySelector(s)};
-function esc(s){return String(s||'').replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
-function shuffle(a){a=a.slice();for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=a[i];a[i]=a[j];a[j]=t}return a}
-function profile(){try{return JSON.parse(localStorage.getItem(KEY)||'{}')}catch(e){return {}}}
-function buildWords(){var dict={};var raw=window.DATA&&DATA.HSKRAW||{};var mn={};String((window.DATA&&DATA.HSKMN_RAW)||'').split('|').forEach(function(p){var i=p.indexOf('=');if(i>0)mn[p.slice(0,i)]=p.slice(i+1)});Object.keys(raw).forEach(function(l){String(raw[l]).split(',').forEach(function(p){var x=p.split('|'),h=(x[0]||'').trim(),py=(x[1]||'').trim();if(h&&py&&mn[h]&&!dict[h])dict[h]={h:h,p:py,m:mn[h],lv:+l}})});return Object.keys(dict).map(function(k){return dict[k]})}
-function loadData(){return Promise.all([fetch('data/radicals.json').then(function(r){if(!r.ok)throw Error('radicals');return r.json()}),fetch('data/decomp.json').then(function(r){if(!r.ok)throw Error('decomp');return r.json()})]).then(function(data){var seen={};state.recipes=data[0].filter(function(x){return Array.isArray(x)&&x.length===2&&Array.isArray(x[1])&&x[1].length===2&&!seen[x[0]]&&(seen[x[0]]=1)}).map(function(x){return {h:x[0],parts:x[1].map(function(p){return String(p).replace(/^~/,'')})}});state.decomp=data[1]||{};state.words=buildWords();return state.recipes.length>8})}
-function addCard(){if($('#gc-merge-card'))return;var grid=$('.gc-grid');if(!grid)return;var b=document.createElement('button');b.id='gc-merge-card';b.className='gc-card';b.innerHTML='<i>⚔️</i><b>Hanzi Merge Tactics</b><small>Radical-уудыг нийлүүлж ханз бүтээ. Үгийн утгыг тааж хамгаалалтаа ял.</small>';b.addEventListener('click',start);grid.appendChild(b)}
-function start(){state.homeHTML=root.innerHTML;if(!state.recipes.length){loadData().then(function(ok){if(ok)begin();else alert('Ханзны бүтцийн өгөгдөл ачаалж чадсангүй. Дахин оролдоорой.')}).catch(function(){alert('Тоглоомын өгөгдөл ачаалж чадсангүй. Интернетээ шалгаад дахин оролдоорой.')});return}begin()}
-function begin(){state.active=true;state.board=[];state.selected=[];state.score=0;state.combo=0;state.tower=100;state.round=0;state.finished=false;state.correctWords=[];nextRound()}
-function nextRound(){if(state.tower<=0||state.round>=8){finish();return}state.round++;state.selected=[];var r=shuffle(state.recipes)[0];var word=state.words.find(function(w){return w.h===r.h})||{h:r.h,p:'',m:'Ханзны утгыг таа',lv:1};state.target={recipe:r,word:word};var tiles=shuffle(r.parts.concat(r.parts)).map(function(c,i){return {id:'t'+i,c:c}});while(tiles.length<12)tiles.push({id:'x'+tiles.length,c:shuffle(state.recipes)[0].parts[0]});state.board=shuffle(tiles).slice(0,12);render()}
-function render(){root.innerHTML='<div class="hm-wrap"><header class="hm-head"><button data-hm-exit>← Тоглоомын төв</button><span>HANZI MERGE · ROUND '+state.round+'/8</span></header><div class="hm-arena"><div><small>YOUR TOWER</small><b>'+state.tower+'%</b></div><div class="hm-tower"><i style="width:'+state.tower+'%"></i></div><div class="hm-score"><span>⚡ '+state.score+' XP</span><span>🔥 Combo ×'+state.combo+'</span></div></div><div class="hm-instruction">Ижил ханзны бүтцэд ордог 2 хэсгийг сонгоод <b>MERGE</b> дар.</div><div class="hm-board">'+state.board.map(function(t,i){return '<button class="hm-tile '+(state.selected.indexOf(i)>=0?'picked':'')+'" data-hm-tile="'+i+'">'+esc(t.c)+'</button>'}).join('')+'</div><div class="hm-controls"><button data-hm-clear>Цуцлах</button><button class="hm-merge" data-hm-merge>⚡ MERGE</button></div><div class="hm-message" aria-live="polite">Зөв хосоо ол. Буруу merge хийвэл цамхагийн энерги буурна.</div><div class="hm-guess" hidden></div></div>'}
-function tell(t,good){var e=$('.hm-message');if(e){e.textContent=t;e.className='hm-message '+(good?'good':'bad')}}
-function merge(){if(state.selected.length!==2){tell('Нэг удаад яг 2 хэсэг сонгоно.',false);return}var a=state.board[state.selected[0]],b=state.board[state.selected[1]],parts=[a.c,b.c].sort().join('|'),r=state.recipes.find(function(x){return x.parts.slice().sort().join('|')===parts});if(!r){state.combo=0;state.tower=Math.max(0,state.tower-12);tell('Эдгээр хэсэг энэ тоглоомд ханз бүтээх зөв хос биш. −12% энерги.',false);state.selected=[];render();return}state.merged=r;state.board=state.board.filter(function(t,i){return state.selected.indexOf(i)<0});state.selected=[];state.combo++;var w=state.words.find(function(x){return x.h===r.h})||{h:r.h,p:'',m:'Ханзны утгыг таа',lv:1};state.mergedWord=w;guess()}
-function guess(){var w=state.mergedWord,opts=shuffle([w].concat(shuffle(state.words.filter(function(x){return x.h!==w.h})).slice(0,3)));var panel=$('.hm-guess');panel.hidden=false;panel.innerHTML='<div class="hm-character">'+esc(w.h)+'</div><div class="hm-pinyin">'+esc(w.p)+'</div><h3>Энэ ханзны зөв утгыг сонго</h3><div class="hm-options">'+opts.map(function(x){return '<button data-hm-answer="'+esc(x.h)+'">'+esc(x.m)+'</button>'}).join('')+'</div>'}
-function answer(h){var w=state.mergedWord;if(h===w.h){if(!state.correctWords.some(function(x){return x.h===w.h}))state.correctWords.push(w);var pts=20+Math.min(20,state.combo*3);state.score+=pts;state.tower=Math.min(100,state.tower+5);tell('Зөв! '+w.h+' · '+w.p+' · '+w.m+'  +'+pts+' XP',true);var bridge=window.HSK5jiGameBridge;if(bridge&&bridge.finish){/* Reward is finalized once at game end. */}setTimeout(nextRound,1100)}else{state.combo=0;state.tower=Math.max(0,state.tower-18);tell('Буруу. '+w.h+' = '+w.m+' · −18% энерги',false);setTimeout(nextRound,1500)}}
-function finish(){state.active=false;state.finished=true;var id='hanzi-merge-'+Date.now(),words=state.words.filter(function(w){return state.board.some(function(t){return t.c===w.h})});var bridge=window.HSK5jiGameBridge,progress=null;if(bridge&&typeof bridge.finish==='function'){try{var r=bridge.finish(id,state.score,words);progress=r&&r.progress}catch(e){}}var x=profile();x.games=(x.games||0)+1;x.best=Math.max(x.best||0,state.score);localStorage.setItem(KEY,JSON.stringify(x));root.innerHTML='<div class="hm-result"><div>🏯</div><h2>'+(state.tower>0?'Тулаан дууслаа!':'Цамхаг унав')+'</h2><strong>'+state.score+' XP</strong><p>Давсан үе: '+(state.round-1)+' / 8 · Цамхаг: '+state.tower+'%</p>'+(progress?'<p>Профайл: Lv '+progress.level+' · '+progress.xp+' XP</p>':'')+'<button data-hm-exit>Тоглоомын төв рүү</button><button data-hm-replay>Дахин тоглох</button></div>'}
-root.addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;if(b.hasAttribute('data-hm-exit')){state.active=false;root.innerHTML=state.homeHTML;return}if(b.hasAttribute('data-hm-replay')){begin();return}if(b.dataset.hmTile!=null){var i=+b.dataset.hmTile;if(state.selected.indexOf(i)>=0)state.selected=state.selected.filter(function(x){return x!==i});else if(state.selected.length<2)state.selected.push(i);render();return}if(b.hasAttribute('data-hm-clear')){state.selected=[];render();return}if(b.hasAttribute('data-hm-merge')){merge();return}if(b.dataset.hmAnswer){answer(b.dataset.hmAnswer)}});
-var observer=new MutationObserver(function(){if(!state.active)addCard()});observer.observe(root,{childList:true,subtree:true});addCard();
+var root = document.getElementById('gameCenter');
+if (!root) return;
+
+var KEY = 'hsk-hanzi-merge-v2';
+var state = {
+  active: false, loading: false, loadToken: 0, dataPromise: null, recipes: [], pairMap: {},
+  components: [], deck: [], roundIndex: 0, round: 0, board: [], selected: [],
+  phase: 'home', score: 0, combo: 0, tower: 100, currentRecipe: null,
+  mergedWord: null, options: [], correctWords: [], sessionId: '', homeHTML: '',
+  message: '', progress: null, finished: false
+};
+var $ = function (selector) { return root.querySelector(selector); };
+
+function esc(value) {
+  return String(value == null ? '' : value).replace(/[&<>"']/g, function (c) {
+    return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
+  });
+}
+function shuffle(items) {
+  var out = items.slice();
+  for (var i = out.length - 1; i > 0; i--) {
+    var j = Math.floor(Math.random() * (i + 1));
+    var temp = out[i]; out[i] = out[j]; out[j] = temp;
+  }
+  return out;
+}
+function pairKey(a, b) { return [a, b].sort().join('|'); }
+
+function loadData() {
+  if (state.recipes.length) return Promise.resolve(state.recipes);
+  if (state.dataPromise) return state.dataPromise;
+  state.dataPromise = fetch('./data/hanzi-merge-meanings.json', { cache: 'no-cache' })
+    .then(function (response) {
+      if (!response.ok) throw new Error('HTTP ' + response.status);
+      return response.json();
+    })
+    .then(function (rows) {
+      if (!Array.isArray(rows)) throw new Error('Өгөгдлийн формат буруу байна');
+      var seenHanzi = {}, seenPairs = {}, recipes = [], components = {};
+      rows.forEach(function (row) {
+        if (!row || typeof row.h !== 'string' || !row.h || typeof row.p !== 'string' ||
+            typeof row.m !== 'string' || !row.m || !Array.isArray(row.parts) || row.parts.length !== 2 ||
+            !row.parts[0] || !row.parts[1] || seenHanzi[row.h]) return;
+        var key = pairKey(row.parts[0], row.parts[1]);
+        if (seenPairs[key]) return;
+        seenHanzi[row.h] = true;
+        seenPairs[key] = true;
+        var clean = { h: row.h, p: row.p, m: row.m, parts: row.parts.slice() };
+        recipes.push(clean);
+        components[clean.parts[0]] = true;
+        components[clean.parts[1]] = true;
+      });
+      if (recipes.length < 8) throw new Error('Зөв ханзны өгөгдөл хүрэлцэхгүй байна');
+      var meanings = recipes.map(function (row) { return row.m; });
+      if (new Set(meanings).size !== meanings.length) throw new Error('Утгын давхардал илэрлээ');
+      state.recipes = recipes;
+      state.components = Object.keys(components);
+      state.pairMap = {};
+      recipes.forEach(function (row) { state.pairMap[pairKey(row.parts[0], row.parts[1])] = row; });
+      return recipes;
+    })
+    .catch(function (error) {
+      state.dataPromise = null;
+      throw error;
+    });
+  return state.dataPromise;
+}
+
+function addCard() {
+  var grid = $('.gc-grid');
+  if (!grid || $('#gc-merge-card')) return;
+  var button = document.createElement('button');
+  button.id = 'gc-merge-card';
+  button.className = 'gc-card';
+  button.setAttribute('data-hm-start', '');
+  button.innerHTML = '<i>⚔️</i><b>Hanzi Merge Tactics</b><small>Ханзны 2 бүтцийн хэсгийг олж нийлүүлээд Монгол утгыг таа.</small>';
+  grid.appendChild(button);
+}
+
+function start() {
+  if (state.loading) return;
+  state.homeHTML = root.innerHTML;
+  if (state.recipes.length) { begin(); return; }
+  state.loading = true;
+  var token = ++state.loadToken;
+  root.innerHTML = '<div class="hm-loading"><div class="hm-spinner"></div><h3>Hanzi Merge Arena бэлдэж байна…</h3><p>Ханз, утга, merge-ийн дүрмийг шалгаж байна.</p><button data-hm-exit>Буцах</button></div>';
+  loadData().then(function () {
+    if (token !== state.loadToken) return;
+    state.loading = false;
+    begin();
+  }).catch(function (error) {
+    if (token !== state.loadToken) return;
+    state.loading = false;
+    root.innerHTML = '<div class="hm-error"><h3>Тоглоомын өрөө үүсгэж чадсангүй</h3><p>Өгөгдөл ачаалахад алдаа гарлаа: ' +
+      esc(error.message || 'unknown') + '</p><button data-hm-retry>Дахин оролдох</button><button data-hm-exit>Буцах</button></div>';
+  });
+}
+
+function makeBoard(recipe) {
+  var board = recipe.parts.slice();
+  var candidates = shuffle(state.components);
+  for (var i = 0; i < candidates.length && board.length < 12; i++) {
+    var candidate = candidates[i];
+    if (recipe.parts.indexOf(candidate) !== -1) continue;
+    var createsAnotherMerge = board.some(function (part) {
+      return !!state.pairMap[pairKey(part, candidate)];
+    });
+    if (!createsAnotherMerge) board.push(candidate);
+  }
+  if (board.length !== 12) return null;
+  return shuffle(board).map(function (part, index) { return { id: index, c: part }; });
+}
+
+function begin() {
+  state.active = true;
+  state.loading = false;
+  state.deck = shuffle(state.recipes).slice(0, 8);
+  state.roundIndex = 0;
+  state.round = 0;
+  state.score = 0;
+  state.combo = 0;
+  state.tower = 100;
+  state.correctWords = [];
+  state.sessionId = 'hanzi-merge-' + Date.now() + '-' + Math.random().toString(36).slice(2);
+  state.finished = false;
+  state.progress = null;
+  nextRound();
+}
+
+function nextRound() {
+  if (!state.active) return;
+  if (state.tower <= 0 || state.roundIndex >= state.deck.length) { finish(); return; }
+  state.currentRecipe = state.deck[state.roundIndex++];
+  state.round = state.roundIndex;
+  state.board = makeBoard(state.currentRecipe);
+  state.selected = [];
+  state.mergedWord = null;
+  state.options = [];
+  state.phase = 'merge';
+  state.message = '12 нүднээс ханз бүтээх ганц зөв хосыг олоод MERGE дар.';
+  if (!state.board) {
+    state.message = 'Энэ үеийн самбар үүссэнгүй. Дараагийн үеийг бэлдэж байна.';
+    render();
+    state.tower = Math.max(0, state.tower - 1);
+    nextRound();
+    return;
+  }
+  render();
+}
+
+function renderBoard() {
+  return '<div class="hm-board">' + state.board.map(function (tile, index) {
+    return '<button class="hm-tile ' + (state.selected.indexOf(index) !== -1 ? 'picked' : '') +
+      '" data-hm-tile="' + index + '" aria-pressed="' + (state.selected.indexOf(index) !== -1) + '">' +
+      esc(tile.c) + '</button>';
+  }).join('') + '</div>';
+}
+
+function render() {
+  if (!state.active) return;
+  var html = '<div class="hm-wrap">' +
+    '<header class="hm-head"><button data-hm-exit>← Тоглоомын төв</button><span>HANZI MERGE · ҮЕ ' +
+    state.round + '/8</span></header>' +
+    '<div class="hm-arena"><div><small>ЦАМХГИЙН ЭНЕРГИ</small><b>' + state.tower + '%</b></div>' +
+    '<div class="hm-tower"><i style="width:' + state.tower + '%"></i></div>' +
+    '<div class="hm-score"><span>⚡ ' + state.score + ' XP</span><span>🔥 Combo ×' + state.combo + '</span></div></div>' +
+    '<div class="hm-instruction">Зөвхөн нэг хос нийлж ханз үүсгэнэ. Хоёр хэсгийг сонго.</div>' +
+    renderBoard() +
+    '<div class="hm-controls"><button data-hm-clear>Сонголт цэвэрлэх</button>' +
+    '<button class="hm-merge" data-hm-merge ' + (state.phase !== 'merge' || state.selected.length !== 2 ? 'disabled' : '') + '>⚡ MERGE</button></div>' +
+    '<div class="hm-message" aria-live="polite">' + esc(state.message) + '</div>';
+
+  if (state.phase === 'guess' || state.phase === 'feedback') {
+    html += '<section class="hm-guess"><div class="hm-character">' + esc(state.mergedWord.h) +
+      '</div><div class="hm-pinyin">' + esc(state.mergedWord.p) + '</div>';
+    if (state.phase === 'guess') {
+      html += '<h3>Энэ ханзны зөв Монгол утгыг сонго</h3><div class="hm-options">' +
+        state.options.map(function (option, index) {
+          return '<button data-hm-answer="' + index + '">' + esc(option.m) + '</button>';
+        }).join('') + '</div>';
+    } else {
+      html += '<div class="hm-answer-result">' + (state.message.indexOf('Зөв!') === 0 ? '✅' : '📖') +
+        '<b>' + esc(state.mergedWord.m) + '</b><small>' + esc(state.message) + '</small></div>' +
+        '<button class="hm-next" data-hm-next>' + (state.round >= 8 || state.tower <= 0 ? 'Үр дүн харах' : 'Дараагийн үе →') + '</button>';
+    }
+    html += '</section>';
+  }
+  html += '</div>';
+  root.innerHTML = html;
+}
+
+function setMessage(message) { state.message = message; render(); }
+
+function merge() {
+  if (state.phase !== 'merge') return;
+  if (state.selected.length !== 2) {
+    setMessage('Эхлээд яг 2 хэсэг сонгоорой.');
+    return;
+  }
+  var first = state.board[state.selected[0]], second = state.board[state.selected[1]];
+  var recipe = first && second ? state.pairMap[pairKey(first.c, second.c)] : null;
+  if (!recipe || recipe.h !== state.currentRecipe.h) {
+    state.combo = 0;
+    state.tower = Math.max(0, state.tower - 10);
+    state.selected = [];
+    state.message = 'Энэ хоёр хэсэг нийлж зорьсон ханзыг үүсгэхгүй. −10% энерги.';
+    if (state.tower <= 0) { finish(); return; }
+    render();
+    return;
+  }
+  var remove = state.selected.slice().sort(function (a, b) { return b - a; });
+  remove.forEach(function (index) { state.board.splice(index, 1); });
+  state.selected = [];
+  state.mergedWord = recipe;
+  state.options = shuffle([recipe].concat(shuffle(state.recipes.filter(function (row) {
+    return row.h !== recipe.h && row.m !== recipe.m;
+  })).slice(0, 3)));
+  if (state.options.length !== 4) {
+    state.message = 'Хариултын сонголт бэлдэж чадсангүй. Дараагийн үе рүү шилжинэ.';
+    state.phase = 'feedback';
+    render();
+    return;
+  }
+  state.phase = 'guess';
+  state.message = 'Зөв ханз бүтлээ! Одоо Монгол утгыг нь сонго.';
+  render();
+}
+
+function answer(index) {
+  if (state.phase !== 'guess') return;
+  var choice = state.options[index], word = state.mergedWord;
+  if (!choice) return;
+  if (choice.h === word.h) {
+    state.combo++;
+    var points = 20 + Math.min(20, state.combo * 3);
+    state.score += points;
+    state.tower = Math.min(100, state.tower + 5);
+    if (!state.correctWords.some(function (item) { return item.h === word.h; })) {
+      state.correctWords.push({ h: word.h, p: word.p, m: word.m });
+    }
+    state.message = 'Зөв! ' + word.h + ' · ' + word.p + ' · ' + word.m + ' · +' + points + ' XP';
+  } else {
+    state.combo = 0;
+    state.tower = Math.max(0, state.tower - 15);
+    state.message = 'Буруу сонголт. Зөв утга: ' + word.m + ' · ' + word.h;
+  }
+  state.phase = 'feedback';
+  render();
+}
+
+function finish() {
+  if (state.finished) return;
+  state.finished = true;
+  state.active = false;
+  var bridge = window.HSK5jiGameBridge, result = null;
+  if (bridge && typeof bridge.finish === 'function') {
+    try { result = bridge.finish(state.sessionId, state.score, state.correctWords); } catch (error) {}
+  }
+  var local = {};
+  try { local = JSON.parse(localStorage.getItem(KEY) || '{}'); } catch (error) {}
+  local.games = (local.games || 0) + 1;
+  local.best = Math.max(local.best || 0, state.score);
+  if (!result || !result.ok) local.xp = (local.xp || 0) + state.score;
+  try { localStorage.setItem(KEY, JSON.stringify(local)); } catch (error) {}
+  state.progress = result && result.progress ? result.progress : null;
+  root.innerHTML = '<div class="hm-result"><div>🏯</div><h2>' +
+    (state.tower > 0 ? 'Тулаан дууслаа!' : 'Цамхгийн энерги дууслаа') + '</h2>' +
+    '<strong>' + state.score + ' XP</strong><p>Давсан үе: ' + Math.min(state.round, state.deck.length) +
+    ' / ' + state.deck.length + ' · Энерги: ' + state.tower + '%</p>' +
+    '<p>Зөв сурсан ханз: ' + state.correctWords.length + '</p>' +
+    (state.progress ? '<p>Профайл: Lv ' + state.progress.level + ' · ' + state.progress.xp + ' XP</p>' : '') +
+    '<button data-hm-replay>Дахин тоглох</button><button data-hm-exit>Тоглоомын төв рүү</button></div>';
+}
+
+root.addEventListener('click', function (event) {
+  var button = event.target.closest('button');
+  if (!button || !root.contains(button)) return;
+  if (button.hasAttribute('data-hm-start')) { start(); return; }
+  if (button.hasAttribute('data-hm-retry')) { state.loading = false; state.dataPromise = null; root.innerHTML = state.homeHTML; start(); return; }
+  if (button.hasAttribute('data-hm-exit')) {
+    state.active = false; state.loading = false; state.loadToken++; state.phase = 'home';
+    root.innerHTML = state.homeHTML;
+    addCard();
+    return;
+  }
+  if (button.hasAttribute('data-hm-replay')) { begin(); return; }
+  if (button.hasAttribute('data-hm-next')) { nextRound(); return; }
+  if (button.hasAttribute('data-hm-tile')) {
+    if (state.phase !== 'merge') return;
+    var tileIndex = Number(button.getAttribute('data-hm-tile'));
+    var selectedAt = state.selected.indexOf(tileIndex);
+    if (selectedAt !== -1) state.selected.splice(selectedAt, 1);
+    else if (state.selected.length < 2) state.selected.push(tileIndex);
+    render();
+    return;
+  }
+  if (button.hasAttribute('data-hm-clear')) {
+    if (state.phase === 'merge') { state.selected = []; render(); }
+    return;
+  }
+  if (button.hasAttribute('data-hm-merge')) { merge(); return; }
+  if (button.hasAttribute('data-hm-answer')) { answer(Number(button.getAttribute('data-hm-answer'))); }
+});
+
+var observer = new MutationObserver(function () {
+  if (!state.active && !state.loading) addCard();
+});
+observer.observe(root, { childList: true, subtree: true });
+addCard();
 })();
