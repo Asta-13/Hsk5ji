@@ -1,6 +1,70 @@
 {
   "items": [
     {
+      "id": "workflow-2026-12-17-words5-0066",
+      "kind": "video",
+      "level": 3,
+      "title": "📚 Өнөөдрийн хэрэгтэй үгс · HSK 3 · 66/200",
+      "titleZh": "汉字老师 · HSK 视频课",
+      "srcType": "file",
+      "src": "https://raw.githubusercontent.com/Asta-13/Hsk5ji/reels/days/2026-12-17/words5-0066.mp4",
+      "lines": [
+        {
+          "zh": "拍",
+          "mn": "алгадах, зураг авах",
+          "pinyin": "pāi"
+        },
+        {
+          "zh": "派",
+          "mn": "томилох, илгээх",
+          "pinyin": "pài"
+        },
+        {
+          "zh": "判断",
+          "mn": "дүгнэх",
+          "pinyin": "pàn duàn"
+        },
+        {
+          "zh": "批准",
+          "mn": "батлах",
+          "pinyin": "pī zhǔn"
+        },
+        {
+          "zh": "其实",
+          "mn": "үнэн хэрэгтээ",
+          "pinyin": "qí shí"
+        },
+        {
+          "zh": "千万",
+          "mn": "заавал, ямар ч байсан",
+          "pinyin": "qiān wàn"
+        },
+        {
+          "zh": "庆祝",
+          "mn": "тэмдэглэх",
+          "pinyin": "qìng zhù"
+        },
+        {
+          "zh": "区",
+          "mn": "дүүрэг, бүс нутаг",
+          "pinyin": "oū"
+        },
+        {
+          "zh": "确实",
+          "mn": "үнэхээр",
+          "pinyin": "què shí"
+        },
+        {
+          "zh": "认可",
+          "mn": "хүлээн зөвшөөрөх",
+          "pinyin": "rèn kě"
+        }
+      ],
+      "auto": false,
+      "workflow": true,
+      "createdAt": "2026-12-17"
+    },
+    {
       "id": "workflow-2026-12-17-words5-0065",
       "kind": "video",
       "level": 3,
@@ -667,5 +731,5 @@
       "createdAt": "2026-12-15"
     }
   ],
-  "updated_at": "2026-12-16T19:55:44.241634+00:00"
+  "updated_at": "2026-12-16T23:31:49.984028+00:00"
 }
