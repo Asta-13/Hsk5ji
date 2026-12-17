@@ -71,7 +71,7 @@ test('merge UI selects the recipe component count and uses the full shuffled dec
     'function createsMergeWithCandidate(board, candidate, size)',
     'function mergeKey(parts)',
     '64 ханз',
-    'requiredParts + \' хэсэг зорилтот ханзыг үүсгэхгүй. −10% энерги.\',
+    "requiredParts + ' хэсэг зорилтот ханзыг үүсгэхгүй. −10% энерги.'",
     'state.pairMap[mergeKey(selectedParts)]',
     "button.hasAttribute('data-hm-answer')",
     'state.correctWords.push({ h: word.h, p: word.p, m: word.m })',
