@@ -22,7 +22,7 @@ function makeQuestion(){
 }
 function draw(){
  q=makeQuestion();locked=false;
- if(!q){root.innerHTML='<section class="review-card"><p class="review-empty">'+(mode==='wrong'?'Алдсан үг одоогоор алга. Сайн байна!':'Энэ түвшний үг олдсонгүй.')+'</p><button type="button" data-next>Дараагийн үг</button></section>';return}
+ if(!q){root.innerHTML='<section class="review-card"><div class="review-head"><div><span class="review-kicker">⏳ ХҮЛЭЭХ ЗУУРАА ДАВТ</span><h2>Үгийн богино сорил</h2></div></div><div class="review-controls"><label>Түвшин<select data-level aria-label="HSK түвшин">'+[0,1,2,3,4,5,6].map(function(n){return '<option value="'+n+'"'+(n===level?' selected':'')+'>'+(n?'HSK '+n:'Бүх түвшин')+'</option>'}).join('')+'</select></label><div class="review-modes"><button type="button" data-mode="all">Бүх үг</button><button type="button" data-mode="wrong" class="active">Алдсан ('+wrong.length+')</button></div></div><p class="review-empty">'+(mode==='wrong'?'Алдсан үг одоогоор алга. Сайн байна!':'Энэ түвшний үг олдсонгүй.')+'</p><button type="button" data-mode="all">Бүх үгээс давтах →</button></section>';return}
  root.innerHTML='<section class="review-card" aria-label="HSK үг давтах">'+
  '<div class="review-head"><div><span class="review-kicker">⏳ ХҮЛЭЭХ ЗУУРАА ДАВТ</span><h2>Үгийн богино сорил</h2></div><span class="review-stats">✓ '+stats.correct+' <small>· 🔥 '+streak+'</small></span></div>'+
  '<div class="review-controls"><label>Түвшин<select data-level aria-label="HSK түвшин">'+[0,1,2,3,4,5,6].map(function(n){return '<option value="'+n+'"'+(n===level?' selected':'')+'>'+(n?'HSK '+n:'Бүх түвшин')+'</option>'}).join('')+'</select></label>'+
