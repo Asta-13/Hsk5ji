@@ -2,7 +2,7 @@
 'use strict';
 var host=document.getElementById('chessArena');if(!host)return;
 var F='abcdefgh',G={K:'♔',Q:'♕',R:'♖',B:'♗',N:'♘',P:'♙',k:'♚',q:'♛',r:'♜',b:'♝',n:'♞'},D={n:[-33,-31,-18,-14,14,18,31,33],b:[-17,-15,15,17],r:[-16,-1,1,16],q:[-17,-16,-15,-1,1,15,16,17],k:[-17,-16,-15,-1,1,15,16,17]},V={p:100,n:320,b:335,r:500,q:900,k:20000};
-var on=i=>i>=0&&i<128&&!(i&0x88),color=p=>!p||p==='.'?0:p===p.toUpperCase()?1:-1,sq=i=>F[i&7]+(8-(i>>4)),ix=s=>(8-+s[1])*16+F.indexOf(s[0]),same=(a,b)=>a[0]===b[0]&&a[1]===b[1]&&a[2]===b[2];
+var on=i=>i>=0&&i<128&&!(i&0x88),color=p=>!p||p==='.'?0:p===p.toUpperCase()?1:-1,sq=i=>F[i&7]+(8-(i>>4)),ix=s=>(8-+s[1])*16+F.indexOf(s[0]),same=(a,b)=>a[0]===b[0]&&a[1]===b[1]&&a[2]===b[2],key=m=>sq(m[0])+sq(m[1])+(m[2]||'');
 function start(){var b=Array(128).fill('.'),row='rnbqkbnr';for(var x=0;x<8;x++){b[x]=row[x];b[16+x]='p';b[96+x]='P';b[112+x]=row[x].toUpperCase()}return {b,t:1,c:15,ep:-1,half:0}}
 function attacked(s,t,by){for(var f=0;f<128;f++){if(!on(f)||color(s.b[f])!==by)continue;var p=s.b[f].toLowerCase();if(p==='p'){if(t===f-16*by-1||t===f-16*by+1)return true;continue}for(var d of(D[p]||[])){for(var z=f+d;on(z);z+=d){if(z===t)return true;if(s.b[z]!=='.'||p==='n'||p==='k')break}}}return false}
 function check(s,c=s.t){return attacked(s,s.b.indexOf(c===1?'K':'k'),-c)}
