@@ -1,3 +1,4 @@
+/* Game Center cleanup: force a worker install so CORE assets refresh in the existing cache.
 /* HSK app service worker: stale-while-revalidate.
    Кэшээс шууд нээгдэнэ (хурдан), ард нь шинэчлэлийг татна → шинэ хувилбар дараагийн нээлтээр гарна.
    Supabase API дуудлагыг хэзээ ч кэшлэхгүй. Бүх зүйлийг шууд шинэчлэхийг хүсвэл VER-ийг нэмж өгнө.
