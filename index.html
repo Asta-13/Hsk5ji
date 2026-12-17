@@ -40,6 +40,7 @@
 <link rel="stylesheet" href="css/navigation-polish.css">
 <link rel="stylesheet" href="css/media-menu-premium.css">
 <link rel="stylesheet" href="css/hanzi-collection.css">
+<link rel="stylesheet" href="css/ui-refresh.css">
 <style>
 .story-list{display:grid;gap:10px;margin-top:12px}.story-card{width:100%;text-align:left;padding:14px;border:1px solid var(--line);border-radius:14px;background:var(--surface);color:inherit}.story-meta{font-size:.82rem;color:var(--muted);margin-top:4px}.story-line{padding:12px;margin:10px 0;border:1px solid var(--line);border-radius:12px;background:var(--surface)}.story-cn{font-family:var(--font-han);font-size:1.25rem;font-weight:750;line-height:1.8}.story-py,.story-mn{margin-top:5px;color:var(--muted)}.story-vocab{display:grid;grid-template-columns:repeat(auto-fit,minmax(135px,1fr));gap:8px}.story-vocab button{padding:10px;border:1px solid var(--line);border-radius:10px;background:var(--surface);color:inherit;text-align:left}.story-actions{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0}.story-quiz-opt{display:block;width:100%;margin:7px 0;text-align:left}.story-good{color:var(--ok)}.story-bad{color:var(--bad)}
 </style>
@@ -48,6 +49,7 @@
 <div id="boot" role="status" aria-live="polite"><div class="bsp"></div><div class="bt" id="bootT">Ачаалж байна…</div><div class="bbar"><i id="bootBar"></i></div></div>
 <div class="wrap">
 <header class="topbar"><div class="tbbrand"><img class="tbzh" src="icon-192.png" alt="" width="34" height="34" aria-hidden="true"><span class="tbttl" id="tbTitle"></span></div><button id="menuBtn" class="tbmenu" type="button" aria-haspopup="dialog" aria-expanded="false" aria-controls="menuSheet"><span class="tbml" data-i18n="tabMenu">Цэс</span><span class="tbburger" aria-hidden="true"><i></i><i></i><i></i></span></button></header>
+<nav class="quicknav" aria-label="Түргэн цэс"><button type="button" data-gopen="today"><i>今</i>Өнөөдөр</button><button type="button" data-gopen="hsk"><i>词</i>Үг</button><button type="button" data-gopen="cards"><i>卡</i>Карт</button><button type="button" data-gopen="play"><i>玩</i>Тоглоом</button><a href="hsk4.html"><i>四</i>HSK4</a><a href="hsk5.html"><i>五</i>HSK5</a></nav>
 
 <!-- TODAY -->
 <div class="pane" id="p-today" role="tabpanel">
@@ -115,18 +117,19 @@
   <div class="card" id="dueCard" hidden><button class="btn" type="button" id="dueBtn" hidden></button> <button class="btn" type="button" id="missDueBtn" hidden></button> <button class="btn" type="button" id="srsBtn" hidden></button></div>
   <section class="card adaptive-card" id="adaptiveCard" hidden aria-live="polite"></section>
   <section class="card guided-session" id="guidedSessionCard" hidden aria-live="polite"></section>
-  <section class="card guided-session" id="measureCard" hidden aria-live="polite"></section>
-  <section class="card guided-session" id="confusableCard" hidden aria-live="polite"></section>
-  <section class="card guided-session" id="examGoalCard" hidden aria-live="polite"></section>
   <div class="card" id="taskCard" hidden></div>
-  <div class="card" id="instCard" hidden><button class="btn" type="button" id="instBtn" data-i18n="instBtn"></button><div class="hint" data-i18n="instHint"></div></div>
   <div class="card" id="lrnCard" hidden><button class="btn" type="button" data-golearn="1" data-i18n="lrnCard"></button></div>
 
-  <div class="card wcard" id="worldCard" hidden></div>
   <div class="card hero" id="dayCard" hidden>
     <div class="between"><span class="badge" data-i18n="dayWord"></span><button class="btn small" type="button" data-goplay="1" data-i18n="plGoBtn"></button></div>
     <div id="dayBody"></div>
   </div>
+  <details class="more-box"><summary>Бусад дасгал ба мэдээлэл</summary>
+  <section class="card guided-session" id="measureCard" hidden aria-live="polite"></section>
+  <section class="card guided-session" id="confusableCard" hidden aria-live="polite"></section>
+  <section class="card guided-session" id="examGoalCard" hidden aria-live="polite"></section>
+  <div class="card" id="instCard" hidden><button class="btn" type="button" id="instBtn" data-i18n="instBtn"></button><div class="hint" data-i18n="instHint"></div></div>
+  <div class="card wcard" id="worldCard" hidden></div>
   <div class="card" id="phaseCard">
     <div class="label" data-i18n="phaseLbl"></div>
     <div class="phase-now" id="phaseNow"></div>
@@ -136,7 +139,7 @@
     <div id="aboutBody" style="display:flex;flex-direction:column;gap:8px;margin-top:10px"></div>
     <p class="hint" style="margin-top:10px">Толь бичиг: <a href="https://cc-cedict.org" target="_blank" rel="noopener">CC-CEDICT</a> (CC BY-SA 4.0) · <a href="https://github.com/skishore/makemeahanzi" target="_blank" rel="noopener">Make Me a Hanzi</a> (LGPL)</p>
   </details>
-
+  </details>
 </div>
 
 <!-- WORDS -->
@@ -357,12 +360,14 @@
         <button class="chip" id="shufBtn" type="button" aria-pressed="false" data-i18n="shuffle"></button>
       </div>
     </div>
+    <details class="fc-lists"><summary>⭐ Миний жагсаалт</summary>
     <div class="row word-list-tools" style="gap:8px;flex-wrap:wrap">
       <select id="wordListSelect" aria-label="Миний үгийн жагсаалт" style="flex:1;min-width:150px"><option value="">Миний жагсаалтууд…</option></select>
       <input id="wordListName" type="text" maxlength="32" placeholder="Шинэ жагсаалтын нэр" aria-label="Шинэ жагсаалтын нэр" style="flex:1;min-width:140px">
       <button class="btn small" id="wordListCreate" type="button">＋ Үүсгэх</button>
     </div>
     <div class="between"><span class="hint" id="wordListCount"></span><button class="chip" id="wordListAddCurrent" type="button">Одоогийн үгийг нэмэх</button></div>
+    </details>
   </div>
   <div id="deck" style="display:flex;flex-direction:column;gap:14px"></div>
 </div>

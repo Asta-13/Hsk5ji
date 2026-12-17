@@ -53,3 +53,8 @@
 
 /* Consistent section progress for HSK4 timed mock */
 .exam-stage-track{height:7px;border-radius:99px;background:var(--line);overflow:hidden}.exam-stage-track i{display:block;height:100%;background:var(--gold);transition:width .25s}.exam-stage-steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:5px}.exam-stage-steps span{padding:7px 4px;text-align:center;border-radius:8px;background:var(--bg);color:var(--muted);font-size:.67rem;font-weight:750;overflow-wrap:anywhere}.exam-stage-steps span.current{background:var(--gold);color:#17202b}.exam-stage-steps span.done{color:var(--ok);border:1px solid var(--ok)}
+
+.h4-tabs{position:sticky;top:0;z-index:5;display:flex;flex-wrap:nowrap;overflow-x:auto;gap:8px;padding:8px 0;background:inherit;backdrop-filter:blur(12px);scrollbar-width:none}
+.h4-tabs button{flex:none}
+.more-box>summary{cursor:pointer;font-weight:700;padding:14px 4px}
+.h4-tabs button{width:auto;min-width:112px}
