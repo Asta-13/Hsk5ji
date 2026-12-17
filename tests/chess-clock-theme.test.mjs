@@ -85,3 +85,22 @@ test('game and Miku Laoshi pages use the HSK5ji navy/cyan visual system', () => 
   assert.match(read('sw.js'), /\.\/js\/chess-core\.js/);
   assert.match(read('sw.js'), /\.\/css\/chess-online\.css/);
 });
+
+test('chess integrates the main Hanzi mascot and useful move coaching', () => {
+  const page = read('chess-online.html'), js = read('js/games/chess-online.js'), css = read('css/hanzi-mascot.css');
+  assert.ok(page.includes('js/hanzi.js'));
+  assert.ok(page.includes('css/hanzi-mascot.css'));
+  assert.ok(js.includes('window.Hanzi.svg'));
+  assert.ok(js.includes('coachAdvice()'));
+  assert.ok(js.includes('Шах байна!'));
+  assert.ok(js.includes('Өрсөлдөгч юу заналхийлж байна'));
+  assert.ok(css.includes('.hz-coach'));
+});
+
+test('online arena uses public room-code channels and reports room setup failures', () => {
+  const js = read('js/game-center-online.js');
+  assert.ok(js.includes("config:{private:false,presence:{key:user.id}}"));
+  assert.ok(js.includes("Өрөө үүсгэж чадсангүй:"));
+  assert.ok(js.includes("Өрөөнд нэгдэж чадсангүй:"));
+  assert.ok(js.includes("status==='CLOSED'"));
+});
