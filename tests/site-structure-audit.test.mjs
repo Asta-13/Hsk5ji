@@ -45,7 +45,8 @@ test('all first-party runtime JS and CSS assets are referenced by a page or load
       else if (/^js\/.*\.js$/.test(rel) || /^css\/.*\.css$/.test(rel)) tree.push(rel);
     }
   }
-  walk(root);
+  walk(root, 'js');
+  walk(root, 'css');
   const corpus = [
     ...htmlFiles.map(read),
     read('sw.js'),
