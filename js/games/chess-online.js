@@ -1,7 +1,7 @@
 /* Online two-player chess with FIDE move rules and a synchronized game clock. */
 (function(){
 'use strict';
-var root=document.getElementById('chessOnline'),C=window.HSKChessCore,W=window.HSKWords;
+var root=document.getElementById('chessOnline'),C=window.HSKChessCore;
 if(!root||!C)return;
 var START='rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1';
 var PIECE={K:'♔',Q:'♕',R:'♖',B:'♗',N:'♘',P:'♙',k:'♚',q:'♛',r:'♜',b:'♝',n:'♞',p:'♟︎'};
@@ -51,7 +51,7 @@ function hostMove(peer,uci){
 function hostAct(peer,a){
  if(a.k==='move')return hostMove(peer,a.uci);
  if(a.k==='resign'&&!result&&(peer===seats.w||peer===seats.b)){result=sideName(peer===seats.w?'b':'w')+' яллаа · Бууж өгсөн';clock.active=null;clock.startedAt=null;sync()}
- if(a.k==='claim'&&!result&&(peer===seats.w||peer===seats.b)){var why=claimReason();if(why){result='Тэнцээ · '+why+' зарлав';clock.active=null;clock.startedAt=null;sync()}}
+ if(a.k==='claim'&&!result&&peer===seats[sideKey()]){var why=claimReason();if(why){result='Тэнцээ · '+why+' зарлав';clock.active=null;clock.startedAt=null;sync()}}
  if(a.k==='rematch'&&result&&(peer===seats.w||peer===seats.b)){seats={w:seats.b,b:seats.w};names={w:names.b,b:names.w};moves=[];state=C.fromFen(START);result='';selected=-1;promotion=null;clock=freshClock();sync()}
 }
 function act(a){if(isHost)hostAct(R.id,a);else R.emit('act',a)}
@@ -59,7 +59,7 @@ function connect(c,host,control){
  msg='Өрөөнд холбогдож байна…';render();
  return window.HSKRoom.join('chess-'+c).then(function(room){
   R=room;code=c;isHost=host;msg='';
-  if(host){minutes=control||minutes;clock=freshClock();seats.w=R.id;names.w=myName;
+  if(host){minutes=control||minutes;if(saved&&saved.isHost&&saved.code===c&&saved.s){seats=saved.s.seats||seats;names=saved.s.names||names;moves=(saved.s.moves||[]).slice();state=replay(moves)||C.fromFen(START);result=saved.s.result||'';clock=saved.s.clock||freshClock();}else{clock=freshClock();seats={w:R.id,b:''};names={w:myName,b:''};}if(!seats.w)seats.w=R.id;names.w=names.w||myName;
    R.on('join',function(m){var free=!seats.w?'w':!seats.b?'b':'';if(free&&seats.w!==m.peer&&seats.b!==m.peer){seats[free]=m.peer;names[free]=String(m.data&&m.data.n||'Тоглогч').slice(0,14)}sync()});
    R.on('act',function(m){hostAct(m.peer,m.data||{})});sync();
   }else{
