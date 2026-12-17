@@ -2,8 +2,9 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync, readdirSync } from 'node:fs';
 import { join } from 'node:path';
+import { fileURLToPath } from 'node:url';
 
-const root = new URL('../', import.meta.url);
+const root = fileURLToPath(new URL('../', import.meta.url));
 const read = (path) => readFileSync(new URL('../' + path, import.meta.url), 'utf8');
 const htmlFiles = readdirSync(new URL('../', import.meta.url))
   .filter((name) => name.endsWith('.html'))
@@ -44,7 +45,7 @@ test('all first-party runtime JS and CSS assets are referenced by a page or load
       else if (/^js\/.*\.js$/.test(rel) || /^css\/.*\.css$/.test(rel)) tree.push(rel);
     }
   }
-  walk(new URL('../', import.meta.url).pathname);
+  walk(root);
   const corpus = [
     ...htmlFiles.map(read),
     read('sw.js'),
