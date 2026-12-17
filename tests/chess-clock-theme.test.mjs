@@ -94,7 +94,7 @@ test('chess integrates the main Hanzi mascot and useful move coaching', () => {
   assert.ok(js.includes('window.Hanzi.svg'));
   assert.ok(js.includes('coachAdvice()'));
   assert.ok(js.includes('Шах байна!'));
-  assert.ok(js.includes('Өрсөлдөгч юу заналхийлж байна'));
+  assert.ok(js.includes('бод хамгаалалттай юу?'));
   assert.ok(css.includes('.hz-coach'));
   assert.ok(hub.includes('js/games/hanzi-game-hub.js'));
   assert.ok(read('js/games/hanzi-game-hub.js').includes("Hanzi.mount(el,'cheer')"));
