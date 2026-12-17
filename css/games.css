@@ -36,7 +36,7 @@ input{display:block;width:100%;margin-top:4px}
 
 /* Game Center visual polish */
 :root{--game-glow:rgba(99,102,241,.16)}
-body{background:radial-gradient(ellipse at 8% 0%,rgba(99,102,241,.12),transparent 34%),radial-gradient(ellipse at 100% 24%,rgba(16,185,129,.09),transparent 30%),var(--bg)}
+body{background:radial-gradient(ellipse at 8% 0%,rgba(84,230,255,.12),transparent 34%),radial-gradient(ellipse at 100% 24%,rgba(72,224,164,.08),transparent 30%),var(--bg)}
 button,a,.g-card,.mg button,.sq{-webkit-tap-highlight-color:transparent}
 button{transition:transform .16s ease,box-shadow .2s ease,background-color .2s ease,border-color .2s ease}
 button:active{transform:scale(.975)}
@@ -97,6 +97,6 @@ button:focus-visible,a:focus-visible{outline:3px solid var(--accent);outline-off
 .g-card-cta{display:flex;align-items:center;justify-content:space-between;margin-top:auto;padding-top:9px;font-size:.8rem;font-weight:800;color:var(--accent)}
 .g-card-cta i{font-style:normal;font-size:1.1rem}
 .g-card-chess:before{background:linear-gradient(#818cf8,#4338ca)}.g-card-ludo:before{background:linear-gradient(#fb923c,#dc2626)}
-.g-card-merge:before{background:linear-gradient(#34d399,#059669)}.g-card-tactics:before{background:linear-gradient(#fbbf24,#d97706)}
+.g-card-merge:before{background:linear-gradient(#34d399,#059669)}.g-card-laoshi:before{background:linear-gradient(#54e6ff,#8b8bff)}
 .games-home-note{margin:0;text-align:center;font-size:.82rem;color:var(--muted);padding:8px}
 @media(max-width:520px){.games-grid{grid-template-columns:1fr}.games-grid .g-card{min-height:150px}.games-hero{padding:20px 17px}}
