@@ -5,11 +5,11 @@ import { readFileSync } from 'node:fs';
 const read = (path) => readFileSync(new URL('../' + path, import.meta.url), 'utf8');
 
 test('game pages load the shared HSK review after the vocabulary module', () => {
-  for (const page of ['chess-online.html', 'ludo.html', 'word-merge.html']) {
+  for (const [page, gameScript] of [['chess-online.html', 'js/games/chess-online.js'], ['ludo.html', 'js/games/ludo.js'], ['word-merge.html', 'js/games/word-merge.js']]) {
     const html = read(page);
     assert.match(html, /id="gameReview"/, page + ' mounts the review panel');
     assert.ok(html.indexOf('js/games/words.js') < html.indexOf('js/games/review.js'), page + ' loads HSKWords first');
-    assert.ok(html.indexOf('js/games/review.js') < html.indexOf('js/games/'), page + ' loads review before the game module');
+    assert.ok(html.indexOf('js/games/review.js') < html.indexOf(gameScript), page + ' loads review before the game module');
   }
 });
 
