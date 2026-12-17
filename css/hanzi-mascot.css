@@ -1,4 +1,10 @@
 /* Hanzi mascot styling shared with the main HSK5ji app, scoped to chess. */
+:root{--seal:#b92f3d;--font-han:serif;--font-display:system-ui}
+.hz{display:block;overflow:visible}.hz [data-m]{display:none}
+.hz[data-mood="hi"] [data-m~="hi"],.hz[data-mood="cheer"] [data-m~="cheer"],.hz[data-mood="oops"] [data-m~="oops"],.hz[data-mood="think"] [data-m~="think"],.hz[data-mood="sleep"] [data-m~="sleep"]{display:inline}
+.hz-sh{fill:rgba(10,16,30,.2)}.hz-feet{fill:#1B2433}
+.hz-arm path{fill:none;stroke:var(--seal);stroke-width:5.5;stroke-linecap:round}
+.hz-arm circle{fill:#FFDDBF}
 .chess-nav{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
 .chess-nav a{display:inline-flex;align-items:center;min-height:42px;padding:8px 12px;border:1px solid var(--line);border-radius:12px;background:var(--surface);font-size:.82rem}
 .hz-coach{display:flex;align-items:center;gap:10px;padding:10px 12px;border:1px solid var(--line);border-radius:16px;background:linear-gradient(120deg,var(--accent-soft),transparent 75%);min-width:0}
