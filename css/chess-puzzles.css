@@ -1,0 +1,14 @@
+
+#chessPuzzleTrainer{margin:16px 0;padding:16px;border:1px solid var(--line);border-radius:18px;background:var(--surface);color:inherit}
+#chessPuzzleTrainer .cp-head{display:flex;justify-content:space-between;gap:10px;align-items:flex-start}#chessPuzzleTrainer h2{margin:5px 0}#chessPuzzleTrainer p{font-size:.82rem;color:var(--muted)}
+#chessPuzzleTrainer .cp-count{padding:6px 9px;border-radius:20px;background:var(--bg);font-size:.75rem;font-weight:800}
+#chessPuzzleTrainer .cp-progress{height:6px;background:var(--bg);border-radius:8px;overflow:hidden;margin:10px 0}#chessPuzzleTrainer .cp-progress i{display:block;height:100%;background:var(--seal)}
+#chessPuzzleTrainer .cp-meta{display:flex;flex-wrap:wrap;gap:8px;font-size:.76rem;color:var(--muted);margin:10px 0}
+#chessPuzzleTrainer .cp-board{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));width:min(100%,500px);margin:0 auto;border:5px solid #273449;border-radius:8px;overflow:hidden;aspect-ratio:1}
+#chessPuzzleTrainer .cp-sq{position:relative;display:grid;place-items:center;min-width:0;aspect-ratio:1;border:0;border-radius:0;padding:0;color:#17202b;font:clamp(1.4rem,7vw,3rem) "Segoe UI Symbol","DejaVu Sans",serif}
+#chessPuzzleTrainer .cp-sq.light{background:#f0d9b5}#chessPuzzleTrainer .cp-sq.dark{background:#b58863}#chessPuzzleTrainer .cp-sq small{position:absolute;left:3px;top:2px;font:.55rem system-ui;color:#344054}
+#chessPuzzleTrainer .cp-sq.selected{box-shadow:inset 0 0 0 4px #facc15}#chessPuzzleTrainer .cp-sq.target:after{content:"";width:25%;height:25%;border-radius:50%;background:#176b45aa}
+#chessPuzzleTrainer .cp-status{text-align:center;font-weight:800;margin:12px 0}
+#chessPuzzleTrainer .cp-actions{display:flex;flex-wrap:wrap;justify-content:center;gap:8px}#chessPuzzleTrainer .cp-actions button,#chessPuzzleTrainer .cp-loading button{padding:9px 12px;border:1px solid var(--line);border-radius:10px;background:var(--surface);color:inherit}
+#chessPuzzleTrainer .cp-foot{margin-top:10px;text-align:center;font-size:.75rem;color:var(--muted)}#chessPuzzleTrainer .cp-loading{padding:20px;text-align:center;line-height:1.7}
+@media(max-width:390px){#chessPuzzleTrainer{padding:10px}#chessPuzzleTrainer .cp-board{border-width:3px}}
