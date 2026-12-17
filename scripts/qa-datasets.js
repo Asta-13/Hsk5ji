@@ -54,6 +54,8 @@ for(const [word,pair] of Object.entries(examples)){
 const allHskWords=new Set();
 for(let level=1;level<=6;level++)for(const entry of words[level].split(',')){const word=entry.split('|')[0].trim();if(word)allHskWords.add(word)}
 const missingWordExamples=[...allHskWords].filter(word=>!examples[word]||!Array.isArray(examples[word])||examples[word].length!==2||examples[word].some(x=>typeof x!=='string'||!x.trim()));
+const examplesMissingHeadword=[...allHskWords].filter(word=>examples[word]&&!examples[word][0].includes(word));
+if(examplesMissingHeadword.length)throw new Error('HSK example sentence does not contain its headword ('+examplesMissingHeadword.length+'): '+examplesMissingHeadword.slice(0,20).join(', '));
 if(missingWordExamples.length)throw new Error('HSK vocabulary missing example sentences ('+missingWordExamples.length+'): '+missingWordExamples.slice(0,20).join(', '));
 
 function loadJson(p){return JSON.parse(read(p))}
