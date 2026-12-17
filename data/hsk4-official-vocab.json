@@ -177,7 +177,7 @@
     "partOfSpeech": "动",
     "homograph": null,
     "sourcePage": 105,
-    "translation": "нуруу; үүрэх, ардаа авч явах; цээжлэх"
+    "translation": "үүрэх; нуруу; цээжлэх"
   },
   {
     "id": 1021,
@@ -213,7 +213,7 @@
     "partOfSpeech": "名",
     "homograph": null,
     "sourcePage": 105,
-    "translation": "бакалавр"
+    "translation": "бакалаврын түвшний сургалт; бакалавр"
   },
   {
     "id": 1025,
@@ -231,7 +231,7 @@
     "partOfSpeech": "形",
     "homograph": null,
     "sourcePage": 105,
-    "translation": "тэнэг, мэргэн биш"
+    "translation": "тэнэг; мунхаг"
   },
   {
     "id": 1027,
@@ -582,7 +582,7 @@
     "partOfSpeech": "名",
     "homograph": null,
     "sourcePage": 106,
-    "translation": "тоглоомын талбай"
+    "translation": "спортын талбай"
   },
   {
     "id": 1066,
@@ -771,7 +771,7 @@
     "partOfSpeech": "副、（动）",
     "homograph": null,
     "sourcePage": 107,
-    "translation": "дахин, давтан; давхар"
+    "translation": "дахин; давтан"
   },
   {
     "id": 1087,
@@ -1158,7 +1158,7 @@
     "partOfSpeech": "副",
     "homograph": null,
     "sourcePage": 108,
-    "translation": "хэрэм, ойролцоогоор"
+    "translation": "ойролцоогоор; бараг"
   },
   {
     "id": 1130,
@@ -1986,7 +1986,7 @@
     "partOfSpeech": "动",
     "homograph": null,
     "sourcePage": 110,
-    "translation": "дайллаа, дээш гэх"
+    "translation": "хундага тулгах; хамт уухыг ерөөх"
   },
   {
     "id": 1222,
@@ -3921,7 +3921,7 @@
     "partOfSpeech": "形、（副）",
     "homograph": null,
     "sourcePage": 115,
-    "translation": "хоосон; сул, эзгүй; агаар, тэнгэр (орон зайтай холбоотой хэрэглээ)"
+    "translation": "хоосон; сул; эзгүй (орон зай)"
   },
   {
     "id": 1437,
@@ -3948,7 +3948,7 @@
     "partOfSpeech": "动、形、名",
     "homograph": null,
     "sourcePage": 115,
-    "translation": "сул чөлөөтэй, завтай; сул зай гаргах, чөлөөлөх"
+    "translation": "зав гаргах; чөлөөтэй байх; сул зай"
   },
   {
     "id": 1440,
@@ -4254,7 +4254,7 @@
     "partOfSpeech": "量",
     "homograph": 2,
     "sourcePage": 116,
-    "translation": "хоёр (тоолуур)"
+    "translation": "хоёр (тоо хэмжээний үг)"
   },
   {
     "id": 1474,
@@ -5820,7 +5820,7 @@
     "partOfSpeech": "形、（副）",
     "homograph": 2,
     "sourcePage": 121,
-    "translation": "түүхий, боловсруулаагүй; шинэхэн; танихгүй, дасал болоогүй"
+    "translation": "түүхий; боловсруулаагүй; шинэхэн; танихгүй"
   },
   {
     "id": 1648,
