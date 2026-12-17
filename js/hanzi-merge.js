@@ -26,7 +26,20 @@ function shuffle(items) {
   }
   return out;
 }
-function pairKey(a, b) { return [a, b].sort().join('|'); }
+function mergeKey(parts) { return parts.length + '|' + parts.slice().sort().join('|'); }
+function createsMergeWithCandidate(board, candidate, size) {
+  var chosen = [];
+  function find(start) {
+    if (chosen.length === size - 1) return !!state.pairMap[mergeKey(chosen.concat([candidate]))];
+    for (var i = start; i <= board.length - (size - 1 - chosen.length); i++) {
+      chosen.push(board[i]);
+      if (find(i + 1)) return true;
+      chosen.pop();
+    }
+    return false;
+  }
+  return find(0);
+}
 
 function loadData() {
   if (state.recipes.length) return Promise.resolve(state.recipes);
@@ -41,9 +54,9 @@ function loadData() {
       var seenHanzi = {}, seenPairs = {}, recipes = [], components = {};
       rows.forEach(function (row) {
         if (!row || typeof row.h !== 'string' || !row.h || typeof row.p !== 'string' ||
-            typeof row.m !== 'string' || !row.m || !Array.isArray(row.parts) || row.parts.length !== 2 ||
-            !row.parts[0] || !row.parts[1] || seenHanzi[row.h]) return;
-        var key = pairKey(row.parts[0], row.parts[1]);
+            typeof row.m !== 'string' || !row.m || !Array.isArray(row.parts) || row.parts.length < 2 || row.parts.length > 3 ||
+            row.parts.some(function (part) { return typeof part !== 'string' || !part; }) || seenHanzi[row.h]) return;
+        var key = mergeKey(row.parts);
         if (seenPairs[key]) return;
         seenHanzi[row.h] = true;
         seenPairs[key] = true;
@@ -58,7 +71,7 @@ function loadData() {
       state.recipes = recipes;
       state.components = Object.keys(components);
       state.pairMap = {};
-      recipes.forEach(function (row) { state.pairMap[pairKey(row.parts[0], row.parts[1])] = row; });
+      recipes.forEach(function (row) { state.pairMap[mergeKey(row.parts)] = row; });
       return recipes;
     })
     .catch(function (error) {
@@ -75,7 +88,7 @@ function addCard() {
   button.id = 'gc-merge-card';
   button.className = 'gc-card';
   button.setAttribute('data-hm-start', '');
-  button.innerHTML = '<i>⚔️</i><b>Hanzi Merge Tactics</b><small>Ханзны 2 бүтцийн хэсгийг олж нийлүүлээд Монгол утгыг таа.</small>';
+  button.innerHTML = '<i>⚔️</i><b>Hanzi Merge Tactics</b><small>64 ханз · 2–3 бүтцийн хэсгийг нийлүүлж Монгол утгыг нь сур.</small>';
   grid.appendChild(button);
 }
 
@@ -104,9 +117,7 @@ function makeBoard(recipe) {
   for (var i = 0; i < candidates.length && board.length < 12; i++) {
     var candidate = candidates[i];
     if (recipe.parts.indexOf(candidate) !== -1) continue;
-    var createsAnotherMerge = board.some(function (part) {
-      return !!state.pairMap[pairKey(part, candidate)];
-    });
+    var createsAnotherMerge = createsMergeWithCandidate(board, candidate, recipe.parts.length);
     if (!createsAnotherMerge) board.push(candidate);
   }
   if (board.length !== 12) return null;
@@ -139,7 +150,7 @@ function nextRound() {
   state.mergedWord = null;
   state.options = [];
   state.phase = 'merge';
-  state.message = '12 нүднээс ханз бүтээх ганц зөв хосыг олоод MERGE дар.';
+  state.message = '12 нүднээс зорилтот ханзыг бүтээх ' + state.currentRecipe.parts.length + ' хэсгийг олж MERGE дар.';
   if (!state.board) {
     state.message = 'Энэ үеийн самбар үүссэнгүй. Дараагийн үеийг бэлдэж байна.';
     render();
@@ -167,10 +178,10 @@ function render() {
     '<div class="hm-tower"><i style="width:' + state.tower + '%"></i></div>' +
     '<div class="hm-score"><span>⚡ ' + state.score + ' XP</span><span>🔥 Combo ×' + state.combo + '</span></div></div>' +
     '<div class="hm-target"><small>ЭНЭ ҮЕИЙН ЗОРИЛТОТ ХАНЗ</small><strong>' + esc(state.currentRecipe.h) + '</strong><span>' + esc(state.currentRecipe.p) + '</span></div>' +
-    '<div class="hm-instruction">Зорилтот ханзны бүтцийн 2 хэсгийг олж сонгоод MERGE дар.</div>' +
+    '<div class="hm-instruction">Зорилтот ханзны бүтцийн ' + state.currentRecipe.parts.length + ' хэсгийг олж сонгоод MERGE дар.</div>' +
     renderBoard() +
     '<div class="hm-controls"><button data-hm-clear>Сонголт цэвэрлэх</button>' +
-    '<button class="hm-merge" data-hm-merge ' + (state.phase !== 'merge' || state.selected.length !== 2 ? 'disabled' : '') + '>⚡ MERGE</button></div>' +
+    '<button class="hm-merge" data-hm-merge ' + (state.phase !== 'merge' || state.selected.length !== state.currentRecipe.parts.length ? 'disabled' : '') + '>⚡ MERGE ×' + state.currentRecipe.parts.length + '</button></div>' +
     '<div class="hm-message" aria-live="polite">' + esc(state.message) + '</div>';
 
   if (state.phase === 'guess' || state.phase === 'feedback') {
@@ -196,17 +207,18 @@ function setMessage(message) { state.message = message; render(); }
 
 function merge() {
   if (state.phase !== 'merge') return;
-  if (state.selected.length !== 2) {
-    setMessage('Эхлээд яг 2 хэсэг сонгоорой.');
+  var requiredParts = state.currentRecipe.parts.length;
+  if (state.selected.length !== requiredParts) {
+    setMessage('Эхлээд яг ' + requiredParts + ' хэсэг сонгоорой.');
     return;
   }
-  var first = state.board[state.selected[0]], second = state.board[state.selected[1]];
-  var recipe = first && second ? state.pairMap[pairKey(first.c, second.c)] : null;
+  var selectedParts = state.selected.map(function (index) { return state.board[index].c; });
+  var recipe = state.pairMap[mergeKey(selectedParts)] || null;
   if (!recipe || recipe.h !== state.currentRecipe.h) {
     state.combo = 0;
     state.tower = Math.max(0, state.tower - 10);
     state.selected = [];
-    state.message = 'Энэ хоёр хэсэг нийлж зорьсон ханзыг үүсгэхгүй. −10% энерги.';
+    state.message = 'Эдгээр ' + requiredParts + ' хэсэг зорилтот ханзыг үүсгэхгүй. −10% энерги.';
     if (state.tower <= 0) { finish(); return; }
     render();
     return;
@@ -293,7 +305,7 @@ root.addEventListener('click', function (event) {
     var tileIndex = Number(button.getAttribute('data-hm-tile'));
     var selectedAt = state.selected.indexOf(tileIndex);
     if (selectedAt !== -1) state.selected.splice(selectedAt, 1);
-    else if (state.selected.length < 2) state.selected.push(tileIndex);
+    else if (state.selected.length < state.currentRecipe.parts.length) state.selected.push(tileIndex);
     render();
     return;
   }
