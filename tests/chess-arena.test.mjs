@@ -40,7 +40,7 @@ test('legal player move triggers an automatic bot reply', () => {
   });
   click(96); click(80); // a2-a3
   assert.match(host.innerHTML, /1\. a3/);
-  assert.match(host.innerHTML, /1\. a3.*1\. .*?/s);
+  assert.match(host.innerHTML, /1\. a3.*2\./s);
   assert.match(host.innerHTML, /Нүүдлийн анализ/);
 });
 
