@@ -68,7 +68,7 @@ function act(a){if(isHost)hostAct(R.id,a);else R.emit('act',a)}
 function connect(c,host,control){
  msg='Өрөөнд холбогдож байна…';render();
  return window.HSKRoom.join('chess-'+c).then(function(room){
-  R=room;code=c;isHost=host;msg='';
+  R=room;code=c;isHost=host;msg='';try{history.replaceState(null,'',location.pathname+'?room='+encodeURIComponent(c))}catch(e){}R.onStatus(function(status){if(status==='SUBSCRIBED'){msg='Холболт сэргэсэн.';if(isHost)share();else R.emit('join',{n:myName});render()}else if(status==='CHANNEL_ERROR'||status==='TIMED_OUT'||status==='CLOSED'){msg='Онлайн холболт тасарлаа. Интернэтээ шалгаарай — автоматаар дахин холбогдохыг оролдоно.';render()}});
   if(host){minutes=control||minutes;if(saved&&saved.isHost&&saved.code===c&&saved.s){seats=saved.s.seats||seats;names=saved.s.names||names;moves=(saved.s.moves||[]).slice();state=replay(moves)||C.fromFen(START);result=saved.s.result||'';clock=saved.s.clock||freshClock();}else{clock=freshClock();seats={w:R.id,b:''};names={w:myName,b:''};}if(!seats.w)seats.w=R.id;names.w=names.w||myName;
    R.on('join',function(m){var free=!seats.w?'w':!seats.b?'b':'';if(free&&seats.w!==m.peer&&seats.b!==m.peer){seats[free]=m.peer;names[free]=String(m.data&&m.data.n||'Тоглогч').slice(0,14)}sync()});
    R.on('act',function(m){hostAct(m.peer,m.data||{})});sync();
@@ -78,7 +78,7 @@ function connect(c,host,control){
    ask();R.emit('join',{n:myName});
   }
   render();
- }).catch(function(){R=null;msg='Холбогдож чадсангүй. Интернэтээ шалгана уу.';render()});
+ }).catch(function(err){R=null;msg='Өрөөнд холбогдож чадсангүй ('+(err&&err.message||'алдаа')+'). Интернэтээ шалгаад дахин оролдоно уу.';render()});
 }
 function leave(){if(R)R.leave();R=null;code='';seats={w:'',b:''};names={w:'',b:''};moves=[];state=C.fromFen(START);result='';msg='';clock=freshClock();try{sessionStorage.removeItem('hsk-chess-room')}catch(e){}history.replaceState(null,'',location.pathname);render()}
 function sanList(){var s=C.fromFen(START),out=[];moves.forEach(function(u,i){var m=find(s,u);if(!m)return;out.push({n:Math.floor(i/2)+1,side:i%2?'b':'w',san:C.san(s,m)});s=C.apply(s,m)});return out}
