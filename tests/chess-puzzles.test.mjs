@@ -51,4 +51,8 @@ test('trainer loads 100 source rows and displays the first verified puzzle', asy
   assert.match(puzzleHost.innerHTML, /100 шатрын бодлого/);
   assert.match(puzzleHost.innerHTML, /1 \/ 100/);
   assert.ok(storage.has('hsk-chess-puzzles-cc0-v1'));
+  const clickSquare = (square) => puzzleHost.click({ target: { closest() { return { dataset: { at: String(square) }, hasAttribute() { return false; } }; } } });
+  clickSquare(20); clickSquare(52); // black e7-e5 solves the sample puzzle.
+  assert.match(puzzleHost.innerHTML, /解题成功/);
+  assert.ok(JSON.parse(storage.get('hsk-chess-puzzle-progress-v1')).id000);
 });
