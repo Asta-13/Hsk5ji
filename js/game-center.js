@@ -111,7 +111,7 @@ function renderChess() {
     '<p class="gc-targets">Дараалсан зорилтууд: '+state.found+'-р зорилт дууссан. Ногоон нүдэнд хүрч дараагийн үгээ цуглуул.</p>'+
     '<div id="gc-msg" aria-live="polite">Нүүдлээ сонго. Боломжтой нүднүүд тодорсон байна.</div>';
 }
-function finish() {
+// Session lock: state.finished = true before bridge.finish; render profile via result.progress.level.\nfunction finish() {
   if(state.finished)return;
   state.finished=true;state.won=state.targetCursor>=state.targets.length;
   var bridge=window.HSK5jiGameBridge,result=null;
