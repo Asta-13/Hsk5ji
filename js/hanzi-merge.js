@@ -88,7 +88,7 @@ function addCard() {
   button.id = 'gc-merge-card';
   button.className = 'gc-card';
   button.setAttribute('data-hm-start', '');
-  button.innerHTML = '<i>⚔️</i><b>Hanzi Merge Tactics</b><small>Ханзны 2 эсвэл 3 бүтцийн хэсгийг нийлүүлж утгыг нь сур.</small>';
+  button.innerHTML = '<i>⚔️</i><b>Hanzi Merge Tactics</b><small>64 ханз · 2–3 бүтцийн хэсгийг нийлүүлж Монгол утгыг нь сур.</small>';
   grid.appendChild(button);
 }
 
@@ -218,7 +218,7 @@ function merge() {
     state.combo = 0;
     state.tower = Math.max(0, state.tower - 10);
     state.selected = [];
-    state.message = 'Энэ хоёр хэсэг нийлж зорьсон ханзыг үүсгэхгүй. −10% энерги.';
+    state.message = 'Эдгээр ' + requiredParts + ' хэсэг зорилтот ханзыг үүсгэхгүй. −10% энерги.';
     if (state.tower <= 0) { finish(); return; }
     render();
     return;
