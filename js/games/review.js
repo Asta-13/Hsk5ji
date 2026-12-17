@@ -13,6 +13,7 @@ function esc(v){return W.esc(v)}
 function pool(){var p=words.filter(function(w){return !level||w.lv===level});if(mode==='wrong'){var keys={};wrong.forEach(function(w){keys[w.h+'|'+w.lv]=1});p=p.filter(function(w){return keys[w.h+'|'+w.lv]})}return p}
 function makeQuestion(){
  var p=pool(),base=p;
+ if(mode==='wrong'&&!p.length)return null;
  if(base.length<4){base=words.filter(function(w){return !level||w.lv===level})}
  if(base.length<4)base=words;
  if(!base.length)return null;
