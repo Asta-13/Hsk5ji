@@ -1,6 +1,70 @@
 {
   "items": [
     {
+      "id": "workflow-2026-12-18-words5-0071",
+      "kind": "video",
+      "level": 3,
+      "title": "📚 Өнөөдрийн хэрэгтэй үгс · HSK 3 · 71/200",
+      "titleZh": "汉字老师 · HSK 视频课",
+      "srcType": "file",
+      "src": "https://raw.githubusercontent.com/Asta-13/Hsk5ji/reels/days/2026-12-18/words5-0071.mp4",
+      "lines": [
+        {
+          "zh": "总结",
+          "mn": "дүгнэх",
+          "pinyin": "zǒng jié"
+        },
+        {
+          "zh": "表示",
+          "mn": "илэрхийлэх",
+          "pinyin": "biǎo shì"
+        },
+        {
+          "zh": "互联网",
+          "mn": "интернет",
+          "pinyin": "hù lián wǎng"
+        },
+        {
+          "zh": "对象",
+          "mn": "объект, зорилтот зүйл; хос",
+          "pinyin": "duì xiàng"
+        },
+        {
+          "zh": "电视剧",
+          "mn": "олон ангит кино, цуврал кино",
+          "pinyin": "diàn shì jù"
+        },
+        {
+          "zh": "积极性",
+          "mn": "идэвх, санаачилга",
+          "pinyin": "jī jí xìng"
+        },
+        {
+          "zh": "看起来",
+          "mn": "харахад, шиг харагдах",
+          "pinyin": "kàn qǐ lai"
+        },
+        {
+          "zh": "连续剧",
+          "mn": "олон ангит кино",
+          "pinyin": "lián xù jù"
+        },
+        {
+          "zh": "能不能",
+          "mn": "чадах уу, болох уу",
+          "pinyin": "néng bùnéng"
+        },
+        {
+          "zh": "事实上",
+          "mn": "үнэндээ",
+          "pinyin": "shì shí shàng"
+        }
+      ],
+      "auto": false,
+      "workflow": true,
+      "createdAt": "2026-12-18"
+    },
+    {
       "id": "workflow-2026-12-18-words5-0070",
       "kind": "video",
       "level": 3,
@@ -124,6 +188,19 @@
           "pinyin": "zhǐ shì"
         }
       ],
+      "auto": false,
+      "workflow": true,
+      "createdAt": "2026-12-18"
+    },
+    {
+      "id": "workflow-2026-12-18-scene-0017",
+      "kind": "video",
+      "level": 2,
+      "title": "Ярианы дасгал · 🎬 在图书馆 — Номын санд",
+      "titleZh": "汉字老师 · HSK 视频课",
+      "srcType": "file",
+      "src": "https://raw.githubusercontent.com/Asta-13/Hsk5ji/reels/days/2026-12-18/scene-0017.mp4",
+      "lines": [],
       "auto": false,
       "workflow": true,
       "createdAt": "2026-12-18"
@@ -795,5 +872,5 @@
       "createdAt": "2026-12-16"
     }
   ],
-  "updated_at": "2026-12-17T19:55:53.791222+00:00"
+  "updated_at": "2026-12-17T23:31:37.056848+00:00"
 }
