@@ -22,7 +22,7 @@ test('Chess targets are generated on a reachable knight path', () => {
   assert.match(js, /function knightMoves\(square\)/);
   assert.match(js, /function makeReachableTargets\(start, count\)/);
   assert.match(js, /knightMoves\(current\)\.filter\(function \(n\) \{ return !visited\[n\]; \}\)/);
-  assert.match(js, /state\.targets = makeReachableTargets\(0, 3\)/);
+  assert.match(js, /targets: makeReachableTargets\(0, 3\)/);
   assert.match(js, /knightMoves\(state\.knight\)\.indexOf\(next\) < 0/);
 });
 
