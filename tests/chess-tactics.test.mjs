@@ -32,3 +32,12 @@ test('Chess progress and XP persist locally', () => {
 test('Chess module parses as valid JavaScript', () => {
   assert.doesNotThrow(() => new Function(chess));
 });
+
+test('Mate-in-2 generator produces a verified puzzle at runtime', async () => {
+  const { runInNewContext } = await import('node:vm');
+  const root = { innerHTML: '', textContent: '', addEventListener() {}, querySelector() { return null; } };
+  const document = { getElementById(id) { return id === 'chessTactics' ? root : null; }, addEventListener() {} };
+  const localStorage = { getItem() { return null; }, setItem() {} };
+  runInNewContext(chess, { document, localStorage, console, setTimeout, clearTimeout });
+  assert.match(root.innerHTML, /Mate-in-2/);
+});
