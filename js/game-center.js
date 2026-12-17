@@ -1,91 +1,150 @@
-(function(){
+(function () {
 'use strict';
-var el=document.getElementById('gameCenter');if(!el)return;
-var W=[],G=[],S={mode:'',deck:[],i:0,score:0,streak:0,found:0,selected:[],timer:null,sec:0,correctWords:[],sessionId:'',rewarded:false};
-var KEY='hsk-game-center-v1';
-function esc(s){return String(s||'').replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
-function mix(a){a=a.slice();for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=a[i];a[i]=a[j];a[j]=t}return a}
-function stats(){try{return JSON.parse(localStorage.getItem(KEY)||'{}')}catch(e){return {}}}
-function save(){var x=stats();x.games=(x.games||0)+1;x.best=Math.max(x.best||0,S.score);var bridge=window.HSK5jiGameBridge,result=null;if(!S.rewarded&&bridge&&bridge.finish){result=bridge.finish(S.sessionId,S.score,S.correctWords);S.rewarded=!!(result&&result.ok)}if(!S.rewarded){x.xp=(x.xp||0)+S.score}try{localStorage.setItem(KEY,JSON.stringify(x))}catch(e){}return result}
-function init(){
- var raw=window.DATA&&DATA.HSKRAW||{},dict={};
- String(DATA.HSKMN_RAW||'').split('|').forEach(function(p){var i=p.indexOf('=');if(i>0)dict[p.slice(0,i)]=p.slice(i+1)});
- Object.keys(raw).forEach(function(l){String(raw[l]).split(',').forEach(function(p){var x=p.split('|'),h=(x[0]||'').trim(),py=(x[1]||'').trim();if(h&&py&&dict[h]&&!py.includes('/')&&Array.from(h).length<=5)W.push({h:h,p:py,m:dict[h],lv:+l})})});
- W=W.filter(function(w,i,a){return a.findIndex(function(x){return x.h===w.h})===i});
- G=String(DATA.GRAM_RAW||'').split('\n').map(function(p){var x=p.split('|');return x.length>=5?{lv:+x[0],pattern:x[1],meaning:x[2],sentence:x[3],mn:x[4]}:null}).filter(function(x){return x&&x.sentence&&x.mn});
- home();
-}
-function home(){
- var x=stats(),bridge=window.HSK5jiGameBridge,progress=bridge&&bridge.progress?bridge.progress():null;
- var xp=progress&&progress.ready?progress.xp:(x.xp||0),level=progress&&progress.ready?progress.level:Math.floor(Math.sqrt(xp/20))+1;
- el.innerHTML='<div class="gc-head"><div><small>HSK5ji · GAME CENTER</small><h2>Тоглоомын төв</h2><p>Тоглож сурах, оноо цуглуулах, ахицаа харах</p></div><b class="gc-xp">Lv '+level+' · '+xp+' XP</b></div><div class="gc-stats">🎮 '+(x.games||0)+' тоглолт　🏆 Дээд оноо '+(x.best||0)+'　📚 '+W.length+' үг'+(progress&&progress.ready?'　🔥 '+progress.streak+' өдөр':'')+'</div><label class="gc-level">Түвшин <select id="gcLevel"><option value="0">Авто · HSK 1–6</option>'+[1,2,3,4,5,6].map(function(n){return '<option value="'+n+'">HSK '+n+'</option>'}).join('')+'</select></label><div class="gc-grid">'+card('quiz','⚡','Kahoot Sprint','12 секундтэй хурдны quiz')+card('puzzle','🧩','Hanzi Puzzle','Ханзны хэсгүүдийг угсар')+card('sentence','🧠','Sentence Builder','Үг, дүрэм, өгүүлбэрийн бүтцийг угсар')+card('knight','♞','Chess Tactics','Морины нүүдлээр зорилтот үгсийг ол')+'</div><p class="gc-foot">Оноо нэвтэрсэн профайлын XP / Level-тэй нэгтгэгдэнэ. Зөв үгс SRS-д нэг удаа бүртгэгдэнэ.</p>';
-}
-function card(id,ico,title,desc){return '<button class="gc-card" data-start="'+id+'"><i>'+ico+'</i><b>'+title+'</b><small>'+desc+'</small></button>'}
-function pool(){var l=+(document.getElementById('gcLevel')||{}).value||0,p=W.filter(function(w){return !l||w.lv===l});return p.length>=8?p:W}
-function frame(title,desc){el.innerHTML='<div class="gc-top"><button data-home>← Буцах</button><b>● ROUND</b></div><h2>'+title+'</h2><p>'+desc+'</p><div class="gc-stats"><span id="gc-step"></span><b id="gc-score">0 XP</b><span id="gc-clock"></span></div><div class="gc-bar"><i id="gc-fill"></i></div><div id="gc-stage"></div><div id="gc-msg" aria-live="polite"></div><div id="gc-actions"></div>'}
-function update(){document.getElementById('gc-step').textContent=(S.i+1)+' / '+S.deck.length;document.getElementById('gc-score').textContent=S.score+' XP';document.getElementById('gc-fill').style.width=(S.i/S.deck.length*100)+'%'}
-function msg(t,good){var e=document.getElementById('gc-msg');e.textContent=t;e.className=good?'good':'bad'}
-function end(){if(S.finished)return;S.finished=true;clearInterval(S.timer);var reward=save(),progress=reward&&reward.progress;el.innerHTML='<div class="gc-result"><div>🏆</div><h2>Тоглолт дууслаа</h2><strong>'+S.score+' XP</strong><p>Зөв: '+S.found+' · Алхам: '+S.moves+'</p>'+(progress?'<p class="gc-profile-progress">Профайлын ахиц: Lv '+progress.level+' · Нийт '+progress.xp+' XP</p>':'<p class="gc-profile-progress">Локал ахиц хадгалагдлаа. Профайлаа нэвтэрч синк хийгээрэй.</p>')+'<button class="gc-primary" data-home>Тоглоомын төв</button></div>'}
-function start(m){
- clearInterval(S.timer);S={mode:m,deck:[],i:0,score:0,streak:0,found:0,selected:[],moves:0,timer:null,sec:0,correctWords:[],sessionId:'gc-'+Date.now()+'-'+Math.random().toString(36).slice(2),rewarded:false};
- var p=mix(pool());
- if(m==='quiz'){S.deck=p.slice(0,10);frame('Kahoot Sprint','12 секундэд зөв утгыг сонго. Combo оноо нэмнэ.');quiz()}
- if(m==='puzzle'){S.deck=p.filter(function(w){return Array.from(w.h).length>=2}).slice(0,8);frame('Hanzi Puzzle','Ханзны хэсгүүдийг зөв дарааллаар сонго.');puzzle()}
+var root = document.getElementById('gameCenter');
+if (!root) return;
 
- if(m==='sentence'){S.deck=mix(G.filter(function(g){return g.lv>=3})).slice(0,8);if(!S.deck.length){home();return}frame('Sentence Builder','Өгүүлбэрийн хэсгүүдийг зөв дарааллаар угсар.');sentence()}
- if(m==='knight'){S.deck=p.slice(0,25);frame('Chess Tactics','♞ Морины зөв нүүдлээр гурван зорилтот үгийг ол.');knight()}
+var words = [];
+var state = { score: 0, found: 0, moves: 0, board: [], knight: 0, targets: [], correctWords: [], sessionId: '', finished: false, rewarded: false, level: 0 };
+var KEY = 'hsk-game-center-v1';
+
+function esc(value) {
+  return String(value == null ? '' : value).replace(/[&<>"']/g, function (c) {
+    return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
+  });
 }
-function quiz(){
- if(S.i>=S.deck.length){end();return}update();var w=S.deck[S.i],opts=mix([w].concat(mix(W.filter(function(x){return x.h!==w.h})).slice(0,3)));
- document.getElementById('gc-clock').textContent='⏱ 12s';
- document.getElementById('gc-stage').innerHTML='<div class="gc-hanzi">'+esc(w.h)+'</div><div class="gc-pinyin">'+esc(w.p)+'</div><h3>Зөв Монгол утгыг сонго</h3><div class="gc-options">'+opts.map(function(x){return '<button data-answer="'+esc(x.h)+'">'+esc(x.m)+'</button>'}).join('')+'</div>';
- S.sec=12;S.timer=setInterval(function(){S.sec--;document.getElementById('gc-clock').textContent='⏱ '+S.sec+'s';if(S.sec<=0){clearInterval(S.timer);S.streak=0;msg('Хугацаа дууслаа · '+w.h+' — '+w.m,false);setTimeout(function(){S.i++;quiz()},800)}},1000);
+function shuffle(items) {
+  var out = items.slice();
+  for (var i = out.length - 1; i > 0; i--) {
+    var j = Math.floor(Math.random() * (i + 1));
+    var temp = out[i]; out[i] = out[j]; out[j] = temp;
+  }
+  return out;
 }
-function puzzle(){
- if(S.i>=S.deck.length){end();return}update();var w=S.deck[S.i];S.word=w;S.tiles=mix(Array.from(w.h).map(function(c,i){return {c:c,id:i}}));S.selected=[];
- document.getElementById('gc-clock').textContent='🧩 Puzzle';
- document.getElementById('gc-stage').innerHTML='<h3>'+esc(w.m)+'</h3><div class="gc-pinyin">'+esc(w.p)+'</div><div id="gc-built">Энд угсарна</div><div class="gc-tiles">'+S.tiles.map(function(t){return '<button data-tile="'+t.id+'">'+esc(t.c)+'</button>'}).join('')+'</div>';
- document.getElementById('gc-actions').innerHTML='<button data-undo>Буцаах</button><button class="gc-primary" data-check>Шалгах</button>';
+function localStats() {
+  try { return JSON.parse(localStorage.getItem(KEY) || '{}'); } catch (error) { return {}; }
 }
-function sentenceTokens(sentence){
- var chars=Array.from(String(sentence||'')),out=[],i=0,dict=W.map(function(w){return w.h}).filter(Boolean).sort(function(a,b){return b.length-a.length});
- while(i<chars.length){
-  if(/[，。！？；、,.!?;：:]/.test(chars[i])){out.push(chars[i++]);continue}
-  var hit='';
-  for(var n=0;n<dict.length;n++){var candidate=dict[n];if(candidate.length>1&&chars.slice(i,i+candidate.length).join('')===candidate){hit=candidate;break}}
-  if(!hit)hit=chars[i];
-  out.push(hit);i+=Array.from(hit).length;
- }
- return out;
+function home() {
+  var stats = localStats();
+  var bridge = window.HSK5jiGameBridge;
+  var progress = bridge && bridge.progress ? bridge.progress() : null;
+  var xp = progress && progress.ready ? progress.xp : (stats.xp || 0);
+  var level = progress && progress.ready ? progress.level : Math.floor(Math.sqrt(xp / 20)) + 1;
+  root.innerHTML =
+    '<div class="gc-head"><div><small>HSK5ji · GAME CENTER</small><h2>Тоглоомын төв</h2><p>Стратеги, ханзны бүтцээр сурах тоглоомууд</p></div><b class="gc-xp">Lv ' + level + ' · ' + xp + ' XP</b></div>' +
+    '<div class="gc-stats">🎮 ' + (stats.games || 0) + ' тоглолт　🏆 Дээд оноо ' + (stats.best || 0) + '　📚 ' + words.length + ' үг' + (progress && progress.ready ? '　🔥 ' + progress.streak + ' өдөр' : '') + '</div>' +
+    '<label class="gc-level">Түвшин <select id="gcLevel"><option value="0">Авто · HSK 1–6</option>' +
+    [1, 2, 3, 4, 5, 6].map(function (n) { return '<option value="' + n + '">HSK ' + n + '</option>'; }).join('') +
+    '</select></label><div class="gc-grid">' +
+    '<button class="gc-card" data-chess-start><i>♞</i><b>Chess Tactics</b><small>Морины нүүдлээр зорилтот үгсийг ол. Логик ба үгийн сангаа хамт хөгжүүл.</small></button>' +
+    '</div><p class="gc-foot">Hanzi Merge Tactics нь тусдаа ханзны puzzle тоглоом. Энд давхардсан quiz болон өгүүлбэр угсрах тоглоомуудыг үлдээгээгүй.</p>';
 }
-function sentence(){
- if(S.i>=S.deck.length){end();return}
- update();var q=S.deck[S.i],parts=sentenceTokens(q.sentence);
- if(parts.length>12){parts=parts.reduce(function(a,v){if(a.length<11)a.push(v);else a[a.length-1]+=v;return a},[])}
- S.q=q;S.parts=mix(parts);S.selected=[];S.hintUsed=false;
- document.getElementById('gc-clock').textContent='HSK '+q.lv;
- document.getElementById('gc-stage').innerHTML='<div class="gc-pattern"><b>'+esc(q.pattern)+'</b><p>'+esc(q.meaning)+'</p><small>Жишээний утга: '+esc(q.mn)+'</small></div><div id="gc-built">Өгүүлбэрээ үг, цэг тэмдгээр нь зөв угсар</div><div class="gc-tiles">'+S.parts.map(function(v,i){return '<button data-part="'+i+'">'+esc(v)+'</button>'}).join('')+'</div>';
- document.getElementById('gc-actions').innerHTML='<button data-undo>Буцаах</button><button data-sentence-hint>Санамж · −5 XP</button><button class="gc-primary" data-check-sentence>Шалгах</button>';
+function knightMoves(square) {
+  var x = square % 5, y = Math.floor(square / 5), out = [];
+  [[1, 2], [2, 1], [-1, 2], [-2, 1], [1, -2], [2, -1], [-1, -2], [-2, -1]].forEach(function (d) {
+    var nx = x + d[0], ny = y + d[1];
+    if (nx >= 0 && nx < 5 && ny >= 0 && ny < 5) out.push(ny * 5 + nx);
+  });
+  return out;
 }
-function knight(){
- S.board=mix(S.deck).slice(0,25);S.knight=0;S.targets=mix([5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23,24]).slice(0,3);S.found=0;S.moves=0;drawBoard();
+function makeReachableTargets(start, count) {
+  var path = [], current = start, visited = { [start]: true };
+  for (var i = 0; i < count; i++) {
+    var choices = shuffle(knightMoves(current).filter(function (n) { return !visited[n]; }));
+    if (!choices.length) break;
+    current = choices[0]; visited[current] = true; path.push(current);
+  }
+  return path;
 }
-function drawBoard(){
- document.getElementById('gc-step').textContent=S.found+' / 3 зорилт';document.getElementById('gc-clock').textContent='♞ Нүүдэл '+S.moves;
- document.getElementById('gc-stage').innerHTML='<div class="gc-board">'+S.board.map(function(w,i){var k=i===S.knight,done=S.targets.indexOf(i)<0;return '<button class="'+(k?'knight ':'')+(done?'done':'')+'" data-square="'+i+'" '+'><b>'+(k?'♞':esc(w.h))+'</b><small>'+(!done?esc(w.m):'')+'</small></button>'}).join('')+'</div><p class="gc-targets">Зорилтууд: '+S.targets.map(function(i){return esc(S.board[i].m)}).join(' · ')+'</p>';
+function startChess() {
+  var select = document.getElementById('gcLevel');
+  state.level = +(select || {}).value || 0;
+  var pool = words.filter(function (w) { return !state.level || w.lv === state.level; });
+  if (pool.length < 25) pool = words;
+  if (pool.length < 25) {
+    root.querySelector('.gc-foot').textContent = 'Энэ түвшинд тоглоом эхлүүлэх үг хүрэлцэхгүй байна.';
+    return;
+  }
+  var picked = shuffle(pool).slice(0, 25);
+  state = { score: 0, found: 0, moves: 0, board: picked, knight: 0, targets: makeReachableTargets(0, 3), correctWords: [], sessionId: 'chess-' + Date.now() + '-' + Math.random().toString(36).slice(2), finished: false, rewarded: false, level: state.level };
+  if (state.targets.length < 3) { state.targets = makeReachableTargets(0, 2); }
+  renderChess();
 }
-function legal(a,b){var x=Math.abs(a%5-b%5),y=Math.abs(Math.floor(a/5)-Math.floor(b/5));return (x===1&&y===2)||(x===2&&y===1)}
-function next(){S.i++;if(S.mode==='quiz')quiz();else if(S.mode==='puzzle')puzzle();else sentence()}
-el.addEventListener('click',function(e){
- var b=e.target.closest('button');if(!b)return;
- if(b.hasAttribute('data-home')){clearInterval(S.timer);home();return}
- if(b.dataset.start){start(b.dataset.start);return}
- if(b.dataset.answer&&S.mode==='quiz'){clearInterval(S.timer);var w=S.deck[S.i],ok=b.dataset.answer===w.h;if(ok){S.found++;S.streak++;S.correctWords.push(w);S.score+=Math.max(5,S.sec)+Math.min(10,S.streak*2);msg('Зөв! '+w.h+' · '+w.p+' · '+w.m,true)}else{S.streak=0;msg('Зөв хариулт: '+w.h+' — '+w.m,false)}setTimeout(function(){S.i++;quiz()},850);return}
- if(b.dataset.tile!=null||b.dataset.part!=null){var id=+(b.dataset.tile!=null?b.dataset.tile:b.dataset.part);if(S.selected.includes(id))return;S.selected.push(id);b.disabled=true;document.getElementById('gc-built').textContent=S.selected.map(function(n){return S.mode==='puzzle'?S.tiles.find(function(t){return t.id===n}).c:S.parts[n]}).join('');return}
- if(b.hasAttribute('data-sentence-hint')&&S.mode==='sentence'){if(!S.hintUsed){S.hintUsed=true;S.score=Math.max(0,S.score-5)}var target=sentenceTokens(S.q.sentence);msg('Эхний хэсэг: '+target[0]+' · Санамж хэрэглэсэн тул 5 XP хасагдлаа.',false);document.getElementById('gc-score').textContent=S.score+' XP';return}
- if(b.hasAttribute('data-undo')){S.selected.pop();el.querySelectorAll('[data-tile],[data-part]').forEach(function(x){var id=+(x.dataset.tile!=null?x.dataset.tile:x.dataset.part);x.disabled=S.selected.includes(id)});document.getElementById('gc-built').textContent=S.selected.map(function(n){return S.mode==='puzzle'?S.tiles.find(function(t){return t.id===n}).c:S.parts[n]}).join('')||'Энд угсарна';return}
- if(b.hasAttribute('data-check')||b.hasAttribute('data-check-sentence')){var guess=S.selected.map(function(n){return S.mode==='puzzle'?S.tiles.find(function(t){return t.id===n}).c:S.parts[n]}).join(''),ok=guess===(S.mode==='puzzle'?S.word.h:S.q.sentence);if(ok){S.found++;if(S.mode==='puzzle')S.correctWords.push(S.word);S.score+=S.mode==='puzzle'?20:30;msg(S.mode==='puzzle'?'Зөв ханз угсарлаа!':'Зөв өгүүлбэр! '+S.q.sentence+' · '+S.q.mn,true);setTimeout(next,1200)}else msg('Дараалал буруу байна. Дахин оролдоорой.',false);return}
- if(b.dataset.square!=null){var n=+b.dataset.square;if(!legal(S.knight,n)){msg('Морины нүүдэл L хэлбэртэй: 2+1 нүд.',false);return}S.knight=n;S.moves++;var i=S.targets.indexOf(n);if(i>=0){S.targets.splice(i,1);S.found++;S.correctWords.push(S.board[n]);S.score+=30;msg('Зорилтот үг оллоо! +30 XP',true)}else msg('Нүүдэл зөв. Дараагийн зорилтоо хай.',true);if(!S.targets.length){setTimeout(end,700);return}drawBoard()}
+function renderChess() {
+  if (state.finished) return;
+  root.innerHTML =
+    '<div class="gc-top"><button data-game-home>← Буцах</button><b>♞ CHESS TACTICS</b></div>' +
+    '<h2>Зорилтот үгсийг ол</h2><p>Морины нүүдэл L хэлбэртэй: 2+1 нүд. Дараах Монгол утгуудтай үгийг ол.</p>' +
+    '<div class="gc-stats"><span id="gc-step">' + state.found + ' / ' + state.targets.length + ' зорилт</span><b id="gc-score">' + state.score + ' XP</b><span>Нүүдэл ' + state.moves + '</span></div>' +
+    '<div class="gc-bar"><i style="width:' + (state.found / state.targets.length * 100) + '%"></i></div>' +
+    '<div class="gc-board">' + state.board.map(function (word, index) {
+      var current = index === state.knight;
+      var target = state.targets.indexOf(index) >= 0;
+      return '<button class="' + (current ? 'knight ' : '') + (target ? 'target' : '') + '" data-square="' + index + '"' + (current ? 'aria-current="step"' : '') + '><b>' + (current ? '♞' : esc(word.h)) + '</b><small>' + (target ? esc(word.m) : '') + '</small></button>';
+    }).join('') + '</div>' +
+    '<p class="gc-targets">Зорилтууд: ' + state.targets.map(function (index) { return esc(state.board[index].m); }).join(' · ') + '</p>' +
+    '<div id="gc-msg" aria-live="polite">Нэг нүүдлээр зөв байрлал руу оч.</div>';
+}
+function finish() {
+  if (state.finished) return;
+  state.finished = true;
+  var bridge = window.HSK5jiGameBridge, result = null;
+  if (bridge && typeof bridge.finish === 'function') {
+    try { result = bridge.finish(state.sessionId, state.score, state.correctWords); } catch (error) {}
+  }
+  state.rewarded = !!(result && result.ok);
+  var stats = localStats();
+  stats.games = (stats.games || 0) + 1;
+  stats.best = Math.max(stats.best || 0, state.score);
+  if (!state.rewarded) stats.xp = (stats.xp || 0) + state.score;
+  try { localStorage.setItem(KEY, JSON.stringify(stats)); } catch (error) {}
+  root.innerHTML = '<div class="gc-result"><div>🏆</div><h2>Тоглолт дууслаа!</h2><strong>' + state.score + ' XP</strong><p>Олсон үг: ' + state.found + ' · Нүүдэл: ' + state.moves + '</p>' +
+    (result && result.progress ? '<p class="gc-profile-progress">Профайл: Lv ' + result.progress.level + ' · ' + result.progress.xp + ' XP</p>' : '') +
+    '<button data-chess-replay>Дахин тоглох</button><button data-game-home>Тоглоомын төв</button></div>';
+}
+root.addEventListener('click', function (event) {
+  var button = event.target.closest('button');
+  if (!button || !root.contains(button)) return;
+  if (button.hasAttribute('data-chess-start')) { startChess(); return; }
+  if (button.hasAttribute('data-chess-replay')) { startChess(); return; }
+  if (button.hasAttribute('data-game-home')) { home(); return; }
+  if (button.dataset.square != null && !state.finished) {
+    var next = +button.dataset.square;
+    if (knightMoves(state.knight).indexOf(next) < 0) {
+      var msg = root.querySelector('#gc-msg');
+      if (msg) msg.textContent = 'Боломжгүй нүүдэл. Морины нүүдэл L хэлбэртэй байна.';
+      return;
+    }
+    state.knight = next;
+    state.moves++;
+    var targetIndex = state.targets.indexOf(next);
+    if (targetIndex >= 0) {
+      state.targets.splice(targetIndex, 1);
+      state.found++;
+      var word = state.board[next];
+      state.correctWords.push(word);
+      state.score += 30;
+      if (!state.targets.length) { finish(); return; }
+    }
+    renderChess();
+  }
 });
-if(window.DATA&&DATA.HSKRAW&&DATA.HSKMN_RAW)init();else window.addEventListener('hsk:data-ready',init,{once:true});
+function init() {
+  var raw = window.DATA && window.DATA.HSKRAW || {}, dict = {};
+  String(window.DATA.HSKMN_RAW || '').split('|').forEach(function (part) {
+    var index = part.indexOf('=');
+    if (index > 0) dict[part.slice(0, index)] = part.slice(index + 1);
+  });
+  Object.keys(raw).forEach(function (level) {
+    String(raw[level]).split(',').forEach(function (part) {
+      var row = part.split('|'), hanzi = (row[0] || '').trim(), pinyin = (row[1] || '').trim();
+      if (hanzi && pinyin && dict[hanzi] && !pinyin.includes('/') && Array.from(hanzi).length <= 5) {
+        words.push({ h: hanzi, p: pinyin, m: dict[hanzi], lv: +level });
+      }
+    });
+  });
+  words = words.filter(function (word, index, all) { return all.findIndex(function (item) { return item.h === word.h; }) === index; });
+  home();
+}
+if (window.DATA && DATA.HSKRAW && DATA.HSKMN_RAW) init();
+else window.addEventListener('hsk:data-ready', init, { once: true });
 })();
