@@ -126,8 +126,8 @@
   var F={mode:'today',lv:0,ids:[],i:0,flipped:false,dir:'zh',shuffle:false,ok:0,no:0,busy:false,customList:''};
   var HPOOL={},H4POOL=null,H4MAP={};
   function hsk4Pool(){if(H4POOL)return H4POOL;H4POOL=(DATA.HSK4OFFICIAL||[]).map(function(x){var w={h:x.word,p:x.pinyin,m:x.translation,part:x.partOfSpeech||'',id:'h4:'+x.id,l:4,hsk4:1};H4MAP[w.id]=w;return w});return H4POOL}
-  function hsk4Learned(){return hasProfile()&&Array.isArray(S.profile.hsk4Learned)?S.profile.hsk4Learned:[]}
-  function saveHsk4Learned(list){if(!hasProfile())return;S.profile.hsk4Learned=list;pPatch({hsk4Learned:list})}
+  function hsk4Learned(){if(hasProfile()&&Array.isArray(S.profile.hsk4Learned))return S.profile.hsk4Learned;try{return JSON.parse(localStorage.getItem('hsk4-learned-v1')||'[]')}catch(e){return []}}
+  function saveHsk4Learned(list){try{localStorage.setItem('hsk4-learned-v1',JSON.stringify(list))}catch(e){}if(hasProfile()){S.profile.hsk4Learned=list;pPatch({hsk4Learned:list})}}
   function markHsk4Learned(id,on){var a=hsk4Learned().slice(),i=a.indexOf(id);if(on&&i<0)a.push(id);if(!on&&i>=0)a.splice(i,1);saveHsk4Learned(a)}
   function hskPool(){
     var k=0;if(HPOOL[k])return HPOOL[k];var R=HR(),out=[],seen={};
@@ -309,7 +309,7 @@
   }
   function renderModes(){
     var L={today:'mToday',due:'mDue',srs:'mSrs',all:'mAll',hsk:'mHsk',hsk4new:'HSK4 · Шинэ үг',hsk4saved:'HSK4 · Сурсан үг',custom:'Миний жагсаалт'};
-    var modes=['today','due'].concat(hasProfile()?['srs']:[],['all','hsk','hsk4new'].concat(hasProfile()?['hsk4saved']:[]));
+    var modes=['today','due'].concat(hasProfile()?['srs']:[],['all','hsk','hsk4new','hsk4saved']);
     if(F.customList&&selectedWordList())modes.push('custom');
     $('modes').innerHTML=modes.map(function(k){return '<button class="chip" type="button" data-m="'+k+'" aria-pressed="'+(F.mode===k)+'">'+(L[k].indexOf('m')===0?T(L[k]):L[k])+'<small>'+ids(k).length+'</small></button>'}).join('');
     renderWordListTools();
@@ -358,7 +358,7 @@
       :'<div class="big" lang="zh">'+esc(w.h)+'</div><div class="pin">'+esc(w.p)+'</div>'+(w.e?'<div class="ex" lang="zh">'+esc(w.e)+'</div>':'');
     var pct=Math.round(F.i/F.ids.length*100);
     deck.innerHTML='<div class="deckbar"><span>'+(F.i+1)+' / '+F.ids.length+' · <span class="badge">HSK '+w.l+'</span></span><span>'+T('deckStat',{a:F.ok,b:F.no})+'</span></div>'+
-      (hasProfile()?'<div class="row" style="justify-content:flex-end;flex-wrap:wrap"><button class="chip" type="button" id="deckAddList">＋ Жагсаалтад нэмэх</button>'+(w.hsk4?'<button class="chip" type="button" id="hsk4Save">'+(hsk4Learned().indexOf(w.id)>=0?'✓ Хадгалсан':'☆ Сурсан үгт хадгалах')+'</button>':'')+'</div>':'')+
+      ('<div class="row" style="justify-content:flex-end;flex-wrap:wrap">'+(hasProfile()?'<button class="chip" type="button" id="deckAddList">＋ Жагсаалтад нэмэх</button>':'')+(w.hsk4?'<button class="chip" type="button" id="hsk4Save">'+(hsk4Learned().indexOf(w.id)>=0?'✓ Хадгалсан':'☆ Сурсан үгт хадгалах')+'</button>':'')+'</div>')+
       '<div class="bar"><i style="width:'+pct+'%"></i></div>'+(F.flipped?'':'<div class="hint" style="text-align:center;margin:0">'+T('recallHint')+'</div><div class="recall"><i></i></div>')+
       '<div class="stage"><div class="cardx'+(F.flipped?' flipped':'')+'" id="cardx" tabindex="0" role="button" aria-label="'+esc(T('flipLbl'))+'"><div class="inner">'+
       '<div class="face">'+front+(zh&&!ear?'<button class="spk" type="button" data-spk aria-label="'+esc(T('spkLbl'))+'">'+SPK+'</button>':'')+'<span class="tap">'+T('tapHint')+'</span></div>'+
