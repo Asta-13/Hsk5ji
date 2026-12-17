@@ -1,9 +1,9 @@
 (function(){
 'use strict';
-var host=document.getElementById('chessPuzzleTrainer'),C=window.HSKChessCore;if(!host||!C)return;
+var host=document.getElementById('chessPuzzleTrainer'),C=(typeof window!=='undefined'?window:globalThis).HSKChessCore;if(!host||!C)return;
 var URL='https://huggingface.co/datasets/manoletre/chess-puzzles-1k/raw/main/benchmark.csv',CACHE='hsk-chess-puzzles-cc0-v1',PROGRESS='hsk-chess-puzzle-progress-v1';
 var vocab={mateIn1:['一步杀','yíbù shā','Нэг нүүдлийн мат'],mateIn2:['两步杀','liǎngbù shā','Хоёр нүүдлийн мат'],fork:['双重攻击','shuāngchóng gōngjī','Давхар довтолгоо'],pin:['牵制','qiānzhì','Хавчилт'],skewer:['串击','chuànjī','Шорлох'],discoveredAttack:['闪击','shǎnjī','Нээж довтлох'],deflection:['引离','yǐnlí','Хамгаалагчийг холдуулах'],attraction:['引入','yǐnrù','Байрлалд татах'],hangingPiece:['悬子','xuánzǐ','Хамгаалалтгүй бод'],endgame:['残局','cánjú','Төгсгөлийн тоглолт'],defensiveMove:['防守','fángshǒu','Хамгаалалтын нүүдэл'],mixed:['综合战术','zōnghé zhànshù','Холимог тактик']};
-var puzzles=[],current=0,state=null,step=0,selected=-1,history=[],busy=false,solved={},xp=0,message='',hinted=false;
+var puzzles=[],current=0,state=null,step=0,selected=-1,history=[],busy=false,solved={},xp=Number(localStorage.getItem('hsk-chess-puzzle-xp')||0)||0,message='',hinted=false;
 try{solved=JSON.parse(localStorage.getItem(PROGRESS)||'{}')||{}}catch(e){solved={}}
 function csv(text){var rows=[],row=[],field='',q=false;for(var i=0;i<text.length;i++){var ch=text[i];if(q){if(ch==='"'&&text[i+1]==='"'){field+='"';i++}else if(ch==='"')q=false;else field+=ch}else if(ch==='"')q=true;else if(ch===','){row.push(field);field=''}else if(ch==='\n'){row.push(field);rows.push(row);row=[];field=''}else if(ch!=='\r')field+=ch}if(field||row.length){row.push(field);rows.push(row)}return rows}
 function key(m){return C.moveKey(m)}
