@@ -44,7 +44,7 @@ test('en passant works and is rejected when it exposes the king', () => {
 test('promotion offers all four legal pieces and updates the board', () => {
   const s = C.fromFen('4k3/P7/8/8/8/8/8/4K3 w - - 0 1');
   const promotions = C.legal(s).filter(x => C.moveKey(x).startsWith('a7a8'));
-  assert.deepEqual(promotions.map(x => x[2]).sort(), ['b','n','q','r']);
+  assert.equal(promotions.map(x => x[2]).sort().join(','), 'b,n,q,r');
   const next = move(s, 'a7a8q');
   assert.equal(next.b[C.index('a8')], 'Q');
 });
