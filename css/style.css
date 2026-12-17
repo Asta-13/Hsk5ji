@@ -1533,3 +1533,13 @@ input,textarea,select{max-width:100%}
 .h5q-result .btn{margin-left:auto}
 .word-list-tools select,.word-list-tools input{font:inherit;font-size:.9rem;color:var(--fg);background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:9px 11px;min-width:0}
 @media(max-width:480px){.h5q-result{gap:7px}.h5q-result .btn{width:100%}}
+
+
+/* Practice menu: group related modes without hiding any existing exercise. */
+#plMenu>.pl-game-group{grid-column:1/-1;min-width:0;padding:12px;border:1px solid var(--line);border-radius:15px;background:var(--surface)}
+#plMenu .pl-game-group h3{margin:0 0 10px;font-size:.9rem;font-weight:900;color:var(--text)}
+#plMenu .pl-game-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+#plMenu .pl-game-grid>[data-game]{display:flex;min-width:0;min-height:76px;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:6px;padding:10px 8px;border-radius:12px;line-height:1.25;font-size:.88rem}
+#plMenu .pl-game-grid>[data-game="sprint"]{grid-column:1/-1;min-height:60px;flex-direction:row}
+#plMenu .pl-game-grid>[data-game]:active{transform:scale(.98)}
+@media(max-width:360px){#plMenu .pl-game-grid{grid-template-columns:1fr 1fr;gap:6px}#plMenu .pl-game-grid>[data-game]{min-height:68px;padding:8px 5px;font-size:.82rem}}
