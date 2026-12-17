@@ -75,6 +75,14 @@ for(const row of cnJp){requireText(row.m,'cn-jp '+row.c);if(hanziMn[row.c]!==row
 const cedict=loadJson('data/cedict-mn.json');
 for(const [word,value] of Object.entries(cedict))requireText(value,'cedict-mn '+word);
 for(const [word,pair] of Object.entries(examples)){requireText(pair[1],'example translation '+word);if(/[“”]$/.test(pair[1]))throw new Error('Malformed quote in example translation: '+word)}
+const hskExampleWords=[];
+for(let level=1;level<=6;level++)for(const entry of words[level].split(',')){const word=entry.split('|')[0];if(word&&!hskExampleWords.some(x=>x.word===word))hskExampleWords.push({word,level})}
+const hskMissingExamples=hskExampleWords.filter(x=>!examples[x.word]);
+const missingByLevel=Object.fromEntries([1,2,3,4,5,6].map(level=>[level,hskMissingExamples.filter(x=>x.level===level).length]));
+for(const level of [1,2,3])if(missingByLevel[level])throw new Error('HSK '+level+' has '+missingByLevel[level]+' words without example sentences');
+const hskExampleCoverage=(hskExampleWords.length-hskMissingExamples.length)/hskExampleWords.length;
+if(hskExampleCoverage<0.88)throw new Error('HSK example coverage below 88%: '+(hskExampleCoverage*100).toFixed(2)+'%');
+
 const grammarRows=JSON.parse(read('data/grammar.json')).split(String.fromCharCode(10)).filter(Boolean);
 const jiRow=grammarRows.map(x=>x.split('|')).find(x=>x[0]==='1'&&x[1]==='几');
 if(!jiRow||!/ихэвчлэн/i.test(jiRow[2]))throw new Error('几 must not be described as an absolute under-10 rule');
@@ -122,4 +130,5 @@ const falseFriends=loadJson('data/cn-jp-words.json');
 for(const row of falseFriends){requireText(row[2],'Chinese false friend '+row[0]);requireText(row[5],'Japanese false friend '+row[3])}
 
 console.log('Mongolian translation QA passed: '+hskDict.size+' HSK dictionary entries, '+Object.keys(hanziMn).length+' character glosses, '+Object.keys(cedict).length+' CEDICT entries, '+Object.keys(examples).length+' example translations, '+grammarRows.length+' grammar rows, '+official.items.length+' official grammar rows, '+hsk4v.length+' HSK4 and '+hsk5v.entries.length+' HSK5 vocabulary translations, '+book.w.length+' book words, '+courses.length+' lessons, '+scenarios.length+' dialogues, '+talks.sc.length+' role-play scenarios, '+world.items.length+' world facts.');
+console.log('HSK example coverage: '+(hskExampleWords.length-hskMissingExamples.length)+'/'+hskExampleWords.length+' ('+(hskExampleCoverage*100).toFixed(2)+'%), missing by level '+JSON.stringify(missingByLevel));
 console.log('Dataset structural QA passed: '+grammarCount+' grammar rows, '+grammarDuplicates+' duplicate grammar keys, '+Object.keys(words).length+' HSK levels, '+Object.keys(translations).length+' grammar translations, '+mongolian.length+' Mongolian dictionary rows, '+Object.keys(examples).length+' examples.');
