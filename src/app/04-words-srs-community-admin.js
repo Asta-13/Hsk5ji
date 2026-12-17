@@ -288,7 +288,7 @@
     box.innerHTML='<div class="h5q-result '+(ok?'is-correct':'is-wrong')+'" role="status"><span>'+(ok?'✓ Зөв':'✕ Дахин давтаарай')+'</span><b>'+esc(q.correct)+'</b><button type="button" class="btn small" id="h5qNext">'+(H5Q.i+1>=H5Q.items.length?'Үр дүн харах':'Дараагийн үг →')+'</button></div>';
     $('h5qNext').onclick=function(){H5Q.i++;h5qRender();if(H5Q.i>=H5Q.items.length)hkFlush()};
   }
-  h5qMount();
+  // Mounted from 05-hsk-dict-books.js after HSKED and HSKMN are initialized.
   function customWordLists(){return hasProfile()&&S.profile.wordLists&&typeof S.profile.wordLists==='object'?S.profile.wordLists:{}}
   function selectedWordList(){var lists=customWordLists();return lists[F.customList]||null}
   function saveWordLists(lists){if(!hasProfile())return;S.profile.wordLists=lists;pPatch({wordLists:lists})}

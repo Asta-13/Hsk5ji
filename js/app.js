@@ -1910,7 +1910,7 @@ var DATA=window.DATA;
     box.innerHTML='<div class="h5q-result '+(ok?'is-correct':'is-wrong')+'" role="status"><span>'+(ok?'✓ Зөв':'✕ Дахин давтаарай')+'</span><b>'+esc(q.correct)+'</b><button type="button" class="btn small" id="h5qNext">'+(H5Q.i+1>=H5Q.items.length?'Үр дүн харах':'Дараагийн үг →')+'</button></div>';
     $('h5qNext').onclick=function(){H5Q.i++;h5qRender();if(H5Q.i>=H5Q.items.length)hkFlush()};
   }
-  h5qMount();
+  // Mounted from 05-hsk-dict-books.js after HSKED and HSKMN are initialized.
   function customWordLists(){return hasProfile()&&S.profile.wordLists&&typeof S.profile.wordLists==='object'?S.profile.wordLists:{}}
   function selectedWordList(){var lists=customWordLists();return lists[F.customList]||null}
   function saveWordLists(lists){if(!hasProfile())return;S.profile.wordLists=lists;pPatch({wordLists:lists})}
@@ -2213,6 +2213,8 @@ var DATA=window.DATA;
   function hM(h){if(lang!=='mn'){var t=hskI()[lang];if(t&&t[h])return t[h]}return hMn(h)}
   function hP(h,d){return (HSKED[h]&&HSKED[h].p)||d||''}
   function hskMn(){if(!HSKMN){HSKMN={};HSKMN_RAW.split('|').forEach(function(s){var i=s.indexOf('=');if(i>0)HSKMN[s.slice(0,i)]=s.slice(i+1)});BKW.forEach(function(w){if(!HSKMN[w[0]])HSKMN[w[0]]=w[3]})}return HSKMN}
+  // HSK5 quiz reads HSKED/HSKMN; mount only after these stores are initialized.
+  h5qMount();
   function nz(t){return String(t||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase()}
   function toks(q){return nz(q).split(/\s+/).filter(Boolean)}
   /* every space-separated token must appear (pinyin also matches without spaces: canjia = cān jiā) */

@@ -10,6 +10,8 @@
   function hM(h){if(lang!=='mn'){var t=hskI()[lang];if(t&&t[h])return t[h]}return hMn(h)}
   function hP(h,d){return (HSKED[h]&&HSKED[h].p)||d||''}
   function hskMn(){if(!HSKMN){HSKMN={};HSKMN_RAW.split('|').forEach(function(s){var i=s.indexOf('=');if(i>0)HSKMN[s.slice(0,i)]=s.slice(i+1)});BKW.forEach(function(w){if(!HSKMN[w[0]])HSKMN[w[0]]=w[3]})}return HSKMN}
+  // HSK5 quiz reads HSKED/HSKMN; mount only after these stores are initialized.
+  h5qMount();
   function nz(t){return String(t||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase()}
   function toks(q){return nz(q).split(/\s+/).filter(Boolean)}
   /* every space-separated token must appear (pinyin also matches without spaces: canjia = cān jiā) */
