@@ -9,6 +9,7 @@ test('Chinese TTS selects a Mandarin voice and varies prosody by punctuation and
     assert.match(js, /function speakChinese\(/, path + ' missing shared-style TTS helper');
     assert.match(js, /zh-CN/, path + ' missing Mandarin locale');
     assert.match(js, /getVoices/, path + ' missing available Chinese voice selection');
+    assert.match(js, /!window\.speechSynthesis/, path + ' must safely handle browsers without speech synthesis');
     assert.match(js, /question=.*excited=/, path + ' missing expressive punctuation handling');
     assert.match(js, /u\.pitch=/, path + ' missing speaker prosody');
     assert.match(js, /split\(\/\\r\?\\n\/\)/, path + ' must preserve dialogue line boundaries');
