@@ -1,6 +1,70 @@
 {
   "items": [
     {
+      "id": "workflow-2026-12-17-words5-0067",
+      "kind": "video",
+      "level": 3,
+      "title": "📚 Өнөөдрийн хэрэгтэй үгс · HSK 3 · 67/200",
+      "titleZh": "汉字老师 · HSK 视频课",
+      "srcType": "file",
+      "src": "https://raw.githubusercontent.com/Asta-13/Hsk5ji/reels/days/2026-12-17/words5-0067.mp4",
+      "lines": [
+        {
+          "zh": "上来",
+          "mn": "дээш гарч ирэх",
+          "pinyin": "shàng lái"
+        },
+        {
+          "zh": "上去",
+          "mn": "дээш гарах",
+          "pinyin": "shàng qù"
+        },
+        {
+          "zh": "上衣",
+          "mn": "дээл, дээд хувцас",
+          "pinyin": "shàng yī"
+        },
+        {
+          "zh": "设计",
+          "mn": "дизайн, зохион бүтээх",
+          "pinyin": "shè jì"
+        },
+        {
+          "zh": "社会",
+          "mn": "нийгэм",
+          "pinyin": "shè huì"
+        },
+        {
+          "zh": "深入",
+          "mn": "гүнзгийрэх, нэвтрэх",
+          "pinyin": "shēn rù"
+        },
+        {
+          "zh": "生产",
+          "mn": "үйлдвэрлэх",
+          "pinyin": "shēng chǎn"
+        },
+        {
+          "zh": "试题",
+          "mn": "шалгалтын асуулт",
+          "pinyin": "shì tí"
+        },
+        {
+          "zh": "试验",
+          "mn": "туршилт, туршиж үзэх",
+          "pinyin": "shì yàn"
+        },
+        {
+          "zh": "数量",
+          "mn": "тоо хэмжээ",
+          "pinyin": "shù liàng"
+        }
+      ],
+      "auto": false,
+      "workflow": true,
+      "createdAt": "2026-12-17"
+    },
+    {
       "id": "workflow-2026-12-17-words5-0066",
       "kind": "video",
       "level": 3,
@@ -188,6 +252,19 @@
           "pinyin": "lù"
         }
       ],
+      "auto": false,
+      "workflow": true,
+      "createdAt": "2026-12-17"
+    },
+    {
+      "id": "workflow-2026-12-17-scene-0016",
+      "kind": "video",
+      "level": 2,
+      "title": "Ярианы дасгал · 🎬 买衣服 — Хувцас худалдаж авах",
+      "titleZh": "汉字老师 · HSK 视频课",
+      "srcType": "file",
+      "src": "https://raw.githubusercontent.com/Asta-13/Hsk5ji/reels/days/2026-12-17/scene-0016.mp4",
+      "lines": [],
       "auto": false,
       "workflow": true,
       "createdAt": "2026-12-17"
@@ -731,5 +808,5 @@
       "createdAt": "2026-12-15"
     }
   ],
-  "updated_at": "2026-12-16T23:31:49.984028+00:00"
+  "updated_at": "2026-12-17T02:56:12.089303+00:00"
 }
