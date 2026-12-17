@@ -1,6 +1,70 @@
 {
   "items": [
     {
+      "id": "workflow-2026-12-18-words5-0070",
+      "kind": "video",
+      "level": 3,
+      "title": "📚 Өнөөдрийн хэрэгтэй үгс · HSK 3 · 70/200",
+      "titleZh": "汉字老师 · HSK 视频课",
+      "srcType": "file",
+      "src": "https://raw.githubusercontent.com/Asta-13/Hsk5ji/reels/days/2026-12-18/words5-0070.mp4",
+      "lines": [
+        {
+          "zh": "至少",
+          "mn": "наад зах нь",
+          "pinyin": "zhì shǎo"
+        },
+        {
+          "zh": "志愿",
+          "mn": "сайн дурын, хүсэл мөрөөдөл",
+          "pinyin": "zhì yuàn"
+        },
+        {
+          "zh": "制造",
+          "mn": "үйлдвэрлэх",
+          "pinyin": "zhì zào"
+        },
+        {
+          "zh": "重大",
+          "mn": "чухал, том",
+          "pinyin": "zhòng dà"
+        },
+        {
+          "zh": "抓住",
+          "mn": "чанга барих, баривчлах",
+          "pinyin": "zhuā zhù"
+        },
+        {
+          "zh": "专门",
+          "mn": "тусгайлан",
+          "pinyin": "zhuān mén"
+        },
+        {
+          "zh": "专题",
+          "mn": "тусгай сэдэв, тусгай нэвтрүүлэг",
+          "pinyin": "zhuān tí"
+        },
+        {
+          "zh": "准",
+          "mn": "зөвшөөрөх, нарийн",
+          "pinyin": "zhǔn"
+        },
+        {
+          "zh": "资格",
+          "mn": "эрх, шаардлага хангасан байдал",
+          "pinyin": "zī gé"
+        },
+        {
+          "zh": "自身",
+          "mn": "өөрөө, өөрийн",
+          "pinyin": "zì shēn"
+        }
+      ],
+      "auto": false,
+      "workflow": true,
+      "createdAt": "2026-12-18"
+    },
+    {
       "id": "workflow-2026-12-18-words5-0069",
       "kind": "video",
       "level": 3,
@@ -731,5 +795,5 @@
       "createdAt": "2026-12-16"
     }
   ],
-  "updated_at": "2026-12-17T16:31:47.683322+00:00"
+  "updated_at": "2026-12-17T19:55:53.791222+00:00"
 }
