@@ -27,13 +27,12 @@ for (const file of [
 ]) assert.ok(fs.existsSync(path.join(root, file)), `missing ${file}`);
 
 const gameCenter = fs.readFileSync(path.join(root, 'js/game-center.js'), 'utf8');
-for (const mode of ['quiz', 'puzzle', 'sentence', 'knight']) assert.ok(gameCenter.includes("'" + mode + "'"), 'missing Game Center mode: ' + mode);
+assert.ok(gameCenter.includes('data-chess-start'), 'Chess Tactics must remain in Game Center');
 assert.ok(fs.existsSync(path.join(root, 'css/game-center.css')), 'missing Game Center stylesheet');
-assert.ok(!gameCenter.includes("'memory'"), 'redundant Memory Match mode should stay removed');
-assert.ok(gameCenter.includes('sentenceTokens'), 'Sentence Builder must tokenize meaningful Chinese words');
+assert.ok(!gameCenter.includes('Kahoot Sprint') && !gameCenter.includes('Hanzi Puzzle') && !gameCenter.includes('Sentence Builder'), 'duplicate Game Center modes must stay removed');
 assert.ok(gameCenter.includes('HSK5jiGameBridge'), 'Game Center must use the canonical profile XP bridge');
-assert.ok(gameCenter.includes('S.finished=true') && gameCenter.includes('progress.level'), 'game result must award once and show the profile level');
-assert.ok(gameCenter.includes('data-sentence-hint') && gameCenter.includes('S.score-5'), 'Sentence Builder hint must have a visible XP cost');
+assert.ok(gameCenter.includes('state.finished = true') && gameCenter.includes('result.progress.level'), 'game result must award once and show the profile level');
+assert.ok(gameCenter.includes('makeReachableTargets') && gameCenter.includes('knightMoves'), 'Chess targets must be reachable by legal knight moves');
 const xpBridge = fs.readFileSync(path.join(root, 'src/app/04-words-srs-community-admin.js'), 'utf8');
 for (const token of ['window.HSK5jiGameBridge', 'function (sessionId, points, words)', 'addXp(reward)', 'gCorrect({ h: w.h']) assert.ok(xpBridge.includes(token), 'canonical game XP bridge missing ' + token);
 assert.match(fs.readFileSync(path.join(root, 'index.html'), 'utf8'), /id="gameCenter"/);
