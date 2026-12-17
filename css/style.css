@@ -1524,3 +1524,12 @@ input,textarea,select{max-width:100%}
 .mfbar i{transition:width .08s linear}
 .mftop{z-index:3;padding:8px 10px;border-radius:10px;background:rgba(0,0,0,.35);backdrop-filter:blur(6px)}
 @media(max-width:520px){.mfeed{height:calc(100dvh - 260px);min-height:380px;border-radius:12px}.mfside{right:6px;bottom:132px;gap:10px}.mfside button{width:44px;height:44px}.mfcap{left:8px;right:58px;bottom:22px}.mfcenter{width:66px;height:66px}}
+
+/* Compact vocabulary quiz feedback and personal word lists */
+.h5q-result{display:flex;align-items:center;gap:10px;flex-wrap:wrap;border:1px solid var(--line);border-radius:12px;padding:10px 12px;font-size:.88rem}
+.h5q-result span{font-weight:800;color:var(--ok)}
+.h5q-result.is-wrong span{color:var(--bad)}
+.h5q-result b{flex:1;min-width:120px}
+.h5q-result .btn{margin-left:auto}
+.word-list-tools select,.word-list-tools input{font:inherit;font-size:.9rem;color:var(--fg);background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:9px 11px;min-width:0}
+@media(max-width:480px){.h5q-result{gap:7px}.h5q-result .btn{width:100%}}
