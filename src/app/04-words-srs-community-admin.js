@@ -123,7 +123,7 @@
   });
 
   /* ---------- flashcards ---------- */
-  var F={mode:'today',lv:0,ids:[],i:0,flipped:false,dir:'zh',shuffle:false,ok:0,no:0,busy:false};
+  var F={mode:'today',lv:0,ids:[],i:0,flipped:false,dir:'zh',shuffle:false,ok:0,no:0,busy:false,customList:''};
   var HPOOL={};
   function hskPool(){
     var k=0;if(HPOOL[k])return HPOOL[k];var R=HR(),out=[],seen={};
@@ -240,9 +240,11 @@
     var deck=$('deck');if(!deck||$('hsk5Quiz'))return;
     var wrap=document.createElement('section');wrap.id='hsk5Quiz';wrap.className='card';
     wrap.style.cssText='margin-bottom:12px;border:1px solid var(--line);';
-    wrap.innerHTML='<div class="between" style="align-items:center;gap:10px;flex-wrap:wrap"><div><b>🎯 HSK 5 · Утга сонгох</b><div class="hint">Хятад үгэнд тохирох Монгол утгыг 4 сонголтоос ол.</div></div><button type="button" class="btn small" id="h5qStart">Эхлэх</button></div><div id="h5qBody" hidden aria-live="polite" style="margin-top:12px"></div>';
+    wrap.innerHTML='<div class="between" style="align-items:center;gap:10px;flex-wrap:wrap"><div><b>🎯 HSK 5 · Утга сонгох</b><div class="hint" id="h5qPoolCount">Үгийн санг тоолж байна…</div></div><div class="row" style="gap:6px"><select id="h5qSize" aria-label="Нэг удаагийн үгийн тоо" style="width:auto;min-width:82px;padding:7px 9px"><option value="10">10 үг</option><option value="20">20 үг</option><option value="50">50 үг</option><option value="all">Бүгд</option></select><button type="button" class="btn small" id="h5qStart">Холиж эхлэх</button></div></div><div id="h5qBody" hidden aria-live="polite" style="margin-top:8px"></div>';
     deck.parentNode.insertBefore(wrap,deck);
     $('h5qStart').addEventListener('click',function(){h5qStart()});
+    var h5pool=hskPool().filter(function(x){return x.l===5&&hM(x.h)});
+    $('h5qPoolCount').textContent='Нийт '+h5pool.length+' үг · дараалал автоматаар холигдоно';
     wrap.addEventListener('click',function(e){var b=e.target.closest('[data-h5q]');if(!b||H5Q.answered||!H5Q.active)return;h5qAnswer(b.dataset.h5q)});
   }
   function h5qStart(){
@@ -250,8 +252,10 @@
     var due=srsDue(),dueSet={};due.forEach(function(h){dueSet[h]=1});
     pool.sort(function(a,b){return (dueSet[b.h]?1:0)-(dueSet[a.h]?1:0)});
     var fresh=pool.filter(function(x){return !H5Q.seen[x.h]});
-    H5Q.items=h5qPick(fresh.length>=10?fresh:pool,10);H5Q.i=0;H5Q.ok=0;H5Q.active=true;H5Q.answered=false;
-    $('h5qStart').textContent='Дахин эхлэх';h5qRender();
+    var size=$('h5qSize')?$('h5qSize').value:'10',limit=size==='all'?pool.length:Math.max(1,Number(size)||10);
+    var source=fresh.length>=Math.min(limit,10)?fresh:pool;
+    H5Q.items=h5qPick(source,Math.min(limit,source.length));H5Q.i=0;H5Q.ok=0;H5Q.active=true;H5Q.answered=false;
+    $('h5qStart').textContent='Дахин холих';h5qRender();
   }
   function h5qRender(){
     var box=$('h5qBody');if(!box)return;box.hidden=false;
@@ -279,12 +283,16 @@
     hkFlush();
     var buttons=document.querySelectorAll('#h5qBody [data-h5q]');
     buttons.forEach(function(b){var n=Number(b.dataset.h5q);b.disabled=true;if(n===q.correctIndex){b.style.background='var(--ok)';b.style.color='#fff'}else if(n===Number(index)&&!ok){b.style.background='var(--bad)';b.style.color='#fff'}});
-    $('h5qFeedback').textContent=ok?'✓ Зөв! '+q.correct:'✗ Зөв хариулт: '+q.correct;
-    $('h5qFeedback').style.color=ok?'var(--ok)':'var(--bad)';
-    setTimeout(function(){H5Q.i++;h5qRender();if(H5Q.i>=H5Q.items.length)hkFlush()},850);
+    var box=$('h5qBody');
+    box.innerHTML='<div class="h5q-result '+(ok?'is-correct':'is-wrong')+'" role="status"><span>'+(ok?'✓ Зөв':'✕ Дахин давтаарай')+'</span><b>'+esc(q.correct)+'</b><button type="button" class="btn small" id="h5qNext">'+(H5Q.i+1>=H5Q.items.length?'Үр дүн харах':'Дараагийн үг →')+'</button></div>';
+    $('h5qNext').onclick=function(){H5Q.i++;h5qRender();if(H5Q.i>=H5Q.items.length)hkFlush()};
   }
   h5qMount();
+  function customWordLists(){return hasProfile()&&S.profile.wordLists&&typeof S.profile.wordLists==='object'?S.profile.wordLists:{}}
+  function selectedWordList(){var lists=customWordLists();return lists[F.customList]||null}
+  function saveWordLists(lists){if(!hasProfile())return;S.profile.wordLists=lists;pPatch({wordLists:lists})}
   function ids(m){
+    if(m==='custom'){var list=selectedWordList();return list&&Array.isArray(list.ids)?list.ids.filter(function(id){return cw(id)}):[]}
     if(m==='hsk')return hskIds();
     if(m==='srs')return srsDue().map(function(h){return 'h:'+h});
     var ws=wordsArr();if(F.lv)ws=ws.filter(function(w){return w.l===F.lv});
@@ -292,10 +300,32 @@
     ws.sort(function(a,b){return a.id<b.id?-1:1});return ws.map(function(w){return w.id});
   }
   function renderModes(){
-    var L={today:'mToday',due:'mDue',srs:'mSrs',all:'mAll',hsk:'mHsk'};
-    $('modes').innerHTML=['today','due'].concat(hasProfile()?['srs']:[],['all','hsk']).map(function(k){return '<button class="chip" type="button" data-m="'+k+'" aria-pressed="'+(F.mode===k)+'">'+T(L[k])+'<small>'+ids(k).length+'</small></button>'}).join('');
+    var L={today:'mToday',due:'mDue',srs:'mSrs',all:'mAll',hsk:'mHsk',custom:'Миний жагсаалт'};
+    var modes=['today','due'].concat(hasProfile()?['srs']:[],['all','hsk']);
+    if(F.customList&&selectedWordList())modes.push('custom');
+    $('modes').innerHTML=modes.map(function(k){return '<button class="chip" type="button" data-m="'+k+'" aria-pressed="'+(F.mode===k)+'">'+(L[k].indexOf('m')===0?T(L[k]):L[k])+'<small>'+ids(k).length+'</small></button>'}).join('');
+    renderWordListTools();
     $('dirBtn').textContent=T(F.dir==='zh'?'dirHan':F.dir==='mn'?'dirMean':'dirEar');
   }
+  function renderWordListTools(){
+    var sel=$('wordListSelect'),count=$('wordListCount');if(!sel)return;
+    var lists=customWordLists(),keys=Object.keys(lists),current=F.customList;
+    sel.innerHTML='<option value="">Миний жагсаалтууд…</option>'+keys.map(function(k){return '<option value="'+esc(k)+'">'+esc(lists[k].name||'Жагсаалт')+' ('+(Array.isArray(lists[k].ids)?lists[k].ids.length:0)+')</option>'}).join('');
+    sel.value=keys.indexOf(current)>=0?current:'';
+    if(count)count.textContent='Нийт '+hskPool().length+' HSK үг · '+keys.length+' хувийн жагсаалт';
+  }
+  $('wordListCreate').addEventListener('click',function(){
+    if(!hasProfile()){toast('Жагсаалт хадгалахын тулд нэвтэрнэ үү.','think');return}
+    var name=$('wordListName').value.trim();if(!name){$('wordListName').focus();return}
+    var lists=customWordLists(),key='list_'+Date.now().toString(36);lists[key]={name:name.slice(0,32),ids:[]};saveWordLists(lists);F.customList=key;$('wordListName').value='';renderWordListTools();F.mode='custom';startDeck();
+  });
+  $('wordListSelect').addEventListener('change',function(){F.customList=this.value;if(F.customList)F.mode='custom';startDeck()});
+  function addCurrentToWordList(){
+    var list=selectedWordList(),id=F.ids[F.i];if(!list||!id)return;
+    if(list.ids.indexOf(id)>=0){toast('Энэ үг жагсаалтад байна.');return}
+    list.ids.push(id);var lists=customWordLists();lists[F.customList]=list;saveWordLists(lists);renderWordListTools();toast('Үгийг жагсаалтад нэмлээ.','cheer');
+  }
+  $('wordListAddCurrent').addEventListener('click',addCurrentToWordList);
   $('modes').addEventListener('click',function(e){var b=e.target.closest('[data-m]');if(!b)return;F.mode=b.dataset.m;startDeck()});
   $('cLv').addEventListener('change',function(){F.lv=+this.value;startDeck()});
   $('dirBtn').addEventListener('click',function(){F.dir=F.dir==='zh'?'mn':F.dir==='mn'?'ear':'zh';this.setAttribute('aria-pressed',F.dir!=='zh');startDeck()});
@@ -320,6 +350,7 @@
       :'<div class="big" lang="zh">'+esc(w.h)+'</div><div class="pin">'+esc(w.p)+'</div>'+(w.e?'<div class="ex" lang="zh">'+esc(w.e)+'</div>':'');
     var pct=Math.round(F.i/F.ids.length*100);
     deck.innerHTML='<div class="deckbar"><span>'+(F.i+1)+' / '+F.ids.length+' · <span class="badge">HSK '+w.l+'</span></span><span>'+T('deckStat',{a:F.ok,b:F.no})+'</span></div>'+
+      (hasProfile()?'<div class="row" style="justify-content:flex-end"><button class="chip" type="button" id="deckAddList">＋ Жагсаалтад нэмэх</button></div>':'')+
       '<div class="bar"><i style="width:'+pct+'%"></i></div>'+(F.flipped?'':'<div class="hint" style="text-align:center;margin:0">'+T('recallHint')+'</div><div class="recall"><i></i></div>')+
       '<div class="stage"><div class="cardx'+(F.flipped?' flipped':'')+'" id="cardx" tabindex="0" role="button" aria-label="'+esc(T('flipLbl'))+'"><div class="inner">'+
       '<div class="face">'+front+(zh&&!ear?'<button class="spk" type="button" data-spk aria-label="'+esc(T('spkLbl'))+'">'+SPK+'</button>':'')+'<span class="tap">'+T('tapHint')+'</span></div>'+
@@ -329,6 +360,7 @@
     if(!F.flipped)F.lockT=Date.now()+1200;
     if(ear&&!F.flipped&&!F.mute)setTimeout(function(){if(F.ids[F.i]&&cw(F.ids[F.i])===w)cardSpeak()},250);
     bindCard();
+    var add=$('deckAddList');if(add)add.addEventListener('click',function(e){e.stopPropagation();addCurrentToWordList()});
   }
   function flip(){var c=$('cardx');if(!c)return;if(!F.flipped&&Date.now()<(F.lockT||0))return;F.flipped=!F.flipped;c.classList.toggle('flipped',F.flipped);$('answers').setAttribute('aria-disabled',!F.flipped)}
   function cardSpeak(){var w=cw(F.ids[F.i]);if(w)speak(w.h)}
