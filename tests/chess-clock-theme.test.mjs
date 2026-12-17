@@ -88,7 +88,7 @@ test('game and Miku Laoshi pages use the HSK5ji navy/cyan visual system', () => 
 });
 
 test('chess integrates the main Hanzi mascot and useful move coaching', () => {
-  const page = read('chess-online.html'), js = read('js/games/chess-online.js'), css = read('css/hanzi-mascot.css');
+  const page = read('chess-online.html'), hub = read('games.html'), js = read('js/games/chess-online.js'), css = read('css/hanzi-mascot.css');
   assert.ok(page.includes('js/hanzi.js'));
   assert.ok(page.includes('css/hanzi-mascot.css'));
   assert.ok(js.includes('window.Hanzi.svg'));
