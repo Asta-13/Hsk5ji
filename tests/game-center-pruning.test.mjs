@@ -27,7 +27,7 @@ test('Game Center keeps only the distinct chess tactics mode beside Hanzi Merge'
 
 test('Chess Tactics exposes four distinct legal movement modes', () => {
   for (const mode of ['knight', 'rook', 'bishop', 'queen']) {
-    assert.match(js, new RegExp("value=\\\"" + mode + "\\\""));
+    assert.ok(js.includes(mode + ': { name:'), mode + ' option must be present in the piece registry');
     const moves = helpers.movesFor(0, mode);
     assert.ok(moves.length > 0, mode + ' must have legal moves');
     assert.equal(new Set(moves).size, moves.length);
