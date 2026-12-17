@@ -116,7 +116,7 @@ function makeBoard(recipe) {
 function begin() {
   state.active = true;
   state.loading = false;
-  state.deck = shuffle(state.recipes).slice(0, 8);
+  state.deck = shuffle(state.recipes);
   state.roundIndex = 0;
   state.round = 0;
   state.score = 0;
@@ -162,11 +162,12 @@ function render() {
   if (!state.active) return;
   var html = '<div class="hm-wrap">' +
     '<header class="hm-head"><button data-hm-exit>← Тоглоомын төв</button><span>HANZI MERGE · ҮЕ ' +
-    state.round + '/8</span></header>' +
+    state.round + '/' + state.deck.length + '</span></header>' +
     '<div class="hm-arena"><div><small>ЦАМХГИЙН ЭНЕРГИ</small><b>' + state.tower + '%</b></div>' +
     '<div class="hm-tower"><i style="width:' + state.tower + '%"></i></div>' +
     '<div class="hm-score"><span>⚡ ' + state.score + ' XP</span><span>🔥 Combo ×' + state.combo + '</span></div></div>' +
-    '<div class="hm-instruction">Зөвхөн нэг хос нийлж ханз үүсгэнэ. Хоёр хэсгийг сонго.</div>' +
+    '<div class="hm-target"><small>ЭНЭ ҮЕИЙН ЗОРИЛТОТ ХАНЗ</small><strong>' + esc(state.currentRecipe.h) + '</strong><span>' + esc(state.currentRecipe.p) + '</span></div>' +
+    '<div class="hm-instruction">Зорилтот ханзны бүтцийн 2 хэсгийг олж сонгоод MERGE дар.</div>' +
     renderBoard() +
     '<div class="hm-controls"><button data-hm-clear>Сонголт цэвэрлэх</button>' +
     '<button class="hm-merge" data-hm-merge ' + (state.phase !== 'merge' || state.selected.length !== 2 ? 'disabled' : '') + '>⚡ MERGE</button></div>' +
@@ -183,7 +184,7 @@ function render() {
     } else {
       html += '<div class="hm-answer-result">' + (state.message.indexOf('Зөв!') === 0 ? '✅' : '📖') +
         '<b>' + esc(state.mergedWord.m) + '</b><small>' + esc(state.message) + '</small></div>' +
-        '<button class="hm-next" data-hm-next>' + (state.round >= 8 || state.tower <= 0 ? 'Үр дүн харах' : 'Дараагийн үе →') + '</button>';
+        '<button class="hm-next" data-hm-next>' + (state.round >= state.deck.length || state.tower <= 0 ? 'Үр дүн харах' : 'Дараагийн үе →') + '</button>';
     }
     html += '</section>';
   }

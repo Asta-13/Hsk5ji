@@ -55,7 +55,10 @@ test('each generated 4x3 board can contain exactly one valid merge pair', () => 
 test('answer selection and round progression use the curated question bank', () => {
   for (const token of [
     "fetch('./data/hanzi-merge-meanings.json'",
-    'state.deck = shuffle(state.recipes).slice(0, 8)',
+    'state.deck = shuffle(state.recipes)',
+    "state.round + '/' + state.deck.length",
+    'ЭНЭ ҮЕИЙН ЗОРИЛТОТ ХАНЗ',
+    'esc(state.currentRecipe.h)',
     'function makeBoard(recipe)',
     "state.phase = 'guess'",
     "button.hasAttribute('data-hm-answer')",
@@ -72,4 +75,12 @@ test('answer selection and round progression use the curated question bank', () 
 test('arena exposes accessible feedback, disabled merge state, and offline styling', () => {
   for (const token of ['aria-live="polite"', 'aria-pressed=', 'data-hm-merge', 'data-hm-answer']) assert.ok(game.includes(token), token);
   for (const token of ['.hm-board', '.hm-tile.picked', '.hm-options', '.hm-answer-result', '.hm-loading', '.hm-error']) assert.ok(css.includes(token), token);
+});
+
+test('all verified merge recipes are included in each shuffled session, not truncated to eight', () => {
+  assert.match(game, /state\.deck = shuffle\(state\.recipes\);/);
+  assert.doesNotMatch(game, /state\.recipes\)\.slice\(0,\s*8\)/);
+  assert.match(game, /state\.round \+ '\/' \+ state\.deck\.length/);
+  assert.match(game, /esc\(state\.currentRecipe\.h\)/);
+  assert.ok(recipes.length >= 60);
 });
