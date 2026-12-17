@@ -128,6 +128,7 @@
     if(!hasProfile()&&GUEST_TABS.indexOf(n)<0)n='today';
     TABS.forEach(function(k){$('p-'+k).hidden=k!==n});
     tabs.forEach(function(b){b.setAttribute('aria-selected',b.dataset.t===n?'true':'false')});
+    document.querySelectorAll('.quicknav [data-gopen]').forEach(function(b){if(b.dataset.gopen===n)b.setAttribute('aria-current','page');else b.removeAttribute('aria-current')});
     $('menuBtn').classList.toggle('on',SUBT.indexOf(n)>-1);closeMenu();tbTitleUpdate();
     window.scrollTo(0,0);
     if(n==='cards')renderModes();
