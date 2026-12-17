@@ -335,6 +335,12 @@
         <button class="chip" id="shufBtn" type="button" aria-pressed="false" data-i18n="shuffle"></button>
       </div>
     </div>
+    <div class="row word-list-tools" style="gap:8px;flex-wrap:wrap">
+      <select id="wordListSelect" aria-label="Миний үгийн жагсаалт" style="flex:1;min-width:150px"><option value="">Миний жагсаалтууд…</option></select>
+      <input id="wordListName" type="text" maxlength="32" placeholder="Шинэ жагсаалтын нэр" aria-label="Шинэ жагсаалтын нэр" style="flex:1;min-width:140px">
+      <button class="btn small" id="wordListCreate" type="button">＋ Үүсгэх</button>
+    </div>
+    <div class="between"><span class="hint" id="wordListCount"></span><button class="chip" id="wordListAddCurrent" type="button">Одоогийн үгийг нэмэх</button></div>
   </div>
   <div id="deck" style="display:flex;flex-direction:column;gap:14px"></div>
 </div>
