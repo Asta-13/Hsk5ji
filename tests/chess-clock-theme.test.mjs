@@ -100,9 +100,10 @@ test('chess integrates the main Hanzi mascot and useful move coaching', () => {
   assert.ok(read('js/games/hanzi-game-hub.js').includes("Hanzi.mount(el,'cheer')"));
 });
 
-test('online arena uses public room-code channels and reports room setup failures', () => {
+test('online arena uses membership-protected channels and reports room setup failures', () => {
   const js = read('js/game-center-online.js');
   assert.ok(js.includes("config:{private:true,presence:{key:user.id}}"));
+  assert.ok(read('js/games/net.js').includes("config:{private:false,broadcast:{self:false},presence:{key:id}}"));
   assert.ok(js.includes('data-auth-open'));
   assert.ok(js.includes('function coach(text,mood)'));
   assert.ok(js.includes("Өрөө үүсгэж чадсангүй:"));
