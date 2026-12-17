@@ -11,7 +11,7 @@ test('HSK5 meaning quiz keeps feedback compact and advances explicitly', () => {
   assert.match(js, /source,Math\.min\(limit,source\.length\)/);
   assert.match(js, /h5q-result/);
   assert.match(js, /h5qNext/);
-  assert.match(js, /var source=fresh\\.length>=limit\\?fresh:pool/);
+  assert.match(js, /var source=fresh\.length>=limit\?fresh:pool/);
   assert.doesNotMatch(js, /setTimeout\(function\(\)\{H5Q\.i\+\+;h5qRender\(\)/);
 });
 
