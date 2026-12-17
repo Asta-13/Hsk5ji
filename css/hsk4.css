@@ -50,3 +50,6 @@
 @media(min-width:600px){.h4-tabs{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media(min-width:980px){.h4-tabs{grid-template-columns:repeat(6,minmax(0,1fr))}}
 @media(max-width:360px){.h4-tabs{gap:6px}.h4-tabs button{min-height:62px;padding:8px}.h4-tabs button b{font-size:.76rem}}
+
+/* Consistent section progress for HSK4 timed mock */
+.exam-stage-track{height:7px;border-radius:99px;background:var(--line);overflow:hidden}.exam-stage-track i{display:block;height:100%;background:var(--gold);transition:width .25s}.exam-stage-steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:5px}.exam-stage-steps span{padding:7px 4px;text-align:center;border-radius:8px;background:var(--bg);color:var(--muted);font-size:.67rem;font-weight:750;overflow-wrap:anywhere}.exam-stage-steps span.current{background:var(--gold);color:#17202b}.exam-stage-steps span.done{color:var(--ok);border:1px solid var(--ok)}
