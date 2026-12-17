@@ -31,3 +31,7 @@
 #gameCenter .hm-spinner{width:28px;height:28px;border:3px solid var(--line);border-top-color:var(--accent,#668cff);border-radius:50%;margin:0 auto 12px;animation:hm-spin .8s linear infinite}
 @keyframes hm-spin{to{transform:rotate(360deg)}}
 @media(max-width:370px){#gameCenter .hm-board{gap:5px;padding:7px}#gameCenter .hm-options{grid-template-columns:1fr}}
+#gameCenter .hm-target{display:flex;align-items:center;justify-content:center;gap:10px;margin:12px 0;padding:10px;border:1px solid var(--line);border-radius:12px;background:var(--surface)}
+#gameCenter .hm-target small{font-size:.68rem;font-weight:900;color:var(--muted)}
+#gameCenter .hm-target strong{font:900 2rem var(--font-han,serif);color:var(--text)}
+#gameCenter .hm-target span{font-size:.85rem;color:var(--muted)}
