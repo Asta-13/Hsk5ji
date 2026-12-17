@@ -51,6 +51,10 @@ if(!examples||typeof examples!=='object'||Array.isArray(examples))throw new Erro
 for(const [word,pair] of Object.entries(examples)){
   if(!Array.isArray(pair)||pair.length!==2||pair.some(x=>typeof x!=='string'||!x.trim()))throw new Error('Malformed example for '+word);
 }
+const allHskWords=new Set();
+for(let level=1;level<=6;level++)for(const entry of words[level].split(',')){const word=entry.split('|')[0].trim();if(word)allHskWords.add(word)}
+const missingWordExamples=[...allHskWords].filter(word=>!examples[word]||!Array.isArray(examples[word])||examples[word].length!==2||examples[word].some(x=>typeof x!=='string'||!x.trim()));
+if(missingWordExamples.length)throw new Error('HSK vocabulary missing example sentences ('+missingWordExamples.length+'): '+missingWordExamples.slice(0,20).join(', '));
 
 function loadJson(p){return JSON.parse(read(p))}
 function requireText(value,label){if(typeof value!=='string'||!value.trim())throw new Error(label+': missing Mongolian text')}
