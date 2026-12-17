@@ -2,7 +2,7 @@
    Орчуулгын том JSON-ууд (en/ru/ja) зөвхөн тэр хэл сонгосон үед л татагдана. */
 (function(){
   var CORE={
-    HSKRAW:'data/hsk-words.json',
+    HSKRAW:'data/hsk-words.json', HSK4OFFICIAL:'data/hsk4-official-vocab.json',
     HSKMN_RAW:'data/hsk-mongolian.json', GRAM_RAW:'data/grammar.json',
     LESSONS:'data/course-lessons.json', BKW_RAW:'data/book-words.json',
     SCN:'data/scenarios.json', RAD:'data/radicals.json', DCP:'data/decomp.json'
