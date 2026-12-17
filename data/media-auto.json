@@ -1,6 +1,70 @@
 {
   "items": [
     {
+      "id": "workflow-2026-12-17-words5-0068",
+      "kind": "video",
+      "level": 3,
+      "title": "📚 Өнөөдрийн хэрэгтэй үгс · HSK 3 · 68/200",
+      "titleZh": "汉字老师 · HSK 视频课",
+      "srcType": "file",
+      "src": "https://raw.githubusercontent.com/Asta-13/Hsk5ji/reels/days/2026-12-17/words5-0068.mp4",
+      "lines": [
+        {
+          "zh": "思想",
+          "mn": "үзэл санаа",
+          "pinyin": "sī xiǎng"
+        },
+        {
+          "zh": "提问",
+          "mn": "асуулт тавих",
+          "pinyin": "tí wèn"
+        },
+        {
+          "zh": "体会",
+          "mn": "мэдрэх, ойлгох",
+          "pinyin": "tǐ huì"
+        },
+        {
+          "zh": "体现",
+          "mn": "тусгах",
+          "pinyin": "tǐ xiàn"
+        },
+        {
+          "zh": "听力",
+          "mn": "сонсгол",
+          "pinyin": "tīng lì"
+        },
+        {
+          "zh": "同意",
+          "mn": "зөвшөөрөх",
+          "pinyin": "tóng yì"
+        },
+        {
+          "zh": "团体",
+          "mn": "нийгэмлэг, баг",
+          "pinyin": "tuán tǐ"
+        },
+        {
+          "zh": "退休",
+          "mn": "тэтгэвэрт гарах",
+          "pinyin": "tuì xiū"
+        },
+        {
+          "zh": "屋子",
+          "mn": "өрөө, байшин",
+          "pinyin": "wū zi"
+        },
+        {
+          "zh": "写作",
+          "mn": "бичих, зохиол бичих",
+          "pinyin": "xiě zuò"
+        }
+      ],
+      "auto": false,
+      "workflow": true,
+      "createdAt": "2026-12-17"
+    },
+    {
       "id": "workflow-2026-12-17-words5-0067",
       "kind": "video",
       "level": 3,
@@ -808,5 +872,5 @@
       "createdAt": "2026-12-15"
     }
   ],
-  "updated_at": "2026-12-17T02:56:12.089303+00:00"
+  "updated_at": "2026-12-17T06:30:56.200393+00:00"
 }
