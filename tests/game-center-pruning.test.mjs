@@ -5,10 +5,11 @@ import { readFileSync } from 'node:fs';
 const js = readFileSync(new URL('../js/game-center.js', import.meta.url), 'utf8');
 const html = readFileSync(new URL('../index.html', import.meta.url), 'utf8');
 const css = readFileSync(new URL('../css/game-center.css', import.meta.url), 'utf8');
+const merge = readFileSync(new URL('../js/hanzi-merge.js', import.meta.url), 'utf8');
 
 test('Game Center keeps only the distinct chess tactics mode beside Hanzi Merge', () => {
   assert.match(js, /data-chess-start/);
-  assert.match(js, /Hanzi Merge Tactics/);
+  assert.match(merge, /Hanzi Merge Tactics/);
   for (const duplicateMode of ['Kahoot Sprint', 'Hanzi Puzzle', 'Sentence Builder', 'function quiz(', 'function puzzle(', 'function sentence(']) {
     assert.ok(!js.includes(duplicateMode), 'duplicate game mode remains: ' + duplicateMode);
   }
