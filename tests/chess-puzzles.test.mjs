@@ -19,7 +19,7 @@ test('100-puzzle trainer is mounted and cached for PWA use', () => {
 
 test('puzzle trainer uses the CC0 Lichess benchmark and requires 100 legal lines', () => {
   assert.match(puzzles, /manoletre\/chess-puzzles-1k\/raw\/main\/benchmark\.csv/);
-  assert.match(puzzles, /items\.length<100/);
+  assert.match(puzzles, /items\.length>=100/);
   assert.match(puzzles, /function valid\(p\)/);
   assert.match(puzzles, /pop>=70/);
   assert.match(puzzles, /localStorage\.setItem\(CACHE/);
