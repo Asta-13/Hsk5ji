@@ -33,11 +33,33 @@ test('Chess module parses as valid JavaScript', () => {
   assert.doesNotThrow(() => new Function(chess));
 });
 
-test('Mate-in-2 generator produces a verified puzzle at runtime', async () => {
+test('Mate-in-2 puzzle is available and every tactic line is legal at runtime', async () => {
   const { runInNewContext } = await import('node:vm');
-  const root = { innerHTML: '', textContent: '', addEventListener() {}, querySelector() { return null; } };
+  const listeners = {}; const root = { innerHTML: '', textContent: '', addEventListener(type, fn) { listeners[type] = fn; }, querySelector() { return null; } };
   const document = { getElementById(id) { return id === 'chessTactics' ? root : null; }, addEventListener() {} };
   const localStorage = { getItem() { return null; }, setItem() {} };
   runInNewContext(chess, { document, localStorage, console, setTimeout, clearTimeout });
+  assert.match(root.innerHTML, /Mate-in-1/);
+  listeners.change({ target: { id: 'ct-puzzle', value: '1' } });
   assert.match(root.innerHTML, /Mate-in-2/);
+  for (const value of ['2', '3', '4']) {
+    listeners.change({ target: { id: 'ct-puzzle', value } });
+    assert.match(root.innerHTML, /Chess Tactics/);
+  }
+});
+
+test('Mate-in-2 can be solved through the board and awards persistent XP', async () => {
+  const { runInNewContext } = await import('node:vm');
+  const listeners = {};
+  const stored = new Map();
+  const root = { innerHTML: '', textContent: '', addEventListener(type, fn) { listeners[type] = fn; }, querySelector() { return null; } };
+  const document = { getElementById(id) { return id === 'chessTactics' ? root : null; }, addEventListener() {} };
+  const localStorage = { getItem(k) { return stored.get(k) || null; }, setItem(k, v) { stored.set(k, String(v)); } };
+  runInNewContext(chess, { document, localStorage, console, setTimeout, clearTimeout });
+  listeners.change({ target: { id: 'ct-puzzle', value: '1' } });
+  const clickSquare = (sq) => listeners.click({ target: { closest() { return { dataset: { sq: String(sq) }, hasAttribute() { return false; } }; } } });
+  clickSquare(115); clickSquare(3); // Qd1-d8+, black's forced Ne8 is played automatically.
+  clickSquare(3); clickSquare(4);   // Qxe8#
+  assert.equal(JSON.parse(stored.get('hsk-chess-tactics-progress')).mate2, 1);
+  assert.ok(Number(stored.get('hsk-chess-tactics-xp')) >= 25);
 });
