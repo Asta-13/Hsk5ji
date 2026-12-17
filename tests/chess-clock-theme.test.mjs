@@ -73,7 +73,8 @@ test('game hub and main learning tab no longer expose duplicate chess bots or ta
   }
   assert.ok(page.includes('js/chess-core.js'));
   assert.ok(page.includes('css/chess-online.css'));
-  assert.ok(hub.includes('miku-laoshi.html'));
+  assert.ok(!hub.includes('miku-laoshi.html'));
+  assert.ok(hub.includes('Ханзи багш · 汉字老师'));
 });
 
 test('game and Miku Laoshi pages use the HSK5ji navy/cyan visual system', () => {
@@ -95,11 +96,15 @@ test('chess integrates the main Hanzi mascot and useful move coaching', () => {
   assert.ok(js.includes('Шах байна!'));
   assert.ok(js.includes('Өрсөлдөгч юу заналхийлж байна'));
   assert.ok(css.includes('.hz-coach'));
+  assert.ok(hub.includes('js/games/hanzi-game-hub.js'));
+  assert.ok(read('js/games/hanzi-game-hub.js').includes("Hanzi.mount(el,'cheer')"));
 });
 
 test('online arena uses public room-code channels and reports room setup failures', () => {
   const js = read('js/game-center-online.js');
-  assert.ok(js.includes("config:{private:false,presence:{key:user.id}}"));
+  assert.ok(js.includes("config:{private:true,presence:{key:user.id}}"));
+  assert.ok(js.includes('data-auth-open'));
+  assert.ok(js.includes('function coach(text,mood)'));
   assert.ok(js.includes("Өрөө үүсгэж чадсангүй:"));
   assert.ok(js.includes("Өрөөнд нэгдэж чадсангүй:"));
   assert.ok(js.includes("status==='CLOSED'"));
