@@ -244,7 +244,8 @@
     deck.parentNode.insertBefore(wrap,deck);
     $('h5qStart').addEventListener('click',function(){h5qStart()});
     var h5pool=hskPool().filter(function(x){return x.l===5&&hM(x.h)});
-    $('h5qPoolCount').textContent='Нийт '+h5pool.length+' үг · дараалал автоматаар холигдоно';
+    var knownCount=Object.keys((S.profile&&S.profile.hk)||{}).filter(function(h){return hskLookup(h)&&hskLookup(h).l===5}).length;
+    $('h5qPoolCount').textContent='Нийт '+h5pool.length+' үг · сурсан '+knownCount+' · давтах '+srsDue().filter(function(h){var it=hskLookup(h);return it&&it.l===5}).length;
     wrap.addEventListener('click',function(e){var b=e.target.closest('[data-h5q]');if(!b||H5Q.answered||!H5Q.active)return;h5qAnswer(b.dataset.h5q)});
   }
   function h5qStart(){
@@ -253,7 +254,7 @@
     pool.sort(function(a,b){return (dueSet[b.h]?1:0)-(dueSet[a.h]?1:0)});
     var fresh=pool.filter(function(x){return !H5Q.seen[x.h]});
     var size=$('h5qSize')?$('h5qSize').value:'10',limit=size==='all'?pool.length:Math.max(1,Number(size)||10);
-    var source=fresh.length>=Math.min(limit,10)?fresh:pool;
+    var source=fresh.length>=limit?fresh:pool;
     H5Q.items=h5qPick(source,Math.min(limit,source.length));H5Q.i=0;H5Q.ok=0;H5Q.active=true;H5Q.answered=false;
     $('h5qStart').textContent='Дахин холих';h5qRender();
   }
