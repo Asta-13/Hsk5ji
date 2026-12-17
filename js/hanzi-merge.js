@@ -166,7 +166,8 @@ function render() {
     '<div class="hm-arena"><div><small>ЦАМХГИЙН ЭНЕРГИ</small><b>' + state.tower + '%</b></div>' +
     '<div class="hm-tower"><i style="width:' + state.tower + '%"></i></div>' +
     '<div class="hm-score"><span>⚡ ' + state.score + ' XP</span><span>🔥 Combo ×' + state.combo + '</span></div></div>' +
-    '<div class="hm-target"><small>ЭНЭ ҮЕИЙН ЗОРИЛТОТ ХАНЗ</small><strong>' + esc(state.currentRecipe.h) + '</strong><span>' + esc(state.currentRecipe.p) + '</span></div>' +\n    '<div class="hm-instruction">Зорилтот ханзны бүтцийн 2 хэсгийг олж сонгоод MERGE дар.</div>' +
+    '<div class="hm-target"><small>ЭНЭ ҮЕИЙН ЗОРИЛТОТ ХАНЗ</small><strong>' + esc(state.currentRecipe.h) + '</strong><span>' + esc(state.currentRecipe.p) + '</span></div>' +
+    '<div class="hm-instruction">Зорилтот ханзны бүтцийн 2 хэсгийг олж сонгоод MERGE дар.</div>' +
     renderBoard() +
     '<div class="hm-controls"><button data-hm-clear>Сонголт цэвэрлэх</button>' +
     '<button class="hm-merge" data-hm-merge ' + (state.phase !== 'merge' || state.selected.length !== 2 ? 'disabled' : '') + '>⚡ MERGE</button></div>' +
