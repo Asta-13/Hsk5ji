@@ -39,3 +39,7 @@
 @keyframes hzsway{from{transform:rotate(-7deg)}to{transform:rotate(7deg)}}
 @media(prefers-reduced-motion:reduce){.hz-coach *{animation:none!important;transition:none!important}}
 @media(max-width:390px){.hz-coach{padding:8px}.hz-coach-avatar{width:58px;height:66px;flex-basis:58px}}
+
+.games-hanzi-coach{max-width:none;width:100%;margin:0;align-items:center}
+.games-hanzi-coach .hz-coach-avatar{width:76px;height:82px;flex-basis:76px}
+.games-hanzi-coach .hz-coach-copy p{color:var(--muted)}
