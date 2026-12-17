@@ -1,0 +1,45 @@
+/* Arcade motion layer: tactile feedback without expensive layout animation. */
+:root{--arcade-ease:cubic-bezier(.2,.75,.25,1);--arcade-spring:cubic-bezier(.2,1.35,.45,1)}
+button,a,.g-card,.sq,.mg button,.ca-sq{-webkit-tap-highlight-color:transparent}
+button:focus-visible,a:focus-visible{outline:3px solid var(--accent,#6366f1);outline-offset:3px}
+.g-card{transform:translateZ(0);transition:transform .22s var(--arcade-ease),box-shadow .22s var(--arcade-ease),border-color .22s}
+.g-card:active{transform:scale(.99)}
+/* Chess: make pieces feel weighted, and make the latest move easy to follow. */
+.board{isolation:isolate}
+.board .sq{position:relative;overflow:hidden;transition:background-color .18s ease,filter .18s ease}
+.sq .wp,.sq .bp{display:inline-block;transform:translateZ(0);transition:transform .2s var(--arcade-spring),filter .2s ease;text-rendering:geometricPrecision}
+.sq .wp{filter:drop-shadow(0 2px 1px #1118)}
+.sq .bp{filter:drop-shadow(0 2px 1px #fff5)}
+.sq.sel{z-index:1}
+.sq.tgt:after{box-shadow:0 0 0 3px #176b4540;will-change:transform,opacity}
+.sq.last{animation:arcade-last-move .42s ease-out}
+.sq .pop{animation:arcade-piece-land .28s var(--arcade-spring)}
+@keyframes arcade-last-move{0%{filter:brightness(1.35)}100%{filter:brightness(1)}}
+@keyframes arcade-piece-land{0%{transform:scale(1.28) translateY(-3px)}65%{transform:scale(.94)}100%{transform:scale(1) translateY(0)}}
+/* Word merge: raised tiles, clear selection, and a compact success/error response. */
+.mg{perspective:900px}
+.mg button{position:relative;overflow:hidden;transform:translateZ(0);transition:transform .18s var(--arcade-ease),box-shadow .18s ease,border-color .18s ease,filter .18s ease}
+.mg button:focus-visible{outline-offset:2px}
+.mg button.sel{transform:translateY(-3px) scale(1.025);border-color:var(--accent);box-shadow:0 8px 18px var(--game-glow,rgba(99,102,241,.2))}
+.mg button i{display:block;transform:translateZ(0);transition:transform .22s var(--arcade-spring)}
+.mg button:active i{transform:scale(.88) rotate(-5deg)}
+/* Ludo: the SVG tokens are moved with transforms only, keeping the board responsive. */
+.boardwrap{isolation:isolate}
+.piece{transform-box:fill-box;transform-origin:center;transition:transform .42s var(--arcade-spring),filter .22s ease;will-change:transform}
+.piece.can{filter:drop-shadow(0 0 3px #fff) drop-shadow(0 0 7px var(--turn,#4a86ee))}
+.piece.can .ring{animation:arcade-token-ready .9s ease-in-out infinite alternate}
+.piece:active{filter:drop-shadow(0 3px 3px #0005)}
+@keyframes arcade-token-ready{from{opacity:.55;stroke-width:.07}to{opacity:1;stroke-width:.16}}
+.die{transition:transform .18s var(--arcade-spring),box-shadow .18s ease}
+.die.q{box-shadow:0 5px 0 #0002,0 8px 18px #0001}
+.dieb:active .die{transform:translateY(2px) scale(.96)}
+#items circle{transform-box:fill-box;transform-origin:center}
+@media(hover:hover){
+ .mg button:hover:not(:disabled){transform:translateY(-3px);filter:brightness(1.035)}
+ .board .sq:hover{filter:brightness(1.07)}
+ .piece.can:hover{filter:drop-shadow(0 0 5px #fff) drop-shadow(0 0 10px var(--turn,#4a86ee))}
+}
+@media(prefers-reduced-motion:reduce){
+ .g-card,.board .sq,.sq .wp,.sq .bp,.mg button,.mg button i,.piece,.die{transition:none!important;animation:none!important;will-change:auto!important}
+ .sq.last,.sq .pop{animation:none!important}
+}
