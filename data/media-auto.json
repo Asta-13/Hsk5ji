@@ -1,6 +1,70 @@
 {
   "items": [
     {
+      "id": "workflow-2026-12-18-words5-0069",
+      "kind": "video",
+      "level": 3,
+      "title": "📚 Өнөөдрийн хэрэгтэй үгс · HSK 3 · 69/200",
+      "titleZh": "汉字老师 · HSK 视频课",
+      "srcType": "file",
+      "src": "https://raw.githubusercontent.com/Asta-13/Hsk5ji/reels/days/2026-12-18/words5-0069.mp4",
+      "lines": [
+        {
+          "zh": "信任",
+          "mn": "итгэх",
+          "pinyin": "xìn rèn"
+        },
+        {
+          "zh": "迎接",
+          "mn": "угтан авах",
+          "pinyin": "yíng jiē"
+        },
+        {
+          "zh": "影视",
+          "mn": "кино телевиз",
+          "pinyin": "yǐng shì"
+        },
+        {
+          "zh": "造",
+          "mn": "хийх, бүтээх",
+          "pinyin": "zào"
+        },
+        {
+          "zh": "造成",
+          "mn": "үүсгэх",
+          "pinyin": "zào chéng"
+        },
+        {
+          "zh": "增加",
+          "mn": "нэмэгдэх",
+          "pinyin": "zēng jiā"
+        },
+        {
+          "zh": "长期",
+          "mn": "урт хугацаа, удаан хугацааны",
+          "pinyin": "cháng qī"
+        },
+        {
+          "zh": "争",
+          "mn": "тэмцэх, маргах",
+          "pinyin": "zhēng"
+        },
+        {
+          "zh": "争取",
+          "mn": "тэмцэх, хичээх",
+          "pinyin": "zhēng qǔ"
+        },
+        {
+          "zh": "只是",
+          "mn": "зөвхөн, гэхдээ",
+          "pinyin": "zhǐ shì"
+        }
+      ],
+      "auto": false,
+      "workflow": true,
+      "createdAt": "2026-12-18"
+    },
+    {
       "id": "workflow-2026-12-17-words5-0068",
       "kind": "video",
       "level": 3,
@@ -665,212 +729,7 @@
       "auto": false,
       "workflow": true,
       "createdAt": "2026-12-16"
-    },
-    {
-      "id": "workflow-2026-12-15-words5-0058",
-      "kind": "video",
-      "level": 3,
-      "title": "📚 Өнөөдрийн хэрэгтэй үгс · HSK 3 · 58/200",
-      "titleZh": "汉字老师 · HSK 视频课",
-      "srcType": "file",
-      "src": "https://raw.githubusercontent.com/Asta-13/Hsk5ji/reels/days/2026-12-15/words5-0058.mp4",
-      "lines": [
-        {
-          "zh": "运输",
-          "mn": "тээвэрлэлт",
-          "pinyin": "yùn shū"
-        },
-        {
-          "zh": "整天",
-          "mn": "өдөржин, бүтэн өдөр",
-          "pinyin": "zhěng tiān"
-        },
-        {
-          "zh": "证",
-          "mn": "баталгаа, гэрчилгээ",
-          "pinyin": "zhèng"
-        },
-        {
-          "zh": "顿",
-          "mn": "удаа",
-          "pinyin": "dùn"
-        },
-        {
-          "zh": "银",
-          "mn": "мөнгө",
-          "pinyin": "yín"
-        },
-        {
-          "zh": "安装",
-          "mn": "суурилуулах, угсрах",
-          "pinyin": "ān zhuāng"
-        },
-        {
-          "zh": "把握",
-          "mn": "атгах, эзэмших; боломжийг ашиглах; итгэлтэй байх",
-          "pinyin": "bǎ wò"
-        },
-        {
-          "zh": "办理",
-          "mn": "хийх, зохицуулах",
-          "pinyin": "bàn lǐ"
-        },
-        {
-          "zh": "保存",
-          "mn": "хадгалах, нөөцлөх",
-          "pinyin": "bǎo cún"
-        },
-        {
-          "zh": "报",
-          "mn": "мэдээлэх, сонин",
-          "pinyin": "bào"
-        }
-      ],
-      "auto": false,
-      "workflow": true,
-      "createdAt": "2026-12-15"
-    },
-    {
-      "id": "workflow-2026-12-15-words5-0057",
-      "kind": "video",
-      "level": 3,
-      "title": "📚 Өнөөдрийн хэрэгтэй үгс · HSK 3 · 57/200",
-      "titleZh": "汉字老师 · HSK 视频课",
-      "srcType": "file",
-      "src": "https://raw.githubusercontent.com/Asta-13/Hsk5ji/reels/days/2026-12-15/words5-0057.mp4",
-      "lines": [
-        {
-          "zh": "男子",
-          "mn": "эр хүн, эрэгтэй",
-          "pinyin": "nán zǐ"
-        },
-        {
-          "zh": "内心",
-          "mn": "сэтгэл, дотоод ертөнц",
-          "pinyin": "nèi xīn"
-        },
-        {
-          "zh": "亲人",
-          "mn": "төрөл садан, ойр дотны хүн",
-          "pinyin": "qīn rén"
-        },
-        {
-          "zh": "人类",
-          "mn": "хүн төрөлхтөн",
-          "pinyin": "rén lèi"
-        },
-        {
-          "zh": "日常",
-          "mn": "өдөр тутмын",
-          "pinyin": "rì cháng"
-        },
-        {
-          "zh": "熟人",
-          "mn": "танил, мэддэг хүн",
-          "pinyin": "shú rén"
-        },
-        {
-          "zh": "天空",
-          "mn": "тэнгэр",
-          "pinyin": "tiān kōng"
-        },
-        {
-          "zh": "外交",
-          "mn": "гадаад харилцаа",
-          "pinyin": "wài jiāo"
-        },
-        {
-          "zh": "阳光",
-          "mn": "нарны гэрэл",
-          "pinyin": "yáng guāng"
-        },
-        {
-          "zh": "约",
-          "mn": "ойролцоогоор, гэрээ",
-          "pinyin": "yāo"
-        }
-      ],
-      "auto": false,
-      "workflow": true,
-      "createdAt": "2026-12-15"
-    },
-    {
-      "id": "workflow-2026-12-15-words5-0056",
-      "kind": "video",
-      "level": 3,
-      "title": "📚 Өнөөдрийн хэрэгтэй үгс · HSK 3 · 56/200",
-      "titleZh": "汉字老师 · HSK 视频课",
-      "srcType": "file",
-      "src": "https://raw.githubusercontent.com/Asta-13/Hsk5ji/reels/days/2026-12-15/words5-0056.mp4",
-      "lines": [
-        {
-          "zh": "工夫",
-          "mn": "цаг, ур чадвар",
-          "pinyin": "gōng fu"
-        },
-        {
-          "zh": "关系",
-          "mn": "харилцаа",
-          "pinyin": "guān xi"
-        },
-        {
-          "zh": "管",
-          "mn": "хоолой, удирдах",
-          "pinyin": "guǎn"
-        },
-        {
-          "zh": "光明",
-          "mn": "гэрэл гэгээ",
-          "pinyin": "guāng míng"
-        },
-        {
-          "zh": "华人",
-          "mn": "хятад үндэстэн, хятад гаралтай хүн",
-          "pinyin": "huá rén"
-        },
-        {
-          "zh": "环保",
-          "mn": "байгаль орчны хамгаалал",
-          "pinyin": "huán bǎo"
-        },
-        {
-          "zh": "及时",
-          "mn": "цаг тухайд нь",
-          "pinyin": "jí shí"
-        },
-        {
-          "zh": "技术",
-          "mn": "техник, технологи",
-          "pinyin": "jì shù"
-        },
-        {
-          "zh": "空儿",
-          "mn": "чөлөөт цаг",
-          "pinyin": "kòng r"
-        },
-        {
-          "zh": "每",
-          "mn": "тус бүр, өдөр бүр",
-          "pinyin": "měi"
-        }
-      ],
-      "auto": false,
-      "workflow": true,
-      "createdAt": "2026-12-15"
-    },
-    {
-      "id": "workflow-2026-12-15-scene-0014",
-      "kind": "video",
-      "level": 2,
-      "title": "Ярианы дасгал · 🎬 交换手机号 — Утасны дугаар солилцох",
-      "titleZh": "汉字老师 · HSK 视频课",
-      "srcType": "file",
-      "src": "https://raw.githubusercontent.com/Asta-13/Hsk5ji/reels/days/2026-12-15/scene-0014.mp4",
-      "lines": [],
-      "auto": false,
-      "workflow": true,
-      "createdAt": "2026-12-15"
     }
   ],
-  "updated_at": "2026-12-17T06:30:56.200393+00:00"
+  "updated_at": "2026-12-17T16:31:47.683322+00:00"
 }
