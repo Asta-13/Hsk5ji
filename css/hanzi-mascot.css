@@ -1,0 +1,35 @@
+/* Hanzi mascot styling shared with the main HSK5ji app, scoped to chess. */
+.chess-nav{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.chess-nav a{display:inline-flex;align-items:center;min-height:42px;padding:8px 12px;border:1px solid var(--line);border-radius:12px;background:var(--surface);font-size:.82rem}
+.hz-coach{display:flex;align-items:center;gap:10px;padding:10px 12px;border:1px solid var(--line);border-radius:16px;background:linear-gradient(120deg,var(--accent-soft),transparent 75%);min-width:0}
+.hz-coach-avatar{width:68px;height:74px;flex:0 0 68px;display:grid;place-items:center}
+.hz-coach-avatar .hz{width:100%;height:100%;overflow:visible}
+.hz-coach-copy{min-width:0;display:grid;gap:3px}
+.hz-coach-copy b{font-size:.78rem;color:var(--accent)}
+.hz-coach-copy p{font-size:.82rem;line-height:1.45;color:var(--ink);margin:0}
+.hz-coach .hz-bob{animation:hzbob 3.4s ease-in-out infinite}
+.hz-coach .hz-eyes{transform-box:fill-box;transform-origin:center;animation:hzblink 5.2s infinite}
+.hz-coach .hz-tas{transform-box:fill-box;transform-origin:50% 0;animation:hzsway 2.6s ease-in-out infinite alternate}
+.hz-coach .hz-arm circle{fill:#FFDDBF}
+.hz-coach .hz-al,.hz-coach .hz-ar{transform-box:view-box;transition:transform .35s ease}
+.hz-coach .hz-al{transform-origin:17px 72px}.hz-coach .hz-ar{transform-origin:83px 72px}
+.hz-coach .hz[data-mood="cheer"] .hz-al{transform:rotate(125deg)}
+.hz-coach .hz[data-mood="cheer"] .hz-ar{transform:rotate(-125deg)}
+.hz-coach .hz[data-mood="think"] .hz-ar{transform:rotate(-70deg)}
+.hz-coach .hz[data-mood="oops"] .hz-al{transform:rotate(-28deg)}.hz-coach .hz[data-mood="oops"] .hz-ar{transform:rotate(28deg)}
+.hz-coach .hz-seal{fill:#b92f3d}.hz-coach .hz-glyph{fill:#fff;opacity:.17;font:900 60px serif}
+.hz-coach .hz-sheen{fill:#fff;opacity:.16}.hz-coach .hz-rim{fill:none;stroke:#fff;stroke-opacity:.3;stroke-width:1.6}
+.hz-coach .hz-cheek circle{fill:#FFC4B2;opacity:.85}
+.hz-coach .hz-gl circle{fill:rgba(255,255,255,.95);stroke:#1B2433;stroke-width:2.6}
+.hz-coach .hz-gl path{fill:none;stroke:#1B2433;stroke-width:2.4;stroke-linecap:round}
+.hz-coach .hz-pup{fill:#1B2433}.hz-coach .hz-hl{fill:#fff}
+.hz-coach .hz-arc path,.hz-coach .hz-brow path,.hz-coach .hz-line{fill:none;stroke:#1B2433;stroke-width:3.2;stroke-linecap:round;stroke-linejoin:round}
+.hz-coach .hz-open{fill:#1B2433}.hz-coach .hz-cap2{fill:#101B47}.hz-coach .hz-cap1{fill:#1B2D6B;stroke:rgba(255,255,255,.2);stroke-width:1.2}
+.hz-coach .hz-gold{fill:#F3B63F}.hz-coach .hz-tas path{fill:none;stroke:#F3B63F;stroke-width:2}
+.hz-coach .hz-spk path{fill:#FFC93C}.hz-coach .hz-q text,.hz-coach .hz-z text{fill:var(--ink);font:900 17px system-ui}
+.hz-coach .hz-sw path{fill:#7FC4FF}
+@keyframes hzbob{0%,100%{transform:translateY(0)}50%{transform:translateY(-2px)}}
+@keyframes hzblink{0%,92%,100%{transform:scaleY(1)}95%{transform:scaleY(.08)}}
+@keyframes hzsway{from{transform:rotate(-7deg)}to{transform:rotate(7deg)}}
+@media(prefers-reduced-motion:reduce){.hz-coach *{animation:none!important;transition:none!important}}
+@media(max-width:390px){.hz-coach{padding:8px}.hz-coach-avatar{width:58px;height:66px;flex-basis:58px}}
