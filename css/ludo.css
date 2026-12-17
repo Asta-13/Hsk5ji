@@ -1,11 +1,11 @@
 /* Layout: one centered column (max 520px). Menu -> lobby -> board with player strip on top and big roll button below. */
 :root{
-  --bg:#f3efe6; --surface:#fffdf8; --ink:#25211b; --muted:#7a7365; --line:#d9d2c2; --cell:#ffffff; --card:#fffdf8;
+  --bg:#070d18; --surface:#101a2b; --ink:#e8f2ff; --muted:#9aacc4; --line:rgba(133,171,214,.19); --cell:#172b40; --card:#101a2b;
   --c0:#e0483a; --c1:#2f9e55; --c2:#f0b400; --c3:#2f6fdb;
   --display:'Rubik Mono One','Rubik',system-ui,sans-serif; --body:'Rubik',system-ui,sans-serif;
 }
-@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--bg:#17151a;--surface:#221f26;--ink:#f1ece2;--muted:#a49d90;--line:#3a3640;--cell:#2c2931;--card:#262329;--c0:#ef5a4b;--c1:#3cb56a;--c2:#f5c320;--c3:#4a86ee;color-scheme:dark}}
-:root[data-theme="dark"]{--bg:#17151a;--surface:#221f26;--ink:#f1ece2;--muted:#a49d90;--line:#3a3640;--cell:#2c2931;--card:#262329;--c0:#ef5a4b;--c1:#3cb56a;--c2:#f5c320;--c3:#4a86ee;color-scheme:dark}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--bg:#070d18;--surface:#101a2b;--ink:#e8f2ff;--muted:#9aacc4;--line:rgba(133,171,214,.19);--cell:#172b40;--card:#101a2b;--c0:#ef5a4b;--c1:#3cb56a;--c2:#f5c320;--c3:#4a86ee;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#070d18;--surface:#101a2b;--ink:#e8f2ff;--muted:#9aacc4;--line:rgba(133,171,214,.19);--cell:#172b40;--card:#101a2b;--c0:#ef5a4b;--c1:#3cb56a;--c2:#f5c320;--c3:#4a86ee;color-scheme:dark}
 *{box-sizing:border-box}
 body{background:var(--bg);color:var(--ink);font-family:var(--body);padding-block:14px 28px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));font-size:15px}
 .app{max-width:520px;margin:0 auto;display:flex;flex-direction:column;gap:14px;min-width:0}
