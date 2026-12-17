@@ -73,7 +73,8 @@ test('game hub and main learning tab no longer expose duplicate chess bots or ta
   }
   assert.ok(page.includes('js/chess-core.js'));
   assert.ok(page.includes('css/chess-online.css'));
-  assert.ok(hub.includes('miku-laoshi.html'));
+  assert.ok(!hub.includes('miku-laoshi.html'));
+  assert.ok(hub.includes('Ханзи багш · 汉字老师'));
 });
 
 test('game and Miku Laoshi pages use the HSK5ji navy/cyan visual system', () => {
@@ -84,4 +85,28 @@ test('game and Miku Laoshi pages use the HSK5ji navy/cyan visual system', () => 
   assert.match(read('css/miku-laoshi.css'), /--gold:#54e6ff/);
   assert.match(read('sw.js'), /\.\/js\/chess-core\.js/);
   assert.match(read('sw.js'), /\.\/css\/chess-online\.css/);
+});
+
+test('chess integrates the main Hanzi mascot and useful move coaching', () => {
+  const page = read('chess-online.html'), hub = read('games.html'), js = read('js/games/chess-online.js'), css = read('css/hanzi-mascot.css');
+  assert.ok(page.includes('js/hanzi.js'));
+  assert.ok(page.includes('css/hanzi-mascot.css'));
+  assert.ok(js.includes('window.Hanzi.svg'));
+  assert.ok(js.includes('coachAdvice()'));
+  assert.ok(js.includes('Шах байна!'));
+  assert.ok(js.includes('бод хамгаалалттай юу?'));
+  assert.ok(css.includes('.hz-coach'));
+  assert.ok(hub.includes('js/games/hanzi-game-hub.js'));
+  assert.ok(read('js/games/hanzi-game-hub.js').includes("Hanzi.mount(el,'cheer')"));
+});
+
+test('online arena uses membership-protected channels and reports room setup failures', () => {
+  const js = read('js/game-center-online.js');
+  assert.ok(js.includes("config:{private:true,presence:{key:user.id}}"));
+  assert.ok(read('js/games/net.js').includes("config:{private:false,broadcast:{self:false},presence:{key:id}}"));
+  assert.ok(js.includes('data-auth-open'));
+  assert.ok(js.includes('function coach(text,mood)'));
+  assert.ok(js.includes("Өрөө үүсгэж чадсангүй:"));
+  assert.ok(js.includes("Өрөөнд нэгдэж чадсангүй:"));
+  assert.ok(js.includes("status==='CLOSED'"));
 });
