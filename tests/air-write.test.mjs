@@ -34,11 +34,22 @@ test('Air Write keeps a no-camera drawing mode and camera hand tracking', () => 
   assert.match(js, /beginNewInk/);
   assert.match(js, /searchDictionary\(\);/);
   assert.match(js, /AbortController/);
-  assert.ok(js.includes('const frameInterval = 1000 / Math.min(30, Math.max(24, actualFps));'));
+  assert.match(js,/const targetFps=landmarkerDelegate==='CPU'\?24:\(actualFps>=50\?40:30\)/);\n  assert.match(js,/const INFERENCE_MAX_WIDTH = 720/);\n  assert.match(js,/detectForVideo\(inferenceCanvas,timestamp\)/);
   assert.match(js, /minTrackingConfidence: \.35/);
   assert.match(js, /now-lastHandSeenAt<350/);
   assert.match(js, /gap<700/);
   assert.match(js, /width: \{ ideal: 1920, max: 2560 \}/);
+});
+
+test('Air Write keeps HD preview while using a lightweight inference frame and bounded recognition requests',()=>{
+ const js=read('js/air-write.js');
+ assert.match(js,/INFERENCE_MAX_WIDTH = 720/);
+ assert.match(js,/inferenceContext\.drawImage\(video,0,0,inferenceWidth,inferenceHeight\)/);
+ assert.match(js,/detectForVideo\(inferenceCanvas,timestamp\)/);
+ assert.match(js,/setTimeout\(\(\) => \{/);
+ assert.match(js,/recognitionTimedOut = true/);
+ assert.match(js,/}, 9000\)/);
+ assert.match(js,/Танилт удаж байна/);
 });
 
 test('Air Write camera permission is user initiated and camera stream stops on page exit', () => {
@@ -98,7 +109,7 @@ test('Air Write sentence search exposes phrase matches and clickable segmented w
 });
 
 
-test('Air Write supports stable hand gestures and continuous fast stroke interpolation',()=>{const js=read('js/air-write.js');const html=read('air-write.html');assert.match(js,/function handGesture\(landmarks\)/);assert.match(js,/gesture === 'undo'/);assert.match(js,/gesture === 'clear'/);assert.match(js,/gesture === 'lock'/);assert.match(js,/function appendInterpolated\(/);assert.match(js,/Math\.ceil\(gap \/ 7\)/);assert.ok(js.includes('const frameInterval = 1000 / Math.min(30, Math.max(24, actualFps));'));assert.match(html,/id="undoBtn"/);assert.match(html,/id="gestureLock"/);assert.match(html,/эрхий \+ дунд: Undo/);});
+test('Air Write supports stable hand gestures and continuous fast stroke interpolation',()=>{const js=read('js/air-write.js');const html=read('air-write.html');assert.match(js,/function handGesture\(landmarks\)/);assert.match(js,/gesture === 'undo'/);assert.match(js,/gesture === 'clear'/);assert.match(js,/gesture === 'lock'/);assert.match(js,/function appendInterpolated\(/);assert.match(js,/Math\.ceil\(gap \/ 7\)/);assert.match(js,/const targetFps=landmarkerDelegate==='CPU'\?24:\(actualFps>=50\?40:30\)/);\n assert.match(js,/detectForVideo\(inferenceCanvas,timestamp\)/);assert.match(html,/id="undoBtn"/);assert.match(html,/id="gestureLock"/);assert.match(html,/эрхий \+ дунд: Undo/);});
 
 
 test('Air Write finger gestures use smoothed nearest-finger classification with ambiguity guard',()=>{const js=read('js/air-write.js');assert.match(js,/smoothedGestureRatios = null/);assert.match(js,/v\*\.62\+rawRatios\[i\]\*\.38/);assert.match(js,/second\.ratio-nearest\.ratio < \.09/);assert.match(js,/now - gestureSince >= 240/);assert.match(js,/now - lastGestureAt < 850/);});
@@ -108,9 +119,9 @@ test('Air Write combines median filtering, stronger adaptive smoothing and round
  const js=read('js/air-write.js'); const html=read('air-write.html');
  assert.match(js,/function median3\(a,b,c\)/);
  assert.match(js,/rawPointHistory\.push/);
- assert.match(js,/minCutoff=1\.15-stabilization\*\.045/);
- assert.match(js,/beta=\.004/);
- assert.match(js,/filteredVelocity\.x\*\.012/);
+ assert.match(js,/minCutoff=1\.45-stabilization\*\.055/);
+ assert.match(js,/beta=\.012/);
+ assert.match(js,/filteredVelocity\.x\*\.018/);
  assert.match(js,/quadraticCurveTo/);
  assert.match(js,/lineWidth = 10\.5/);
  assert.match(html,/value="6"/);
@@ -132,7 +143,7 @@ test('Air Write uses thicker ink with a more responsive adaptive hand filter',()
  assert.match(js,/lineWidth = 10\.5/);
  assert.match(js,/minCutoff=1\.15-stabilization\*\.045/);
  assert.match(js,/beta=\.004/);
- assert.match(js,/filteredVelocity\.x\*\.012/);
+ assert.match(js,/filteredVelocity\.x\*\.018/);
  assert.match(html,/id="stabilizationControl"[^>]*value="6"/);
 });
 
