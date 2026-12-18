@@ -9,4 +9,5 @@ test('Ludo item pickup handles every landing-cell item and respects inventory ca
   assert.match(game, /S\.bn=true;S\.ex=true/);
   assert.match(game, /ITEM_KINDS=\['c','b','r','e'\]/);
   assert.match(game, /attempts\+\+<160/);
+  assert.ok(game.indexOf('class="piece"') < game.indexOf('id="items"'), 'uncollected items render above pieces');
 });
