@@ -56,6 +56,13 @@ import { buildVocabulary, matchSentence, searchVocabulary, loadNotes, storeNote,
     clearTimeout(liveTimer);
     liveTimer = setTimeout(() => recognize({ live: true }), LIVE_RECOGNITION_DELAY);
   }
+  function invalidateRecognition() {
+    recognitionRevision += 1;
+    if (recognitionController) {
+      recognitionController.abort();
+      recognitionController = null;
+    }
+  }
   function beginNewInk() {
     clearTimeout(liveTimer); invalidateRecognition(); results=[]; active='';
     $('searchBtn').disabled=true; $('dictionary').hidden=true;
@@ -89,7 +96,7 @@ import { buildVocabulary, matchSentence, searchVocabulary, loadNotes, storeNote,
   }
   function clear() {
     strokes = []; painting = false; stroke = []; airStroke = null; lastPoint = null; pinchActive = false;
-    clearTimeout(liveTimer); if (recognitionController) recognitionController.abort(); $('penCursor').hidden = true;
+    clearTimeout(liveTimer); invalidateRecognition(); $('penCursor').hidden = true;
     redraw(); results = []; active = '';
     $('candidates').innerHTML = '<span class="aw-empty">Самбар цэвэрлэгдлээ.</span>';
     $('searchBtn').disabled = true; $('dictionary').hidden = true;
@@ -379,6 +386,7 @@ import { buildVocabulary, matchSentence, searchVocabulary, loadNotes, storeNote,
   $('recognizeBtn').addEventListener('click', () => recognize());
   $('liveRecognizeToggle').addEventListener('change', e => {
     liveRecognitionEnabled = e.target.checked; clearTimeout(liveTimer);
+    if (!liveRecognitionEnabled) invalidateRecognition();
     if (liveRecognitionEnabled) $('resultStatus').textContent = 'Автоматик танилт асаалттай. Зураад түр завсарлахад Google Input Tools-д илгээнэ.';
     else { if (recognitionController) recognitionController.abort(); $('resultStatus').textContent = 'Автомат танилт унтарсан. “Ханз таних” товчоор гараар танина.'; }
   });
