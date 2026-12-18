@@ -20,7 +20,12 @@ function walk(rel) {
 for (const n of readdirSync(join(root, 'data')).sort()) {
   if (n.endsWith('.json') && statSync(join(root, 'data', n)).isFile()) files.push(join('data', n));
 }
-files.push('index.html', 'air-write.html', 'manifest.json');
+// Hash every root HTML page as well as CSS/JS so direct-entry tools like Air Write
+// invalidate their offline shell when their markup changes.
+for (const n of readdirSync(root).sort()) {
+  if (n.endsWith('.html') && statSync(join(root, n)).isFile()) files.push(n);
+}
+files.push('manifest.json');
 
 const h = createHash('sha256');
 for (const f of files.sort()) {
