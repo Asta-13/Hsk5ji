@@ -34,11 +34,11 @@ test('Air Write keeps a no-camera drawing mode and camera hand tracking', () => 
   assert.match(js, /beginNewInk/);
   assert.match(js, /searchDictionary\(\);/);
   assert.match(js, /AbortController/);
-  assert.match(js, /1000 \/ 30/);
+  assert.match(js, /1000 \/ 60/);
   assert.match(js, /minTrackingConfidence: \.35/);
-  assert.match(js, /movement > 18 \|\| elapsed > 65/);
-  assert.match(js, /lastHandSeenAt && now - lastHandSeenAt < 125/);
-  assert.match(js, /gap < 125/);
+  assert.match(js, /speed > \.55 \? \.98 : speed > \.22 \? \.92 : \.84/);
+  assert.match(js, /now-lastHandSeenAt<350/);
+  assert.match(js, /gap<700/);
   assert.match(js, /width: \{ ideal: 480 \}/);
 });
 
@@ -98,3 +98,5 @@ test('Air Write sentence search exposes phrase matches and clickable segmented w
  assert.match(module,/export function searchPhraseMatches/);
 });
 
+
+test('Air Write supports stable hand gestures and continuous fast stroke interpolation',()=>{const js=read('js/air-write.js');const html=read('air-write.html');assert.match(js,/function handGesture\(landmarks\)/);assert.match(js,/gesture === 'undo'/);assert.match(js,/gesture === 'clear'/);assert.match(js,/gesture === 'lock'/);assert.match(js,/function appendInterpolated\(/);assert.match(js,/Math\.ceil\(gap \/ 7\)/);assert.match(js,/frameInterval = 1000 \/ 60/);assert.match(html,/id="undoBtn"/);assert.match(html,/id="gestureLock"/);assert.match(html,/эрхий \+ дунд: Undo/);});

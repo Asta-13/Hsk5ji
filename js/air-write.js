@@ -95,7 +95,7 @@ import { buildVocabulary, matchSentence, searchVocabulary, searchPhraseMatches, 
     ]);
   }
   function clear() {
-    strokes = []; painting = false; stroke = []; airStroke = null; lastPoint = null; pinchActive = false;
+    strokes = []; painting = false; stroke = []; airStroke = null; lastPoint = null; lastRawPoint = null; lastPointAt = 0; pinchActive = false;
     clearTimeout(liveTimer); invalidateRecognition(); $('penCursor').hidden = true;
     redraw(); results = []; active = '';
     $('candidates').innerHTML = '<span class="aw-empty">Самбар цэвэрлэгдлээ.</span>';
@@ -335,7 +335,7 @@ import { buildVocabulary, matchSentence, searchVocabulary, searchPhraseMatches, 
     return 'Камер/гар таних эхлүүлэлт амжилтгүй боллоо: ' + (error?.message || error?.name || 'тодорхойгүй алдаа');
   }
   async function openCameraStream() {
-    const preferred = { audio: false, video: { facingMode: { ideal: 'user' }, width: { ideal: 480 }, height: { ideal: 360 }, frameRate: { ideal: 30, max: 30 } } };
+    const preferred = { audio: false, video: { facingMode: { ideal: 'user' }, width: { ideal: 480 }, height: { ideal: 360 }, frameRate: { ideal: 60, max: 60 } } };
     try { return await navigator.mediaDevices.getUserMedia(preferred); }
     catch (firstError) {
       if (firstError.name === 'OverconstrainedError' || firstError.name === 'NotFoundError') {
@@ -357,11 +357,69 @@ import { buildVocabulary, matchSentence, searchVocabulary, searchPhraseMatches, 
       stage.classList.add('camera-on'); $('liveDot').hidden = false; $('awHint').hidden = true;
       mode = 'air'; $('airMode').classList.add('active'); $('drawMode').classList.remove('active');
       await createLandmarker(landmarkerDelegate === 'CPU');
-      status('Гараа камер луу харуул. Эрхий ба долоовор хуруугаа нийлүүлж бичиж, салгаж дараагийн зураасыг эхлүүлээрэй.');
+      status('Эрхий + долоовор: зурах · эрхий + дунд: Undo · эрхий + ядам: Clear · эрхий + чигчий: түгжээ.');
       track();
     } catch (error) {
       stopCamera();
       status(cameraErrorMessage(error));
+    }
+  }
+  let drawingLocked = false, gestureCandidate = '', gestureSince = 0, gestureLatched = false, lastGestureAt = 0;
+  let lastRawPoint = null, lastVelocity = { x: 0, y: 0 };
+  const distance2D = (a,b) => Math.hypot(a.x-b.x,a.y-b.y);
+  function handGesture(landmarks) {
+    const palm = Math.max(.08, distance2D(landmarks[0], landmarks[9]));
+    const thumb = landmarks[4], index = landmarks[8], middle = landmarks[12], ring = landmarks[16], little = landmarks[20];
+    const ratios = [index,middle,ring,little].map(tip => distance2D(thumb,tip)/palm);
+    const [i,m,r,l] = ratios;
+    if (m < .34 && i > .48 && r > .42 && l > .42) return 'undo';
+    if (r < .34 && i > .48 && m > .44 && l > .42) return 'clear';
+    if (l < .34 && i > .48 && m > .44 && r > .42) return 'lock';
+    if (i < .34) return 'draw';
+    return '';
+  }
+  function runGestureAction(gesture) {
+    const now = performance.now();
+    if (now - lastGestureAt < 650) return;
+    lastGestureAt = now;
+    if (gesture === 'undo') {
+      if (strokes.length) strokes.pop();
+      airStroke = null; pinchActive = false; lastPoint = null; lastPointAt = 0;
+      clearTimeout(liveTimer); invalidateRecognition(); redraw();
+      $('resultStatus').textContent = '↶ Сүүлийн зурлага буцаагдлаа.';
+      status('↶ Undo · Сүүлийн зурлагыг буцаалаа.');
+    } else if (gesture === 'clear') {
+      clear();
+      status('⌫ Бүх зурлага ариллаа.');
+    } else if (gesture === 'lock') {
+      drawingLocked = !drawingLocked;
+      airStroke = null; pinchActive = false; lastPoint = null; lastPointAt = 0;
+      status(drawingLocked ? '🔒 Зурах түгжээтэй. Эрхий + чигчийг дахин нийлүүлж тайлна.' : '🔓 Зурах түгжээ тайлагдлаа.');
+      $('gestureLock').textContent = drawingLocked ? '🔒 Түгжээтэй' : '🔓 Түгжээгүй';
+    }
+  }
+  function processGesture(gesture, now) {
+    if (!gesture || gesture === 'draw') {
+      if (gesture === 'draw' || !gesture) { gestureCandidate = ''; gestureSince = 0; gestureLatched = false; }
+      return false;
+    }
+    if (gesture !== gestureCandidate) {
+      gestureCandidate = gesture; gestureSince = now; gestureLatched = false;
+      return true;
+    }
+    if (!gestureLatched && now - gestureSince >= 190) {
+      gestureLatched = true; runGestureAction(gesture);
+    }
+    return true;
+  }
+  function appendInterpolated(points, next) {
+    const previous = points[points.length - 1];
+    if (!previous) { appendPoint(points,next); return; }
+    const gap = distance2D(previous,next);
+    const steps = Math.min(36, Math.max(1, Math.ceil(gap / 7)));
+    for (let step=1; step<=steps; step++) {
+      const ratio=step/steps;
+      if (appendPoint(points,{x:previous.x+(next.x-previous.x)*ratio,y:previous.y+(next.y-previous.y)*ratio})) drawLatestPoint(points);
     }
   }
   function track() {
@@ -369,72 +427,71 @@ import { buildVocabulary, matchSentence, searchVocabulary, searchPhraseMatches, 
     const loop = () => {
       if (!stream) return;
       const now = performance.now();
-      if (landmarker && video.readyState >= 2 && video.videoWidth > 0 && video.currentTime !== lastVideoTime && now - lastDetectionAt >= 1000 / 30) {
+      const frameInterval = 1000 / 60;
+      if (landmarker && video.readyState >= 2 && video.videoWidth > 0 && video.currentTime !== lastVideoTime && now - lastDetectionAt >= frameInterval) {
         lastDetectionAt = now; lastVideoTime = video.currentTime;
         try {
           const timestamp = Math.max(now, lastFrameTimestamp + 1); lastFrameTimestamp = timestamp;
           const output = landmarker.detectForVideo(video, timestamp);
           const landmarks = output.landmarks?.[0];
           if (landmarks) {
-            const indexTip = landmarks[8], thumbTip = landmarks[4];
-            const distance = Math.hypot(indexTip.x - thumbTip.x, indexTip.y - thumbTip.y);
+            lastHandSeenAt = now;
+            const gesture = handGesture(landmarks);
+            const handledGesture = processGesture(gesture, now);
+            const thumbTip = landmarks[4], indexTip = landmarks[8];
+            const palm = Math.max(.08, distance2D(landmarks[0],landmarks[9]));
+            const pinchRatio = distance2D(indexTip,thumbTip)/palm;
+            const writing = !drawingLocked && !handledGesture && (pinchActive ? pinchRatio < .48 : pinchRatio < .34);
             const rect = canvas.getBoundingClientRect();
-            const raw = { x: (1 - indexTip.x) * rect.width, y: indexTip.y * rect.height };
-            const elapsed = lastPointAt ? Math.max(1, now - lastPointAt) : 33;
-            const movement = lastPoint ? Math.hypot(raw.x - lastPoint.x, raw.y - lastPoint.y) : 0;
-            // Slow movement gets a little smoothing; fast movement follows the fingertip immediately.
-            const follow = movement > 18 || elapsed > 65 ? .82 : .58;
-            const point = lastPoint ? { x: lastPoint.x * (1 - follow) + raw.x * follow, y: lastPoint.y * (1 - follow) + raw.y * follow } : raw;
-            const writing = pinchActive ? distance < .085 : distance < .055;
-            const cursor = $('penCursor'); cursor.hidden = false; cursor.style.left = point.x + 'px'; cursor.style.top = point.y + 'px'; cursor.classList.toggle('active', writing);
+            const raw = {x:(1-indexTip.x)*rect.width,y:indexTip.y*rect.height};
+            const elapsed = lastPointAt ? Math.max(1,now-lastPointAt) : 16;
+            const movement = lastRawPoint ? distance2D(raw,lastRawPoint) : 0;
+            const speed = movement / elapsed;
+            // Follow fast movement almost immediately; retain only light smoothing at low speed.
+            const follow = speed > .55 ? .98 : speed > .22 ? .92 : .84;
+            const point = lastPoint ? {x:lastPoint.x*(1-follow)+raw.x*follow,y:lastPoint.y*(1-follow)+raw.y*follow} : raw;
+            const cursor=$('penCursor'); cursor.hidden=false; cursor.style.left=point.x+'px'; cursor.style.top=point.y+'px';
+            cursor.classList.toggle('active',writing);
             if (writing) {
-              if (!pinchActive) { beginNewInk(); airStroke = []; strokes.push(airStroke); }
-              // Bridge a brief landmark dropout when the hand returns quickly.
-              if (pinchActive && airStroke?.length && lastPointAt && now - lastPointAt > 55 && now - lastPointAt < 145) {
-                const previous = airStroke[airStroke.length - 1];
-                const gap = Math.hypot(point.x - previous.x, point.y - previous.y);
-                if (gap < 125) {
-                  const steps = Math.min(4, Math.max(1, Math.ceil(gap / 28)));
-                  for (let i = 1; i < steps; i++) appendPoint(airStroke, { x: previous.x + (point.x - previous.x) * i / steps, y: previous.y + (point.y - previous.y) * i / steps });
-                }
-              }
-              if (appendPoint(airStroke, point)) drawLatestPoint(airStroke);
+              if (!pinchActive) { beginNewInk(); airStroke=[]; strokes.push(airStroke); }
+              if (airStroke?.length && lastPointAt && now-lastPointAt>45) {
+                const gap=distance2D(airStroke[airStroke.length-1],point);
+                // Fill the whole gap, including fast movements, instead of drawing isolated fragments.
+                if (now-lastPointAt<400 && gap<700) appendInterpolated(airStroke,point);
+                else { airStroke=[]; strokes.push(airStroke); appendInterpolated(airStroke,point); }
+              } else if (airStroke) appendInterpolated(airStroke,point);
             } else {
               if (pinchActive) scheduleLiveRecognition();
-              airStroke = null; cursor.classList.remove('active');
+              airStroke=null; cursor.classList.remove('active');
             }
-            pinchActive = writing; lastPoint = point; lastPointAt = writing ? now : 0; lastHandSeenAt = now;
+            pinchActive=writing; lastPoint=writing?point:null; lastRawPoint=raw;
+            lastPointAt=writing?now:0;
           } else {
-            // Ignore a few missed frames during quick movement instead of ending the stroke.
-            if (pinchActive && lastHandSeenAt && now - lastHandSeenAt < 125) {
-              $('penCursor').hidden = false;
-              $('penCursor').classList.add('active');
+            if (pinchActive && lastHandSeenAt && now-lastHandSeenAt<350 && !drawingLocked) {
+              $('penCursor').hidden=false; $('penCursor').classList.add('active');
             } else {
               if (pinchActive) scheduleLiveRecognition();
-              airStroke = null; pinchActive = false; lastPoint = null; lastPointAt = 0;
-              $('penCursor').hidden = true;
+              airStroke=null; pinchActive=false; lastPoint=null; lastRawPoint=null; lastPointAt=0;
+              $('penCursor').hidden=true;
             }
           }
         } catch (error) {
-          cancelAnimationFrame(raf); raf = 0;
-          if (landmarkerDelegate !== 'CPU') {
-            recoverTrackingOnCpu(error).then(ok => { if(ok && stream) track(); });
-          } else {
-            status('Гар таних системийн алдаа: '+(error?.message||'Тодорхойгүй алдаа')+'. Камерыг дахин асааж үзнэ үү.');
-          }
+          cancelAnimationFrame(raf); raf=0;
+          if (landmarkerDelegate !== 'CPU') recoverTrackingOnCpu(error).then(ok=>{if(ok&&stream)track();});
+          else status('Гар таних системийн алдаа: '+(error?.message||'Тодорхойгүй алдаа')+'. Камерыг дахин асааж үзнэ үү.');
           return;
         }
       }
-      raf = requestAnimationFrame(loop);
+      raf=requestAnimationFrame(loop);
     };
-    raf = requestAnimationFrame(loop);
+    raf=requestAnimationFrame(loop);
   }
   function stopCamera() {
     cancelAnimationFrame(raf); raf = 0;
     if (stream) stream.getTracks().forEach(track => track.stop());
     stream = null; video.pause(); video.srcObject = null; lastVideoTime = -1; lastFrameTimestamp = 0;
     stage.classList.remove('camera-on'); $('liveDot').hidden = true;
-    airStroke = null; pinchActive = false; lastPoint = null; $('penCursor').hidden = true;
+    airStroke = null; pinchActive = false; lastPoint = null; lastRawPoint = null; lastPointAt = 0; $('penCursor').hidden = true;
     if (mode === 'air') mode = 'draw';
     $('cameraBtn').textContent = '📷 Камер асаах';
   }
@@ -445,6 +502,7 @@ import { buildVocabulary, matchSentence, searchVocabulary, searchPhraseMatches, 
   }
 
   $('clearBtn').addEventListener('click', clear);
+  $('undoBtn').addEventListener('click', () => { if (strokes.length) strokes.pop(); airStroke=null; invalidateRecognition(); redraw(); status('↶ Сүүлийн зурлагыг буцаалаа.'); });
   $('recognizeBtn').addEventListener('click', () => recognize());
   $('liveRecognizeToggle').addEventListener('change', e => {
     liveRecognitionEnabled = e.target.checked; clearTimeout(liveTimer);
