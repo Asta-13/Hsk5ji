@@ -20,10 +20,10 @@
   <canvas id="drawCanvas" width="900" height="520" aria-label="Ханз зурах самбар"></canvas>
   <video id="camera" playsinline muted></video>
   <div class="aw-hint" id="awHint">Энд хуруугаараа эсвэл mouse-аар ханзаа зурна уу</div>
-  <span class="aw-live" id="liveDot" hidden>● LIVE</span>
+  <span class="aw-live" id="liveDot" hidden>● LIVE</span>\n  <span class="aw-pen-cursor" id="penCursor" hidden aria-hidden="true"></span>
  </div>
- <div class="aw-toolbar aw-bottom"><div class="aw-modes"><button id="drawMode" class="active" type="button">✍️ Дэлгэцээр зурах</button><button id="airMode" type="button">☝️ Агаарт бичих</button></div><button id="recognizeBtn" type="button" class="primary">Ханз таних →</button></div>
- <p class="aw-note">Камерын дүрс таны төхөөрөмж дээр боловсруулагдана. Зөвхөн таних хүсэлт илгээх үед зурсан мөр Google Input Tools руу явна.</p>
+ <div class="aw-toolbar aw-bottom"><div class="aw-modes"><button id="drawMode" class="active" type="button">✍️ Дэлгэцээр зурах</button><button id="airMode" type="button">☝️ Агаарт бичих</button></div><div class="aw-recognition-tools"><label class="aw-live-toggle"><input id="liveRecognizeToggle" type="checkbox" checked> <span>⚡ Зурах үед автоматаар таних</span></label><button id="recognizeBtn" type="button" class="primary">Ханз таних →</button></div></div>
+ <p class="aw-note">Камерын дүрс таны төхөөрөмж дээр боловсруулагдана. Автомат танилт асаалттай үед зурсан мөрийг 0.9 секунд завсарласны дараа Google Input Tools руу илгээнэ. Видео дүрс илгээгдэхгүй.</p>
  <div class="aw-text-search"><div><b>Бүтэн үг, өгүүлбэрээр хайх</b><small>Хятад текстээ бүхлээр нь оруул. Систем өгүүлбэр доторх HSK үгсийг ялгана.</small></div>
  <textarea id="sentenceInput" rows="3" maxlength="500" placeholder="Жишээ: 我今天想去图书馆学习中文。" lang="zh"></textarea><button id="sentenceSearchBtn" type="button" class="primary">Өгүүлбэрээр хайх →</button><div id="sentenceResults" class="aw-sentence-results" aria-live="polite"></div></div>
 </section>
