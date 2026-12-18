@@ -15,17 +15,17 @@
 <header class="aw-head"><a href="index.html">← HSK 5жи</a><div><span>汉字 · AIR WRITE</span><h1>Агаарт бичээд хайх</h1><p>Хуруугаараа агаарт эсвэл дэлгэцэн дээр ханз бичээрэй.</p></div></header>
 <main class="aw-main">
 <section class="aw-card">
- <div class="aw-toolbar"><div><b>Бичих самбар</b><small id="awStatus" role="status">Камергүйгээр шууд зурж болно.</small></div><div class="aw-actions"><button id="cameraBtn" type="button">📷 Камер асаах</button><button id="clearBtn" type="button" class="secondary">Цэвэрлэх</button></div></div>
+ <div class="aw-toolbar"><div><b>Бичих самбар</b><small id="awStatus" role="status">Камергүйгээр шууд зурж болно.</small></div><div class="aw-actions"><button id="cameraBtn" type="button">📷 Камер асаах</button><button id="undoBtn" type="button" class="secondary">↶ Буцаах</button><button id="clearBtn" type="button" class="secondary">⌫ Бүгдийг арилгах</button></div></div>
  <div class="aw-stage" id="stage">
   <canvas id="drawCanvas" width="900" height="520" aria-label="Ханз зурах самбар"></canvas>
   <video id="camera" playsinline muted></video>
   <div class="aw-hint" id="awHint">Энд хуруугаараа эсвэл mouse-аар ханзаа зурна уу</div>
-  <span class="aw-live" id="liveDot" hidden>● LIVE</span>
+  <span class="aw-live" id="liveDot" hidden>● LIVE</span><span class="aw-gesture-lock" id="gestureLock">🔓 Түгжээгүй</span>
   <span class="aw-pen-cursor" id="penCursor" hidden aria-hidden="true"></span>
   <div class="aw-camera-results" aria-label="Камерын доорх ханзны үр дүн"><small id="resultStatus" aria-live="polite">Зураад ханзаа танина уу.</small><div id="candidates" class="aw-candidates"><span class="aw-empty">Танигдсан ханз энд гарна.</span></div></div>
  </div>
  <div class="aw-toolbar aw-bottom"><div class="aw-modes"><button id="drawMode" class="active" type="button">✍️ Дэлгэцээр зурах</button><button id="airMode" type="button">☝️ Агаарт бичих</button></div><div class="aw-recognition-tools"><label class="aw-live-toggle"><input id="liveRecognizeToggle" type="checkbox" checked> <span>⚡ Зурах үед автоматаар таних</span></label><button id="recognizeBtn" type="button" class="primary">Ханз таних →</button></div></div>
- <p class="aw-note">Камерын дүрс таны төхөөрөмж дээр боловсруулагдана. Автомат танилт асаалттай үед зурсан мөрийг 0.42 секунд завсарласны дараа Google Input Tools руу илгээнэ. Видео дүрс илгээгдэхгүй.</p>
+ <p class="aw-gesture-guide"><b>Гарын дохио:</b> 👍 + ☝️ зурах · 👍 + 🖕 Undo · 👍 + 💍 Clear · 👍 + 🤙 түгжээ. Дохиог ойролцоогоор 0.2 секунд барина.</p><p class="aw-note">Камерын дүрс таны төхөөрөмж дээр боловсруулагдана. Автомат танилт асаалттай үед зурсан мөрийг 0.42 секунд завсарласны дараа Google Input Tools руу илгээнэ. Видео дүрс илгээгдэхгүй.</p>
  <div class="aw-text-search">
   <div class="aw-search-heading"><div><span class="aw-search-kicker">SMART HANZI SEARCH</span><b>Ханз, үг, өгүүлбэрийн ухаалаг хайлт</b><small>Ханз эсвэл үгээ оруул. Өгүүлбэр бол үгсэд нь автоматаар задалж, HSK түвшин болон Монгол орчуулгыг харуулна.</small></div><span class="aw-search-pulse">● LIVE</span></div>
   <div class="aw-search-entry"><textarea id="sentenceInput" rows="2" maxlength="500" placeholder="汉字 / 中文词语 / 我今天想学习中文。" lang="zh" aria-label="Хятад ханз, үг эсвэл өгүүлбэр хайх"></textarea><div class="aw-search-actions"><button id="sentenceSearchBtn" type="button" class="primary">Ухаалгаар хайх <span>→</span></button><button id="clearSearchBtn" type="button" class="aw-clear-search">Арилгах</button></div></div>
