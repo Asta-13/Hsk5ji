@@ -1,6 +1,70 @@
 {
   "items": [
     {
+      "id": "workflow-2026-12-19-words5-0075",
+      "kind": "video",
+      "level": 3,
+      "title": "📚 Өнөөдрийн хэрэгтэй үгс · HSK 3 · 75/200",
+      "titleZh": "汉字老师 · HSK 视频课",
+      "srcType": "file",
+      "src": "https://raw.githubusercontent.com/Asta-13/Hsk5ji/reels/days/2026-12-19/words5-0075.mp4",
+      "lines": [
+        {
+          "zh": "吵",
+          "mn": "чанга дуугарах, шуугих; маргалдах",
+          "pinyin": "chǎo"
+        },
+        {
+          "zh": "吵架",
+          "mn": "хэрэлдэх",
+          "pinyin": "chǎo jià"
+        },
+        {
+          "zh": "称为",
+          "mn": "... гэж нэрлэх, ... хэмээн нэрлэх",
+          "pinyin": "chēng wéi"
+        },
+        {
+          "zh": "成果",
+          "mn": "хичээл зүтгэлийн үр дүн, ололт",
+          "pinyin": "chéng guǒ"
+        },
+        {
+          "zh": "成立",
+          "mn": "байгуулагдах, байгуулах",
+          "pinyin": "chéng lì"
+        },
+        {
+          "zh": "成熟",
+          "mn": "боловсрох, төлөвших",
+          "pinyin": "chéng shú"
+        },
+        {
+          "zh": "成长",
+          "mn": "өсөж хөгжих, төлөвших",
+          "pinyin": "chéng zhǎng"
+        },
+        {
+          "zh": "城",
+          "mn": "хот, хэрэм",
+          "pinyin": "chéng"
+        },
+        {
+          "zh": "充满",
+          "mn": "дүүрэн байх, дүүргэх",
+          "pinyin": "chōng mǎn"
+        },
+        {
+          "zh": "传播",
+          "mn": "түгээх, дэлгэрүүлэх",
+          "pinyin": "chuán bō"
+        }
+      ],
+      "auto": false,
+      "workflow": true,
+      "createdAt": "2026-12-19"
+    },
+    {
       "id": "workflow-2026-12-19-words5-0074",
       "kind": "video",
       "level": 3,
@@ -60,6 +124,19 @@
           "pinyin": "chāo jí"
         }
       ],
+      "auto": false,
+      "workflow": true,
+      "createdAt": "2026-12-19"
+    },
+    {
+      "id": "workflow-2026-12-19-scene-0018",
+      "kind": "video",
+      "level": 2,
+      "title": "Ярианы дасгал · 🎬 买火车票 — Галт тэрэгний тасалбар авах",
+      "titleZh": "汉字老师 · HSK 视频课",
+      "srcType": "file",
+      "src": "https://raw.githubusercontent.com/Asta-13/Hsk5ji/reels/days/2026-12-19/scene-0018.mp4",
+      "lines": [],
       "auto": false,
       "workflow": true,
       "createdAt": "2026-12-19"
@@ -731,5 +808,5 @@
       "createdAt": "2026-12-17"
     }
   ],
-  "updated_at": "2026-12-18T16:30:58.515273+00:00"
+  "updated_at": "2026-12-18T20:32:51.354655+00:00"
 }
