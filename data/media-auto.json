@@ -1,6 +1,70 @@
 {
   "items": [
     {
+      "id": "workflow-2026-12-19-words5-0074",
+      "kind": "video",
+      "level": 3,
+      "title": "📚 Өнөөдрийн хэрэгтэй үгс · HSK 3 · 74/200",
+      "titleZh": "汉字老师 · HSK 视频课",
+      "srcType": "file",
+      "src": "https://raw.githubusercontent.com/Asta-13/Hsk5ji/reels/days/2026-12-19/words5-0074.mp4",
+      "lines": [
+        {
+          "zh": "变为",
+          "mn": "болж хувирах",
+          "pinyin": "biàn wéi"
+        },
+        {
+          "zh": "播放",
+          "mn": "тоглуулах, цацах",
+          "pinyin": "bō fàng"
+        },
+        {
+          "zh": "补",
+          "mn": "нөхөх, засах",
+          "pinyin": "bǔ"
+        },
+        {
+          "zh": "不安",
+          "mn": "түгшүүртэй",
+          "pinyin": "bù ān"
+        },
+        {
+          "zh": "不光",
+          "mn": "зөвхөн биш",
+          "pinyin": "bù guāng"
+        },
+        {
+          "zh": "不仅",
+          "mn": "зөвхөн ... биш",
+          "pinyin": "bù jǐn"
+        },
+        {
+          "zh": "部门",
+          "mn": "хэлтэс",
+          "pinyin": "bù mén"
+        },
+        {
+          "zh": "彩色",
+          "mn": "өнгөт",
+          "pinyin": "cǎi sè"
+        },
+        {
+          "zh": "产生",
+          "mn": "үүсэх",
+          "pinyin": "chǎn shēng"
+        },
+        {
+          "zh": "超级",
+          "mn": "супер, дээд зэрэглэлийн",
+          "pinyin": "chāo jí"
+        }
+      ],
+      "auto": false,
+      "workflow": true,
+      "createdAt": "2026-12-19"
+    },
+    {
       "id": "workflow-2026-12-18-words5-0073",
       "kind": "video",
       "level": 3,
@@ -665,340 +729,7 @@
       "auto": false,
       "workflow": true,
       "createdAt": "2026-12-17"
-    },
-    {
-      "id": "workflow-2026-12-16-words5-0063",
-      "kind": "video",
-      "level": 3,
-      "title": "📚 Өнөөдрийн хэрэгтэй үгс · HSK 3 · 63/200",
-      "titleZh": "汉字老师 · HSK 视频课",
-      "srcType": "file",
-      "src": "https://raw.githubusercontent.com/Asta-13/Hsk5ji/reels/days/2026-12-16/words5-0063.mp4",
-      "lines": [
-        {
-          "zh": "观念",
-          "mn": "ойлголт",
-          "pinyin": "guān niàn"
-        },
-        {
-          "zh": "规范",
-          "mn": "хэм хэмжээ, жишиг",
-          "pinyin": "guī fàn"
-        },
-        {
-          "zh": "果然",
-          "mn": "үнэхээр, бодсоноор",
-          "pinyin": "guǒ rán"
-        },
-        {
-          "zh": "后年",
-          "mn": "нөгөө жил",
-          "pinyin": "hòu nián"
-        },
-        {
-          "zh": "集体",
-          "mn": "хамт олон; хамтач",
-          "pinyin": "jí tǐ"
-        },
-        {
-          "zh": "加快",
-          "mn": "түргэсгэх, хурдасгах",
-          "pinyin": "jiā kuài"
-        },
-        {
-          "zh": "交费",
-          "mn": "төлбөр төлөх",
-          "pinyin": "jiāo fèi"
-        },
-        {
-          "zh": "节约",
-          "mn": "хэмнэх",
-          "pinyin": "jié yuē"
-        },
-        {
-          "zh": "解决",
-          "mn": "шийдвэрлэх",
-          "pinyin": "jiě jué"
-        },
-        {
-          "zh": "仅仅",
-          "mn": "зөвхөн, дөнгөж",
-          "pinyin": "jǐn jǐn"
-        }
-      ],
-      "auto": false,
-      "workflow": true,
-      "createdAt": "2026-12-16"
-    },
-    {
-      "id": "workflow-2026-12-16-words5-0062",
-      "kind": "video",
-      "level": 3,
-      "title": "📚 Өнөөдрийн хэрэгтэй үгс · HSK 3 · 62/200",
-      "titleZh": "汉字老师 · HSK 视频课",
-      "srcType": "file",
-      "src": "https://raw.githubusercontent.com/Asta-13/Hsk5ji/reels/days/2026-12-16/words5-0062.mp4",
-      "lines": [
-        {
-          "zh": "服装",
-          "mn": "хувцас",
-          "pinyin": "fú zhuāng"
-        },
-        {
-          "zh": "父亲",
-          "mn": "эцэг, аав",
-          "pinyin": "fù qīn"
-        },
-        {
-          "zh": "改进",
-          "mn": "сайжруулах",
-          "pinyin": "gǎi jìn"
-        },
-        {
-          "zh": "概念",
-          "mn": "ойлголт",
-          "pinyin": "gài niàn"
-        },
-        {
-          "zh": "赶",
-          "mn": "хөөх, гүйцэх, яарах",
-          "pinyin": "gǎn"
-        },
-        {
-          "zh": "赶到",
-          "mn": "яаран очих",
-          "pinyin": "gǎn dào"
-        },
-        {
-          "zh": "赶紧",
-          "mn": "яарах, түргэн",
-          "pinyin": "gǎn jǐn"
-        },
-        {
-          "zh": "告别",
-          "mn": "салах ёс гүйцэтгэх",
-          "pinyin": "gào bié"
-        },
-        {
-          "zh": "歌迷",
-          "mn": "дуучны шүтэн бишрэгч",
-          "pinyin": "gē mí"
-        },
-        {
-          "zh": "共同",
-          "mn": "нийтлэг, хамтын",
-          "pinyin": "gòng tóng"
-        }
-      ],
-      "auto": false,
-      "workflow": true,
-      "createdAt": "2026-12-16"
-    },
-    {
-      "id": "workflow-2026-12-16-words5-0061",
-      "kind": "video",
-      "level": 3,
-      "title": "📚 Өнөөдрийн хэрэгтэй үгс · HSK 3 · 61/200",
-      "titleZh": "汉字老师 · HSK 视频课",
-      "srcType": "file",
-      "src": "https://raw.githubusercontent.com/Asta-13/Hsk5ji/reels/days/2026-12-16/words5-0061.mp4",
-      "lines": [
-        {
-          "zh": "调查",
-          "mn": "судлах, судалгаа",
-          "pinyin": "diào chá"
-        },
-        {
-          "zh": "调整",
-          "mn": "тохируулах",
-          "pinyin": "tiáo zhěng"
-        },
-        {
-          "zh": "订",
-          "mn": "захиалах, тогтоох",
-          "pinyin": "dìng"
-        },
-        {
-          "zh": "发展",
-          "mn": "хөгжил, хөгжих",
-          "pinyin": "fā zhǎn"
-        },
-        {
-          "zh": "防",
-          "mn": "хамгаалах, урьдчилан сэргийлэх",
-          "pinyin": "fáng"
-        },
-        {
-          "zh": "放到",
-          "mn": "тавих, байрлуулах",
-          "pinyin": "fàng dào"
-        },
-        {
-          "zh": "飞行",
-          "mn": "нисэх, нислэг",
-          "pinyin": "fēi xíng"
-        },
-        {
-          "zh": "分别",
-          "mn": "тус тусдаа, салах",
-          "pinyin": "fēn bié"
-        },
-        {
-          "zh": "分组",
-          "mn": "бүлэглэх, бүлэгт хуваах",
-          "pinyin": "fēn zǔ"
-        },
-        {
-          "zh": "否定",
-          "mn": "үгүйсгэх",
-          "pinyin": "fǒu dìng"
-        }
-      ],
-      "auto": false,
-      "workflow": true,
-      "createdAt": "2026-12-16"
-    },
-    {
-      "id": "workflow-2026-12-16-words5-0060",
-      "kind": "video",
-      "level": 3,
-      "title": "📚 Өнөөдрийн хэрэгтэй үгс · HSK 3 · 60/200",
-      "titleZh": "汉字老师 · HSK 视频课",
-      "srcType": "file",
-      "src": "https://raw.githubusercontent.com/Asta-13/Hsk5ji/reels/days/2026-12-16/words5-0060.mp4",
-      "lines": [
-        {
-          "zh": "传",
-          "mn": "дамжуулах, уламжлуулах; түгээх",
-          "pinyin": "chuán"
-        },
-        {
-          "zh": "创造",
-          "mn": "бүтээх, бий болгох",
-          "pinyin": "chuàng zào"
-        },
-        {
-          "zh": "创作",
-          "mn": "уран бүтээл туурвих; бүтээл",
-          "pinyin": "chuàng zuò"
-        },
-        {
-          "zh": "从事",
-          "mn": "эрхлэх, ажиллах",
-          "pinyin": "cóng shì"
-        },
-        {
-          "zh": "存",
-          "mn": "хадгалах, байх",
-          "pinyin": "cún"
-        },
-        {
-          "zh": "大夫",
-          "mn": "эмч",
-          "pinyin": "dà fū"
-        },
-        {
-          "zh": "带动",
-          "mn": "уриалан дагуулах, идэвхжүүлэх",
-          "pinyin": "dài dòng"
-        },
-        {
-          "zh": "到达",
-          "mn": "хүрэх, очих",
-          "pinyin": "dào dá"
-        },
-        {
-          "zh": "得分",
-          "mn": "оноо авах",
-          "pinyin": "dé fēn"
-        },
-        {
-          "zh": "等待",
-          "mn": "хүлээх",
-          "pinyin": "děng dài"
-        }
-      ],
-      "auto": false,
-      "workflow": true,
-      "createdAt": "2026-12-16"
-    },
-    {
-      "id": "workflow-2026-12-16-words5-0059",
-      "kind": "video",
-      "level": 3,
-      "title": "📚 Өнөөдрийн хэрэгтэй үгс · HSK 3 · 59/200",
-      "titleZh": "汉字老师 · HSK 视频课",
-      "srcType": "file",
-      "src": "https://raw.githubusercontent.com/Asta-13/Hsk5ji/reels/days/2026-12-16/words5-0059.mp4",
-      "lines": [
-        {
-          "zh": "报道",
-          "mn": "мэдээлэх, сурвалжлах; мэдээ, сурвалжилга",
-          "pinyin": "bào dào"
-        },
-        {
-          "zh": "报告",
-          "mn": "тайлагнах, илтгэх; тайлан, илтгэл",
-          "pinyin": "bào gào"
-        },
-        {
-          "zh": "本来",
-          "mn": "анхнаасаа, үнэндээ",
-          "pinyin": "běn lái"
-        },
-        {
-          "zh": "表达",
-          "mn": "илэрхийлэх, илтгэх",
-          "pinyin": "biǎo dá"
-        },
-        {
-          "zh": "播出",
-          "mn": "цацах, нэвтрүүлэх",
-          "pinyin": "bō chū"
-        },
-        {
-          "zh": "部长",
-          "mn": "сайд, хэлтсийн дарга",
-          "pinyin": "bù zhǎng"
-        },
-        {
-          "zh": "成功",
-          "mn": "амжилт, амжилттай",
-          "pinyin": "chéng gōng"
-        },
-        {
-          "zh": "成就",
-          "mn": "амжилт, ололт; амжилтад хүрэх",
-          "pinyin": "chéng jiù"
-        },
-        {
-          "zh": "持续",
-          "mn": "үргэлжлэх, тасралтгүй үргэлжлэх",
-          "pinyin": "chí xù"
-        },
-        {
-          "zh": "处理",
-          "mn": "шийдвэрлэх, зохицуулах, боловсруулах",
-          "pinyin": "chǔ lǐ"
-        }
-      ],
-      "auto": false,
-      "workflow": true,
-      "createdAt": "2026-12-16"
-    },
-    {
-      "id": "workflow-2026-12-16-scene-0015",
-      "kind": "video",
-      "level": 2,
-      "title": "Ярианы дасгал · 🎬 生日聚会邀请 — Төрсөн өдрийн урилга",
-      "titleZh": "汉字老师 · HSK 视频课",
-      "srcType": "file",
-      "src": "https://raw.githubusercontent.com/Asta-13/Hsk5ji/reels/days/2026-12-16/scene-0015.mp4",
-      "lines": [],
-      "auto": false,
-      "workflow": true,
-      "createdAt": "2026-12-16"
     }
   ],
-  "updated_at": "2026-12-18T06:35:26.920963+00:00"
+  "updated_at": "2026-12-18T16:30:58.515273+00:00"
 }
