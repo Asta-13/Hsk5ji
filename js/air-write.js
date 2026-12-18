@@ -133,12 +133,11 @@ import { buildVocabulary, matchSentence, searchVocabulary, loadNotes, storeNote,
     }
   }
   function renderCandidates(isLive = false) {
-    $('resultStatus').textContent = results.length ? (isLive ? '⚡ Live танилт · Тохирох ханзыг сонгоно уу.' : 'Тохирох ханзнаас сонгоно уу.') : 'Ханз танигдсангүй. Илүү тод, том зурж дахин оролдоорой.';
-    $('candidates').innerHTML = results.map((c, i) => '<button type="button" data-candidate="' + i + '" lang="zh">' + c + '</button>').join('') || '<span class="aw-empty">Ханз танигдсангүй.</span>';
+    $('resultStatus').textContent = results.length ? (isLive ? '⚡ Live танилт · Ханзаа сонгоно уу.' : 'Тохирох ханзнаас сонгоно уу.') : 'Ханз танигдсангүй. Илүү тод, том зурж дахин оролдоорой.';
+    const list=$('candidates'); list.replaceChildren();
+    if(!results.length){const empty=document.createElement('span');empty.className='aw-empty';empty.textContent='Ханз танигдсангүй.';list.append(empty);}
+    results.forEach((character,index)=>{const button=document.createElement('button');button.type='button';button.lang='zh';button.dataset.candidate=String(index);button.textContent=character;button.addEventListener('click',()=>select(results[index]));list.append(button);});
     $('searchBtn').disabled = !results.length;
-    $('candidates').querySelectorAll('button').forEach(button =>
-      button.addEventListener('click', () => select(results[Number(button.dataset.candidate)]))
-    );
   }
   function select(character) {
     active = character;
