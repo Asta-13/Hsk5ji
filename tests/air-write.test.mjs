@@ -35,6 +35,11 @@ test('Air Write keeps a no-camera drawing mode and camera hand tracking', () => 
   assert.match(js, /searchDictionary\(\);/);
   assert.match(js, /AbortController/);
   assert.match(js, /1000 \/ 30/);
+  assert.match(js, /minTrackingConfidence: \.35/);
+  assert.match(js, /movement > 18 \|\| elapsed > 65/);
+  assert.match(js, /lastHandSeenAt && now - lastHandSeenAt < 125/);
+  assert.match(js, /gap < 125/);
+  assert.match(js, /width: \{ ideal: 480 \}/);
 });
 
 test('Air Write camera permission is user initiated and camera stream stops on page exit', () => {
