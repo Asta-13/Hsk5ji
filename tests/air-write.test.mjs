@@ -22,7 +22,7 @@ test('Air Write keeps a no-camera drawing mode and camera hand tracking', () => 
   assert.match(js, /air-write-search\.mjs/);
   assert.match(js, /getCoalescedEvents/);
   assert.match(js, /scheduleLiveRecognition/);
-  assert.match(js, /LIVE_RECOGNITION_DELAY = 420/);
+  assert.match(js, /LIVE_RECOGNITION_DELAY = 260/);
   assert.match(js, /recognitionCache/);
   assert.match(js, /recognitionRevision/);
   assert.match(js, /function invalidateRecognition\(\)/);
@@ -84,7 +84,7 @@ test('Air Write places recognition candidates at the camera bottom and supports 
   assert.match(js, /className='aw-inline-add'/);
   assert.match(css, /\.aw-camera-results/);
   assert.match(css, /\.aw-camera-results\{pointer-events:none;/);
-  assert.match(js, /LIVE_RECOGNITION_DELAY = 420/);
+  assert.match(js, /LIVE_RECOGNITION_DELAY = 260/);
   assert.match(js, /Math\.min\(window\.devicePixelRatio \|\| 1, 1\.5\)/);
 });
 
@@ -108,12 +108,30 @@ test('Air Write combines median filtering, stronger adaptive smoothing and round
  const js=read('js/air-write.js'); const html=read('air-write.html');
  assert.match(js,/function median3\(a,b,c\)/);
  assert.match(js,/rawPointHistory\.push/);
- assert.match(js,/minCutoff=1\.55-stabilization\*\.105/);
- assert.match(js,/beta=\.0016/);
- assert.match(js,/filteredVelocity\.x\*\.008/);
+ assert.match(js,/minCutoff=1\.15-stabilization\*\.045/);
+ assert.match(js,/beta=\.004/);
+ assert.match(js,/filteredVelocity\.x\*\.012/);
  assert.match(js,/quadraticCurveTo/);
- assert.match(js,/lineWidth = 8\.2/);
- assert.match(html,/value="8"/);
+ assert.match(js,/lineWidth = 10\.5/);
+ assert.match(html,/value="6"/);
 });
 
 // Camera smoothing regression: median filtering, adaptive damping and quadratic ink rendering are covered above.
+
+
+test('Air Write recognizes partial ink during short pauses and cancels stale candidates when drawing resumes',()=>{
+ const js=read('js/air-write.js');
+ assert.match(js,/LIVE_RECOGNITION_DELAY = 260/);
+ assert.match(js,/scheduleLiveRecognition\(\);[\s\S]*?A short pause now produces a partial-character candidate/);
+ assert.match(js,/if \(recognitionController\) invalidateRecognition\(\)/);
+ assert.match(js,/Хэсэгчилсэн \/ Live танилт/);
+});
+
+test('Air Write uses thicker ink with a more responsive adaptive hand filter',()=>{
+ const js=read('js/air-write.js'); const html=read('air-write.html');
+ assert.match(js,/lineWidth = 10\.5/);
+ assert.match(js,/minCutoff=1\.15-stabilization\*\.045/);
+ assert.match(js,/beta=\.004/);
+ assert.match(js,/filteredVelocity\.x\*\.012/);
+ assert.match(html,/id="stabilizationControl"[^>]*value="6"/);
+});
