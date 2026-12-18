@@ -85,7 +85,7 @@ test('Air Write places recognition candidates at the camera bottom and supports 
   assert.match(css, /\.aw-camera-results/);
   assert.match(css, /\.aw-camera-results\{pointer-events:none;/);
   assert.match(js, /LIVE_RECOGNITION_DELAY = 260/);
-  assert.match(js, /Math\.min\(window\.devicePixelRatio \|\| 1, 1\.5\)/);
+  assert.match(js, /Math\.min\(window\.devicePixelRatio \|\| 1, 2\)/);
 });
 
 test('Air Write sentence search exposes phrase matches and clickable segmented word chips',()=>{
