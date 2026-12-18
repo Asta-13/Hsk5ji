@@ -324,7 +324,8 @@ import { buildVocabulary, matchSentence, searchVocabulary, loadNotes, storeNote,
   });
   $('searchBtn').addEventListener('click', searchDictionary);
   $('sentenceSearchBtn').addEventListener('click',searchSentence);
-  $('sentenceInput').addEventListener('keydown',e=>{if(e.key==='Enter'&&(e.ctrlKey||e.metaKey)){e.preventDefault();searchSentence();}});
+  $('sentenceInput').addEventListener('input',()=>{clearTimeout(sentenceSearchTimer);sentenceSearchTimer=setTimeout(searchSentence,260);});
+  $('sentenceInput').addEventListener('keydown',e=>{if(e.key==='Enter'&&(e.ctrlKey||e.metaKey)){e.preventDefault();clearTimeout(sentenceSearchTimer);searchSentence();}});
   $('saveNoteBtn').addEventListener('click',saveCurrentNote);
   renderNotes();
   $('cameraBtn').addEventListener('click', () => stream ? setDrawMode() : startCamera());
