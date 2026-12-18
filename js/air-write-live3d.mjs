@@ -17,8 +17,8 @@ function buildStroke(points) {
 
 export function createLiveStrokeLayer(stage) {
   const scene = new THREE.Scene();
-  const camera = new THREE.OrthographicCamera(0,1,1,0,-100,100);
-  camera.position.set(.5,.5,100);
+  const camera = new THREE.OrthographicCamera(0,1,1,0,0.1,2000);
+  camera.position.set(.5,.5,500);
   camera.lookAt(.5,.5,0);
   const renderer = new THREE.WebGLRenderer({alpha:true,antialias:true,powerPreference:'high-performance'});
   renderer.setPixelRatio(Math.min(window.devicePixelRatio||1,2));
@@ -43,7 +43,7 @@ export function createLiveStrokeLayer(stage) {
   }
   function setSize(w,h){
     width=Math.max(1,w||stage.clientWidth||1);height=Math.max(1,h||stage.clientHeight||1);
-    camera.left=0;camera.right=width;camera.top=height;camera.bottom=0;camera.position.set(width/2,height/2,100);camera.lookAt(width/2,height/2,0);camera.updateProjectionMatrix();
+    camera.left=0;camera.right=width;camera.top=height;camera.bottom=0;camera.position.set(width/2,height/2,500);camera.lookAt(width/2,height/2,0);camera.updateProjectionMatrix();
     renderer.setSize(width,height,false);
   }
   function setPointer(event){
