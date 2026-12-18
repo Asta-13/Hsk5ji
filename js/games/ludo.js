@@ -218,9 +218,9 @@ function buildBoard(){
     if(i%13===8){const cx=c[0]+.5,cy=c[1]+.5;let pts='';for(let k=0;k<10;k++){const r=k%2?.14:.34,a=-Math.PI/2+k*Math.PI/5;pts+=(cx+r*Math.cos(a)).toFixed(2)+','+(cy+r*Math.sin(a)).toFixed(2)+' '}h+=`<polygon points="${pts}" fill="var(--muted)"/>`}});
   HOME.forEach((col,s)=>col.forEach(c=>{h+=`<rect x="${c[0]}" y="${c[1]}" width="1" height="1" fill="${COL[s]}" opacity=".75" stroke="var(--line)" stroke-width=".05"/>`}));
   h+=`<polygon points="6,6 6,9 7.5,7.5" fill="${COL[0]}"/><polygon points="6,6 9,6 7.5,7.5" fill="${COL[1]}"/><polygon points="9,6 9,9 7.5,7.5" fill="${COL[2]}"/><polygon points="6,9 9,9 7.5,7.5" fill="${COL[3]}"/>`;
-  h+='<g id="items"></g>';
+
   for(let s=0;s<4;s++)for(let i=0;i<4;i++)h+=`<g class="piece" id="pc${s}${i}"><circle r=".42" cy=".06" fill="#000" opacity=".25"/><circle r=".4" fill="${COL[s]}" stroke="#fff" stroke-width=".08"/><circle r=".16" cx="-.1" cy="-.12" fill="#fff" opacity=".5"/><circle class="shd" r=".56"/><circle class="ring" r=".5"/><circle r=".6" fill="transparent"/></g>`;
-  return h+'</svg>';
+  h+='<g id="items"></g>';\n  return h+'</svg>';
 }
 let selDie=0,pend=null,canNow=new Set(),localDl=0;
 function onPiece(s,i){
@@ -261,7 +261,7 @@ function renderGame(){
     r:['#e8871e','<rect x="-.19" y="-.19" width=".38" height=".38" rx=".07" fill="#fff"/><circle cx="-.08" cy="-.08" r=".05" fill="#222"/><circle cx=".08" cy=".08" r=".05" fill="#222"/><circle r=".05" fill="#222"/>'],
     b:['#2f6fdb','<path d="M0,-.26 L.22,-.15 V.04 C.22,.18 0,.28 0,.28 C0,.28 -.22,.18 -.22,.04 V-.15Z" fill="#fff"/><path d="M0,-.14 L.1,-.08 V.04 C.1,.1 0,.15 0,.15 C0,.15 -.1,.1 -.1,.04 V-.08Z" fill="#2f6fdb"/>'],
     e:['#2f9e55','<text y=".14" text-anchor="middle" font-size=".4" font-weight="700" fill="#fff">+1</text>']};
-  $('#items').innerHTML=(S.it||[]).map(x=>{const c=T[x.c],v=IC[x.k],occupied=S.pc.some((r,q)=>r.some(p=>p>=0&&p<=50&&(13*q+p)%52===x.c));return `<g transform="translate(${c[0]+.5},${c[1]+.5}) scale(${occupied?.72:1})" opacity="${occupied?.82:1}"><circle r=".4" fill="${v[0]}" stroke="#fff" stroke-width=".07"><animate attributeName="r" values=".37;.43;.37" dur="1.6s" repeatCount="indefinite"/></circle>${v[1]}</g>`}).join('');
+  $('#items').innerHTML=(S.it||[]).map(x=>{const c=T[x.c],v=IC[x.k],occupied=S.pc.some((r,q)=>r.some(p=>p>=0&&p<=50&&(13*q+p)%52===x.c));return `<g transform="translate(${c[0]+.5},${c[1]+.5}) scale(${occupied ? .72 : 1})" opacity="${occupied ? .82 : 1}"><circle r=".4" fill="${v[0]}" stroke="#fff" stroke-width=".07"><animate attributeName="r" values=".37;.43;.37" dur="1.6s" repeatCount="indefinite"/></circle>${v[1]}</g>`}).join('');
   for(let s=0;s<4;s++){const q=$('#q'+s);if(q)q.setAttribute('opacity',playing&&S.turn===s?'1':'0')}
   // status
   const tname=S.seats[S.turn].n||CN[S.turn];let line='';
