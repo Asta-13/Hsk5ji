@@ -34,7 +34,8 @@ import { buildVocabulary, matchSentence, searchVocabulary, searchPhraseMatches, 
     ctx.clearRect(0, 0, rect.width, rect.height);
     ctx.strokeStyle = '#182b40'; ctx.lineWidth = 10.5;
     ctx.lineCap = 'round'; ctx.lineJoin = 'round';
-    strokes.forEach(points => {
+    const visibleStrokes = live3d?.isSentenceMode() ? strokes.slice(currentCharacterStart) : strokes;
+    visibleStrokes.forEach(points => {
       if (!points.length) return;
       ctx.beginPath();
       ctx.moveTo(points[0].x, points[0].y);
@@ -206,7 +207,7 @@ import { buildVocabulary, matchSentence, searchVocabulary, searchPhraseMatches, 
       if (characterStrokes.length && live3d.addCharacter(character,characterStrokes)) {
         characterStrokeCounts.push(characterStrokes.length);currentCharacterStart=strokes.length;
         $('resultStatus').textContent='✓ '+character+' ханз 3D өгүүлбэрт нэмэгдлээ. Дараагийн ханзаа зүүн гараараа зур.';
-        status('3D ханз нэмэгдлээ: '+character+' · Баруун гараараа зөөж болно.');
+        status('3D ханз нэмэгдлээ: '+character+' · Баруун гараараа зөөж болно.');redraw();
       }
     }
     $('candidates').querySelectorAll('button').forEach(button => button.classList.toggle('selected', button.textContent === character));
