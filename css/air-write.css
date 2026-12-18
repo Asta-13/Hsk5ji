@@ -65,3 +65,5 @@
 .aw-segment-chip small{font-size:.72rem;color:#52708c}
 .aw-segment-chip span{font-size:.78rem;line-height:1.35;color:#344d66}
 .aw-segment-chip:active{transform:scale(.98)}
+
+.aw-gesture-lock{position:absolute;z-index:4;left:12px;top:12px;padding:6px 10px;border-radius:999px;background:#10263dcc;color:#fff;font-size:.76rem;pointer-events:none}.aw-gesture-guide{margin:8px 0;padding:10px 13px;border:1px solid var(--line,#dbe2ea);border-radius:12px;background:var(--surface-2,#f4f7fa);font-size:.88rem;line-height:1.55;color:var(--muted,#526579)}.aw-actions #undoBtn{background:var(--surface-2,#f4f7fa)}
