@@ -83,3 +83,12 @@ test('Air Write places recognition candidates at the camera bottom and supports 
   assert.match(js, /LIVE_RECOGNITION_DELAY = 420/);
   assert.match(js, /Math\.min\(window\.devicePixelRatio \|\| 1, 1\.5\)/);
 });
+
+test('Air Write sentence search exposes phrase matches and clickable segmented word chips',()=>{
+ const js=read('js/air-write.js');
+ const module=read('js/air-write-search.mjs');
+ assert.match(js,/searchPhraseMatches/);
+ assert.match(js,/Өгүүлбэр доторх холбоо үгс/);
+ assert.match(js,/aw-segment-chip/);
+ assert.match(module,/export function searchPhraseMatches/);
+});
