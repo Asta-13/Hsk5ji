@@ -39,6 +39,10 @@ test('HSK5 practice page loads the official 320-word batch with example lookup',
   assert.match(source, /'hsk5-official-vocab-batch1\.json'/);
   assert.match(source, /officialWords\.map\(function\(x\)\{return\{h:x\.word,p:x\.pinyin\|\|'',m:x\.mn\|\|mn\[x\.word\]\|\|''\}\}\)/);
   assert.match(source, /D\.ex=d\[3\]/);
+  assert.match(source, /id:x\.word\+'\\|'\+\(x\.pinyin\|\|''\)/);
+  assert.match(source, /S\.review\[wordKey\]/);
+  const homographs = json('data/hsk5-official-vocab-batch1.json').entries.filter((row) => row.word === '处');
+  assert.deepEqual(homographs.map((row) => row.pinyin), ['chǔ', 'chù']);
 });
 
 test('polysemous HSK5 translations and example sentences agree', () => {
