@@ -368,20 +368,27 @@ import { buildVocabulary, matchSentence, searchVocabulary, searchPhraseMatches, 
   let drawingLocked = false, gestureCandidate = '', gestureSince = 0, gestureLatched = false, lastGestureAt = 0;
   let lastRawPoint = null, lastVelocity = { x: 0, y: 0 };
   const distance2D = (a,b) => Math.hypot(a.x-b.x,a.y-b.y);
+  let smoothedGestureRatios = null;
   function handGesture(landmarks) {
     const palm = Math.max(.08, distance2D(landmarks[0], landmarks[9]));
-    const thumb = landmarks[4], index = landmarks[8], middle = landmarks[12], ring = landmarks[16], little = landmarks[20];
-    const ratios = [index,middle,ring,little].map(tip => distance2D(thumb,tip)/palm);
-    const [i,m,r,l] = ratios;
-    if (m < .34 && i > .48 && r > .42 && l > .42) return 'undo';
-    if (r < .34 && i > .48 && m > .44 && l > .42) return 'clear';
-    if (l < .34 && i > .48 && m > .44 && r > .42) return 'lock';
-    if (i < .34) return 'draw';
-    return '';
+    const thumb = landmarks[4], tips = [landmarks[8],landmarks[12],landmarks[16],landmarks[20]];
+    const rawRatios = tips.map(tip => distance2D(thumb,tip)/palm);
+    // Smooth noisy fingertip landmarks so one shaky camera frame cannot change the gesture.
+    smoothedGestureRatios = smoothedGestureRatios
+      ? smoothedGestureRatios.map((v,i)=>v*.62+rawRatios[i]*.38)
+      : rawRatios;
+    const ranked = smoothedGestureRatios.map((ratio,index)=>({ratio,index})).sort((a,b)=>a.ratio-b.ratio);
+    const [nearest,second] = ranked;
+    if (!nearest || nearest.ratio > .48) return '';
+    // Drawing uses thumb-index. Other actions require that finger to be clearly
+    // closer to the thumb than the other fingertips, reducing accidental triggers.
+    if (nearest.index === 0) return 'draw';
+    if (second && second.ratio-nearest.ratio < .09) return '';
+    return ['draw','undo','clear','lock'][nearest.index];
   }
   function runGestureAction(gesture) {
     const now = performance.now();
-    if (now - lastGestureAt < 650) return;
+    if (now - lastGestureAt < 850) return;
     lastGestureAt = now;
     if (gesture === 'undo') {
       if (strokes.length) strokes.pop();
@@ -408,7 +415,7 @@ import { buildVocabulary, matchSentence, searchVocabulary, searchPhraseMatches, 
       gestureCandidate = gesture; gestureSince = now; gestureLatched = false;
       return true;
     }
-    if (!gestureLatched && now - gestureSince >= 190) {
+    if (!gestureLatched && now - gestureSince >= 240) {
       gestureLatched = true; runGestureAction(gesture);
     }
     return true;
