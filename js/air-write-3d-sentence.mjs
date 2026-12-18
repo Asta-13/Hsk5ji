@@ -145,7 +145,7 @@ export function createHanziSentenceLayer(stage) {
     halo.position.z=-5;group.add(halo);
     scene.add(group);
     characters.push({group,width:widthPx,height:heightPx,character,strokeCount:strokes.length});
-    reflow();updateHud();return true;
+    const last=characters[characters.length-2];\n    let x=last?last.group.position.x+last.width/2+24+widthPx/2:width/2;\n    let y=last?last.group.position.y:height*.53;\n    if(x+widthPx/2>width-18){x=Math.max(widthPx/2+18,width*.24);y=Math.min(height-70,y+height*.2);}\n    group.position.set(x,y,0);updateHud();return true;
   }
   function removeCharacter(){
     const item=characters.pop();if(!item)return 0;
@@ -154,7 +154,7 @@ export function createHanziSentenceLayer(stage) {
       if(object.geometry)object.geometry.dispose();
       if(object.material){if(Array.isArray(object.material))object.material.forEach(m=>m.dispose());else object.material.dispose();}
     });
-    updateHud();reflow();return item.strokeCount;
+    updateHud();return item.strokeCount;
   }
   function clearCharacters(){
     while(characters.length)removeCharacter();
@@ -166,7 +166,7 @@ export function createHanziSentenceLayer(stage) {
     hud.hidden=!sentenceMode;
     characters.forEach(item=>item.group.visible=sentenceMode);
     if(!sentenceMode){endDrag();rightPinching=false;cursor.hidden=true;}
-    else reflow();
+    else characters.forEach(item=>item.group.visible=true);
   }
   function handControl(x,y,pinch,active=true){
     if(!sentenceMode||!active){setCursor(0,0,false,false);if(rightPinching)endDrag();rightPinching=false;return;}
