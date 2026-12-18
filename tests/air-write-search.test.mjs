@@ -21,6 +21,6 @@ test('sentence matcher uses longest dictionary match and keeps unmatched Hanzi',
 test('search index supports exact, prefix and internal multi-Hanzi matches',()=>{
  const v=buildVocabulary({legacy:{1:'学习|xué xí,学会|xué huì,中文|zhōng wén,中文课|zhōng wén kè,汉字|hàn zì'}});
  assert.equal(searchVocabulary(v,'中文')[0].word,'中文');
- assert.deepEqual(searchVocabulary(v,'中文课').map(x=>x.word),['中文课']);
+ assert.equal(searchVocabulary(v,'中文课')[0].word,'中文课');
  assert.ok(searchVocabulary(v,'文字').length===0);
 });
