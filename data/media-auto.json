@@ -1,6 +1,70 @@
 {
   "items": [
     {
+      "id": "workflow-2026-12-18-words5-0073",
+      "kind": "video",
+      "level": 3,
+      "title": "📚 Өнөөдрийн хэрэгтэй үгс · HSK 3 · 73/200",
+      "titleZh": "汉字老师 · HSK 视频课",
+      "srcType": "file",
+      "src": "https://raw.githubusercontent.com/Asta-13/Hsk5ji/reels/days/2026-12-18/words5-0073.mp4",
+      "lines": [
+        {
+          "zh": "电子邮件",
+          "mn": "и-мэйл, цахим шуудан",
+          "pinyin": "diàn zǐ yóu jiàn"
+        },
+        {
+          "zh": "保留",
+          "mn": "үлдээх, хадгалж үлдэх",
+          "pinyin": "bǎo liú"
+        },
+        {
+          "zh": "保险",
+          "mn": "даатгал; аюулгүй, найдвартай",
+          "pinyin": "bǎo xiǎn"
+        },
+        {
+          "zh": "报到",
+          "mn": "бүртгүүлэх, ирснээ мэдэгдэх",
+          "pinyin": "bào dào"
+        },
+        {
+          "zh": "被",
+          "mn": "-д",
+          "pinyin": "bèi"
+        },
+        {
+          "zh": "被子",
+          "mn": "хөнжил",
+          "pinyin": "bèi zi"
+        },
+        {
+          "zh": "比较",
+          "mn": "нэлээд, харьцуулах",
+          "pinyin": "bǐ jiào"
+        },
+        {
+          "zh": "比赛",
+          "mn": "тэмцээн",
+          "pinyin": "bǐ sài"
+        },
+        {
+          "zh": "必要",
+          "mn": "шаардлагатай, хэрэгтэй",
+          "pinyin": "bì yào"
+        },
+        {
+          "zh": "变化",
+          "mn": "өөрчлөлт",
+          "pinyin": "biàn huà"
+        }
+      ],
+      "auto": false,
+      "workflow": true,
+      "createdAt": "2026-12-18"
+    },
+    {
       "id": "workflow-2026-12-18-words5-0072",
       "kind": "video",
       "level": 3,
@@ -936,5 +1000,5 @@
       "createdAt": "2026-12-16"
     }
   ],
-  "updated_at": "2026-12-18T02:55:37.603523+00:00"
+  "updated_at": "2026-12-18T06:35:26.920963+00:00"
 }
