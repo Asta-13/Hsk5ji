@@ -38,7 +38,7 @@ test('Air Write keeps a no-camera drawing mode and camera hand tracking', () => 
   assert.match(js, /minTrackingConfidence: \.35/);
   assert.match(js, /now-lastHandSeenAt<350/);
   assert.match(js, /gap<700/);
-  assert.match(js, /width: \{ ideal: 480 \}/);
+  assert.match(js, /width: \\{ ideal: 1920, max: 2560 \\}/);
 });
 
 test('Air Write camera permission is user initiated and camera stream stops on page exit', () => {
@@ -154,7 +154,7 @@ test('Air Write offers a 3D stroke assembler that treats each drawn stroke as a 
 test('Air Write live camera supports an overlaid 3D stroke layer and direct in-camera assembly',()=>{
  const js=read('js/air-write.js'); const html=read('air-write.html'); const css=read('css/air-write.css'); const module=read('js/air-write-live3d.mjs'); const sw=read('sw.js');
  assert.match(js,/createLiveStrokeLayer/);
- assert.match(js,/live3d\.beginStroke/);
+ assert.ok(js.includes('live3d?.beginStroke'));
  assert.match(js,/live3d\?\.updateStroke/);
  assert.match(js,/live3d\.setAssemblyMode\(enabled\)/);
  assert.match(js,/cameraPointToStage/);
