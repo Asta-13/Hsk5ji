@@ -11,6 +11,7 @@ const HOME=[[1,2,3,4,5].map(x=>[x,7]),[1,2,3,4,5].map(y=>[7,y]),[13,12,11,10,9].
 const ORG=[[0,0],[9,0],[9,9],[0,9]];
 const DIR=[[-1,0],[0,-1],[1,0],[0,1]];
 const isSafe=a=>a%13===0||a%13===8;
+const ITEM_KINDS=['c','b','r','e'];
 function pos(s,p,i){
   if(p<0)return[ORG[s][0]+(i%2?4:2),ORG[s][1]+(i>1?4:2)];
   if(p<=50){const c=T[(13*s+p)%52];return[c[0]+.5,c[1]+.5]}
@@ -32,8 +33,7 @@ const own=seat=>S.tm?[seat,(seat+2)%4]:[seat];
 const mate=(a,b)=>S.tm&&a%2===b%2;
 function legalV(seat,v){const out=[];if(!v)return out;own(seat).forEach(o=>S.pc[o].forEach((p,i)=>{if(p<0?v===6:(p<56&&p+v<=56))out.push(o*4+i)}));return out}
 function combos(seat){const set=new Set(),out=[];S.dv.forEach((v,di)=>legalV(seat,v).forEach(pid=>{const k=v+':'+pid;if(!set.has(k)){set.add(k);out.push({pid,di,v})}}));return out}
-function spawnItems(){let n=0;for(const k of 'cbre'){while(S.it.filter(x=>x.k===k).length<2&&n++<400){const c=rnd(52);if(isSafe(c)||S.it.some(x=>x.c===c))continue;
-  if(S.pc.some((r,q)=>r.some(p=>p>=0&&p<=50&&(13*q+p)%52===c)))continue;S.it.push({c,k})}}}
+function spawnItems(){let n=0;for(const k of ITEM_KINDS){let attempts=0;while(S.it.filter(x=>x.k===k).length<2&&attempts++<160&&n++<ITEM_KINDS.length*160){const c=rnd(52);if(isSafe(c)||S.it.some(x=>x.c===c))continue;if(S.pc.some((r,q)=>r.some(p=>p>=0&&p<=50&&(13*q+p)%52===c)))continue;S.it.push({c,k});}}}
 function nextTurn(note){S.bn=false;S.ex=false;S.dv=[];let t=S.turn;
   for(let k=0;k<4;k++){t=(t+1)%4;if(active(S.seats[t].t))break}
   S.turn=t;S.bs[t]=false;S.qz[t]=false;S.ph='roll';spawnItems();S.msg=note||''}
@@ -52,13 +52,12 @@ function doMove(seat,pid,di){
   const o=pid>>2,i=pid&3,p=S.pc[o][i],np=p<0?0:p+v,nm=S.seats[seat].n||CN[seat];S.dv[di]=0;let cap=false,blk=false;
   if(np<=50){const a=(13*o+np)%52;if(!isSafe(a))for(let q=0;q<4;q++){if(q===o||!active(S.seats[q].t)||mate(q,o))continue;
     S.pc[q].forEach((x,j)=>{if(x>=0&&x<=50&&(13*q+x)%52===a){if(S.bs[q]||(S.tm&&S.bs[(q+2)%4])){blk=true}else if(S.sh[q][j]){S.sh[q][j]=false;blk=true}else{S.pc[q][j]=-1;cap=true}}})}}
-  S.pc[o][i]=np;let got='';
-  if(np<=50){const a=(13*o+np)%52,k=S.it.findIndex(x=>x.c===a);if(k>=0){const w=S.it[k].k;if(w==='e'){S.it.splice(k,1);S.bn=true;S.ex=true;got='e'}else if(S.sk[seat].length<3){got=w;S.sk[seat].push(w);S.it.splice(k,1)}}}
+  S.pc[o][i]=np;let got='',fullItem=false;if(np<=50){const cell=(13*o+np)%52;for(let k=S.it.length-1;k>=0;k--){const item=S.it[k];if(item.c!==cell)continue;if(item.k==='e'){S.it.splice(k,1);S.bn=true;S.ex=true;got=got||'e';continue}if(['c','b','r'].includes(item.k)){if(S.sk[seat].length<3){S.sk[seat].push(item.k);S.it.splice(k,1);got=got||item.k}else fullItem=true}}}
   if(own(seat).every(q=>S.pc[q].every(x=>x===56))){S.st='over';S.win=seat;S.msg=S.tm?'Баг ялалаа!':nm+' ялалаа!';pub();return}
   let m=nm+': '+v+' нүүлээ';
   if(cap){S.bn=true;m=nm+' хөл идлээ! Дахин шидэнэ'}
   else if(blk)m=nm+': бамбай хамгаалж, хөл идэгдсэнгүй'; 
-  if(got==='e')m+=' · +1 нүдэнд зогсов, дахин шидэнэ';else if(got)m+=' · '+SKN[got]+' авлаа';
+  if(got==='e')m+=' · +1 нүдэнд зогсов, дахин шидэнэ';else if(got)m+=' · '+SKN[got]+' авлаа';if(fullItem)m+=' · чадварын цүнх дүүрсэн тул item самбар дээр үлдлээ';
   if(np===56){S.bn=true;m+=' · гэртээ орлоо, дахин шидэнэ'}
   else if(S.bn&&!cap&&S.dd.includes(6))m+=' · 6 буусан тул дахин шидэнэ';
   S.msg=m;
@@ -219,8 +218,9 @@ function buildBoard(){
     if(i%13===8){const cx=c[0]+.5,cy=c[1]+.5;let pts='';for(let k=0;k<10;k++){const r=k%2?.14:.34,a=-Math.PI/2+k*Math.PI/5;pts+=(cx+r*Math.cos(a)).toFixed(2)+','+(cy+r*Math.sin(a)).toFixed(2)+' '}h+=`<polygon points="${pts}" fill="var(--muted)"/>`}});
   HOME.forEach((col,s)=>col.forEach(c=>{h+=`<rect x="${c[0]}" y="${c[1]}" width="1" height="1" fill="${COL[s]}" opacity=".75" stroke="var(--line)" stroke-width=".05"/>`}));
   h+=`<polygon points="6,6 6,9 7.5,7.5" fill="${COL[0]}"/><polygon points="6,6 9,6 7.5,7.5" fill="${COL[1]}"/><polygon points="9,6 9,9 7.5,7.5" fill="${COL[2]}"/><polygon points="6,9 9,9 7.5,7.5" fill="${COL[3]}"/>`;
-  h+='<g id="items"></g>';
+
   for(let s=0;s<4;s++)for(let i=0;i<4;i++)h+=`<g class="piece" id="pc${s}${i}"><circle r=".42" cy=".06" fill="#000" opacity=".25"/><circle r=".4" fill="${COL[s]}" stroke="#fff" stroke-width=".08"/><circle r=".16" cx="-.1" cy="-.12" fill="#fff" opacity=".5"/><circle class="shd" r=".56"/><circle class="ring" r=".5"/><circle r=".6" fill="transparent"/></g>`;
+  h+='<g id="items" pointer-events="none"></g>';
   return h+'</svg>';
 }
 let selDie=0,pend=null,canNow=new Set(),localDl=0;
@@ -262,7 +262,7 @@ function renderGame(){
     r:['#e8871e','<rect x="-.19" y="-.19" width=".38" height=".38" rx=".07" fill="#fff"/><circle cx="-.08" cy="-.08" r=".05" fill="#222"/><circle cx=".08" cy=".08" r=".05" fill="#222"/><circle r=".05" fill="#222"/>'],
     b:['#2f6fdb','<path d="M0,-.26 L.22,-.15 V.04 C.22,.18 0,.28 0,.28 C0,.28 -.22,.18 -.22,.04 V-.15Z" fill="#fff"/><path d="M0,-.14 L.1,-.08 V.04 C.1,.1 0,.15 0,.15 C0,.15 -.1,.1 -.1,.04 V-.08Z" fill="#2f6fdb"/>'],
     e:['#2f9e55','<text y=".14" text-anchor="middle" font-size=".4" font-weight="700" fill="#fff">+1</text>']};
-  $('#items').innerHTML=(S.it||[]).map(x=>{const c=T[x.c],v=IC[x.k];return `<g transform="translate(${c[0]+.5},${c[1]+.5})"><circle r=".4" fill="${v[0]}" stroke="#fff" stroke-width=".07"><animate attributeName="r" values=".37;.43;.37" dur="1.6s" repeatCount="indefinite"/></circle>${v[1]}</g>`}).join('');
+  $('#items').innerHTML=(S.it||[]).map(x=>{const c=T[x.c],v=IC[x.k],occupied=S.pc.some((r,q)=>r.some(p=>p>=0&&p<=50&&(13*q+p)%52===x.c));return `<g transform="translate(${c[0]+.5},${c[1]+.5}) scale(${occupied ? .72 : 1})" opacity="${occupied ? .82 : 1}"><circle r=".4" fill="${v[0]}" stroke="#fff" stroke-width=".07"><animate attributeName="r" values=".37;.43;.37" dur="1.6s" repeatCount="indefinite"/></circle>${v[1]}</g>`}).join('');
   for(let s=0;s<4;s++){const q=$('#q'+s);if(q)q.setAttribute('opacity',playing&&S.turn===s?'1':'0')}
   // status
   const tname=S.seats[S.turn].n||CN[S.turn];let line='';
