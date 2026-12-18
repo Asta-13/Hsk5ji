@@ -106,7 +106,7 @@ test('Air Write finger gestures use smoothed nearest-finger classification with 
 
 test('Air Write combines median filtering, stronger adaptive smoothing and rounded strokes',()=>{
  const js=read('js/air-write.js'); const html=read('air-write.html');
- assert.match(js,/function median3\\(a,b,c\\)/);
+ assert.match(js,/function median3\(a,b,c\)/);
  assert.match(js,/rawPointHistory\.push/);
  assert.match(js,/minCutoff=1\.55-stabilization\*\.105/);
  assert.match(js,/beta=\.0016/);
