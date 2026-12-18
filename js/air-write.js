@@ -9,7 +9,7 @@ import { buildVocabulary, matchSentence, searchVocabulary, searchPhraseMatches, 
   let painting = false, strokes = [], stroke = [], airStroke = null;
   let results = [], active = '', lastPoint = null, pinchActive = false, vocabulary = [], savedNotes = loadNotes();
   let lastDetectionAt = 0, liveTimer = 0, recognitionController = null, liveRecognitionEnabled = true, lastHandSeenAt = 0, lastPointAt = 0;
-  let stabilization = 6, filteredPoint = null, lastFilterRaw = null, filteredVelocity = {x:0,y:0}, lastFilterAt = 0;
+  let stabilization = 8, filteredPoint = null, lastFilterRaw = null, filteredVelocity = {x:0,y:0}, lastFilterAt = 0, rawPointHistory = [];
   let recognitionRevision = 0, vocabularyPromise = null, sentenceSearchTimer = 0, sentenceSearchRevision = 0, dictionarySearchRevision = 0;
   let landmarkerDelegate = 'GPU', cameraRecovering = false, lastVideoTime = -1, lastFrameTimestamp = 0, visionTasks = null;
   const recognitionCache = new Map(), LIVE_RECOGNITION_DELAY = 420;
@@ -27,12 +27,18 @@ import { buildVocabulary, matchSentence, searchVocabulary, searchPhraseMatches, 
   function redraw() {
     const rect = canvas.getBoundingClientRect();
     ctx.clearRect(0, 0, rect.width, rect.height);
-    ctx.strokeStyle = '#182b40'; ctx.lineWidth = 7;
+    ctx.strokeStyle = '#182b40'; ctx.lineWidth = 8.2;
     ctx.lineCap = 'round'; ctx.lineJoin = 'round';
     strokes.forEach(points => {
       if (!points.length) return;
       ctx.beginPath();
-      points.forEach((p, i) => i ? ctx.lineTo(p.x, p.y) : ctx.moveTo(p.x, p.y));
+      ctx.moveTo(points[0].x, points[0].y);
+      if (points.length === 2) ctx.lineTo(points[1].x, points[1].y);
+      else for (let i=1;i<points.length-1;i++) {
+        const current=points[i], next=points[i+1];
+        ctx.quadraticCurveTo(current.x,current.y,(current.x+next.x)/2,(current.y+next.y)/2);
+      }
+      const last=points[points.length-1]; ctx.lineTo(last.x,last.y);
       ctx.stroke();
     });
   }
@@ -46,11 +52,18 @@ import { buildVocabulary, matchSentence, searchVocabulary, searchPhraseMatches, 
   function drawLatestPoint(points) {
     if (points.length < 2) {
       const p = points[0]; if (!p) return;
-      ctx.beginPath(); ctx.arc(p.x, p.y, 3.2, 0, Math.PI * 2); ctx.fillStyle = '#182b40'; ctx.fill(); return;
+      ctx.beginPath(); ctx.arc(p.x, p.y, 4.1, 0, Math.PI * 2); ctx.fillStyle = '#182b40'; ctx.fill(); return;
     }
-    const a = points[points.length - 2], b = points[points.length - 1];
-    ctx.beginPath(); ctx.moveTo(a.x, a.y); ctx.lineTo(b.x, b.y); ctx.strokeStyle = '#182b40';
-    ctx.lineWidth = 5.8; ctx.lineCap = 'round'; ctx.lineJoin = 'round'; ctx.stroke();
+    ctx.strokeStyle = '#182b40'; ctx.lineWidth = 8.2; ctx.lineCap = 'round'; ctx.lineJoin = 'round';
+    ctx.beginPath();
+    if (points.length === 2) {
+      const a=points[0], b=points[1]; ctx.moveTo(a.x,a.y); ctx.lineTo((a.x+b.x)/2,(a.y+b.y)/2);
+    } else {
+      const a=points[points.length-3], b=points[points.length-2], c=points[points.length-1];
+      ctx.moveTo((a.x+b.x)/2,(a.y+b.y)/2);
+      ctx.quadraticCurveTo(b.x,b.y,(b.x+c.x)/2,(b.y+c.y)/2);
+    }
+    ctx.stroke();
   }
   function scheduleLiveRecognition() {
     if (!liveRecognitionEnabled || !strokes.some(points => points.length >= 3)) return;
@@ -421,18 +434,24 @@ import { buildVocabulary, matchSentence, searchVocabulary, searchPhraseMatches, 
     return true;
   }
   const clamp = (value,min,max) => Math.max(min,Math.min(max,value));
+  function median3(a,b,c) { return [a,b,c].sort((x,y)=>x-y)[1]; }
   function stabilizePoint(raw, now) {
+    rawPointHistory.push({...raw});
+    if (rawPointHistory.length>3) rawPointHistory.shift();
+    const sample=rawPointHistory.length===3
+      ? {x:median3(...rawPointHistory.map(p=>p.x)),y:median3(...rawPointHistory.map(p=>p.y))}
+      : {...raw};
     if (!filteredPoint || !lastFilterAt) {
-      filteredPoint={...raw}; lastFilterRaw={...raw}; filteredVelocity={x:0,y:0}; lastFilterAt=now;
-      return {...raw};
+      filteredPoint={...sample}; lastFilterRaw={...sample}; filteredVelocity={x:0,y:0}; lastFilterAt=now;
+      return {...sample};
     }
     const dt=clamp((now-lastFilterAt)/1000,.001,.08);
-    const dx=(raw.x-lastFilterRaw.x)/dt, dy=(raw.y-lastFilterRaw.y)/dt;
-    // One-Euro style adaptive low-pass: strong tremor suppression while still,
-    // progressively higher cutoff while the fingertip moves quickly.
-    const minCutoff=2.15-stabilization*.135;
-    const beta=.018-stabilization*.00115;
-    const derivativeCutoff=1.15;
+    const dx=(sample.x-lastFilterRaw.x)/dt, dy=(sample.y-lastFilterRaw.y)/dt;
+    // Stronger One-Euro filter: median removes single-frame jumps; lower
+    // minimum cutoff damps hand tremor, velocity adapts for faster strokes.
+    const minCutoff=1.55-stabilization*.105;
+    const beta=.0016;
+    const derivativeCutoff=1.05;
     const derivativeAlpha=1/(1+(1/(2*Math.PI*derivativeCutoff))/dt);
     filteredVelocity.x+=(dx-filteredVelocity.x)*derivativeAlpha;
     filteredVelocity.y+=(dy-filteredVelocity.y)*derivativeAlpha;
@@ -440,14 +459,14 @@ import { buildVocabulary, matchSentence, searchVocabulary, searchPhraseMatches, 
     const cutoffY=minCutoff+beta*Math.abs(filteredVelocity.y);
     const alphaX=1/(1+(1/(2*Math.PI*cutoffX))/dt);
     const alphaY=1/(1+(1/(2*Math.PI*cutoffY))/dt);
-    filteredPoint.x+=(raw.x-filteredPoint.x)*alphaX;
-    filteredPoint.y+=(raw.y-filteredPoint.y)*alphaY;
-    lastFilterRaw={...raw};
-    lastFilterAt=now;
-    return {...filteredPoint};
+    filteredPoint.x+=(sample.x-filteredPoint.x)*alphaX;
+    filteredPoint.y+=(sample.y-filteredPoint.y)*alphaY;
+    lastFilterRaw={...sample}; lastFilterAt=now;
+    // Tiny prediction compensates smoothing latency without reintroducing jitter.
+    return {x:filteredPoint.x+filteredVelocity.x*.008,y:filteredPoint.y+filteredVelocity.y*.008};
   }
   function resetStabilizer() {
-    filteredPoint=null; lastFilterRaw=null; filteredVelocity={x:0,y:0}; lastFilterAt=0;
+    filteredPoint=null; lastFilterRaw=null; filteredVelocity={x:0,y:0}; lastFilterAt=0; rawPointHistory=[];
   }
   function appendInterpolated(points, next) {
     const previous = points[points.length - 1];
@@ -493,7 +512,7 @@ import { buildVocabulary, matchSentence, searchVocabulary, searchPhraseMatches, 
                 else { airStroke=[]; strokes.push(airStroke); appendInterpolated(airStroke,point); }
               } else if (airStroke) appendInterpolated(airStroke,point);
             } else {
-              if (pinchActive) scheduleLiveRecognition();
+              if (pinchActive) { scheduleLiveRecognition(); redraw(); }
               airStroke=null; cursor.classList.remove('active');
             }
             pinchActive=writing; lastPoint=writing?point:null; lastRawPoint=raw;
@@ -534,7 +553,7 @@ import { buildVocabulary, matchSentence, searchVocabulary, searchPhraseMatches, 
   }
 
   $('clearBtn').addEventListener('click', clear);
-  $('stabilizationControl').addEventListener('input',e=>{stabilization=Number(e.target.value);$('stabilizationValue').textContent=stabilization<=3?'Бага':stabilization<=7?'Дунд':'Өндөр';});
+  $('stabilizationControl').addEventListener('input',e=>{stabilization=Number(e.target.value);$('stabilizationValue').textContent=stabilization<=3?'Зөөлөн':stabilization<=7?'Дунд':'Хүчтэй';});
   $('undoBtn').addEventListener('click', () => { if (strokes.length) strokes.pop(); airStroke=null; invalidateRecognition(); redraw(); status('↶ Сүүлийн зурлагыг буцаалаа.'); });
   $('recognizeBtn').addEventListener('click', () => recognize());
   $('liveRecognizeToggle').addEventListener('change', e => {
