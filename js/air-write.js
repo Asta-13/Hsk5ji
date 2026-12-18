@@ -1,12 +1,13 @@
 import { FilesetResolver, HandLandmarker } from 'https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@0.10.14/+esm';
 import { openStrokeAssembler } from './air-write-3d.mjs';
+import { createLiveStrokeLayer } from './air-write-live3d.mjs';
 import { buildVocabulary, matchSentence, searchVocabulary, searchPhraseMatches, loadNotes, storeNote, removeNote } from './air-write-search.mjs';
 
 (() => {
   const $ = id => document.getElementById(id);
   const canvas = $('drawCanvas'), ctx = canvas.getContext('2d'), video = $('camera');
   const stage = $('stage');
-  let mode = 'draw', stream = null, landmarker = null, raf = 0;
+  let mode = 'draw', stream = null, landmarker = null, raf = 0, live3d = null;
   let painting = false, strokes = [], stroke = [], airStroke = null;
   let results = [], active = '', lastPoint = null, pinchActive = false, vocabulary = [], savedNotes = loadNotes();
   let lastDetectionAt = 0, liveTimer = 0, recognitionController = null, liveRecognitionEnabled = true, lastHandSeenAt = 0, lastPointAt = 0;
@@ -19,10 +20,12 @@ import { buildVocabulary, matchSentence, searchVocabulary, searchPhraseMatches, 
   const status = message => { $('awStatus').textContent = message; };
 
   function fit() {
-    const rect = canvas.getBoundingClientRect(), dpr = Math.min(window.devicePixelRatio || 1, 1.5);
+    const rect = canvas.getBoundingClientRect(), dpr = Math.min(window.devicePixelRatio || 1, 2);
     canvas.width = Math.max(1, Math.round(rect.width * dpr));
     canvas.height = Math.max(1, Math.round(rect.height * dpr));
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    ctx.imageSmoothingEnabled = true; ctx.imageSmoothingQuality = 'high';
+    live3d?.resize(rect.width, rect.height);
     redraw();
   }
   function redraw() {
@@ -111,7 +114,7 @@ import { buildVocabulary, matchSentence, searchVocabulary, searchPhraseMatches, 
     ]);
   }
   function clear() {
-    strokes = []; painting = false; stroke = []; airStroke = null; lastPoint = null; lastRawPoint = null; lastPointAt = 0; pinchActive = false;
+    strokes = []; live3d?.clear(); painting = false; stroke = []; airStroke = null; lastPoint = null; lastRawPoint = null; lastPointAt = 0; pinchActive = false;
     clearTimeout(liveTimer); invalidateRecognition(); $('penCursor').hidden = true;
     redraw(); results = []; active = '';
     $('candidates').innerHTML = '<span class="aw-empty">Самбар цэвэрлэгдлээ.</span>';
@@ -351,14 +354,41 @@ import { buildVocabulary, matchSentence, searchVocabulary, searchPhraseMatches, 
     return 'Камер/гар таних эхлүүлэлт амжилтгүй боллоо: ' + (error?.message || error?.name || 'тодорхойгүй алдаа');
   }
   async function openCameraStream() {
-    const preferred = { audio: false, video: { facingMode: { ideal: 'user' }, width: { ideal: 480 }, height: { ideal: 360 }, frameRate: { ideal: 60, max: 60 } } };
+    const preferred = { audio: false, video: { facingMode: { ideal: 'user' }, width: { ideal: 1920, max: 2560 }, height: { ideal: 1080, max: 1440 }, frameRate: { ideal: 30, max: 60 } } };
     try { return await navigator.mediaDevices.getUserMedia(preferred); }
     catch (firstError) {
-      if (firstError.name === 'OverconstrainedError' || firstError.name === 'NotFoundError') {
-        return navigator.mediaDevices.getUserMedia({ audio: false, video: true });
+      if (['OverconstrainedError','NotFoundError','ConstraintNotSatisfiedError'].includes(firstError.name)) {
+        try { return await navigator.mediaDevices.getUserMedia({ audio: false, video: { facingMode: { ideal: 'user' }, width: { ideal: 1280 }, height: { ideal: 720 }, frameRate: { ideal: 30 } } }); }
+        catch { return navigator.mediaDevices.getUserMedia({ audio: false, video: true }); }
       }
       throw firstError;
     }
+  }
+  async function optimizeCameraTrack(mediaStream) {
+    const track = mediaStream.getVideoTracks?.()[0];
+    if (!track) return;
+    try {
+      const caps = track.getCapabilities?.() || {};
+      const advanced = {};
+      if (Array.isArray(caps.focusMode) && caps.focusMode.includes('continuous')) advanced.focusMode = 'continuous';
+      if (Array.isArray(caps.exposureMode) && caps.exposureMode.includes('continuous')) advanced.exposureMode = 'continuous';
+      if (Array.isArray(caps.whiteBalanceMode) && caps.whiteBalanceMode.includes('continuous')) advanced.whiteBalanceMode = 'continuous';
+      if (Object.keys(advanced).length) await track.applyConstraints({ advanced: [advanced] });
+    } catch { /* Optional camera controls differ by browser/device. */ }
+    const settings = track.getSettings?.() || {};
+    const width = Number(settings.width) || video.videoWidth || 0;
+    const height = Number(settings.height) || video.videoHeight || 0;
+    const quality = width >= 1920 ? '1080p' : width >= 1280 ? '720p' : width ? `${width}×${height}` : 'Auto';
+    $('cameraQuality').textContent = `📷 ${quality}`;
+    $('cameraQuality').title = `Камерын бодит нягтаршил: ${width}×${height}`;
+  }
+  function cameraPointToStage(landmark, rect) {
+    const sourceWidth = video.videoWidth || rect.width;
+    const sourceHeight = video.videoHeight || rect.height;
+    const scale = Math.max(rect.width / sourceWidth, rect.height / sourceHeight);
+    const renderedWidth = sourceWidth * scale, renderedHeight = sourceHeight * scale;
+    const offsetX = (rect.width - renderedWidth) / 2, offsetY = (rect.height - renderedHeight) / 2;
+    return { x: (1 - landmark.x) * renderedWidth + offsetX, y: landmark.y * renderedHeight + offsetY };
   }
   async function startCamera() {
     if (stream) return;
@@ -367,10 +397,16 @@ import { buildVocabulary, matchSentence, searchVocabulary, searchPhraseMatches, 
     try {
       status('Камерын зөвшөөрөл хүсэж байна…');
       stream = await openCameraStream();
+      await optimizeCameraTrack(stream);
       video.srcObject = stream;
       video.setAttribute('playsinline',''); video.muted = true;
       await video.play();
-      stage.classList.add('camera-on'); $('liveDot').hidden = false; $('awHint').hidden = true;
+      try {
+        live3d ||= createLiveStrokeLayer(stage);
+        live3d.setEnabled(true);
+        live3d.syncStrokes(strokes);
+      } catch (error) { live3d = null; status('3D давхарга энэ төхөөрөмж дээр ажиллахгүй байна. Камерын 2D горимоор үргэлжлүүлнэ.'); }
+      stage.classList.add('camera-on'); $('liveDot').hidden = false; $('cameraQuality').hidden = false; $('awHint').hidden = true;
       mode = 'air'; $('airMode').classList.add('active'); $('drawMode').classList.remove('active');
       await createLandmarker(landmarkerDelegate === 'CPU');
       status('Эрхий + долоовор: зурах · эрхий + дунд: Undo · эрхий + ядам: Clear · эрхий + чигчий: түгжээ.');
@@ -407,6 +443,7 @@ import { buildVocabulary, matchSentence, searchVocabulary, searchPhraseMatches, 
     lastGestureAt = now;
     if (gesture === 'undo') {
       if (strokes.length) strokes.pop();
+      live3d?.syncStrokes(strokes);
       airStroke = null; pinchActive = false; lastPoint = null; lastPointAt = 0;
       clearTimeout(liveTimer); invalidateRecognition(); redraw();
       $('resultStatus').textContent = '↶ Сүүлийн зурлага буцаагдлаа.';
@@ -485,7 +522,8 @@ import { buildVocabulary, matchSentence, searchVocabulary, searchPhraseMatches, 
     const loop = () => {
       if (!stream) return;
       const now = performance.now();
-      const frameInterval = 1000 / 60;
+      const actualFps = Number(stream?.getVideoTracks?.()[0]?.getSettings?.().frameRate) || 30;
+      const frameInterval = 1000 / Math.min(30, Math.max(24, actualFps));
       if (landmarker && video.readyState >= 2 && video.videoWidth > 0 && video.currentTime !== lastVideoTime && now - lastDetectionAt >= frameInterval) {
         lastDetectionAt = now; lastVideoTime = video.currentTime;
         try {
@@ -499,16 +537,16 @@ import { buildVocabulary, matchSentence, searchVocabulary, searchPhraseMatches, 
             const thumbTip = landmarks[4], indexTip = landmarks[8];
             const palm = Math.max(.08, distance2D(landmarks[0],landmarks[9]));
             const pinchRatio = distance2D(indexTip,thumbTip)/palm;
-            const writing = !drawingLocked && !handledGesture && (pinchActive ? pinchRatio < .48 : pinchRatio < .34);
+            const writing = !drawingLocked && !handledGesture && !live3d?.isAssemblyMode() && (pinchActive ? pinchRatio < .48 : pinchRatio < .34);
             const rect = canvas.getBoundingClientRect();
-            const raw = {x:(1-indexTip.x)*rect.width,y:indexTip.y*rect.height};
+            const raw = cameraPointToStage(indexTip, rect);
             const point = stabilizePoint(raw,now);
             const cursor=$('penCursor'); cursor.hidden=false; cursor.style.left=point.x+'px'; cursor.style.top=point.y+'px';
             cursor.classList.toggle('active',writing);
             if (writing) {
               // A resumed stroke makes the previous partial-ink result stale.
               if (recognitionController) invalidateRecognition();
-              if (!pinchActive) { beginNewInk(); airStroke=[]; strokes.push(airStroke); }
+              if (!pinchActive) { beginNewInk(); airStroke=[]; strokes.push(airStroke); live3d?.beginStroke(strokes.length-1, airStroke); }
               if (airStroke?.length && lastPointAt && now-lastPointAt>45) {
                 const gap=distance2D(airStroke[airStroke.length-1],point);
                 // Fill the whole gap, including fast movements, instead of drawing isolated fragments.
@@ -517,9 +555,10 @@ import { buildVocabulary, matchSentence, searchVocabulary, searchPhraseMatches, 
               } else if (airStroke) appendInterpolated(airStroke,point);
               // A short pause now produces a partial-character candidate without
               // forcing the learner to finish every stroke first.
+              live3d?.updateStroke(strokes.length-1, airStroke);
               scheduleLiveRecognition();
             } else {
-              if (pinchActive) { scheduleLiveRecognition(); redraw(); }
+              if (pinchActive) { live3d?.finishStroke(strokes.length-1); scheduleLiveRecognition(); redraw(); }
               airStroke=null; cursor.classList.remove('active');
             }
             pinchActive=writing; lastPoint=writing?point:null; lastRawPoint=raw;
@@ -528,7 +567,7 @@ import { buildVocabulary, matchSentence, searchVocabulary, searchPhraseMatches, 
             if (pinchActive && lastHandSeenAt && now-lastHandSeenAt<350 && !drawingLocked) {
               $('penCursor').hidden=false; $('penCursor').classList.add('active');
             } else {
-              if (pinchActive) scheduleLiveRecognition();
+              if (pinchActive) { live3d?.finishStroke(strokes.length-1); scheduleLiveRecognition(); }
               airStroke=null; pinchActive=false; lastPoint=null; lastRawPoint=null; lastPointAt=0;
               $('penCursor').hidden=true;
             }
@@ -548,7 +587,9 @@ import { buildVocabulary, matchSentence, searchVocabulary, searchPhraseMatches, 
     cancelAnimationFrame(raf); raf = 0;
     if (stream) stream.getTracks().forEach(track => track.stop());
     stream = null; video.pause(); video.srcObject = null; lastVideoTime = -1; lastFrameTimestamp = 0;
-    stage.classList.remove('camera-on'); $('liveDot').hidden = true;
+    live3d?.setAssemblyMode(false); live3d?.setEnabled(false);
+    stage.classList.remove('camera-on'); $('liveDot').hidden = true; $('cameraQuality').hidden = true;
+    $('stroke3dBtn').textContent = '🧩 3D зураас эвлүүлэх';
     airStroke = null; pinchActive = false; lastPoint = null; lastRawPoint = null; lastPointAt = 0; resetStabilizer(); $('penCursor').hidden = true;
     if (mode === 'air') mode = 'draw';
     $('cameraBtn').textContent = '📷 Камер асаах';
@@ -561,9 +602,16 @@ import { buildVocabulary, matchSentence, searchVocabulary, searchPhraseMatches, 
 
   $('clearBtn').addEventListener('click', clear);
   $('stabilizationControl').addEventListener('input',e=>{stabilization=Number(e.target.value);$('stabilizationValue').textContent=stabilization<=3?'Зөөлөн':stabilization<=7?'Дунд':'Хүчтэй';});
-  $('undoBtn').addEventListener('click', () => { if (strokes.length) strokes.pop(); airStroke=null; invalidateRecognition(); redraw(); status('↶ Сүүлийн зурлагыг буцаалаа.'); });
+  $('undoBtn').addEventListener('click', () => { if (strokes.length) strokes.pop(); live3d?.syncStrokes(strokes); airStroke=null; invalidateRecognition(); redraw(); status('↶ Сүүлийн зурлагыг буцаалаа.'); });
   $('recognizeBtn').addEventListener('click', () => recognize());
   $('stroke3dBtn').addEventListener('click', () => {
+    if (stream && live3d) {
+      const enabled = !live3d.isAssemblyMode();
+      live3d.setAssemblyMode(enabled);
+      $('stroke3dBtn').textContent = enabled ? '✍️ Live зурах горим' : '🧩 Live 3D угсрах';
+      status(enabled ? '3D угсралт: өнгөт зураасуудыг камераар харагдаж буй самбар дээр чирж чиглүүлэгчтэй тааруулна.' : 'Live камер дээр дахин агаарт бичиж болно.');
+      return;
+    }
     const ink = strokes.filter(points => points.length > 1).map(points => points.map(point => ({x:point.x,y:point.y})));
     if (!ink.length) { status('Эхлээд ханзаа хэд хэдэн зурлагаар зурна уу.'); return; }
     openStrokeAssembler(ink, { width: canvas.clientWidth || 900, height: canvas.clientHeight || 520 });
