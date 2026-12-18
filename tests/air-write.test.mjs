@@ -24,7 +24,7 @@ test('Air Write camera permission is user initiated and camera stream stops on p
   const js = read('js/air-write.js');
   assert.match(js, /cameraBtn.*startCamera/);
   assert.match(js, /pagehide.*stopCamera/);
-  assert.match(js, /getTracks/); assert.match(js, /track\\.stop/);
+  assert.ok(js.includes('getTracks')); assert.ok(js.includes('track.stop()'));
 });
 
 test('Air Write Content Security Policy permits the hand tracking module but not arbitrary origins', () => {
