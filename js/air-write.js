@@ -151,6 +151,7 @@ import { buildVocabulary, matchSentence, searchVocabulary, loadNotes, storeNote,
     active = character;
     $('candidates').querySelectorAll('button').forEach(button => button.classList.toggle('selected', button.textContent === character));
     $('searchBtn').disabled = false;
+    searchDictionary();
   }
   async function loadVocabulary() {
     if (vocabulary.length) return vocabulary;
