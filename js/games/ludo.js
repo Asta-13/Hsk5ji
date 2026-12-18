@@ -220,7 +220,7 @@ function buildBoard(){
   h+=`<polygon points="6,6 6,9 7.5,7.5" fill="${COL[0]}"/><polygon points="6,6 9,6 7.5,7.5" fill="${COL[1]}"/><polygon points="9,6 9,9 7.5,7.5" fill="${COL[2]}"/><polygon points="6,9 9,9 7.5,7.5" fill="${COL[3]}"/>`;
 
   for(let s=0;s<4;s++)for(let i=0;i<4;i++)h+=`<g class="piece" id="pc${s}${i}"><circle r=".42" cy=".06" fill="#000" opacity=".25"/><circle r=".4" fill="${COL[s]}" stroke="#fff" stroke-width=".08"/><circle r=".16" cx="-.1" cy="-.12" fill="#fff" opacity=".5"/><circle class="shd" r=".56"/><circle class="ring" r=".5"/><circle r=".6" fill="transparent"/></g>`;
-  h+='<g id="items"></g>';
+  h+='<g id="items" pointer-events="none"></g>';
   return h+'</svg>';
 }
 let selDie=0,pend=null,canNow=new Set(),localDl=0;
