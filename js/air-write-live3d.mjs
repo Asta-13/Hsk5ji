@@ -33,7 +33,14 @@ export function createLiveStrokeLayer(stage) {
   const raycaster=new THREE.Raycaster(), pointer=new THREE.Vector2(), plane=new THREE.Plane(new THREE.Vector3(0,0,1),0);
   const hit=new THREE.Vector3(), offset=new THREE.Vector3();
   let width=1,height=1,enabled=false,assembly=false,disposed=false,dragging=null,frame=0,resizeObserver=null;
-  function render(){if(disposed)return;renderer.render(scene,camera);frame=requestAnimationFrame(render);}
+  const guides=[];
+  const progress=document.createElement('div');progress.className='aw-live3d-progress';progress.hidden=true;progress.setAttribute('aria-live','polite');stage.append(progress);
+  function render(){if(disposed||!enabled){frame=0;return;}renderer.render(scene,camera);frame=requestAnimationFrame(render);}
+  function clearGuides(){while(guides.length){const guide=guides.pop();group.remove(guide);guide.geometry?.dispose();guide.material?.dispose();}}
+  function createGuides(){
+    clearGuides();
+    pieces.forEach((piece,index)=>{if(!piece)return;const guide=new THREE.Mesh(piece.geometry.clone(),new THREE.MeshBasicMaterial({color:0xffffff,transparent:true,opacity:.22,depthWrite:false}));guide.position.copy(piece.userData.home);guide.position.z=-2;group.add(guide);guides[index]=guide;});
+  }
   function setSize(w,h){
     width=Math.max(1,w||stage.clientWidth||1);height=Math.max(1,h||stage.clientHeight||1);
     camera.left=0;camera.right=width;camera.top=height;camera.bottom=0;camera.position.set(width/2,height/2,100);camera.lookAt(width/2,height/2,0);camera.updateProjectionMatrix();
@@ -77,7 +84,7 @@ export function createLiveStrokeLayer(stage) {
       if(existing){if(!assembly)updatePiece(existing,points);}
       else addPiece(index,points);
     });
-    if(assembly)scatter();
+    if(assembly){createGuides();scatter();}
   }
   function beginStroke(index,points=[]){
     if(!enabled||assembly)return;
@@ -112,8 +119,15 @@ export function createLiveStrokeLayer(stage) {
     assembly=Boolean(value);
     stage.classList.toggle('aw-live3d-assembling',assembly);
     renderer.domElement.style.pointerEvents=assembly?'auto':'none';
-    if(assembly)scatter();
-    else pieces.forEach(piece=>{if(piece){piece.position.copy(piece.userData.home);piece.userData.solved=false;piece.material.emissive.setHex(0x000000);}});
+    progress.hidden=!assembly;
+    if(assembly){createGuides();scatter();updateProgress();}
+    else {clearGuides();pieces.forEach(piece=>{if(piece){piece.position.copy(piece.userData.home);piece.userData.solved=false;piece.material.emissive.setHex(0x000000);}});}
+  }
+  function updateProgress(){
+    const solved=pieces.filter(p=>p?.userData.solved).length,total=pieces.filter(Boolean).length;
+    progress.textContent=solved===total&&total?'🎉 Бүгд угсрагдлаа!':`🧩 ${solved} / ${total} зураас угсарсан`;
+    stage.dataset.aw3dProgress=solved+'/'+total;
+    if(total&&solved===total)stage.dataset.aw3dComplete='true';else delete stage.dataset.aw3dComplete;
   }
   function onDown(event){
     if(!assembly||event.button!==0)return;
@@ -141,10 +155,7 @@ export function createLiveStrokeLayer(stage) {
     const snap=Math.max(34,Math.min(width,height)*.055);
     if(distance<=snap){dragging.position.copy(home);dragging.userData.solved=true;}
     dragging.material.emissive.setHex(0x000000);
-    const solved=pieces.filter(p=>p?.userData.solved).length;
-    const total=pieces.filter(Boolean).length;
-    stage.dataset.aw3dProgress=solved+'/'+total;
-    if(total&&solved===total)stage.dataset.aw3dComplete='true';
+    updateProgress();
     dragging=null;
   }
   renderer.domElement.addEventListener('pointerdown',onDown);
@@ -152,14 +163,14 @@ export function createLiveStrokeLayer(stage) {
   renderer.domElement.addEventListener('pointerup',onUp);
   renderer.domElement.addEventListener('pointercancel',onUp);
   resizeObserver=new ResizeObserver(()=>setSize(stage.clientWidth,stage.clientHeight));
-  resizeObserver.observe(stage);setSize(stage.clientWidth,stage.clientHeight);render();
+  resizeObserver.observe(stage);setSize(stage.clientWidth,stage.clientHeight);
   return {
-    setEnabled(value){enabled=Boolean(value);renderer.domElement.style.display=enabled?'block':'none';if(!enabled)setAssemblyMode(false);},
+    setEnabled(value){enabled=Boolean(value);renderer.domElement.style.display=enabled?'block':'none';if(!enabled){setAssemblyMode(false);cancelAnimationFrame(frame);frame=0;}else if(!frame)render();},
     setAssemblyMode,
     isAssemblyMode(){return assembly;},
     beginStroke,updateStroke,finishStroke,syncStrokes,
-    clear(){removeAfter(0);delete stage.dataset.aw3dProgress;delete stage.dataset.aw3dComplete;},
+    clear(){removeAfter(0);clearGuides();progress.hidden=true;delete stage.dataset.aw3dProgress;delete stage.dataset.aw3dComplete;},
     resize:setSize,
-    dispose(){if(disposed)return;disposed=true;cancelAnimationFrame(frame);resizeObserver?.disconnect();renderer.domElement.removeEventListener('pointerdown',onDown);renderer.domElement.removeEventListener('pointermove',onMove);renderer.domElement.removeEventListener('pointerup',onUp);renderer.domElement.removeEventListener('pointercancel',onUp);pieces.forEach(p=>{p?.geometry?.dispose();p?.material?.dispose();});renderer.dispose();renderer.domElement.remove();stage.classList.remove('aw-live3d-assembling');}
+    dispose(){if(disposed)return;disposed=true;cancelAnimationFrame(frame);resizeObserver?.disconnect();renderer.domElement.removeEventListener('pointerdown',onDown);renderer.domElement.removeEventListener('pointermove',onMove);renderer.domElement.removeEventListener('pointerup',onUp);renderer.domElement.removeEventListener('pointercancel',onUp);pieces.forEach(p=>{p?.geometry?.dispose();p?.material?.dispose();});clearGuides();progress.remove();renderer.dispose();renderer.domElement.remove();stage.classList.remove('aw-live3d-assembling');}
   };
 }
