@@ -236,14 +236,14 @@ import { buildVocabulary, matchSentence, searchVocabulary, searchPhraseMatches, 
         const section=document.createElement('div');section.className='aw-search-section';
         const heading=document.createElement('b');heading.textContent='Бүтэн холбоо үгийн хайлт';
         const summary=document.createElement('span');summary.className='aw-match-summary';summary.textContent=exact.length+' ойролцоо / яг таарах үг';
-        section.append(heading,summary);output.append(section);renderWordCards(output,exact);
+        section.append(heading,summary);output.append(section);const cards=document.createElement('div');cards.className='aw-word-list';output.append(cards);renderWordCards(cards,exact);
       }
       const phrases=searchPhraseMatches(vocab,query,32);
       if(phrases.length) {
         const section=document.createElement('div');section.className='aw-search-section aw-phrase-section';
         const heading=document.createElement('b');heading.textContent='Өгүүлбэр доторх холбоо үгс';
         const summary=document.createElement('span');summary.className='aw-match-summary';summary.textContent=phrases.length+' үг, хэлц олдлоо · урт холбоо үгийг түрүүлж харуулав';
-        section.append(heading,summary);output.append(section);renderWordCards(output,phrases);
+        section.append(heading,summary);output.append(section);const cards=document.createElement('div');cards.className='aw-word-list';output.append(cards);renderWordCards(cards,phrases);
       }
       const segmented=matchSentence(query,vocab);
       const section=document.createElement('div');section.className='aw-search-section';
