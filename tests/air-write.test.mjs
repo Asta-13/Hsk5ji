@@ -34,11 +34,11 @@ test('Air Write keeps a no-camera drawing mode and camera hand tracking', () => 
   assert.match(js, /beginNewInk/);
   assert.match(js, /searchDictionary\(\);/);
   assert.match(js, /AbortController/);
-  assert.match(js, /1000 \/ 60/);
+  assert.ok(js.includes('const frameInterval = 1000 / Math.min(30, Math.max(24, actualFps));'));
   assert.match(js, /minTrackingConfidence: \.35/);
   assert.match(js, /now-lastHandSeenAt<350/);
   assert.match(js, /gap<700/);
-  assert.match(js, /width: \{ ideal: 480 \}/);
+  assert.match(js, /width: \{ ideal: 1920, max: 2560 \}/);
 });
 
 test('Air Write camera permission is user initiated and camera stream stops on page exit', () => {
@@ -85,7 +85,7 @@ test('Air Write places recognition candidates at the camera bottom and supports 
   assert.match(css, /\.aw-camera-results/);
   assert.match(css, /\.aw-camera-results\{pointer-events:none;/);
   assert.match(js, /LIVE_RECOGNITION_DELAY = 260/);
-  assert.match(js, /Math\.min\(window\.devicePixelRatio \|\| 1, 1\.5\)/);
+  assert.match(js, /Math\.min\(window\.devicePixelRatio \|\| 1, 2\)/);
 });
 
 test('Air Write sentence search exposes phrase matches and clickable segmented word chips',()=>{
@@ -98,7 +98,7 @@ test('Air Write sentence search exposes phrase matches and clickable segmented w
 });
 
 
-test('Air Write supports stable hand gestures and continuous fast stroke interpolation',()=>{const js=read('js/air-write.js');const html=read('air-write.html');assert.match(js,/function handGesture\(landmarks\)/);assert.match(js,/gesture === 'undo'/);assert.match(js,/gesture === 'clear'/);assert.match(js,/gesture === 'lock'/);assert.match(js,/function appendInterpolated\(/);assert.match(js,/Math\.ceil\(gap \/ 7\)/);assert.match(js,/frameInterval = 1000 \/ 60/);assert.match(html,/id="undoBtn"/);assert.match(html,/id="gestureLock"/);assert.match(html,/эрхий \+ дунд: Undo/);});
+test('Air Write supports stable hand gestures and continuous fast stroke interpolation',()=>{const js=read('js/air-write.js');const html=read('air-write.html');assert.match(js,/function handGesture\(landmarks\)/);assert.match(js,/gesture === 'undo'/);assert.match(js,/gesture === 'clear'/);assert.match(js,/gesture === 'lock'/);assert.match(js,/function appendInterpolated\(/);assert.match(js,/Math\.ceil\(gap \/ 7\)/);assert.ok(js.includes('const frameInterval = 1000 / Math.min(30, Math.max(24, actualFps));'));assert.match(html,/id="undoBtn"/);assert.match(html,/id="gestureLock"/);assert.match(html,/эрхий \+ дунд: Undo/);});
 
 
 test('Air Write finger gestures use smoothed nearest-finger classification with ambiguity guard',()=>{const js=read('js/air-write.js');assert.match(js,/smoothedGestureRatios = null/);assert.match(js,/v\*\.62\+rawRatios\[i\]\*\.38/);assert.match(js,/second\.ratio-nearest\.ratio < \.09/);assert.match(js,/now - gestureSince >= 240/);assert.match(js,/now - lastGestureAt < 850/);});
@@ -148,4 +148,23 @@ test('Air Write offers a 3D stroke assembler that treats each drawn stroke as a 
  assert.match(module,/function resetPieces/);
  assert.match(module,/snapDistance/);
  assert.match(css,/\.aw3d-overlay/);
+});
+
+
+test('Air Write live camera supports an overlaid 3D stroke layer and direct in-camera assembly',()=>{
+ const js=read('js/air-write.js'); const html=read('air-write.html'); const css=read('css/air-write.css'); const module=read('js/air-write-live3d.mjs'); const sw=read('sw.js');
+ assert.match(js,/createLiveStrokeLayer/);
+ assert.ok(js.includes('live3d?.beginStroke'));
+ assert.match(js,/live3d\?\.updateStroke/);
+ assert.match(js,/live3d\.setAssemblyMode\(enabled\)/);
+ assert.match(js,/cameraPointToStage/);
+  assert.match(js, /width: \{ ideal: 1920, max: 2560 \}/);
+ assert.match(js,/function optimizeCameraTrack/);
+ assert.match(html,/id="cameraQuality"/);
+ assert.match(css,/\.aw-live3d-canvas/);
+ assert.match(module,/export function createLiveStrokeLayer/);
+ assert.match(module,/TubeGeometry/);
+ assert.match(module,/setAssemblyMode/);
+ assert.match(module,/pointerdown/);
+ assert.match(sw,/air-write-live3d\.mjs/);
 });

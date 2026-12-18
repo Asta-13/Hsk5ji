@@ -94,3 +94,21 @@
 .aw3d-actions .aw3d-primary{background:#173d68;color:#fff;border-color:#173d68}
 .aw3d-actions button:disabled{opacity:.45;cursor:not-allowed}
 @media(max-width:620px){.aw3d-panel{height:96dvh;border-radius:16px}.aw3d-foot{align-items:stretch;display:grid}.aw3d-actions{display:grid;grid-template-columns:1fr 1fr}.aw3d-actions button{width:100%}.aw3d-status{min-height:2.5em}}
+
+
+/* Live 3D ink layer over the live camera */
+.aw-stage.camera-on video{opacity:.94;filter:brightness(1.02) contrast(1.07) saturate(1.08)}
+.aw-stage.camera-on.aw-live3d-active canvas#drawCanvas{opacity:0;pointer-events:none}
+.aw-live3d-canvas{position:absolute;inset:0;z-index:3;width:100%;height:100%;display:block;pointer-events:none;touch-action:none}
+.aw-stage.camera-on .aw-live3d-canvas{display:block}
+.aw-stage:not(.camera-on) .aw-live3d-canvas{display:none}
+.aw-stage.aw-live3d-assembling .aw-live3d-canvas{pointer-events:auto;cursor:grab}
+.aw-stage.aw-live3d-assembling .aw-live3d-canvas:active{cursor:grabbing}
+.aw-camera-quality{position:absolute;z-index:5;right:12px;top:48px;padding:5px 9px;border:1px solid #ffffff70;border-radius:99px;background:#10263dcc;color:#fff;font-size:.72rem;font-weight:750;pointer-events:none}
+.aw-camera-quality[hidden]{display:none!important}
+.aw-stage.camera-on .aw-camera-results{z-index:7}
+.aw-stage.camera-on .aw-gesture-lock{z-index:5}
+@media(max-width:620px){.aw-camera-quality{right:8px;top:43px}.aw-stage.aw-live3d-assembling .aw-live3d-canvas{touch-action:none}}
+
+.aw-live3d-progress{position:absolute;z-index:6;left:12px;bottom:54px;padding:7px 11px;border:1px solid #ffffffa6;border-radius:999px;background:#10263ddf;color:#fff;font-size:.78rem;font-weight:800;box-shadow:0 4px 16px #07132140;pointer-events:none}
+.aw-live3d-progress[hidden]{display:none!important}
