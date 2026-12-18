@@ -203,11 +203,11 @@ import { buildVocabulary, matchSentence, searchVocabulary, searchPhraseMatches, 
   function select(character) {
     active = character;
     if (live3d?.isSentenceMode()) {
-      const characterStrokes = strokes.slice(currentCharacterStart).filter(points => points.length > 1);
-      if (characterStrokes.length && live3d.addCharacter(character,characterStrokes)) {
-        characterStrokeCounts.push(characterStrokes.length);currentCharacterStart=strokes.length;
-        $('resultStatus').textContent='✓ '+character+' ханз 3D өгүүлбэрт нэмэгдлээ. Дараагийн ханзаа зүүн гараараа зур.';
-        status('3D ханз нэмэгдлээ: '+character+' · Баруун гараараа зөөж болно.');redraw();
+      const recognizedInkCount=strokes.length-currentCharacterStart;
+      if (recognizedInkCount>0 && live3d.addCharacter(character,recognizedInkCount)) {
+        characterStrokeCounts.push(recognizedInkCount);currentCharacterStart=strokes.length;
+        $('resultStatus').textContent='✓ Цэвэр '+character+' ханз 3D блок болж өгүүлбэрт нэмэгдлээ. Дараагийн ханзаа зүүн гараараа зур.';
+        status('Цэвэр 3D ханз нэмэгдлээ: '+character+' · Баруун гараараа бүхэлд нь зөөж болно.');redraw();
       }
     }
     $('candidates').querySelectorAll('button').forEach(button => button.classList.toggle('selected', button.textContent === character));
