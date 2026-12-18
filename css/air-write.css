@@ -56,3 +56,12 @@
 .aw-word-actions .aw-inline-save{background:transparent;color:#5a6b7c}
 .aw-camera-results .aw-empty{color:#60758b;font-size:.8rem;padding:5px}
 @media(max-width:620px){.aw-camera-results{left:7px;right:7px;bottom:7px;padding:7px 8px;max-height:31%}.aw-camera-results .aw-candidates button{min-width:38px;min-height:42px;font-size:1.55rem}}
+
+/* Phrase and sentence search clarity */
+.aw-phrase-section{margin-top:8px}
+.aw-segment-flow{display:flex;flex-wrap:wrap;gap:8px;padding:4px 0 10px}
+.aw-segment-chip{display:grid;gap:3px;min-width:100px;max-width:190px;padding:9px 11px;border:1px solid #cbdced;border-radius:12px;background:#f3f8ff;color:#193b5d;text-align:left;cursor:pointer}
+.aw-segment-chip b{font:700 1.25rem/1.35 'Noto Serif',serif}
+.aw-segment-chip small{font-size:.72rem;color:#52708c}
+.aw-segment-chip span{font-size:.78rem;line-height:1.35;color:#344d66}
+.aw-segment-chip:active{transform:scale(.98)}

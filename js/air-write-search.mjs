@@ -57,6 +57,23 @@ export function searchVocabulary(vocabulary=[],query='',limit=80) {
  return ranked.slice(0,Math.max(0,limit));
 }
 
+
+function normalizePhraseQuery(value) {
+ return String(value||'').normalize('NFC').replace(/[\s，。！？、；：,.!?;:'"“”‘’（）()\[\]【】《》]/gu,'');
+}
+export function searchPhraseMatches(vocabulary=[],phrase='',limit=32) {
+ const query=normalizePhraseQuery(phrase);
+ if(Array.from(query).length<2||!Array.isArray(vocabulary)||!vocabulary.length)return [];
+ const found=[];
+ for(const item of vocabulary) {
+  if(Array.from(item.word).length<2)continue;
+  const start=query.indexOf(item.word);
+  if(start>=0)found.push({...item,start,end:start+item.word.length});
+ }
+ found.sort((a,b)=>a.start-b.start||(b.end-b.start)-(a.end-a.start)||a.word.localeCompare(b.word));
+ return found.slice(0,Math.max(0,limit));
+}
+
 export function matchSentence(sentence,vocabulary=[]) {
  const text=String(sentence||'').normalize('NFC'),matches=[],unmatched=[],{root}=getIndex(vocabulary);let i=0;
  while(i<text.length) {

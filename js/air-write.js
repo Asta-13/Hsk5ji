@@ -1,5 +1,5 @@
 import { FilesetResolver, HandLandmarker } from 'https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@0.10.14/+esm';
-import { buildVocabulary, matchSentence, searchVocabulary, loadNotes, storeNote, removeNote } from './air-write-search.mjs';
+import { buildVocabulary, matchSentence, searchVocabulary, searchPhraseMatches, loadNotes, storeNote, removeNote } from './air-write-search.mjs';
 
 (() => {
   const $ = id => document.getElementById(id);
@@ -222,31 +222,53 @@ import { buildVocabulary, matchSentence, searchVocabulary, loadNotes, storeNote,
     }
   }
   async function searchSentence() {
-    const query=$('sentenceInput').value.trim(), output=$('sentenceResults'), requestId=++sentenceSearchRevision;
+    const raw=$('sentenceInput').value.trim(), output=$('sentenceResults'), requestId=++sentenceSearchRevision;
+    const query=raw.normalize('NFC').replace(/[\s，。！？、；：,.!?;:'"“”‘’（）()\[\]【】《》]/gu,'')
     if(!query){output.replaceChildren();return;}
-    output.textContent='Хайж байна…';
+    output.textContent='Холбоо үг, өгүүлбэрийн бүтцийг хайж байна…';
     try {
       const vocab=await loadVocabulary();
       if(requestId!==sentenceSearchRevision)return;
       output.replaceChildren();
-      const original=document.createElement('p');original.className='aw-query-preview';original.lang='zh';original.textContent=query;output.append(original);
-      if(Array.from(query).length<=4) {
-        const direct=searchVocabulary(vocab,query,24);
-        if(direct.length) {
-          const section=document.createElement('div');section.className='aw-search-section';
-          const heading=document.createElement('b');heading.textContent='Тохирох үгс';
-          const summary=document.createElement('span');summary.className='aw-match-summary';summary.textContent=direct.length+' үр дүн · ханз агуулсан HSK үгс';
-          section.append(heading,summary);output.append(section);
-          renderWordCards(output,direct);$('noteTarget').value=query;return;
-        }
+      const original=document.createElement('p');original.className='aw-query-preview';original.lang='zh';original.textContent=raw;output.append(original);
+      const exact=searchVocabulary(vocab,query,18);
+      if(exact.length) {
+        const section=document.createElement('div');section.className='aw-search-section';
+        const heading=document.createElement('b');heading.textContent='Бүтэн холбоо үгийн хайлт';
+        const summary=document.createElement('span');summary.className='aw-match-summary';summary.textContent=exact.length+' ойролцоо / яг таарах үг';
+        section.append(heading,summary);output.append(section);const cards=document.createElement('div');cards.className='aw-word-list';output.append(cards);renderWordCards(cards,exact);
       }
-      const result=matchSentence(query,vocab);
+      const phrases=searchPhraseMatches(vocab,query,32);
+      if(phrases.length) {
+        const section=document.createElement('div');section.className='aw-search-section aw-phrase-section';
+        const heading=document.createElement('b');heading.textContent='Өгүүлбэр доторх холбоо үгс';
+        const summary=document.createElement('span');summary.className='aw-match-summary';summary.textContent=phrases.length+' үг, хэлц олдлоо · урт холбоо үгийг түрүүлж харуулав';
+        section.append(heading,summary);output.append(section);const cards=document.createElement('div');cards.className='aw-word-list';output.append(cards);renderWordCards(cards,phrases);
+      }
+      const segmented=matchSentence(query,vocab);
       const section=document.createElement('div');section.className='aw-search-section';
-      const heading=document.createElement('b');heading.textContent='Өгүүлбэрийн задлал';
-      const summary=document.createElement('span');summary.className='aw-match-summary';summary.textContent=result.matches.length+' үгийн тааралт · '+result.unmatched.length+' танигдаагүй ханз';
+      const heading=document.createElement('b');heading.textContent='Өгүүлбэрийн дараалсан задлал';
+      const summary=document.createElement('span');summary.className='aw-match-summary';summary.textContent=segmented.matches.length+' дараалсан тааралт · '+segmented.unmatched.length+' танигдаагүй ханз';
       section.append(heading,summary);output.append(section);
-      if(result.unmatched.length){const unknown=document.createElement('p');unknown.className='aw-unmatched';unknown.textContent='Санд олдоогүй: '+[...new Set(result.unmatched)].join('、');output.append(unknown);}
-      renderWordCards(output,result.matches);$('noteTarget').value=query;
+      if(segmented.matches.length) {
+        const flow=document.createElement('div');flow.className='aw-segment-flow';
+        segmented.matches.forEach(item=>{
+          const chip=document.createElement('button');chip.type='button';chip.lang='zh';chip.className='aw-segment-chip';
+          const word=document.createElement('b');word.textContent=item.word;
+          const pinyin=document.createElement('small');pinyin.textContent=item.pinyin||'';
+          const meaning=document.createElement('span');meaning.textContent=item.translation||'Орчуулга алга';
+          chip.append(word,pinyin,meaning);chip.addEventListener('click',()=>appendToSentence(item.word));flow.append(chip);
+        });
+        output.append(flow);
+      }
+      if(segmented.unmatched.length) {
+        const unknown=document.createElement('p');unknown.className='aw-unmatched';
+        unknown.textContent='Санд олдоогүй хэсэг: '+[...new Set(segmented.unmatched)].join('、')+' · Эдгээрийг дангаар нь эсвэл урт хэлцтэй нь хайж үзээрэй.';output.append(unknown);
+      }
+      if(!exact.length&&!phrases.length&&!segmented.matches.length) {
+        const empty=document.createElement('p');empty.className='aw-empty';empty.textContent='Одоогийн HSK санд таарах холбоо үг олдсонгүй. Өөр бичлэг эсвэл богино хэлцээр хайгаарай.';output.append(empty);
+      }
+      $('noteTarget').value=raw;
     } catch(error){if(requestId===sentenceSearchRevision)output.textContent='Үгийн сан ачаалж чадсангүй. Дахин оролдоно уу.';}
   }
   function renderNotes() {
