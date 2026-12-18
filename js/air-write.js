@@ -475,12 +475,7 @@ import { buildVocabulary, matchSentence, searchVocabulary, searchPhraseMatches, 
     if (now - lastGestureAt < 850) return;
     lastGestureAt = now;
     if (gesture === 'undo') {
-      if (strokes.length) strokes.pop();
-      live3d?.syncStrokes(strokes);
-      airStroke = null; pinchActive = false; lastPoint = null; lastPointAt = 0;
-      clearTimeout(liveTimer); invalidateRecognition(); redraw();
-      $('resultStatus').textContent = '↶ Сүүлийн зурлага буцаагдлаа.';
-      status('↶ Undo · Сүүлийн зурлагыг буцаалаа.');
+      undoLast();
     } else if (gesture === 'clear') {
       clear();
       status('⌫ Бүх зурлага ариллаа.');
