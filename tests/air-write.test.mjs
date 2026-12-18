@@ -144,8 +144,8 @@ test('Air Write recognizes partial ink during short pauses and cancels stale can
 test('Air Write uses thicker ink with a more responsive adaptive hand filter',()=>{
  const js=read('js/air-write.js'); const html=read('air-write.html');
  assert.match(js,/lineWidth = 10\.5/);
- assert.match(js,/minCutoff=1\.15-stabilization\*\.045/);
- assert.match(js,/beta=\.004/);
+ assert.match(js,/minCutoff=1\.45-stabilization\*\.055/);
+ assert.match(js,/beta=\.012/);
  assert.match(js,/filteredVelocity\.x\*\.018/);
  assert.match(html,/id="stabilizationControl"[^>]*value="6"/);
 });
