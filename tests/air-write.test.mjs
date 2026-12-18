@@ -202,3 +202,24 @@ test('Air Write 3D assembler centers the full Hanzi and supports finger touch dr
  assert.match(live,/pointerType!=='touch'/);
  assert.match(css,/\.aw3d-viewport canvas[\s\S]*?touch-action:none/);
 });
+
+test('Air Write supports a two-hand 3D Hanzi sentence workspace',()=>{
+ const html=read('air-write.html');
+ const js=read('js/air-write.js');
+ const scene=read('js/air-write-3d-sentence.mjs');
+ const css=read('css/air-write.css');
+ assert.match(js,/numHands: 2/);
+ assert.match(js,/resolveHands\(output,rect\)/);
+ assert.match(js,/hands\.left/);
+ assert.match(js,/hands\.right/);
+ assert.match(js,/live3d\.handControl\(/);
+ assert.match(js,/live3d\.addCharacter\(character,characterStrokes\)/);
+ assert.match(js,/currentCharacterStart/);
+ assert.match(scene,/export function createHanziSentenceLayer/);
+ assert.match(scene,/function addCharacter\(character,strokes\)/);
+ assert.match(scene,/function handControl\(x,y,pinch,active=true\)/);
+ assert.match(scene,/function startDrag\(x,y\)/);
+ assert.match(scene,/function removeCharacter\(\)/);
+ assert.match(css,/\.aw-stage\.aw-live3d-sentence/);
+ assert.match(html,/Хоёр гарын 3D горим/);
+});
