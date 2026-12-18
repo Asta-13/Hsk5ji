@@ -1,0 +1,56 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { readFileSync } from 'node:fs';
+
+const read = (path) => readFileSync(new URL('../' + path, import.meta.url), 'utf8');
+const json = (path) => JSON.parse(read(path));
+
+test('all HSK 1-6 core vocabulary rows resolve to a Mongolian meaning', () => {
+  const words = json('data/hsk-words.json');
+  const raw = json('data/hsk-mongolian.json');
+  const dict = new Map(raw.split('|').map((entry) => {
+    const i = entry.indexOf('=');
+    return [entry.slice(0, i), entry.slice(i + 1)];
+  }));
+  let total = 0;
+  for (let level = 1; level <= 6; level++) {
+    const rows = words[level].split(',').map((entry) => entry.split('|'));
+    assert.ok(rows.length > 0, 'HSK ' + level + ' vocabulary must not be empty');
+    for (const [hanzi, pinyin] of rows) {
+      assert.ok(hanzi && pinyin, 'HSK ' + level + ' row must include hanzi and pinyin');
+      assert.ok(dict.get(hanzi), 'Missing Mongolian meaning for HSK ' + level + ': ' + hanzi);
+      total++;
+    }
+  }
+  assert.equal(total, 7432);
+});
+
+test('HSK4 official vocabulary and HSK5 official batch have Mongolian meanings', () => {
+  const hsk4 = json('data/hsk4-official-vocab.json');
+  const hsk5 = json('data/hsk5-official-vocab-batch1.json');
+  assert.equal(hsk4.length, 1000);
+  assert.equal(hsk5.entries.length, 320);
+  assert.ok(hsk4.every((row) => row.translation && row.translation.trim()));
+  assert.ok(hsk5.entries.every((row) => row.mn && row.mn.trim() && row.pinyin));
+});
+
+test('HSK5 practice page loads the official 320-word batch with example lookup', () => {
+  const source = read('js/hsk5.js');
+  assert.match(source, /'hsk5-official-vocab-batch1\.json'/);
+  assert.match(source, /officialWords\.map\(function\(x\)\{return\{h:x\.word,p:x\.pinyin\|\|'',m:x\.mn\|\|mn\[x\.word\]\|\|''\}\}\)/);
+  assert.match(source, /D\.ex=d\[3\]/);
+});
+
+test('polysemous HSK5 translations and example sentences agree', () => {
+  const hsk5 = json('data/hsk5-official-vocab-batch1.json').entries;
+  const byWord = Object.fromEntries(hsk5.map((row) => [row.word, row]));
+  const examples = json('data/examples.json');
+  assert.match(byWord['才'].mn, /авьяас|чадвар/);
+  assert.match(byWord['才'].mn, /дөнгөж|зөвхөн/);
+  assert.equal(byWord['当'].pinyin, 'dāng');
+  assert.match(examples['当'][0], /当老师/);
+  assert.equal(byWord['倒'].pinyin, 'dǎo');
+  assert.match(examples['倒'][0], /树倒了/);
+  assert.doesNotMatch(examples['倒'][0], /倒杯水/);
+  assert.match(byWord['别'].mn, /битгий/);
+});
