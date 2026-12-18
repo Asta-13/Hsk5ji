@@ -59,3 +59,11 @@ button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid var(-
 @media(hover:hover){.chess-square:hover{filter:brightness(1.06)}.chess-primary:hover{box-shadow:0 7px 20px #54e6ff30}}
 @media(max-width:390px){.chess-card{padding:11px;border-radius:17px}.chess-players{gap:5px}.chess-player{padding:8px 7px;font-size:.72rem}.chess-board{border-width:3px}.chess-controls button{flex-basis:100px;padding:9px 8px}}
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important}}
+.chess-say{border-top:1px solid var(--line);padding-top:9px}.chess-say summary{font-size:.82rem;font-weight:800;cursor:pointer;color:var(--muted)}
+.chess-bubble{margin:9px 0 0;padding:9px 12px;border-radius:14px;background:var(--accent-soft);border:1px solid var(--line);font-weight:700;font-size:.9rem}
+.say-tabs{display:flex;gap:6px;flex-wrap:wrap;padding:10px 0 4px}.say-tabs button{font-size:.78rem;padding:6px 11px;border-radius:999px;background:transparent;border:1px solid var(--line);color:var(--muted)}
+.say-tabs button.active{background:var(--accent);border-color:var(--accent);color:var(--on-accent);font-weight:800}
+.say-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px;padding-top:6px}
+.say-grid button{display:flex;flex-direction:column;align-items:flex-start;gap:1px;padding:8px 10px;border-radius:12px;background:var(--surface);border:1px solid var(--line);color:var(--ink);text-align:left;min-height:56px}
+.say-grid button b{font-size:1.05rem}.say-grid button i{font-size:.7rem;color:var(--muted);font-style:normal}.say-grid button small{font-size:.76rem}
+.say-grid button:hover{border-color:var(--accent)}

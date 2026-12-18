@@ -35,3 +35,13 @@ test('game center has responsive cards and reduced-motion support', () => {
   assert.match(css, /prefers-reduced-motion/);
   assert.match(css, /\.review-choices/);
 });
+
+test('review uses level chips and chess has Chinese phrases', async () => {
+  const fs = await import('node:fs');
+  const review = fs.readFileSync(new URL('../js/games/review.js', import.meta.url), 'utf8');
+  const chess = fs.readFileSync(new URL('../js/games/chess-online.js', import.meta.url), 'utf8');
+  assert.match(review, /data-lv=/);
+  assert.doesNotMatch(review, /<select data-level/);
+  assert.match(chess, /PHRASES=\[/);
+  assert.match(chess, /R\.on\('say'/);
+});
