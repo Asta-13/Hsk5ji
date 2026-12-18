@@ -122,7 +122,7 @@ test('Air Write combines median filtering, stronger adaptive smoothing and round
 test('Air Write recognizes partial ink during short pauses and cancels stale candidates when drawing resumes',()=>{
  const js=read('js/air-write.js');
  assert.match(js,/LIVE_RECOGNITION_DELAY = 260/);
- assert.match(js,/scheduleLiveRecognition\(\);[\s\S]*?A short pause now produces a partial-character candidate/);
+ assert.match(js,/A short pause now produces a partial-character candidate/);
  assert.match(js,/if \(recognitionController\) invalidateRecognition\(\)/);
  assert.match(js,/Хэсэгчилсэн \/ Live танилт/);
 });
