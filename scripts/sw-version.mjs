@@ -20,7 +20,7 @@ function walk(rel) {
 for (const n of readdirSync(join(root, 'data')).sort()) {
   if (n.endsWith('.json') && statSync(join(root, 'data', n)).isFile()) files.push(join('data', n));
 }
-files.push('index.html', 'manifest.json');
+files.push('index.html', 'air-write.html', 'manifest.json');
 
 const h = createHash('sha256');
 for (const f of files.sort()) {
