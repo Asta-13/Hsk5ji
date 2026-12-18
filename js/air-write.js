@@ -335,7 +335,7 @@ import { buildVocabulary, matchSentence, searchVocabulary, searchPhraseMatches, 
     return 'Камер/гар таних эхлүүлэлт амжилтгүй боллоо: ' + (error?.message || error?.name || 'тодорхойгүй алдаа');
   }
   async function openCameraStream() {
-    const preferred = { audio: false, video: { facingMode: { ideal: 'user' }, width: { ideal: 640 }, height: { ideal: 480 }, frameRate: { ideal: 60, max: 60 } } };
+    const preferred = { audio: false, video: { facingMode: { ideal: 'user' }, width: { ideal: 480 }, height: { ideal: 360 }, frameRate: { ideal: 60, max: 60 } } };
     try { return await navigator.mediaDevices.getUserMedia(preferred); }
     catch (firstError) {
       if (firstError.name === 'OverconstrainedError' || firstError.name === 'NotFoundError') {
@@ -400,7 +400,7 @@ import { buildVocabulary, matchSentence, searchVocabulary, searchPhraseMatches, 
   }
   function processGesture(gesture, now) {
     if (!gesture || gesture === 'draw') {
-      if (!gesture) { gestureCandidate = ''; gestureSince = 0; gestureLatched = false; }
+      if (gesture === 'draw' || !gesture) { gestureCandidate = ''; gestureSince = 0; gestureLatched = false; }
       return false;
     }
     if (gesture !== gestureCandidate) {
@@ -457,7 +457,7 @@ import { buildVocabulary, matchSentence, searchVocabulary, searchPhraseMatches, 
               if (airStroke?.length && lastPointAt && now-lastPointAt>45) {
                 const gap=distance2D(airStroke[airStroke.length-1],point);
                 // Fill the whole gap, including fast movements, instead of drawing isolated fragments.
-                if (now-lastPointAt<260 && gap<360) appendInterpolated(airStroke,point);
+                if (now-lastPointAt<400 && gap<700) appendInterpolated(airStroke,point);
                 else { airStroke=[]; strokes.push(airStroke); appendInterpolated(airStroke,point); }
               } else if (airStroke) appendInterpolated(airStroke,point);
             } else {
