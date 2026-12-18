@@ -1,7 +1,19 @@
 import * as THREE from 'https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js';
-import { RoundedBoxGeometry } from 'https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/geometries/RoundedBoxGeometry.js';
 
 const PALETTE = [0x3b9cff,0x21c99a,0xffad55,0xb18aff,0x43d8e8,0xff7896,0xa7cf5b,0xe0b56b];
+
+function createRoundedTileGeometry(width,height,depth,radius) {
+  const x=width/2,y=height/2,r=Math.min(radius,x,y);
+  const shape=new THREE.Shape();
+  shape.moveTo(-x+r,-y);
+  shape.lineTo(x-r,-y);shape.quadraticCurveTo(x,-y,x,-y+r);
+  shape.lineTo(x,y-r);shape.quadraticCurveTo(x,y,x-r,y);
+  shape.lineTo(-x+r,y);shape.quadraticCurveTo(-x,y,-x,y-r);
+  shape.lineTo(-x,-y+r);shape.quadraticCurveTo(-x,-y,-x+r,-y);
+  const geometry=new THREE.ExtrudeGeometry(shape,{depth,bevelEnabled:true,bevelSegments:4,steps:1,bevelSize:2.5,bevelThickness:2.5,curveSegments:8});
+  geometry.center();
+  return geometry;
+}
 
 function createGlyphTexture(character) {
   const canvas=document.createElement('canvas');
@@ -134,7 +146,7 @@ export function createHanziSentenceLayer(stage) {
     group.userData.strokeCount=Math.max(1,Number(strokeCount)||1);
     group.userData.selected=false;
     const tile=new THREE.Mesh(
-      new RoundedBoxGeometry(124,124,22,5,10),
+      createRoundedTileGeometry(124,124,22,12),
       new THREE.MeshPhysicalMaterial({color:0x17436a,roughness:.24,metalness:.34,clearcoat:1,clearcoatRoughness:.12})
     );
     tile.position.z=0;
@@ -148,7 +160,7 @@ export function createHanziSentenceLayer(stage) {
     glyph.renderOrder=2;
     group.add(glyph);
     const rim=new THREE.Mesh(
-      new RoundedBoxGeometry(128,128,3,5,10),
+      createRoundedTileGeometry(128,128,3,14),
       new THREE.MeshStandardMaterial({color:0x7cc8f5,metalness:.72,roughness:.24})
     );
     rim.position.z=-1.8;
