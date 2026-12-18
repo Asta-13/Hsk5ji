@@ -24,12 +24,21 @@ test('Air Write camera permission is user initiated and camera stream stops on p
   const js = read('js/air-write.js');
   assert.match(js, /cameraBtn.*startCamera/);
   assert.match(js, /pagehide.*stopCamera/);
-  assert.match(js, /getTracks\(\)\.forEach\(t=>t\.stop\(\)\)/);
+  assert.ok(js.includes('getTracks')); assert.ok(js.includes('track.stop()'));
 });
 
 test('Air Write Content Security Policy permits the hand tracking module but not arbitrary origins', () => {
   const html = read('air-write.html');
   assert.match(html, /script-src 'self' https:\/\/cdn\.jsdelivr\.net/);
-  assert.match(html, /connect-src 'self' https:\/\/inputtools\.google\.com https:\/\/cdn\.jsdelivr\.net/);
+  assert.match(html, /connect-src 'self' https:\/\/inputtools\.google\.com https:\/\/cdn\.jsdelivr\.net https:\/\/storage\.googleapis\.com/);
   assert.match(html, /object-src 'none'/);
+});
+
+test('Air Write falls back to CPU and provides actionable camera diagnostics', () => {
+  const js = read('js/air-write.js');
+  assert.match(js, /delegate: 'GPU'/);
+  assert.match(js, /delegate: 'CPU'/);
+  assert.match(js, /NotAllowedError/);
+  assert.match(js, /isSecureContext/);
+  assert.match(js, /requestAnimationFrame\(loop\)/);
 });
