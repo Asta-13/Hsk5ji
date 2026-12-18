@@ -38,7 +38,7 @@ test('Air Write keeps a no-camera drawing mode and camera hand tracking', () => 
   assert.match(js, /minTrackingConfidence: \.35/);
   assert.match(js, /now-lastHandSeenAt<350/);
   assert.match(js, /gap<700/);
-  assert.match(js, /width: \\{ ideal: 1920, max: 2560 \\}/);
+  assert.match(js, /width: \{ ideal: 1920, max: 2560 \}/);
 });
 
 test('Air Write camera permission is user initiated and camera stream stops on page exit', () => {
@@ -98,7 +98,7 @@ test('Air Write sentence search exposes phrase matches and clickable segmented w
 });
 
 
-test('Air Write supports stable hand gestures and continuous fast stroke interpolation',()=>{const js=read('js/air-write.js');const html=read('air-write.html');assert.match(js,/function handGesture\(landmarks\)/);assert.match(js,/gesture === 'undo'/);assert.match(js,/gesture === 'clear'/);assert.match(js,/gesture === 'lock'/);assert.match(js,/function appendInterpolated\(/);assert.match(js,/Math\.ceil\(gap \/ 7\)/);assert.match(js,/frameInterval = 1000 \/ 60/);assert.match(html,/id="undoBtn"/);assert.match(html,/id="gestureLock"/);assert.match(html,/эрхий \+ дунд: Undo/);});
+test('Air Write supports stable hand gestures and continuous fast stroke interpolation',()=>{const js=read('js/air-write.js');const html=read('air-write.html');assert.match(js,/function handGesture\(landmarks\)/);assert.match(js,/gesture === 'undo'/);assert.match(js,/gesture === 'clear'/);assert.match(js,/gesture === 'lock'/);assert.match(js,/function appendInterpolated\(/);assert.match(js,/Math\.ceil\(gap \/ 7\)/);assert.ok(js.includes('const frameInterval = 1000 / Math.min(30, Math.max(24, actualFps));'));assert.match(html,/id="undoBtn"/);assert.match(html,/id="gestureLock"/);assert.match(html,/эрхий \+ дунд: Undo/);});
 
 
 test('Air Write finger gestures use smoothed nearest-finger classification with ambiguity guard',()=>{const js=read('js/air-write.js');assert.match(js,/smoothedGestureRatios = null/);assert.match(js,/v\*\.62\+rawRatios\[i\]\*\.38/);assert.match(js,/second\.ratio-nearest\.ratio < \.09/);assert.match(js,/now - gestureSince >= 240/);assert.match(js,/now - lastGestureAt < 850/);});
@@ -158,7 +158,7 @@ test('Air Write live camera supports an overlaid 3D stroke layer and direct in-c
  assert.match(js,/live3d\?\.updateStroke/);
  assert.match(js,/live3d\.setAssemblyMode\(enabled\)/);
  assert.match(js,/cameraPointToStage/);
- assert.match(js,/width: \{ ideal: 1920, max: 2560 \}/);
+  assert.match(js, /width: \{ ideal: 1920, max: 2560 \}/);
  assert.match(js,/function optimizeCameraTrack/);
  assert.match(html,/id="cameraQuality"/);
  assert.match(css,/\.aw-live3d-canvas/);
