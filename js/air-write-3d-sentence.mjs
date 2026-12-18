@@ -46,6 +46,19 @@ export function createHanziSentenceLayer(stage) {
   renderer.toneMappingExposure=1.15;
   renderer.domElement.className='aw-live3d-canvas aw-hanzi-sentence-canvas';
   renderer.domElement.setAttribute('aria-label','Хуруугаар удирдах 3D ханзны өгүүлбэрийн талбар');
+  renderer.domElement.addEventListener('webglcontextlost', event => {
+    event.preventDefault();
+    enabled = false;
+    cancelAnimationFrame(frame);
+    frame = 0;
+    sentenceMode = false;
+    stage.classList.remove('aw-live3d-active', 'aw-live3d-sentence');
+    renderer.domElement.style.display = 'none';
+    cursor.hidden = true;
+    hud.hidden = true;
+    const inkCanvas = stage.querySelector('#drawCanvas');
+    if (inkCanvas) inkCanvas.style.opacity = '1';
+  }, { once: true });
   renderer.domElement.style.pointerEvents='none';
   stage.append(renderer.domElement);
 
