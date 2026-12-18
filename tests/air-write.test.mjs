@@ -107,12 +107,12 @@ test('Air Write finger gestures use smoothed nearest-finger classification with 
 test('Air Write uses adaptive raw-velocity filtering for tremor reduction',()=>{
  const js=read('js/air-write.js');
  const html=read('air-write.html');
- assert.match(js,/function stabilizePoint\\(raw, now\\)/);
- assert.match(js,/minCutoff=2\\.15-stabilization\\*\\.135/);
- assert.match(js,/beta=\\.018-stabilization\\*\\.00115/);
- assert.match(js,/derivativeCutoff=1\\.15/);
- assert.match(js,/raw\\.x-lastFilterRaw\\.x/);
- assert.match(js,/filteredVelocity\\.x/);
+ assert.match(js,/function stabilizePoint\(raw, now\)/);
+ assert.match(js,/minCutoff=2\.15-stabilization\*\.135/);
+ assert.match(js,/beta=\.018-stabilization\*\.00115/);
+ assert.match(js,/derivativeCutoff=1\.15/);
+ assert.match(js,/raw\.x-lastFilterRaw\.x/);
+ assert.match(js,/filteredVelocity\.x/);
  assert.match(html,/id="stabilizationControl"/);
  assert.match(html,/id="stabilizationValue"/);
 });
