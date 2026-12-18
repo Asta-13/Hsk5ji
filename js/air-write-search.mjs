@@ -16,13 +16,15 @@ function getIndex(vocabulary) {
  const root={next:new Map(),value:null}, byCharacter=new Map(), exact=new Map();
  for(const item of vocabulary) {
   exact.set(item.word,item);
+  const seen=new Set(item.word);
+  for(const character of seen) {
+   if(!byCharacter.has(character)) byCharacter.set(character,[]);
+   byCharacter.get(character).push(item);
+  }
   let node=root;
   for(const character of item.word) {
    if(!node.next.has(character)) node.next.set(character,{next:new Map(),value:null});
    node=node.next.get(character);
-   if(!byCharacter.has(character)) byCharacter.set(character,[]);
-   const bucket=byCharacter.get(character);
-   if(bucket[bucket.length-1]!==item) bucket.push(item);
   }
   node.value=item;
  }
