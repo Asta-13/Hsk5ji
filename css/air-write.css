@@ -43,7 +43,7 @@
 
 /* Live recognition overlay and faster sentence composition */
 .aw-stage{isolation:isolate}
-.aw-camera-results{pointer-events:none;position:absolute;z-index:6;left:10px;right:10px;bottom:10px;display:grid;gap:5px;padding:9px 10px;border:1px solid #ffffff9c;border-radius:14px;background:#f8fbf2eF;backdrop-filter:blur(12px);box-shadow:0 5px 22px #10243b24;max-height:34%;overflow:auto;pointer-events:auto}
+.aw-camera-results{pointer-events:none;position:absolute;z-index:6;left:10px;right:10px;bottom:10px;display:grid;gap:5px;padding:9px 10px;border:1px solid #ffffff9c;border-radius:14px;background:#f8fbf2eF;backdrop-filter:blur(12px);box-shadow:0 5px 22px #10243b24;max-height:34%;overflow:auto;pointer-events:none}
 .aw-camera-results>small{font-size:.72rem;font-weight:700;color:#344c64;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .aw-camera-results .aw-candidates{pointer-events:auto;margin:0;display:flex;gap:7px;flex-wrap:nowrap;overflow-x:auto;overscroll-behavior-x:contain;padding:2px 0 4px}
 .aw-candidate-item{display:inline-flex;align-items:center;flex:0 0 auto;gap:2px;border:1px solid #d4e0ec;border-radius:11px;background:#fff;overflow:hidden}
