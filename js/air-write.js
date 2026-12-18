@@ -453,7 +453,8 @@ import { buildVocabulary, matchSentence, searchVocabulary, searchPhraseMatches, 
   const distance2D = (a,b) => Math.hypot(a.x-b.x,a.y-b.y);
   let smoothedGestureRatios = null;
   const smoothedGestureRatiosByHand = new Map();
-  function handGesture(landmarks, side = 'left') {
+  function handGesture(landmarks) {
+    const side = 'left';
     const palm = Math.max(.08, distance2D(landmarks[0], landmarks[9]));
     const thumb = landmarks[4], tips = [landmarks[8],landmarks[12],landmarks[16],landmarks[20]];
     const rawRatios = tips.map(tip => distance2D(thumb,tip)/palm);
@@ -551,11 +552,11 @@ import { buildVocabulary, matchSentence, searchVocabulary, searchPhraseMatches, 
       if (!stream) return;
       const now=performance.now();
       const actualFps=Number(stream?.getVideoTracks?.()[0]?.getSettings?.().frameRate)||30;
-      const frameInterval=1000/Math.min(30,Math.max(24,actualFps));
-      if(landmarker&&video.readyState>=2&&video.videoWidth>0&&video.currentTime!==lastVideoTime&&now-lastDetectionAt>=frameInterval){
+      const frameInterval = 1000 / Math.min(30, Math.max(24, actualFps));
+      if(landmarker&&video.readyState>=2&&video.videoWidth > 0 && video.currentTime !== lastVideoTime&&now-lastDetectionAt>=frameInterval){
         lastDetectionAt=now;lastVideoTime=video.currentTime;
         try{
-          const timestamp=Math.max(now,lastFrameTimestamp+1);lastFrameTimestamp=timestamp;
+          const timestamp = Math.max(now, lastFrameTimestamp + 1); lastFrameTimestamp = timestamp;
           const output=landmarker.detectForVideo(video,timestamp);
           const rect=canvas.getBoundingClientRect(),hands=resolveHands(output,rect);
           const leftHand=hands.left,rightHand=hands.right;
@@ -569,7 +570,7 @@ import { buildVocabulary, matchSentence, searchVocabulary, searchPhraseMatches, 
           }else{live3d?.handControl?.(0,0,false,false);rightPinchActive=false;}
           if(leftHand){
             lastHandSeenAt=now;
-            const gesture=handGesture(leftHand,'left'),handledGesture=processGesture(gesture,now);
+            const gesture=handGesture(leftHand),handledGesture=processGesture(gesture,now);
             const thumbTip=leftHand[4],indexTip=leftHand[8],palm=Math.max(.08,distance2D(leftHand[0],leftHand[9]));
             const pinchRatio=distance2D(indexTip,thumbTip)/palm;
             const writing=!drawingLocked&&!handledGesture&&(pinchActive?pinchRatio<.48:pinchRatio<.34);
@@ -583,16 +584,22 @@ import { buildVocabulary, matchSentence, searchVocabulary, searchPhraseMatches, 
                 if(now-lastPointAt<400&&gap<700)appendInterpolated(airStroke,point);
                 else{airStroke=[];strokes.push(airStroke);appendInterpolated(airStroke,point);}
               }else if(airStroke)appendInterpolated(airStroke,point);
-              live3d?.updateStroke(strokes.length-1,airStroke);scheduleLiveRecognition();
+              live3d?.updateStroke(strokes.length-1,airStroke);
+              // A short pause now produces a partial-character candidate without forcing every stroke to finish.
+              scheduleLiveRecognition();
             }else{
               if(pinchActive){if(!live3d?.isSentenceMode())live3d?.finishStroke(strokes.length-1);scheduleLiveRecognition();redraw();}
               airStroke=null;cursor.classList.remove('active');
             }
             pinchActive=writing;lastPoint=writing?point:null;lastRawPoint=raw;lastPointAt=writing?now:0;
           }else{
-            if(pinchActive){scheduleLiveRecognition();redraw();}
-            airStroke=null;pinchActive=false;lastPoint=null;lastRawPoint=null;lastPointAt=0;
-            $('penCursor').hidden=true;gestureCandidate='';gestureSince=0;gestureLatched=false;
+            if(pinchActive&&lastHandSeenAt&&now-lastHandSeenAt<350&&!drawingLocked){
+              $('penCursor').hidden=false;$('penCursor').classList.add('active');
+            }else{
+              if(pinchActive){scheduleLiveRecognition();redraw();}
+              airStroke=null;pinchActive=false;lastPoint=null;lastRawPoint=null;lastPointAt=0;
+              $('penCursor').hidden=true;gestureCandidate='';gestureSince=0;gestureLatched=false;
+            }
           }
         }catch(error){
           cancelAnimationFrame(raf);raf=0;
@@ -634,7 +641,7 @@ import { buildVocabulary, matchSentence, searchVocabulary, searchPhraseMatches, 
       status(enabled?'Хоёр гарын горим: зүүн гараар ханзаа бич. Танигдсан ханз дээр дарж 3D-д нэм. Баруун гараараа бүтэн ханзыг зөө.':'Энгийн Air Write горим идэвхтэй.');
       return;
     }
-    const ink=strokes.filter(points=>points.length>1).map(points=>points.map(point=>({x:point.x,y:point.y})));
+    const ink=strokes.filter(points => points.length > 1).map(points=>points.map(point=>({x:point.x,y:point.y})));
     if(!ink.length){status('Эхлээд ханзаа зурна уу.');return;}
     openStrokeAssembler(ink,{width:canvas.clientWidth||900,height:canvas.clientHeight||520});
   });
