@@ -115,3 +115,5 @@ test('Air Write combines median filtering, stronger adaptive smoothing and round
  assert.match(js,/lineWidth = 8\.2/);
  assert.match(html,/value="8"/);
 });
+
+// Camera smoothing regression: median filtering, adaptive damping and quadratic ink rendering are covered above.
