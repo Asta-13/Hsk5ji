@@ -145,7 +145,11 @@ export function createHanziSentenceLayer(stage) {
     halo.position.z=-5;group.add(halo);
     scene.add(group);
     characters.push({group,width:widthPx,height:heightPx,character,strokeCount:strokes.length});
-    const last=characters[characters.length-2];\n    let x=last?last.group.position.x+last.width/2+24+widthPx/2:width/2;\n    let y=last?last.group.position.y:height*.53;\n    if(x+widthPx/2>width-18){x=Math.max(widthPx/2+18,width*.24);y=Math.min(height-70,y+height*.2);}\n    group.position.set(x,y,0);updateHud();return true;
+    const last=characters[characters.length-2];
+    let x=last?last.group.position.x+last.width/2+24+widthPx/2:width/2;
+    let y=last?last.group.position.y:height*.53;
+    if(x+widthPx/2>width-18){x=Math.max(widthPx/2+18,width*.24);y=Math.min(height-70,y+height*.2);}
+    group.position.set(x,y,0);updateHud();return true;
   }
   function removeCharacter(){
     const item=characters.pop();if(!item)return 0;
