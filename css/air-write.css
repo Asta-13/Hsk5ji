@@ -98,7 +98,7 @@
 
 /* Live 3D ink layer over the live camera */
 .aw-stage.camera-on video{opacity:.94;filter:brightness(1.02) contrast(1.07) saturate(1.08)}
-.aw-stage.camera-on canvas#drawCanvas{opacity:0;pointer-events:none}
+.aw-stage.camera-on.aw-live3d-active canvas#drawCanvas{opacity:0;pointer-events:none}
 .aw-live3d-canvas{position:absolute;inset:0;z-index:3;width:100%;height:100%;display:block;pointer-events:none;touch-action:none}
 .aw-stage.camera-on .aw-live3d-canvas{display:block}
 .aw-stage:not(.camera-on) .aw-live3d-canvas{display:none}
