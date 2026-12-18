@@ -16,7 +16,7 @@ function walk(rel) {
   }
 }
 ['css', 'js'].forEach(walk);
-// Root-level JSON datasets are cached by the service worker too; include them so offline users receive vocabulary/grammar corrections.
+// Root-level JSON datasets and every root HTML entry page are hashed as well, so direct-entry tools (including Air Write) refresh their offline shell when markup changes.
 for (const n of readdirSync(join(root, 'data')).sort()) {
   if (n.endsWith('.json') && statSync(join(root, 'data', n)).isFile()) files.push(join('data', n));
 }
