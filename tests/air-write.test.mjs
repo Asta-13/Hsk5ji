@@ -111,7 +111,8 @@ test('Air Write sentence search exposes phrase matches and clickable segmented w
 });
 
 
-test('Air Write supports stable hand gestures and continuous fast stroke interpolation',()=>{const js=read('js/air-write.js');const html=read('air-write.html');assert.match(js,/function handGesture\(landmarks\)/);assert.match(js,/gesture === 'undo'/);assert.match(js,/gesture === 'clear'/);assert.match(js,/gesture === 'lock'/);assert.match(js,/function appendInterpolated\(/);assert.match(js,/Math\.ceil\(gap \/ 7\)/);assert.match(js,/const targetFps=landmarkerDelegate==='CPU'\?24:\(actualFps>=50\?40:30\)/);\n assert.match(js,/detectForVideo\(inferenceCanvas,timestamp\)/);assert.match(html,/id="undoBtn"/);assert.match(html,/id="gestureLock"/);assert.match(html,/эрхий \+ дунд: Undo/);});
+test('Air Write supports stable hand gestures and continuous fast stroke interpolation',()=>{const js=read('js/air-write.js');const html=read('air-write.html');assert.match(js,/function handGesture\(landmarks\)/);assert.match(js,/gesture === 'undo'/);assert.match(js,/gesture === 'clear'/);assert.match(js,/gesture === 'lock'/);assert.match(js,/function appendInterpolated\(/);assert.match(js,/Math\.ceil\(gap \/ 7\)/);assert.match(js,/const targetFps=landmarkerDelegate==='CPU'\?24:\(actualFps>=50\?40:30\)/);
+ assert.match(js,/detectForVideo\(inferenceCanvas,timestamp\)/);assert.match(html,/id="undoBtn"/);assert.match(html,/id="gestureLock"/);assert.match(html,/эрхий \+ дунд: Undo/);});
 
 
 test('Air Write finger gestures use smoothed nearest-finger classification with ambiguity guard',()=>{const js=read('js/air-write.js');assert.match(js,/smoothedGestureRatios = null/);assert.match(js,/v\*\.62\+rawRatios\[i\]\*\.38/);assert.match(js,/second\.ratio-nearest\.ratio < \.09/);assert.match(js,/now - gestureSince >= 240/);assert.match(js,/now - lastGestureAt < 850/);});
@@ -252,4 +253,14 @@ test('Air Write supports a two-hand 3D Hanzi sentence workspace',()=>{
  assert.match(scene,/function removeCharacter\(\)/);
  assert.match(css,/\.aw-stage\.aw-live3d-sentence/);
  assert.match(html,/Хоёр гарын 3D горим/);
+});
+
+
+test('Air Write candidate selection survives 3D rendering errors and WebGL context loss',()=>{
+ const js=read('js/air-write.js'),layer=read('js/air-write-3d-sentence.mjs');
+ assert.match(js,/Candidate selection must never depend on WebGL succeeding/);
+ assert.match(js,/live3d\.setSentenceMode\(false\)/);
+ assert.match(js,/stage\.classList\.remove\('aw-live3d-active', 'aw-live3d-sentence'\)/);
+ assert.match(layer,/webglcontextlost/);
+ assert.match(layer,/inkCanvas\.style\.opacity = '1'/);
 });
