@@ -72,3 +72,6 @@
 
 /* Air Write: clearer, smoother and slightly bolder ink */
 .aw-stage canvas{image-rendering:auto}.aw-pen-cursor.active{width:14px;height:14px;box-shadow:0 0 0 8px #2475ca2b}
+
+/* Bolder ink and clearer partial-recognition choices */
+.aw-camera-results .aw-candidates button{font-weight:650;text-shadow:0 0 .2px currentColor}.aw-camera-results .aw-candidate-item{box-shadow:0 2px 5px #10243b12}.aw-stabilization input{touch-action:pan-y}
