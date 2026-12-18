@@ -66,11 +66,18 @@ export function searchPhraseMatches(vocabulary=[],phrase='',limit=32) {
  if(Array.from(query).length<2||!Array.isArray(vocabulary)||!vocabulary.length)return [];
  const found=[];
  for(const item of vocabulary) {
-  if(Array.from(item.word).length<2)continue;
-  const start=query.indexOf(item.word);
-  if(start>=0)found.push({...item,start,end:start+item.word.length});
+  const word=String(item?.word||'').normalize('NFC');
+  if(Array.from(word).length<2)continue;
+  // Keep the best occurrence for each dictionary entry, but count repeats.
+  // This prevents repeated words from crowding the result list while still
+  // surfacing every distinct long phrase contained in the user's query.
+  let start=query.indexOf(word), first=start, occurrences=0;
+  while(start>=0) { occurrences++; start=query.indexOf(word,start+1); }
+  if(first>=0)found.push({...item,start:first,end:first+word.length,occurrences});
  }
- found.sort((a,b)=>a.start-b.start||(b.end-b.start)-(a.end-a.start)||a.word.localeCompare(b.word));
+ // Prefer useful longer expressions, then earlier occurrences. Stable lexical
+ // ordering makes the same query produce the same results on every device.
+ found.sort((a,b)=>(b.word.length-a.word.length)||a.start-b.start||a.word.localeCompare(b.word));
  return found.slice(0,Math.max(0,limit));
 }
 
