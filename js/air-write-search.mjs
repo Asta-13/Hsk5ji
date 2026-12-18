@@ -77,7 +77,7 @@ export function searchPhraseMatches(vocabulary=[],phrase='',limit=32) {
  }
  // Prefer useful longer expressions, then earlier occurrences. Stable lexical
  // ordering makes the same query produce the same results on every device.
- found.sort((a,b)=>(b.word.length-a.word.length)||a.start-b.start||a.word.localeCompare(b.word));
+ found.sort((a,b)=>a.start-b.start||(b.end-b.start)-(a.end-a.start)||a.word.localeCompare(b.word));
  return found.slice(0,Math.max(0,limit));
 }
 
