@@ -578,7 +578,7 @@ import { buildVocabulary, matchSentence, searchVocabulary, searchPhraseMatches, 
             const raw=cameraPointToStage(indexTip,rect),point=stabilizePoint(raw,now);
             const cursor=$('penCursor');cursor.hidden=false;cursor.style.left=point.x+'px';cursor.style.top=point.y+'px';cursor.classList.toggle('active',writing);
             if(writing){
-              if(recognitionController)invalidateRecognition();
+              if (recognitionController) invalidateRecognition();
               if(!pinchActive){beginNewInk();airStroke=[];strokes.push(airStroke);live3d?.beginStroke(strokes.length-1,airStroke);}
               if(airStroke?.length&&lastPointAt&&now-lastPointAt>45){
                 const gap=distance2D(airStroke[airStroke.length-1],point);
