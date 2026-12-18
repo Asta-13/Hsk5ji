@@ -8,7 +8,7 @@ test('carousel schedule maps the scheduled cron, not delayed runner wall-clock t
   const workflow = read('.github/workflows/daily-hanzi-carousel.yml');
   assert.match(workflow, /github\.event\.schedule/);
   for (const [cron, slot] of [['0 1 * * *', 1], ['0 5 * * *', 2], ['0 9 * * *', 3], ['0 13 * * *', 4]]) {
-    assert.match(workflow, new RegExp(cron.replaceAll(' ', '\\s+') + `'\\) SLOT=${slot}`));
+    assert.ok(workflow.includes(`'${cron}') SLOT=${slot}`), `missing cron-to-slot mapping for ${cron}`);
   }
   assert.doesNotMatch(workflow, /case "\$\(date \+%H\)"/);
 });
