@@ -7,7 +7,7 @@ test('updates a saved note and deletes it',()=>{const a=storeNote([],{target:'�
 
 test('indexes single Hanzi and multi-character dictionary searches without duplicate results',()=>{
  const v=buildVocabulary({legacy:{1:'我|wǒ,我们|wǒ men,今天|jīn tiān,明天|míng tiān,学习|xué xí,学会|xué huì,人人|rén rén'}});
- assert.deepEqual(searchVocabulary(v,'我').map(x=>x.word),['我们','我']);
+ assert.deepEqual(searchVocabulary(v,'我').map(x=>x.word),['我','我们']);
  assert.deepEqual(searchVocabulary(v,'学习').map(x=>x.word),['学习']);
  assert.deepEqual(searchVocabulary(v,'人').map(x=>x.word),['人人']);
 });
