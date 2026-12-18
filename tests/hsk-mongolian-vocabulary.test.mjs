@@ -59,7 +59,12 @@ test('polysemous HSK5 translations and example sentences agree', () => {
   assert.equal(byWord['当'].pinyin, 'dāng');
   assert.match(examples['当'][0], /当老师/);
   assert.equal(byWord['倒'].pinyin, 'dǎo');
-  assert.match(examples['倒'][0], /树倒了/);
-  assert.doesNotMatch(examples['倒'][0], /倒杯水/);
+  assert.match(byWord['倒'].example, /树倒了/);
+  assert.match(byWord['倒'].exampleMn, /мод унажээ/);
+  assert.match(examples['倒'][0], /倒杯水/);
+  const dict = new Map(json('data/hsk-mongolian.json').split('|').map((entry) => { const i = entry.indexOf('='); return [entry.slice(0, i), entry.slice(i + 1)]; }));
+  assert.match(dict.get('倒'), /асгах|юүлэх/);
+  assert.doesNotMatch(dict.get('重'), /дахин|давтан/);
+  assert.match(dict.get('度'), /амралтаа өнгөрүүлэх/);
   assert.match(byWord['别'].mn, /битгий/);
 });
