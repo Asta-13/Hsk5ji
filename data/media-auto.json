@@ -1,6 +1,70 @@
 {
   "items": [
     {
+      "id": "workflow-2026-12-19-words5-0076",
+      "kind": "video",
+      "level": 3,
+      "title": "📚 Өнөөдрийн хэрэгтэй үгс · HSK 3 · 76/200",
+      "titleZh": "汉字老师 · HSK 视频课",
+      "srcType": "file",
+      "src": "https://raw.githubusercontent.com/Asta-13/Hsk5ji/reels/days/2026-12-19/words5-0076.mp4",
+      "lines": [
+        {
+          "zh": "创新",
+          "mn": "шинэ санаа гаргах, инновац хийх",
+          "pinyin": "chuàng xīn"
+        },
+        {
+          "zh": "存在",
+          "mn": "орших, байх; оршин тогтнох",
+          "pinyin": "cún zài"
+        },
+        {
+          "zh": "错误",
+          "mn": "алдаа",
+          "pinyin": "cuò wù"
+        },
+        {
+          "zh": "达到",
+          "mn": "хүрэх",
+          "pinyin": "dá dào"
+        },
+        {
+          "zh": "打听",
+          "mn": "сураглах, лавлах",
+          "pinyin": "dǎ ting"
+        },
+        {
+          "zh": "大约",
+          "mn": "ойролцоогоор, бараг",
+          "pinyin": "dà yuē"
+        },
+        {
+          "zh": "带领",
+          "mn": "удирдах, дагуулах",
+          "pinyin": "dài lǐng"
+        },
+        {
+          "zh": "到底",
+          "mn": "эцэст нь, яг",
+          "pinyin": "dào dǐ"
+        },
+        {
+          "zh": "调",
+          "mn": "шилжүүлэх, томилох; тохируулах",
+          "pinyin": "tiáo / diào"
+        },
+        {
+          "zh": "短处",
+          "mn": "сул тал, дутагдал",
+          "pinyin": "duǎn chù"
+        }
+      ],
+      "auto": false,
+      "workflow": true,
+      "createdAt": "2026-12-19"
+    },
+    {
       "id": "workflow-2026-12-19-words5-0075",
       "kind": "video",
       "level": 3,
@@ -808,5 +872,5 @@
       "createdAt": "2026-12-17"
     }
   ],
-  "updated_at": "2026-12-18T20:32:51.354655+00:00"
+  "updated_at": "2026-12-18T23:54:50.783453+00:00"
 }
