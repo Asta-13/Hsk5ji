@@ -98,3 +98,5 @@ test('Air Write sentence search exposes phrase matches and clickable segmented w
  assert.match(module,/export function searchPhraseMatches/);
 });
 
+
+test('Air Write supports stable hand gestures and continuous fast stroke interpolation',()=>{const js=read('js/air-write.js');const html=read('air-write.html');assert.match(js,/function handGesture\(landmarks\)/);assert.match(js,/gesture === 'undo'/);assert.match(js,/gesture === 'clear'/);assert.match(js,/gesture === 'lock'/);assert.match(js,/function appendInterpolated\(/);assert.match(js,/Math\.ceil\(gap \/ 7\)/);assert.match(js,/frameInterval = 1000 \/ 60/);assert.match(html,/id="undoBtn"/);assert.match(html,/id="gestureLock"/);assert.match(html,/эрхий \+ дунд: Undo/);});
