@@ -154,7 +154,7 @@ export function createHanziSentenceLayer(stage) {
       new THREE.PlaneGeometry(108,108),
       new THREE.MeshBasicMaterial({map:texture,transparent:true,toneMapped:false,depthWrite:false})
     );
-    glyph.position.z=11.4;
+    glyph.position.z=14.2;
     glyph.renderOrder=2;
     group.add(glyph);
     const index=characters.length;
