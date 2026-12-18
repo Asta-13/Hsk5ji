@@ -5,8 +5,8 @@ let activeCleanup = null;
 
 function makeStrokeGeometry(points, scale, height) {
   const mapped = points.map(point => new THREE.Vector3(
-    (point.x - scale.width / 2) * scale.unit,
-    (height / 2 - point.y) * scale.unit,
+    (point.x - scale.centerX) * scale.fitScale * scale.unit,
+    (scale.centerY - point.y) * scale.fitScale * scale.unit,
     0
   ));
   const center = mapped.reduce((sum, point) => sum.add(point), new THREE.Vector3()).multiplyScalar(1 / mapped.length);
@@ -26,7 +26,15 @@ export function openStrokeAssembler(strokes, dimensions = {}) {
   if (!cleanStrokes.length) return;
   const width = Math.max(1, Number(dimensions.width) || 900);
   const height = Math.max(1, Number(dimensions.height) || 520);
-  const unit = 9 / height;
+  const allPoints = cleanStrokes.flat();
+  const minX = Math.min(...allPoints.map(point => point.x));
+  const maxX = Math.max(...allPoints.map(point => point.x));
+  const minY = Math.min(...allPoints.map(point => point.y));
+  const maxY = Math.max(...allPoints.map(point => point.y));
+  const rangeX = Math.max(1, maxX - minX);
+  const rangeY = Math.max(1, maxY - minY);
+  const fitScale = Math.min(8, (width * 0.72) / rangeX, (height * 0.68) / rangeY);
+  const geometryScale = { width, unit: 9 / height, centerX: (minX + maxX) / 2, centerY: (minY + maxY) / 2, fitScale };
   const overlay = document.createElement('div');
   overlay.className = 'aw3d-overlay';
   overlay.setAttribute('role', 'dialog');
@@ -35,10 +43,10 @@ export function openStrokeAssembler(strokes, dimensions = {}) {
   overlay.innerHTML = `
     <section class="aw3d-panel">
       <header class="aw3d-head">
-        <div><h2 id="aw3dTitle">3D зураас угсрах лаборатори</h2><p>Зураас бүр тусдаа биет. Хэсгүүдийг чирж анхны байрлалд нь тааруулна уу.</p></div>
+        <div><h2 id="aw3dTitle">3D зураас угсрах лаборатори</h2><p>Ханз голдоо томоор харагдана. Хуруугаараа өнгөт зураасыг чирж байрлуулаарай.</p></div>
         <button class="aw3d-close" type="button" aria-label="Хаах">✕</button>
       </header>
-      <div class="aw3d-viewport" aria-label="3D ханз угсрах талбар"><p class="aw3d-hint">Өнгөт зураасыг чирж бүдэг чиглүүлэгчтэй давхцуулна. Арын хоосон хэсгийг чирж 3D өнцгийг эргүүлнэ.</p></div>
+      <div class="aw3d-viewport" aria-label="3D ханз угсрах талбар"><p class="aw3d-hint">☝️ Хуруугаараа өнгөт зураасыг барьж чирээд бүдэг дүрстэй тааруул. Хоосон хэсгийг чирвэл 3D өнцөг эргэнэ.</p></div>
       <footer class="aw3d-foot"><p class="aw3d-status" aria-live="polite">Зураасуудыг анхны байрлалд нь эвлүүлээрэй.</p><div class="aw3d-actions"><button class="aw3d-reset" type="button">↺ Дахин тараах</button><button class="aw3d-show" type="button">Бүгдийг харуулах</button><button class="aw3d-primary aw3d-close" type="button">Дуусгах</button></div></footer>
     </section>`;
   document.body.append(overlay);
@@ -53,6 +61,8 @@ export function openStrokeAssembler(strokes, dimensions = {}) {
   camera.position.set(0, 0, 20);
   const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: false });
   renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+  renderer.domElement.style.touchAction = 'none';
+  renderer.domElement.style.userSelect = 'none';
   renderer.outputColorSpace = THREE.SRGBColorSpace;
   viewport.prepend(renderer.domElement);
   scene.add(new THREE.HemisphereLight(0xffffff, 0x8ba1b9, 2.0));
@@ -72,7 +82,7 @@ export function openStrokeAssembler(strokes, dimensions = {}) {
   let solved = 0;
 
   cleanStrokes.forEach((points, index) => {
-    const built = makeStrokeGeometry(points, { width, unit }, height);
+    const built = makeStrokeGeometry(points, geometryScale, height);
     const home = built.center.clone();
     const material = new THREE.MeshStandardMaterial({ color: palette[index % palette.length], roughness: 0.34, metalness: 0.12 });
     const ghost = new THREE.Mesh(built.geometry.clone(), new THREE.MeshStandardMaterial({ color: 0x7890aa, transparent: true, opacity: 0.16, roughness: 0.9 }));
@@ -121,7 +131,7 @@ export function openStrokeAssembler(strokes, dimensions = {}) {
     raycaster.setFromCamera(pointer, camera);
   }
   function onPointerDown(event) {
-    if (event.button !== 0) return;
+    if (event.button !== 0 && event.pointerType !== 'touch') return;
     setPointer(event);
     const hits = raycaster.intersectObjects(pieces.filter(piece => !piece.userData.solved), false);
     pointerStart = { x: event.clientX, y: event.clientY, rotationX: root.rotation.x, rotationY: root.rotation.y };

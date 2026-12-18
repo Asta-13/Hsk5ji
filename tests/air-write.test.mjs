@@ -184,3 +184,21 @@ test('Air Write live camera supports an overlaid 3D stroke layer and direct in-c
  assert.match(module,/function onMove\(event\)[\s\S]*?rotating/);
  assert.match(css,/\.aw-live3d-controls/);
 });
+
+
+test('Air Write 3D assembler centers the full Hanzi and supports finger touch dragging',()=>{
+ const module=read('js/air-write-3d.mjs');
+ const live=read('js/air-write-live3d.mjs');
+ const css=read('css/air-write.css');
+ assert.match(module,/const allPoints = cleanStrokes\.flat\(\)/);
+ assert.match(module,/const fitScale = Math\.min\(8, \(width \* 0\.72\) \/ rangeX, \(height \* 0\.68\) \/ rangeY\)/);
+ assert.match(module,/scale\.centerX/);
+ assert.match(module,/scale\.centerY/);
+ assert.match(module,/pointerType !== 'touch'/);
+ assert.match(module,/Хуруугаараа өнгөт зураасыг барьж чир/);
+ assert.match(live,/function centerPieces\(\)/);
+ assert.match(live,/piece\.scale\.setScalar\(scale\)/);
+ assert.match(live,/function restoreOriginalPieces\(\)/);
+ assert.match(live,/pointerType!=='touch'/);
+ assert.match(css,/\.aw3d-viewport canvas[\s\S]*?touch-action:none/);
+});
