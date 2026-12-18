@@ -59,7 +59,7 @@ export function searchVocabulary(vocabulary=[],query='',limit=80) {
 
 
 function normalizePhraseQuery(value) {
- return String(value||'').normalize('NFC').replace(/[\\s，。！？、；：,.!?;:'"“”‘’（）()\\[\\]【】《》]/gu,'');
+ return String(value||'').normalize('NFC').replace(/[\s，。！？、；：,.!?;:'"“”‘’（）()\[\]【】《》]/gu,'');
 }
 export function searchPhraseMatches(vocabulary=[],phrase='',limit=32) {
  const query=normalizePhraseQuery(phrase);
