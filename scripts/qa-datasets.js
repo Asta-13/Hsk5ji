@@ -63,6 +63,10 @@ const hsk1=loadJson('data/hsk-words.json')['1'].split(',').map(x=>x.split('|'));
 if(hsk1.length!==516)throw new Error('HSK1 vocabulary expected 516 entries');
 for(const [word,pinyin] of hsk1){if(!word||!pinyin||!hskDict.has(word))throw new Error('HSK1 vocabulary missing pinyin/translation: '+word);if(/^[A-Z]/.test(pinyin))throw new Error('HSK1 pinyin must use lowercase: '+word);if(/\\s+r$/.test(pinyin))throw new Error('HSK1 erhua must attach r to the syllable: '+word)}
 for(const [word,pattern] of [['包子',/мантуу/],['唱',/дуулах/],['歌',/^дуу$/],['你们',/^та нар$/],['常',/байнга/],['子',/дагавар/]])if(!pattern.test(hskDict.get(word)||''))throw new Error('HSK1 vocabulary meaning regression: '+word);
+for(let level=1;level<=6;level++){
+  const rows=words[level].split(',').map(x=>x.split('|'));
+  for(const [word,pinyin] of rows)if(!word||!pinyin||!hskDict.has(word))throw new Error('HSK'+level+' vocabulary missing Mongolian translation: '+word);
+}
 for(const word of ['南','零','里','唱','歌','二','新'])if(!examples[word]||examples[word].length!==2)throw new Error('HSK1 example regression: '+word);
 if(!/学校的南边/.test(examples['南'][0])||!/урд талд/.test(examples['南'][1]))throw new Error('南 example must express south, not west');
 if(!/零度/.test(examples['零'][0])||!/тэг хэм/.test(examples['零'][1]))throw new Error('零 example must express zero degrees');
@@ -100,6 +104,14 @@ const hsk5legacy=JSON.parse(read('data/hsk5-words30.json')).split(',').filter(Bo
 for(const [i,entry] of hsk5legacy.entries()){const p=entry.split('|');if(p.length!==2||!p[0].trim()||!p[1].trim())throw new Error('Malformed HSK5 legacy vocabulary row '+(i+1));if(/^[A-ZĀÁǍÀĒÉĚÈĪÍǏÌŌÓǑÒŪÚǓÙǕǗǙǛ]/.test(p[1]))throw new Error('Unexpected uppercase pinyin in HSK5 legacy vocabulary: '+entry);if(/\d/.test(p[1]))throw new Error('Tone number should not remain in HSK5 pinyin: '+entry)}
 if(hsk5v.entries.length!==320)throw new Error('HSK5 audited vocabulary batch expected 320 entries');
 for(const row of hsk5v.entries)requireText(row.mn,'HSK5 vocabulary '+row.word);
+const hsk6v=loadJson('data/hsk6-extension-verified.json');
+for(const row of hsk6v.entries){requireText(row.mn,'HSK6 extension vocabulary '+row.word);if(!hskDict.has(row.word))throw new Error('HSK6 extension missing dictionary link: '+row.word)}
+const hsk5ByWord=Object.fromEntries(hsk5v.entries.map(row=>[row.word,row]));
+if(!/авьяас|чадвар/.test(hsk5ByWord['才']?.mn||'')||!/дөнгөж|зөвхөн/.test(hsk5ByWord['才']?.mn||''))throw new Error('HSK5 才 meanings must cover talent and adverbial senses');
+if(hsk5ByWord['当']?.pinyin!=='dāng'||!examples['当']?.[0]?.includes('当老师'))throw new Error('HSK5 当 pronunciation and example must match the become/act-as sense');
+if(hsk5ByWord['倒']?.pinyin!=='dǎo'||!hsk5ByWord['倒']?.example?.includes('树倒了')||!examples['倒']?.[0]?.includes('倒杯水'))throw new Error('HSK5 倒 example must match dǎo while the shared dictionary example remains dào');
+if(!/асгах|юүлэх/.test(hskDict.get('倒')||'')||/дахин|давтан/.test(hskDict.get('重')||'')||!/амралтаа өнгөрүүлэх/.test(hskDict.get('度')||''))throw new Error('Polysemous core meanings must match their HSK pinyin and example senses');
+if(!/битгий/.test(hsk5ByWord['别']?.mn||''))throw new Error('HSK5 别 must include the prohibitive sense');
 const book=loadJson('data/book-words.json');
 for(const row of book.w)requireText(row[3],'book vocabulary '+row[0]);
 const measures=loadJson('data/measure-words.json');
