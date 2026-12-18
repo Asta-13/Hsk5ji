@@ -171,4 +171,16 @@ test('Air Write live camera supports an overlaid 3D stroke layer and direct in-c
  assert.match(module,/camera\.position\.set\(width\/2,height\/2,500\)/);
  assert.match(module,/function buildStroke\(points\)/);
  assert.match(module,/TubeGeometry/);
+ assert.match(module,/MeshPhysicalMaterial/);
+ assert.match(module,/clearcoat:\.9/);
+ assert.match(module,/userData\.shadow/);
+ assert.match(module,/viewYaw/);
+ assert.match(module,/viewPitch/);
+ assert.match(module,/viewZoom/);
+ assert.match(module,/function onWheel/);
+ assert.match(module,/function resetView/);
+ assert.match(module,/data-view="zoom-in"/);
+ assert.match(module,/data-view="zoom-out"/);
+ assert.match(module,/function onMove\(event\)[\\s\\S]*?rotating/);
+ assert.match(css,/\.aw-live3d-controls/);
 });
