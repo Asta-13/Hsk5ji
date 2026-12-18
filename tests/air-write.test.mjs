@@ -18,8 +18,12 @@ test('Air Write keeps a no-camera drawing mode and camera hand tracking', () => 
   assert.match(js, /pointerdown/);
   assert.match(js, /itc=zh-t-i0-handwrit/);
   assert.match(js, /data\/hsk-words\.json/);
-  for (const id of ['sentenceInput','sentenceSearchBtn','noteTarget','noteText','saveNoteBtn','savedNotes']) assert.match(html, new RegExp('id="' + id + '"'));
+  for (const id of ['sentenceInput','sentenceSearchBtn','noteTarget','noteText','saveNoteBtn','savedNotes','liveRecognizeToggle','penCursor']) assert.match(html, new RegExp('id="' + id + '"'));
   assert.match(js, /air-write-search\.mjs/);
+  assert.match(js, /getCoalescedEvents/);
+  assert.match(js, /scheduleLiveRecognition/);
+  assert.match(js, /AbortController/);
+  assert.match(js, /1000 \/ 30/);
 });
 
 test('Air Write camera permission is user initiated and camera stream stops on page exit', () => {
