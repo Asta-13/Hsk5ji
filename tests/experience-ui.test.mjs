@@ -20,7 +20,7 @@ test('HSK4 and HSK5 section navigation has responsive visible grids', () => {
 
 test('Game Center keeps the main-site Hanzi coach integrated without linking Miku Laoshi', () => {
   const html = read('games.html');
-  assert.match(html, /href="miku-laoshi\.html"/);
+  assert.ok(!html.includes('miku-laoshi.html'));
   assert.match(html, /gamesHanzi/);
   assert.match(html, /Ханзи багш/);
 });
