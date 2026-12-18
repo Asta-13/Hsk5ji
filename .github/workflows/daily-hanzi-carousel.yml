@@ -42,12 +42,14 @@ jobs:
           if [ "${{ github.event_name }}" = "workflow_dispatch" ]; then
             SLOT="${{ inputs.slot }}"
           else
-            case "$(date +%H)" in
-              09) SLOT=1 ;;
-              13) SLOT=2 ;;
-              17) SLOT=3 ;;
-              21) SLOT=4 ;;
-              *) echo "Unexpected local schedule hour: $(date +%H)"; exit 1 ;;
+            # GitHub may delay scheduled runs. Map the scheduled cron itself,
+            # not the runner's actual start hour, to avoid false failures.
+            case "${{ github.event.schedule }}" in
+              '0 1 * * *') SLOT=1 ;;   # 09:00 Asia/Ulaanbaatar
+              '0 5 * * *') SLOT=2 ;;   # 13:00 Asia/Ulaanbaatar
+              '0 9 * * *') SLOT=3 ;;   # 17:00 Asia/Ulaanbaatar
+              '0 13 * * *') SLOT=4 ;;  # 21:00 Asia/Ulaanbaatar
+              *) echo "Unknown schedule: ${{ github.event.schedule }}"; exit 1 ;;
             esac
           fi
           echo "POST_DATE=$DATE" >> "$GITHUB_ENV"
@@ -74,6 +76,9 @@ jobs:
       - name: Render carousel
         if: steps.guard.outputs.skip != 'true'
         run: python Reel/make_carousel.py --out carousel-out --date "$POST_DATE" --slot "$POST_SLOT"
+      - name: Validate publication manifest
+        if: steps.guard.outputs.skip != 'true'
+        run: python Reel/post_carousel_instagram.py carousel-out --date "$POST_DATE" --slot "$POST_SLOT" --dry-run
       - name: Upload carousel images to Cloudflare R2
         if: steps.guard.outputs.skip != 'true'
         env:

@@ -1,0 +1,93 @@
+/* HSK5ji product experience system — shared interaction and layout polish.
+   Page-specific styles retain ownership of their colors and game-board geometry. */
+:root{
+  --ux-radius-sm:10px;
+  --ux-radius-md:16px;
+  --ux-radius-lg:22px;
+  --ux-shadow-soft:0 12px 34px -24px rgba(0,0,0,.42);
+  --ux-focus:var(--accent,var(--gold,#e5bd78));
+  --ux-motion:cubic-bezier(.2,.7,.2,1);
+}
+html{scroll-behavior:smooth;scroll-padding-top:18px}
+body{-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+:where(button,a,input,select,textarea){-webkit-tap-highlight-color:transparent}
+:where(button,a):focus-visible,:where(input,select,textarea):focus-visible{
+  outline:3px solid var(--ux-focus);
+  outline-offset:3px;
+}
+:where(input,select,textarea){max-width:100%;accent-color:var(--ux-focus)}
+:where(button,a){transition:background-color .16s var(--ux-motion),border-color .16s var(--ux-motion),box-shadow .16s var(--ux-motion),transform .16s var(--ux-motion)}
+:where(button:disabled,[aria-disabled="true"]){cursor:not-allowed}
+:where(img,svg,video,canvas){max-width:100%}
+:where(p,small,li,label){overflow-wrap:anywhere}
+:where(.card,.h4-card,.exam-card,.chess-card,.g-card,.chat,.exam-note){box-shadow:var(--ux-shadow-soft)}
+:where(.h4-card,.exam-card,.exam-note,.h5-mock-entry){border-radius:var(--ux-radius-md)}
+:where(.h4-actions,.story-actions,.row){row-gap:8px}
+:where(.h4-actions button,.exam-launch,.exam-next,.h5-home,.h4-back){min-height:44px}
+:where(.h4-header,.h5-header){width:min(100% - 28px,900px);margin-inline:auto}
+:where(.h4-header,.h5-header){padding-top:max(14px,env(safe-area-inset-top,0px))}
+:where(.h4-tabs,.h5-tabs){
+  position:relative!important;
+  top:auto!important;
+  display:grid!important;
+  grid-template-columns:repeat(2,minmax(0,1fr))!important;
+  overflow:visible!important;
+  flex-wrap:initial!important;
+  padding:10px 0 14px!important;
+  margin:0 0 10px!important;
+  background:transparent!important;
+  backdrop-filter:none!important;
+  scroll-snap-type:none!important;
+}
+:where(.h4-tabs,.h5-tabs) button{
+  width:100%!important;
+  min-width:0!important;
+  min-height:58px;
+  white-space:normal;
+  text-align:left;
+}
+:where(.h4-tabs,.h5-tabs) button span,
+:where(.h4-tabs,.h5-tabs) button b{white-space:normal;overflow-wrap:anywhere}
+:where(#box,#exam-box,#h4-exam-box){scroll-margin-top:14px}
+:where(.h4-card,.exam-card,.h5-mock-entry,.h4-mock-panel){box-shadow:var(--ux-shadow-soft)}
+:where(.h4-options,.exam-options){gap:9px}
+:where(.h4-options button,.exam-options button){min-height:48px;line-height:1.4}
+:where(.games-home,.chess-home,.sentence-main){padding-bottom:max(24px,env(safe-area-inset-bottom,0px))}
+.games-home{width:min(100% - 28px,920px);padding-top:max(14px,env(safe-area-inset-top,0px))}
+.games-grid{grid-template-columns:repeat(auto-fit,minmax(min(100%,245px),1fr))}
+.games-grid .g-card{min-height:178px;border-radius:18px;transition:transform .18s var(--ux-motion),border-color .18s var(--ux-motion),box-shadow .18s var(--ux-motion)}
+.games-grid .g-card:hover{transform:translateY(-2px);border-color:var(--accent);box-shadow:0 16px 34px -22px #0009}
+.games-hanzi-coach{display:flex;align-items:center;gap:14px;padding:15px 17px;border:1px solid var(--line);border-radius:18px;background:linear-gradient(135deg,var(--surface),color-mix(in srgb,var(--surface) 86%,var(--accent)));box-shadow:var(--ux-shadow-soft)}
+.games-hanzi-coach .hz-coach-copy{min-width:0}
+.games-hanzi-coach .hz-coach-copy p{line-height:1.55}
+.games-home-note{line-height:1.6}
+.sentence-header{width:min(100% - 28px,820px);padding:calc(18px + env(safe-area-inset-top,0px)) 0 10px}
+.sentence-header>a{display:inline-flex;align-items:center;min-height:42px;padding:7px 12px;border:1px solid var(--line);border-radius:999px;text-decoration:none;font-weight:750;background:var(--panel)}
+.sentence-header h1{font-size:clamp(1.6rem,5vw,2.3rem);margin:12px 0 5px}
+.sentence-header p{line-height:1.6}
+.sentence-main{width:min(100% - 28px,820px);padding:12px 0 28px;display:grid;gap:12px}
+.sentence-main textarea{min-height:116px;resize:vertical;padding:14px;border-radius:15px;line-height:1.6}
+.sentence-actions{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.sentence-actions button{min-height:46px;padding:10px 12px;border-radius:12px;font-weight:750}
+.sentence-main #count{min-height:1.4em;padding:0 2px}
+.sentence-main #list{display:grid;gap:10px}
+.sentence-main #list article{padding:15px;border-radius:16px;box-shadow:var(--ux-shadow-soft)}
+.sentence-footer{width:min(100% - 28px,820px);padding:8px 0 30px;line-height:1.6;font-size:.82rem}
+@media(min-width:620px){
+  :where(.h4-tabs){grid-template-columns:repeat(3,minmax(0,1fr))!important}
+  :where(.h5-tabs){grid-template-columns:repeat(3,minmax(0,1fr))!important}
+}
+@media(min-width:980px){
+  :where(.h4-tabs){grid-template-columns:repeat(6,minmax(0,1fr))!important}
+}
+@media(max-width:520px){
+  .games-grid{grid-template-columns:1fr}
+  .games-grid .g-card{min-height:146px}
+  .games-hanzi-coach{align-items:flex-start}
+  .sentence-actions{grid-template-columns:1fr}
+  .sentence-actions button{width:100%}
+}
+@media(prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
+}
