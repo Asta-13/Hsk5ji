@@ -34,7 +34,9 @@ test('Air Write keeps a no-camera drawing mode and camera hand tracking', () => 
   assert.match(js, /beginNewInk/);
   assert.match(js, /searchDictionary\(\);/);
   assert.match(js, /AbortController/);
-  assert.match(js,/const targetFps=landmarkerDelegate==='CPU'\?24:\(actualFps>=50\?40:30\)/);\n  assert.match(js,/const INFERENCE_MAX_WIDTH = 720/);\n  assert.match(js,/detectForVideo\(inferenceCanvas,timestamp\)/);
+  assert.match(js,/const targetFps=landmarkerDelegate==='CPU'\?24:\(actualFps>=50\?40:30\)/);
+  assert.match(js,/const INFERENCE_MAX_WIDTH = 720/);
+  assert.match(js,/detectForVideo\(inferenceCanvas,timestamp\)/);
   assert.match(js, /minTrackingConfidence: \.35/);
   assert.match(js, /now-lastHandSeenAt<350/);
   assert.match(js, /gap<700/);
