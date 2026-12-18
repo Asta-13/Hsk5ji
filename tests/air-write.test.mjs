@@ -93,11 +93,3 @@ test('Air Write sentence search exposes phrase matches and clickable segmented w
  assert.match(module,/export function searchPhraseMatches/);
 });
 
-test('Air Write sentence search exposes phrase matches and clickable segmented word chips',()=>{
- const js=read('js/air-write.js');
- const module=read('js/air-write-search.mjs');
- assert.match(js,/searchPhraseMatches/);
- assert.match(js,/Өгүүлбэр доторх холбоо үгс/);
- assert.match(js,/aw-segment-chip/);
- assert.match(module,/export function searchPhraseMatches/);
-});
