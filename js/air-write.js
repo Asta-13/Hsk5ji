@@ -55,7 +55,7 @@ import { buildVocabulary, matchSentence, searchVocabulary, loadNotes, storeNote,
     clearTimeout(liveTimer);
     liveTimer = setTimeout(() => recognize({ live: true }), LIVE_RECOGNITION_DELAY);
   }
-  function pointerPoint(e) {
+  function beginNewInk() {\n    clearTimeout(liveTimer); invalidateRecognition(); results=[]; active='';\n    $('searchBtn').disabled=true; $('dictionary').hidden=true;\n    const list=$('candidates'); list.replaceChildren();\n    const hint=document.createElement('span'); hint.className='aw-empty'; hint.textContent='Шинэ зурлагыг танихад бэлэн.'; list.append(hint);\n  }\n  function pointerPoint(e) {
     const r = canvas.getBoundingClientRect();
     return { x: e.clientX - r.left, y: e.clientY - r.top };
   }
@@ -287,7 +287,7 @@ import { buildVocabulary, matchSentence, searchVocabulary, loadNotes, storeNote,
             const writing = pinchActive ? distance < .075 : distance < .045;
             const cursor = $('penCursor'); cursor.hidden = false; cursor.style.left = point.x + 'px'; cursor.style.top = point.y + 'px'; cursor.classList.toggle('active', writing);
             if (writing) {
-              if (!pinchActive) { airStroke = []; strokes.push(airStroke); }
+              if (!pinchActive) { beginNewInk(); airStroke = []; strokes.push(airStroke); }
               if (appendPoint(airStroke, point)) drawLatestPoint(airStroke);
             } else { if (pinchActive) scheduleLiveRecognition(); airStroke = null; cursor.classList.remove('active'); }
             pinchActive = writing; lastPoint = point;
