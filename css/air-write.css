@@ -112,3 +112,14 @@
 
 .aw-live3d-progress{position:absolute;z-index:6;left:12px;bottom:54px;padding:7px 11px;border:1px solid #ffffffa6;border-radius:999px;background:#10263ddf;color:#fff;font-size:.78rem;font-weight:800;box-shadow:0 4px 16px #07132140;pointer-events:none}
 .aw-live3d-progress[hidden]{display:none!important}
+
+
+/* Live 3D controls: tactile zoom and camera-orbit affordances */
+.aw-live3d-controls{position:absolute;z-index:8;right:12px;top:88px;display:flex;gap:7px;padding:6px;border:1px solid #ffffff85;border-radius:15px;background:#10263dc9;box-shadow:0 8px 24px #07132145;backdrop-filter:blur(10px)}
+.aw-live3d-controls[hidden]{display:none!important}
+.aw-live3d-controls button{width:38px;height:38px;border:1px solid #ffffff45;border-radius:10px;background:linear-gradient(145deg,#ffffff,#dce9f7);color:#163a5f;font:800 1.25rem system-ui;box-shadow:0 2px 5px #06172b30;cursor:pointer;touch-action:manipulation}
+.aw-live3d-controls button:active{transform:translateY(1px) scale(.96);background:#c7dcf3}
+.aw-stage.aw-live3d-assembling .aw-live3d-canvas{cursor:grab}
+.aw-stage.aw-live3d-assembling .aw-live3d-canvas:active{cursor:grabbing}
+.aw-live3d-progress{max-width:calc(100% - 24px);white-space:normal}
+@media(max-width:620px){.aw-live3d-controls{top:82px;right:8px;gap:5px;padding:5px}.aw-live3d-controls button{width:36px;height:36px}.aw-live3d-progress{left:8px;bottom:48px;font-size:.72rem}}
