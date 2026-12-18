@@ -25,7 +25,7 @@ test('Air Write keeps a no-camera drawing mode and camera hand tracking', () => 
   assert.match(js, /LIVE_RECOGNITION_DELAY = 620/);
   assert.match(js, /recognitionCache/);
   assert.match(js, /recognitionRevision/);
-  assert.match(js, /setTimeout\(searchSentence,260\)/);
+  assert.match(js, /setTimeout\(searchSentence,220\)/);
   assert.match(js, /searchVocabulary/);
   assert.match(js, /beginNewInk/);
   assert.match(js, /searchDictionary\(\);/);
@@ -50,9 +50,17 @@ test('Air Write Content Security Policy permits the hand tracking module but not
 
 test('Air Write falls back to CPU and provides actionable camera diagnostics', () => {
   const js = read('js/air-write.js');
-  assert.match(js, /delegate: 'GPU'/);
+  assert.match(js, /delegate: forceCPU \? 'CPU' : 'GPU'/);
   assert.match(js, /delegate: 'CPU'/);
   assert.match(js, /NotAllowedError/);
   assert.match(js, /isSecureContext/);
   assert.match(js, /requestAnimationFrame\(loop\)/);
+  assert.match(js, /recoverTrackingOnCpu/);
+  assert.match(js, /lastFrameTimestamp \+ 1/);
+  assert.match(js, /video\.videoWidth > 0/);
+  assert.match(js, /video\.currentTime !== lastVideoTime/);
+  assert.match(js, /dictionarySearchRevision/);
+  assert.match(js, /vocabularyPromise \|\|=/);
+  assert.match(js, /clearSearchBtn/);
+  assert.match(js, /data-search-query/);
 });
