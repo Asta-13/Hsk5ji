@@ -60,7 +60,7 @@ test('Air Write falls back to CPU and provides actionable camera diagnostics', (
   assert.match(js, /video\.videoWidth > 0/);
   assert.match(js, /video\.currentTime !== lastVideoTime/);
   assert.match(js, /dictionarySearchRevision/);
-  assert.match(js, /vocabularyPromise \|\|=/);
+  assert.match(js, /if \(!vocabularyPromise\) vocabularyPromise =/);
   assert.match(js, /clearSearchBtn/);
   assert.match(js, /data-search-query/);
 });
