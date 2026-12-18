@@ -16,7 +16,7 @@ function coachAdvice(){
  if(piece&&piece.toLowerCase()==='p')return {m:'think',t:'Хүүгээ урагшлууллаа. Хүүний ард байгаа бод, сул нүд болон хааны хамгаалалтаа давхар анзаараарай.'};
  return {m:'think',t:'Сайн байна. Дараагийн нүүдлээсээ өмнө “өрсөлдөгч юу заналхийлж байна, миний бод хамгаалалттай юу?” гэж шалгаарай.'};
 }
-var R=null,code='',isHost=false,seats={w:'',b:''},names={w:'',b:''},moves=[],state=C.fromFen(START),selected=-1,promotion=null,result='',msg='',myName='',minutes=5,clock={initial:300000,w:300000,b:300000,active:null,startedAt:null};
+var R=null,code='',isHost=false,botMode=false,botWorker=null,botBusy=false,botLevel=8,seats={w:'',b:''},names={w:'',b:''},moves=[],state=C.fromFen(START),selected=-1,promotion=null,result='',msg='',myName='',minutes=5,clock={initial:300000,w:300000,b:300000,active:null,startedAt:null};
 try{myName=localStorage.getItem('ludoName')||'';minutes=+(localStorage.getItem('hsk-chess-minutes')||5)}catch(e){}
 if([3,5,10].indexOf(minutes)<0)minutes=5;
 function sideName(s){return s==='w'?'Цагаан':'Хар'}
@@ -44,11 +44,11 @@ function updateClockDisplay(){
 }
 function hostTick(){if(!R||!isHost||!clock.active||!clock.startedAt||result)return;var c=clockAt(Date.now());if(c[c.active]<=0){var side=c.active;clock=c;clockTimeout(side);sync()}else updateClockDisplay()}
 function snapshot(){return {seats:seats,names:names,moves:moves.slice(),result:result,clock:clock,minutes:minutes}}
-function share(){if(R&&isHost)R.emit('state',snapshot())}
-function save(){try{if(R)sessionStorage.setItem('hsk-chess-room',JSON.stringify({code:code,isHost:isHost,s:snapshot()}))}catch(e){}}
+function share(){if(!botMode&&R&&isHost)R.emit('state',snapshot())}
+function save(){if(botMode)return;try{if(R)sessionStorage.setItem('hsk-chess-room',JSON.stringify({code:code,isHost:isHost,s:snapshot()}))}catch(e){}}
 function sync(){startClockIfReady();save();share();render()}
 function adopt(s){var next=replay(s.moves||[]);if(!next)return;seats=s.seats||seats;names=s.names||names;moves=(s.moves||[]).slice();state=next;result=s.result||'';if(s.clock)clock=s.clock;if(s.minutes)minutes=s.minutes;selected=-1;promotion=null}
-function mySide(){return !R?0:seats.w===R.id?1:seats.b===R.id?-1:0}
+function mySide(){return botMode?1:!R?0:seats.w===R.id?1:seats.b===R.id?-1:0}
 function hostMove(peer,uci){
  var side=sideKey();if(result||!seats.w||!seats.b||seats[side]!==peer)return;
  var c=clockAt(Date.now());if(c[side]<=0){clock=c;clockTimeout(side);sync();return}
@@ -57,12 +57,13 @@ function hostMove(peer,uci){
  state=C.apply(state,m);moves.push(uci);result=outcome();selected=-1;promotion=null;
  if(!result){clock.active=sideKey();clock.startedAt=Date.now()}
  sync();
+ if(botMode&&state.t===-1&&!result)requestBotMove();
 }
 function hostAct(peer,a){
  if(a.k==='move')return hostMove(peer,a.uci);
  if(a.k==='resign'&&!result&&(peer===seats.w||peer===seats.b)){result=sideName(peer===seats.w?'b':'w')+' яллаа · Бууж өгсөн';clock.active=null;clock.startedAt=null;sync()}
  if(a.k==='claim'&&!result&&peer===seats[sideKey()]){var why=claimReason();if(why){result='Тэнцээ · '+why+' зарлав';clock.active=null;clock.startedAt=null;sync()}}
- if(a.k==='rematch'&&result&&(peer===seats.w||peer===seats.b)){seats={w:seats.b,b:seats.w};names={w:names.b,b:names.w};moves=[];state=C.fromFen(START);result='';selected=-1;promotion=null;clock=freshClock();sync()}
+ if(a.k==='rematch'&&result&&(peer===seats.w||peer===seats.b)){if(!botMode){seats={w:seats.b,b:seats.w};names={w:names.b,b:names.w}}moves=[];state=C.fromFen(START);result='';selected=-1;promotion=null;clock=freshClock();sync()}
 }
 function act(a){if(isHost)hostAct(R.id,a);else R.emit('act',a)}
 function connect(c,host,control){
@@ -80,11 +81,15 @@ function connect(c,host,control){
   render();
  }).catch(function(err){R=null;msg='Өрөөнд холбогдож чадсангүй ('+(err&&err.message||'алдаа')+'). Интернэтээ шалгаад дахин оролдоно уу.';render()});
 }
-function leave(){if(R)R.leave();R=null;code='';seats={w:'',b:''};names={w:'',b:''};moves=[];state=C.fromFen(START);result='';msg='';clock=freshClock();try{sessionStorage.removeItem('hsk-chess-room')}catch(e){}history.replaceState(null,'',location.pathname);render()}
+function leave(){var wasBot=botMode;if(botWorker){botWorker.terminate();botWorker=null}botBusy=false;botMode=false;if(R&&!wasBot&&R.leave)R.leave();R=null;code='';seats={w:'',b:''};names={w:'',b:''};moves=[];state=C.fromFen(START);result='';msg='';clock=freshClock();try{sessionStorage.removeItem('hsk-chess-room')}catch(e){}history.replaceState(null,'',location.pathname);render()}
 function sanList(){var s=C.fromFen(START),out=[];moves.forEach(function(u,i){var m=find(s,u);if(!m)return;out.push({n:Math.floor(i/2)+1,side:i%2?'b':'w',san:C.san(s,m)});s=C.apply(s,m)});return out}
+function startBotGame(){botMode=true;isHost=true;code='BOT';R={id:'local-human',emit:function(){return Promise.resolve()}};seats={w:'local-human',b:'local-bot'};names={w:myName||'Тоглогч',b:'Stockfish · '+botLevel};moves=[];state=C.fromFen(START);selected=-1;promotion=null;result='';msg='Тоглоом эхэллээ. Та цагаанаар нүүнэ.';clock=freshClock();clock.active='w';clock.startedAt=Date.now();botBusy=false;initBotWorker();render()}
+function initBotWorker(){if(botWorker)return true;try{botWorker=new Worker('js/vendor/stockfish/stockfish-19-lite-single.js');botWorker.onmessage=function(ev){var line=String(ev.data||'').trim();if(line==='uciok'){botWorker.postMessage('setoption name Skill Level value '+botLevel);botWorker.postMessage('isready');return}if(line==='readyok'){if(botBusy&&state.t===-1&&!result){botWorker.postMessage('position startpos moves '+moves.join(' '));botWorker.postMessage('go movetime '+(botLevel>=15?1400:botLevel<=3?350:750))}return}if(line.indexOf('bestmove ')===0){var uci=line.split(/\\s+/)[1];botBusy=false;if(uci&&uci!=='(none)'&&botMode&&state.t===-1&&!result)hostMove('local-bot',uci)}};botWorker.onerror=function(){botBusy=false;msg='Stockfish ачаалж чадсангүй. Түр нөөц бот ашиглана.';render();fallbackBotMove()};botWorker.postMessage('uci');return true}catch(e){botWorker=null;return false}}
+function requestBotMove(){if(!botMode||result||state.t!==-1||botBusy)return;botBusy=true;if(botWorker){botWorker.postMessage('isready');return}if(!initBotWorker())fallbackBotMove()}
+function fallbackBotMove(){if(!botMode||result||state.t!==-1)return;var legal=C.legal(state);if(!legal.length)return;var m=legal[Math.floor(Math.random()*legal.length)];hostMove('local-bot',C.moveKey(m))}
 function renderMenu(){
  var invited=(new URLSearchParams(location.search).get('room')||'').toUpperCase().slice(0,5);
- root.innerHTML='<section class="chess-card chess-setup">'+coachCard('Өрөө үүсгээд найзтайгаа тоглоорой. Би нүүдэл бүрийн дараа жижиг зөвлөгөө өгнө.','hi')+'<div class="chess-kicker">HSK5JI · CHESS ROOM</div><h2>Найзтайгаа шатар тогло</h2><p>Цагаа сонгоод өрөө үүсгэ, эсвэл найзынхаа кодоор нэгд.</p><label class="chess-label" for="nm">Тоглогчийн нэр</label><input id="nm" maxlength="14" value="'+esc(myName)+'" placeholder="Таны нэр"><div class="chess-label">Тоглолтын хугацаа</div><div class="chess-time-options">'+[3,5,10].map(function(n){return '<button type="button" data-minutes="'+n+'" class="'+(minutes===n?'selected':'')+'">'+n+' мин</button>'}).join('')+'</div><button class="chess-primary" data-create>＋ Өрөө үүсгэх</button><div class="chess-separator"><span>эсвэл</span></div><label class="chess-label" for="cd">Найзын өрөөний код</label><input id="cd" maxlength="5" value="'+esc(invited)+'" autocapitalize="characters" autocomplete="off" placeholder="ABCDE"><button class="chess-secondary" data-join>Өрөөнд нэгдэх</button><p class="chess-message">'+esc(msg)+'</p></section>';
+ root.innerHTML='<section class="chess-card chess-setup">'+coachCard('Боттой дасгал хийх эсвэл найзтайгаа онлайн тогло. Нүүдэл бүрийн дараа Ханзи багш зөвлөгөө өгнө.','hi')+'<div class="chess-kicker">HSK5JI · CHESS ARENA</div><h2>Шатар · 国际象棋</h2><p>Stockfish хөдөлгүүртэй бот эсвэл найзтайгаа тоглоорой.</p><label class="chess-label" for="nm">Тоглогчийн нэр</label><input id="nm" maxlength="14" value="'+esc(myName)+'" placeholder="Таны нэр"><div class="chess-label">Ботын түвшин</div><div class="chess-time-options">'+[3,8,15].map(function(n){return '<button type="button" data-bot-level="'+n+'" class="'+(botLevel===n?'selected':'')+'">'+({3:'Амархан',8:'Дунд',15:'Хэцүү'})[n]+'</button>'}).join('')+'</div><button class="chess-primary" data-bot>♟ Боттой тоглох</button><div class="chess-separator"><span>эсвэл найзтайгаа</span></div><div class="chess-label">Тоглолтын хугацаа</div><div class="chess-time-options">'+[3,5,10].map(function(n){return '<button type="button" data-minutes="'+n+'" class="'+(minutes===n?'selected':'')+'">'+n+' мин</button>'}).join('')+'</div><button class="chess-secondary" data-create>＋ Онлайн өрөө үүсгэх</button><label class="chess-label" for="cd">Найзын өрөөний код</label><input id="cd" maxlength="5" value="'+esc(invited)+'" autocapitalize="characters" autocomplete="off" placeholder="ABCDE"><button class="chess-secondary" data-join>Өрөөнд нэгдэх</button><p class="chess-message">'+esc(msg)+'</p></section>';
 }
 var PHRASES=[['你好','nǐ hǎo','Сайн уу'],['很高兴认识你','hěn gāoxìng rènshi nǐ','Танилцсандаа баяртай'],['我们开始吧','wǒmen kāishǐ ba','Эхэлцгээе'],['加油','jiāyóu','Амжилт'],['谢谢','xièxie','Баярлалаа'],['再见','zàijiàn','Баяртай'],['该你了','gāi nǐ le','Чиний ээлж'],['快一点','kuài yìdiǎn','Хурдал'],['等一下','děng yíxià','Түр хүлээ'],['让我想想','ràng wǒ xiǎngxiang','Бодоод үзье'],['将军','jiāngjūn','Шах'],['我吃了','wǒ chī le','Идлээ шүү'],['小心','xiǎoxīn','Болгоомжил'],['你确定吗','nǐ quèdìng ma','Итгэлтэй байна уу'],['好棋','hǎo qí','Сайхан нүүдэл'],['太厉害了','tài lìhai le','Мундаг юм'],['你很聪明','nǐ hěn cōngming','Чи ухаантай юм'],['没关系','méi guānxi','Зүгээр ээ'],['别灰心','bié huīxīn','Бүү шантар'],['下得好','xià de hǎo','Сайн тоглолоо'],['哎呀','āiyā','Пөөх'],['不会吧','bú huì ba','Арай үгүй байлгүй'],['我错了','wǒ cuò le','Алдчихлаа'],['你等着','nǐ děngzhe','Хүлээж бай'],['哈哈','hāhā','Ха ха'],['再来一局','zài lái yì jú','Дахиад нэг']],
  GROUPS=[['Мэнд',0,6],['Тоглолт',6,14],['Урам',14,20],['Хөгжилтэй',20,26]],tabIx=1,bubble='',bubbleTimer=null;
@@ -117,6 +122,8 @@ function submitMove(m){var u=C.moveKey(m);selected=-1;promotion=null;if(isHost)h
 root.addEventListener('click',function(e){
  var b=e.target.closest('button');if(!b)return;
  if(b.dataset.minutes){minutes=+b.dataset.minutes;try{localStorage.setItem('hsk-chess-minutes',String(minutes))}catch(x){}renderMenu();return}
+ if(b.dataset.botLevel){botLevel=+b.dataset.botLevel;renderMenu();return}
+ if(b.hasAttribute('data-bot')){var nmBot=root.querySelector('#nm');myName=(nmBot&&nmBot.value.trim()||myName||'Тоглогч').slice(0,14);try{localStorage.setItem('ludoName',myName)}catch(x){}startBotGame();return}
  if(b.hasAttribute('data-create')||b.hasAttribute('data-join')){
   var nm=root.querySelector('#nm'),cd=root.querySelector('#cd'),v=(cd&&cd.value||'').toUpperCase().replace(/[^A-Z0-9]/g,'');myName=(nm&&nm.value.trim()||myName||'Тоглогч').slice(0,14);try{localStorage.setItem('ludoName',myName)}catch(x){}
   if(b.hasAttribute('data-create'))connect(newCode(),true,minutes);else if(v.length===5)connect(v,false);else{msg='5 тэмдэгттэй код оруулна уу.';renderMenu()}return
