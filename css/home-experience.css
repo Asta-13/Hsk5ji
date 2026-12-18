@@ -1,0 +1,41 @@
+/* Main dashboard: make the daily learning path obvious without changing app logic. */
+#heroCard{gap:15px;padding:clamp(15px,3vw,22px);border-radius:22px;background:linear-gradient(145deg,var(--surface),color-mix(in srgb,var(--surface) 92%,var(--accent)))}
+#heroCard .herotop{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+#heroCard .hero{align-items:center;gap:clamp(12px,3vw,20px)}
+#heroCard .hero>div:last-child{min-width:0}
+#heroCard .hero h1{font-size:clamp(1.15rem,4vw,1.55rem);line-height:1.28}
+#heroCard .seal{width:clamp(76px,18vw,104px);height:clamp(76px,18vw,104px);border-radius:18px}
+#heroCard .stats{gap:9px}
+#heroCard .stat{padding:12px 7px;border-radius:14px;background:color-mix(in srgb,var(--bg) 52%,transparent)}
+#heroCard .stat b{font-size:clamp(1.25rem,4vw,1.65rem)}
+#heroCard .stat span{display:block;line-height:1.35;margin-top:3px}
+#heroCard .bar{height:9px;border-radius:99px}
+#heroCard .bar i{border-radius:inherit}
+#p-today>.card,#p-today>.banner{border-radius:18px}
+#p-today .guided-session{border-radius:18px}
+#p-today .task{border-radius:14px}
+#p-words .search,#p-words .f input,#p-words .f select{border-radius:13px}
+#p-play .pl-game-group{padding:14px;border:1px solid var(--line);border-radius:17px;background:color-mix(in srgb,var(--surface) 90%,var(--accent))}
+#p-play .pl-game-group h3{margin:0 0 10px;font-size:.98rem}
+#p-play .pl-game-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+#p-play .pl-game-grid .btn{min-height:48px;margin:0;white-space:normal;line-height:1.35}
+#p-play>a.card{border-color:color-mix(in srgb,var(--accent) 45%,var(--line));transition:transform .16s,border-color .16s}
+#p-play>a.card:active{transform:scale(.99)}
+#menuSheet .tab.mi{border-radius:14px}
+#menuSheet .tab.mi[aria-current],#menuSheet .tab.mi.on{border-color:var(--accent)}
+#menuSheet .menu-group-title{padding-top:12px}
+.app-status{margin:-6px 2px 0;padding:8px 12px;border-radius:12px;border:1px solid var(--line);background:var(--surface);font-size:.8rem;color:var(--muted)}
+.app-status[data-state="offline"]{border-color:var(--bad);color:var(--bad)}
+.app-status[data-state="online"]{border-color:var(--ok);color:var(--ok)}
+@media(max-width:420px){
+  #heroCard .hero{align-items:flex-start}
+  #heroCard .seal{width:72px;height:72px;flex-basis:72px}
+  #heroCard .seal b{font-size:2rem}
+  #heroCard .stats{gap:6px}
+  #heroCard .stat{padding:10px 4px}
+  #heroCard .stat span{font-size:.66rem}
+  #p-play .pl-game-grid{grid-template-columns:1fr 1fr}
+}
+@media(min-width:760px){
+  #p-play .pl-game-grid{grid-template-columns:repeat(4,minmax(0,1fr))}
+}
