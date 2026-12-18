@@ -272,7 +272,7 @@ import { buildVocabulary, matchSentence, searchVocabulary, loadNotes, storeNote,
     cameraRecovering = true;
     status('Гар танилтын GPU горимд алдаа гарлаа. CPU горимд автоматаар сэргээж байна…');
     try {
-      landmarker?.close?.(); landmarker = null;
+      landmarker?.close?.(); landmarker = null; landmarkerDelegate = 'CPU';
       await createLandmarker(true);
       lastVideoTime = -1; lastFrameTimestamp = 0; lastDetectionAt = 0;
       status('CPU горимд сэргэлээ. Гараа камер луу харуулж үргэлжлүүлээрэй.');
@@ -313,7 +313,7 @@ import { buildVocabulary, matchSentence, searchVocabulary, loadNotes, storeNote,
       await video.play();
       stage.classList.add('camera-on'); $('liveDot').hidden = false; $('awHint').hidden = true;
       mode = 'air'; $('airMode').classList.add('active'); $('drawMode').classList.remove('active');
-      await createLandmarker();
+      await createLandmarker(landmarkerDelegate === 'CPU');
       status('Гараа камер луу харуул. Эрхий ба долоовор хуруугаа нийлүүлж бичиж, салгаж дараагийн зураасыг эхлүүлээрэй.');
       track();
     } catch (error) {
