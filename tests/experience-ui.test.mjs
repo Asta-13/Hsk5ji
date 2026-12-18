@@ -18,7 +18,7 @@ test('HSK4 and HSK5 section navigation has responsive visible grids', () => {
   assert.match(css, /@media\(min-width:980px\)/);
 });
 
-test('Game Center provides direct access to the Hanzi AI teacher', () => {
+test('Game Center keeps the main-site Hanzi coach integrated without linking Miku Laoshi', () => {
   const html = read('games.html');
   assert.match(html, /href="miku-laoshi\.html"/);
   assert.match(html, /gamesHanzi/);
