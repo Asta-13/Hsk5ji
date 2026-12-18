@@ -32,6 +32,11 @@ test('HSK4 official vocabulary and HSK5 official batch have Mongolian meanings',
   assert.equal(hsk5.entries.length, 320);
   assert.ok(hsk4.every((row) => row.translation && row.translation.trim()));
   assert.ok(hsk5.entries.every((row) => row.mn && row.mn.trim() && row.pinyin));
+  const hsk6 = json('data/hsk6-extension-verified.json');
+  assert.equal(hsk6.entries.length, 18);
+  assert.ok(hsk6.entries.every((row) => row.mn && row.mn.trim()));
+  const dictionary = new Set(json('data/hsk-mongolian.json').split('|').map((entry) => entry.slice(0, entry.indexOf('='))));
+  assert.ok(hsk4.every((row) => dictionary.has(row.word)));
 });
 
 test('HSK5 practice page loads the official 320-word batch with example lookup', () => {
