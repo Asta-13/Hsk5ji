@@ -17,5 +17,5 @@ test('the online chess page uses a standalone rules core and clock interface', (
   assert.match(core, /function san\(/);
   assert.match(game, /data-clock=/);
   assert.match(game, /data-minutes=/);
-  assert.doesNotMatch(game, /Stockfish|function bot\(/);
+  assert.match(game, /data-bot/);\n  assert.match(game, /startBotGame/);\n  assert.match(game, /new Worker/);
 });
