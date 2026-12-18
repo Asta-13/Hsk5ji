@@ -1,3 +1,4 @@
+/* Air Write live candidate overlay cache refresh. */
 /* Game Center cleanup: force a worker install so CORE assets refresh in the existing cache.
 /* HSK app service worker: stale-while-revalidate.
    Кэшээс шууд нээгдэнэ (хурдан), ард нь шинэчлэлийг татна → шинэ хувилбар дараагийн нээлтээр гарна.
