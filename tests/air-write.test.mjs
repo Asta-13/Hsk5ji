@@ -104,15 +104,16 @@ test('Air Write supports stable hand gestures and continuous fast stroke interpo
 test('Air Write finger gestures use smoothed nearest-finger classification with ambiguity guard',()=>{const js=read('js/air-write.js');assert.match(js,/smoothedGestureRatios = null/);assert.match(js,/v\*\.62\+rawRatios\[i\]\*\.38/);assert.match(js,/second\.ratio-nearest\.ratio < \.09/);assert.match(js,/now - gestureSince >= 240/);assert.match(js,/now - lastGestureAt < 850/);});
 
 
-test('Air Write uses adaptive raw-velocity filtering for tremor reduction',()=>{
- const js=read('js/air-write.js');
- const html=read('air-write.html');
- assert.match(js,/function stabilizePoint\(raw, now\)/);
- assert.match(js,/minCutoff=2\.15-stabilization\*\.135/);
- assert.match(js,/beta=\.018-stabilization\*\.00115/);
- assert.match(js,/derivativeCutoff=1\.15/);
- assert.match(js,/raw\.x-lastFilterRaw\.x/);
- assert.match(js,/filteredVelocity\.x/);
- assert.match(html,/id="stabilizationControl"/);
- assert.match(html,/id="stabilizationValue"/);
+test('Air Write combines median filtering, stronger adaptive smoothing and rounded strokes',()=>{
+ const js=read('js/air-write.js'); const html=read('air-write.html');
+ assert.match(js,/function median3\(a,b,c\)/);
+ assert.match(js,/rawPointHistory\.push/);
+ assert.match(js,/minCutoff=1\.55-stabilization\*\.105/);
+ assert.match(js,/beta=\.0016/);
+ assert.match(js,/filteredVelocity\.x\*\.008/);
+ assert.match(js,/quadraticCurveTo/);
+ assert.match(js,/lineWidth = 8\.2/);
+ assert.match(html,/value="8"/);
 });
+
+// Camera smoothing regression: median filtering, adaptive damping and quadratic ink rendering are covered above.
