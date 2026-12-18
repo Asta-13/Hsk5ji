@@ -9,7 +9,8 @@ import { buildVocabulary, matchSentence, searchVocabulary, loadNotes, storeNote,
   let painting = false, strokes = [], stroke = [], airStroke = null;
   let results = [], active = '', lastPoint = null, pinchActive = false, vocabulary = [], savedNotes = loadNotes();
   let lastDetectionAt = 0, liveTimer = 0, recognitionController = null, liveRecognitionEnabled = true;
-  let recognitionRevision = 0, vocabularyPromise = null, sentenceSearchTimer = 0, sentenceSearchRevision = 0;
+  let recognitionRevision = 0, vocabularyPromise = null, sentenceSearchTimer = 0, sentenceSearchRevision = 0, dictionarySearchRevision = 0;
+  let landmarkerDelegate = 'GPU', cameraRecovering = false, lastVideoTime = -1, lastFrameTimestamp = 0, visionTasks = null;
   const recognitionCache = new Map(), LIVE_RECOGNITION_DELAY = 620;
   const MODEL_URL = 'https://storage.googleapis.com/mediapipe-models/hand_landmarker/hand_landmarker/float16/1/hand_landmarker.task';
   const WASM_URL = 'https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@0.10.14/wasm';
@@ -155,10 +156,16 @@ import { buildVocabulary, matchSentence, searchVocabulary, loadNotes, storeNote,
   }
   async function loadVocabulary() {
     if (vocabulary.length) return vocabulary;
-    const responses = await Promise.all(['data/hsk-words.json','data/hsk-mongolian.json','data/hsk4-official-vocab.json','data/hsk5-official-vocab-batch1.json'].map(url=>fetch(url)));
-    if (responses.some(r=>!r.ok)) throw new Error('Vocabulary data unavailable');
-    const [legacy,mn,hsk4,hsk5]=await Promise.all(responses.map(r=>r.json()));
-    vocabulary=buildVocabulary({legacy,translations:mn,hsk4,hsk5}); return vocabulary;
+    if (!vocabularyPromise) vocabularyPromise = (async () => {
+      const urls=['data/hsk-words.json','data/hsk-mongolian.json','data/hsk4-official-vocab.json','data/hsk5-official-vocab-batch1.json'];
+      const responses=await Promise.all(urls.map(url=>fetch(url)));
+      const failed=responses.findIndex(response=>!response.ok);
+      if(failed>=0) throw new Error('Vocabulary data unavailable: '+urls[failed]);
+      const [legacy,mn,hsk4,hsk5]=await Promise.all(responses.map(response=>response.json()));
+      vocabulary=buildVocabulary({legacy,translations:mn,hsk4,hsk5});
+      return vocabulary;
+    })().catch(error=>{vocabularyPromise=null;throw error;});
+    return vocabularyPromise;
   }
   function renderWordCards(container, items) {
     container.replaceChildren();
@@ -176,9 +183,22 @@ import { buildVocabulary, matchSentence, searchVocabulary, loadNotes, storeNote,
     });
   }
   async function searchDictionary() {
-    if(!active)return; const box=$('dictionary'); box.hidden=false; box.textContent='HSK сангаас хайж байна…';
-    try { const vocab=await loadVocabulary(); const found=searchVocabulary(vocab,active,80); box.replaceChildren(); const h=document.createElement('h3');h.textContent=active;box.append(h);renderWordCards(box,found); }
-    catch(error){box.textContent='Үгийн санг ачаалж чадсангүй. Интернэтээ шалгана уу.';}
+    if(!active)return;
+    const query=active, requestId=++dictionarySearchRevision, box=$('dictionary');
+    box.hidden=false; box.textContent='HSK сангаас хайж байна…';
+    try {
+      const vocab=await loadVocabulary();
+      if(requestId!==dictionarySearchRevision||query!==active)return;
+      const found=searchVocabulary(vocab,query,24);
+      box.replaceChildren();
+      const head=document.createElement('div');head.className='aw-dictionary-head';
+      const title=document.createElement('h3');title.lang='zh';title.textContent=query;
+      const meta=document.createElement('small');meta.textContent=found.length+' тохирох үг · HSK4/5 болон үндсэн сан';
+      head.append(title,meta);box.append(head);
+      renderWordCards(box,found);
+    } catch(error) {
+      if(requestId===dictionarySearchRevision)box.textContent='Үгийн сан ачаалж чадсангүй. Сүлжээгээ шалгаад дахин оролдоно уу.';
+    }
   }
   async function searchSentence() {
     const query=$('sentenceInput').value.trim(), output=$('sentenceResults'), requestId=++sentenceSearchRevision;
@@ -222,20 +242,38 @@ import { buildVocabulary, matchSentence, searchVocabulary, loadNotes, storeNote,
     catch(error){$('noteStatus').textContent='Хадгалах боломжгүй байна. Storage тохиргоог шалгана уу.';}
   }
 
-  async function createLandmarker() {
+  async function createLandmarker(forceCPU = false) {
     if (landmarker) return landmarker;
     status('Гар таних загвар татаж байна…');
-    const vision = await FilesetResolver.forVisionTasks(WASM_URL);
-    const options = { baseOptions: { modelAssetPath: MODEL_URL, delegate: 'GPU' }, runningMode: 'VIDEO', numHands: 1 };
+    visionTasks ||= FilesetResolver.forVisionTasks(WASM_URL);
+    const vision = await visionTasks;
+    const base = { modelAssetPath: MODEL_URL };
+    const options = { baseOptions: { ...base, delegate: forceCPU ? 'CPU' : 'GPU' }, runningMode: 'VIDEO', numHands: 1, minHandDetectionConfidence: .55, minHandPresenceConfidence: .5, minTrackingConfidence: .5 };
     try {
       landmarker = await HandLandmarker.createFromOptions(vision, options);
+      landmarkerDelegate = forceCPU ? 'CPU' : 'GPU';
     } catch (gpuError) {
-      status('GPU дэмжлэггүй байна. CPU горимд шилжүүлж байна…');
-      landmarker = await HandLandmarker.createFromOptions(vision, {
-        ...options, baseOptions: { modelAssetPath: MODEL_URL, delegate: 'CPU' }
-      });
+      if (forceCPU) throw gpuError;
+      status('GPU тохирохгүй байна. CPU горимд шилжүүлж байна…');
+      landmarker = await HandLandmarker.createFromOptions(vision, { ...options, baseOptions: { ...base, delegate: 'CPU' } });
+      landmarkerDelegate = 'CPU';
     }
     return landmarker;
+  }
+  async function recoverTrackingOnCpu(cause) {
+    if (cameraRecovering || landmarkerDelegate === 'CPU') return false;
+    cameraRecovering = true;
+    status('Гар танилтын GPU горимд алдаа гарлаа. CPU горимд автоматаар сэргээж байна…');
+    try {
+      landmarker?.close?.(); landmarker = null;
+      await createLandmarker(true);
+      lastVideoTime = -1; lastFrameTimestamp = 0; lastDetectionAt = 0;
+      status('CPU горимд сэргэлээ. Гараа камер луу харуулж үргэлжлүүлээрэй.');
+      return true;
+    } catch (error) {
+      status('Гар таних алдаа: '+(error?.message||cause?.message||'Тодорхойгүй алдаа')+'. Камерын permission болон интернэтээ шалгаад дахин асаана уу.');
+      return false;
+    } finally { cameraRecovering = false; }
   }
   function cameraErrorMessage(error) {
     if (!window.isSecureContext) return 'Камер ашиглахын тулд HTTPS хаягаар нээнэ үү.';
@@ -264,6 +302,7 @@ import { buildVocabulary, matchSentence, searchVocabulary, loadNotes, storeNote,
       status('Камерын зөвшөөрөл хүсэж байна…');
       stream = await openCameraStream();
       video.srcObject = stream;
+      video.setAttribute('playsinline',''); video.muted = true;
       await video.play();
       stage.classList.add('camera-on'); $('liveDot').hidden = false; $('awHint').hidden = true;
       mode = 'air'; $('airMode').classList.add('active'); $('drawMode').classList.remove('active');
@@ -280,10 +319,11 @@ import { buildVocabulary, matchSentence, searchVocabulary, loadNotes, storeNote,
     const loop = () => {
       if (!stream) return;
       const now = performance.now();
-      if (landmarker && video.readyState >= 2 && now - lastDetectionAt >= 1000 / 30) {
-        lastDetectionAt = now;
+      if (landmarker && video.readyState >= 2 && video.videoWidth > 0 && video.currentTime !== lastVideoTime && now - lastDetectionAt >= 1000 / 30) {
+        lastDetectionAt = now; lastVideoTime = video.currentTime;
         try {
-          const output = landmarker.detectForVideo(video, performance.now());
+          const timestamp = Math.max(now, lastFrameTimestamp + 1); lastFrameTimestamp = timestamp;
+          const output = landmarker.detectForVideo(video, timestamp);
           const landmarks = output.landmarks?.[0];
           if (landmarks) {
             const indexTip = landmarks[8], thumbTip = landmarks[4];
@@ -300,7 +340,13 @@ import { buildVocabulary, matchSentence, searchVocabulary, loadNotes, storeNote,
             pinchActive = writing; lastPoint = point;
           } else { if (pinchActive) scheduleLiveRecognition(); airStroke = null; pinchActive = false; lastPoint = null; $('penCursor').hidden = true; }
         } catch (error) {
-          cancelAnimationFrame(raf); status('Гар таних явцад алдаа гарлаа. Камерыг унтрааж дахин асаана уу.'); return;
+          cancelAnimationFrame(raf); raf = 0;
+          if (landmarkerDelegate !== 'CPU') {
+            recoverTrackingOnCpu(error).then(ok => { if(ok && stream) track(); });
+          } else {
+            status('Гар таних системийн алдаа: '+(error?.message||'Тодорхойгүй алдаа')+'. Камерыг дахин асааж үзнэ үү.');
+          }
+          return;
         }
       }
       raf = requestAnimationFrame(loop);
@@ -310,7 +356,7 @@ import { buildVocabulary, matchSentence, searchVocabulary, loadNotes, storeNote,
   function stopCamera() {
     cancelAnimationFrame(raf); raf = 0;
     if (stream) stream.getTracks().forEach(track => track.stop());
-    stream = null; video.pause(); video.srcObject = null;
+    stream = null; video.pause(); video.srcObject = null; lastVideoTime = -1; lastFrameTimestamp = 0;
     stage.classList.remove('camera-on'); $('liveDot').hidden = true;
     airStroke = null; pinchActive = false; lastPoint = null; $('penCursor').hidden = true;
     if (mode === 'air') mode = 'draw';
