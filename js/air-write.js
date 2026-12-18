@@ -560,7 +560,14 @@ import { buildVocabulary, matchSentence, searchVocabulary, searchPhraseMatches, 
           const timestamp = Math.max(now, lastFrameTimestamp + 1); lastFrameTimestamp = timestamp;
           const output=landmarker.detectForVideo(video,timestamp);
           const rect=canvas.getBoundingClientRect(),hands=resolveHands(output,rect);
-          const leftHand=hands.left,rightHand=hands.right;
+          let leftHand=hands.left,rightHand=hands.right;
+          // Keep writing available if only one hand is in frame. Reserve the right hand
+          // for 3D dragging only when both hands are tracked simultaneously.
+          const detectedHandCount=(output.landmarks||[]).length;
+          if(detectedHandCount===1){
+            if(!leftHand&&rightHand)leftHand=rightHand;
+            rightHand=null;
+          }
           if(rightHand&&live3d?.isSentenceMode()){
             const thumb=rightHand[4],index=rightHand[8],palm=Math.max(.08,distance2D(rightHand[0],rightHand[9]));
             const ratio=distance2D(index,thumb)/palm;
