@@ -26,5 +26,5 @@ test('shell enhancements reuse the accessible menu search input', () => {
   const shell = read('js/shell-enhancements.js');
   assert.equal((html.match(/id="menuSearch"/g) || []).length, 1);
   assert.match(shell, /menuInput=\$\('#menuSearch',menu\)/);
-  assert.doesNotMatch(shell, /menuInput\.id='menuSearch'/);
+  assert.ok(shell.indexOf("menuInput=$('#menuSearch',menu)") < shell.indexOf("menuInput.id='menuSearch'"), 'existing input must be reused before fallback creation');
 });
