@@ -1,6 +1,6 @@
 import { FilesetResolver, HandLandmarker } from 'https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@0.10.14/+esm';
 import { openStrokeAssembler } from './air-write-3d.mjs';
-import { createLiveStrokeLayer } from './air-write-live3d.mjs';
+import { createHanziSentenceLayer } from './air-write-3d-sentence.mjs';
 import { buildVocabulary, matchSentence, searchVocabulary, searchPhraseMatches, loadNotes, storeNote, removeNote } from './air-write-search.mjs';
 
 (() => {
@@ -8,13 +8,14 @@ import { buildVocabulary, matchSentence, searchVocabulary, searchPhraseMatches, 
   const canvas = $('drawCanvas'), ctx = canvas.getContext('2d'), video = $('camera');
   const stage = $('stage');
   let mode = 'draw', stream = null, landmarker = null, raf = 0, live3d = null;
-  let painting = false, strokes = [], stroke = [], airStroke = null;
+  let painting = false, strokes = [], stroke = [], airStroke = null, currentCharacterStart = 0, characterStrokeCounts = [];
   let results = [], active = '', lastPoint = null, pinchActive = false, vocabulary = [], savedNotes = loadNotes();
   let lastDetectionAt = 0, liveTimer = 0, recognitionController = null, liveRecognitionEnabled = true, lastHandSeenAt = 0, lastPointAt = 0;
   let stabilization = 8, filteredPoint = null, lastFilterRaw = null, filteredVelocity = {x:0,y:0}, lastFilterAt = 0, rawPointHistory = [];
   let recognitionRevision = 0, vocabularyPromise = null, sentenceSearchTimer = 0, sentenceSearchRevision = 0, dictionarySearchRevision = 0;
   let landmarkerDelegate = 'GPU', cameraRecovering = false, lastVideoTime = -1, lastFrameTimestamp = 0, visionTasks = null;
   const recognitionCache = new Map(), LIVE_RECOGNITION_DELAY = 260;
+  let rightPinchActive = false;
   const MODEL_URL = 'https://storage.googleapis.com/mediapipe-models/hand_landmarker/hand_landmarker/float16/1/hand_landmarker.task';
   const WASM_URL = 'https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@0.10.14/wasm';
   const status = message => { $('awStatus').textContent = message; };
@@ -70,7 +71,7 @@ import { buildVocabulary, matchSentence, searchVocabulary, searchPhraseMatches, 
     ctx.stroke();
   }
   function scheduleLiveRecognition() {
-    if (!liveRecognitionEnabled || !strokes.some(points => points.length >= 3)) return;
+    if (!liveRecognitionEnabled || !strokes.slice(currentCharacterStart).some(points => points.length >= 3)) return;
     clearTimeout(liveTimer);
     liveTimer = setTimeout(() => recognize({ live: true }), LIVE_RECOGNITION_DELAY);
   }
@@ -106,15 +107,27 @@ import { buildVocabulary, matchSentence, searchVocabulary, searchPhraseMatches, 
     canvas.addEventListener(name, () => { const hadInk = painting && stroke.length >= 3; painting = false; stroke = []; if (hadInk) scheduleLiveRecognition(); })
   );
 
-  function normalizedStrokes() {
+  function normalizedStrokes(fromIndex = currentCharacterStart) {
     const w = canvas.clientWidth || 900, h = canvas.clientHeight || 520;
-    return strokes.filter(s => s.length > 1).map(s => [
+    return strokes.slice(fromIndex).filter(s => s.length > 1).map(s => [
       s.map(p => Math.max(0, Math.min(1000, Math.round(p.x / w * 1000)))),
       s.map(p => Math.max(0, Math.min(1000, Math.round(p.y / h * 1000))))
     ]);
   }
+  function undoLast() {
+    if (strokes.length > currentCharacterStart) strokes.pop();
+    else if (live3d?.isSentenceMode() && characterStrokeCounts.length) {
+      const count = characterStrokeCounts.pop();
+      currentCharacterStart = Math.max(0,currentCharacterStart-count);
+      strokes.splice(currentCharacterStart,count);
+      live3d.undoCharacter?.();
+    } else return false;
+    airStroke=null;pinchActive=false;lastPoint=null;lastPointAt=0;
+    clearTimeout(liveTimer);invalidateRecognition();live3d?.syncStrokes(strokes);redraw();
+    $('resultStatus').textContent='↶ Сүүлийн зурлага эсвэл 3D ханз буцаагдлаа.';status('↶ Буцаалаа.');return true;
+  }
   function clear() {
-    strokes = []; live3d?.setAssemblyMode(false); live3d?.clear(); $('stroke3dBtn').textContent = '🧩 Live 3D угсрах'; painting = false; stroke = []; airStroke = null; lastPoint = null; lastRawPoint = null; lastPointAt = 0; pinchActive = false;
+    strokes = []; currentCharacterStart = 0; characterStrokeCounts = []; live3d?.setSentenceMode(false); live3d?.clear(); $('stroke3dBtn').textContent = '🧱 3D өгүүлбэр бүтээх'; painting = false; stroke = []; airStroke = null; lastPoint = null; lastRawPoint = null; lastPointAt = 0; pinchActive = false;
     clearTimeout(liveTimer); invalidateRecognition(); $('penCursor').hidden = true;
     redraw(); results = []; active = '';
     $('candidates').innerHTML = '<span class="aw-empty">Самбар цэвэрлэгдлээ.</span>';
@@ -126,7 +139,7 @@ import { buildVocabulary, matchSentence, searchVocabulary, searchPhraseMatches, 
   }
   async function recognize({ live = false } = {}) {
     clearTimeout(liveTimer);
-    const ink = normalizedStrokes();
+    const ink = normalizedStrokes(currentCharacterStart);
     if (!ink.length) { if (!live) $('resultStatus').textContent = 'Эхлээд ханз зурна уу.'; return; }
     const revision = recognitionRevision, signature = inkSignature(ink);
     const cached = recognitionCache.get(signature);
@@ -188,6 +201,14 @@ import { buildVocabulary, matchSentence, searchVocabulary, searchPhraseMatches, 
   }
   function select(character) {
     active = character;
+    if (live3d?.isSentenceMode()) {
+      const characterStrokes = strokes.slice(currentCharacterStart).filter(points => points.length > 1);
+      if (characterStrokes.length && live3d.addCharacter(character,characterStrokes)) {
+        characterStrokeCounts.push(characterStrokes.length);currentCharacterStart=strokes.length;
+        $('resultStatus').textContent='✓ '+character+' ханз 3D өгүүлбэрт нэмэгдлээ. Дараагийн ханзаа зүүн гараараа зур.';
+        status('3D ханз нэмэгдлээ: '+character+' · Баруун гараараа зөөж болно.');
+      }
+    }
     $('candidates').querySelectorAll('button').forEach(button => button.classList.toggle('selected', button.textContent === character));
     $('searchBtn').disabled = false;
     searchDictionary();
@@ -317,7 +338,7 @@ import { buildVocabulary, matchSentence, searchVocabulary, searchPhraseMatches, 
     visionTasks ||= FilesetResolver.forVisionTasks(WASM_URL);
     const vision = await visionTasks;
     const base = { modelAssetPath: MODEL_URL };
-    const options = { baseOptions: { ...base, delegate: forceCPU ? 'CPU' : 'GPU' }, runningMode: 'VIDEO', numHands: 1, minHandDetectionConfidence: .5, minHandPresenceConfidence: .4, minTrackingConfidence: .35 };
+    const options = { baseOptions: { ...base, delegate: forceCPU ? 'CPU' : 'GPU' }, runningMode: 'VIDEO', numHands: 2, minHandDetectionConfidence: .5, minHandPresenceConfidence: .4, minTrackingConfidence: .35 };
     try {
       landmarker = await HandLandmarker.createFromOptions(vision, options);
       landmarkerDelegate = forceCPU ? 'CPU' : 'GPU';
@@ -390,6 +411,16 @@ import { buildVocabulary, matchSentence, searchVocabulary, searchPhraseMatches, 
     const offsetX = (rect.width - renderedWidth) / 2, offsetY = (rect.height - renderedHeight) / 2;
     return { x: (1 - landmark.x) * renderedWidth + offsetX, y: landmark.y * renderedHeight + offsetY };
   }
+  function resolveHands(output,rect) {
+    const hands={left:null,right:null};
+    (output.landmarks||[]).forEach((hand,index)=>{
+      const label=output.handedness?.[index]?.[0]?.categoryName||output.handednesses?.[index]?.[0]?.categoryName||'';
+      let side=label?(label.toLowerCase()==='left'?'right':'left'):'';
+      if(!side)side=cameraPointToStage(hand[0],rect).x<rect.width/2?'left':'right';
+      if(!hands[side])hands[side]=hand;
+    });
+    return hands;
+  }
   async function startCamera() {
     if (stream) return;
     if (!window.isSecureContext) { status('Камер ашиглахын тулд HTTPS хаягаар нээнэ үү.'); return; }
@@ -402,7 +433,7 @@ import { buildVocabulary, matchSentence, searchVocabulary, searchPhraseMatches, 
       video.setAttribute('playsinline',''); video.muted = true;
       await video.play();
       try {
-        live3d ||= createLiveStrokeLayer(stage);
+        live3d ||= createHanziSentenceLayer(stage);
         live3d.setEnabled(true);
         live3d.syncStrokes(strokes);
         stage.classList.add('aw-live3d-active');
@@ -421,15 +452,16 @@ import { buildVocabulary, matchSentence, searchVocabulary, searchPhraseMatches, 
   let lastRawPoint = null, lastVelocity = { x: 0, y: 0 };
   const distance2D = (a,b) => Math.hypot(a.x-b.x,a.y-b.y);
   let smoothedGestureRatios = null;
-  function handGesture(landmarks) {
+  const smoothedGestureRatiosByHand = new Map();
+  function handGesture(landmarks, side = 'left') {
     const palm = Math.max(.08, distance2D(landmarks[0], landmarks[9]));
     const thumb = landmarks[4], tips = [landmarks[8],landmarks[12],landmarks[16],landmarks[20]];
     const rawRatios = tips.map(tip => distance2D(thumb,tip)/palm);
     // Smooth noisy fingertip landmarks so one shaky camera frame cannot change the gesture.
-    smoothedGestureRatios = smoothedGestureRatios
-      ? smoothedGestureRatios.map((v,i)=>v*.62+rawRatios[i]*.38)
-      : rawRatios;
-    const ranked = smoothedGestureRatios.map((ratio,index)=>({ratio,index})).sort((a,b)=>a.ratio-b.ratio);
+    const previous = smoothedGestureRatiosByHand.get(side);
+    const smoothed = previous ? previous.map((v,i)=>v*.62+rawRatios[i]*.38) : rawRatios;
+    smoothedGestureRatiosByHand.set(side,smoothed);
+    const ranked = smoothed.map((ratio,index)=>({ratio,index})).sort((a,b)=>a.ratio-b.ratio);
     const [nearest,second] = ranked;
     if (!nearest || nearest.ratio > .48) return '';
     // Drawing uses thumb-index. Other actions require that finger to be clearly
@@ -522,60 +554,54 @@ import { buildVocabulary, matchSentence, searchVocabulary, searchPhraseMatches, 
     cancelAnimationFrame(raf);
     const loop = () => {
       if (!stream) return;
-      const now = performance.now();
-      const actualFps = Number(stream?.getVideoTracks?.()[0]?.getSettings?.().frameRate) || 30;
-      const frameInterval = 1000 / Math.min(30, Math.max(24, actualFps));
-      if (landmarker && video.readyState >= 2 && video.videoWidth > 0 && video.currentTime !== lastVideoTime && now - lastDetectionAt >= frameInterval) {
-        lastDetectionAt = now; lastVideoTime = video.currentTime;
-        try {
-          const timestamp = Math.max(now, lastFrameTimestamp + 1); lastFrameTimestamp = timestamp;
-          const output = landmarker.detectForVideo(video, timestamp);
-          const landmarks = output.landmarks?.[0];
-          if (landmarks) {
-            lastHandSeenAt = now;
-            const gesture = handGesture(landmarks);
-            const handledGesture = processGesture(gesture, now);
-            const thumbTip = landmarks[4], indexTip = landmarks[8];
-            const palm = Math.max(.08, distance2D(landmarks[0],landmarks[9]));
-            const pinchRatio = distance2D(indexTip,thumbTip)/palm;
-            const writing = !drawingLocked && !handledGesture && !live3d?.isAssemblyMode() && (pinchActive ? pinchRatio < .48 : pinchRatio < .34);
-            const rect = canvas.getBoundingClientRect();
-            const raw = cameraPointToStage(indexTip, rect);
-            const point = stabilizePoint(raw,now);
-            const cursor=$('penCursor'); cursor.hidden=false; cursor.style.left=point.x+'px'; cursor.style.top=point.y+'px';
-            cursor.classList.toggle('active',writing);
-            if (writing) {
-              // A resumed stroke makes the previous partial-ink result stale.
-              if (recognitionController) invalidateRecognition();
-              if (!pinchActive) { beginNewInk(); airStroke=[]; strokes.push(airStroke); live3d?.beginStroke(strokes.length-1, airStroke); }
-              if (airStroke?.length && lastPointAt && now-lastPointAt>45) {
+      const now=performance.now();
+      const actualFps=Number(stream?.getVideoTracks?.()[0]?.getSettings?.().frameRate)||30;
+      const frameInterval=1000/Math.min(30,Math.max(24,actualFps));
+      if(landmarker&&video.readyState>=2&&video.videoWidth>0&&video.currentTime!==lastVideoTime&&now-lastDetectionAt>=frameInterval){
+        lastDetectionAt=now;lastVideoTime=video.currentTime;
+        try{
+          const timestamp=Math.max(now,lastFrameTimestamp+1);lastFrameTimestamp=timestamp;
+          const output=landmarker.detectForVideo(video,timestamp);
+          const rect=canvas.getBoundingClientRect(),hands=resolveHands(output,rect);
+          const leftHand=hands.left,rightHand=hands.right;
+          if(rightHand&&live3d?.isSentenceMode()){
+            const thumb=rightHand[4],index=rightHand[8],palm=Math.max(.08,distance2D(rightHand[0],rightHand[9]));
+            const ratio=distance2D(index,thumb)/palm;
+            const pinching=rightPinchActive?ratio<.48:ratio<.34;
+            const point=cameraPointToStage(index,rect);
+            live3d.handControl(rect.left+point.x,rect.top+point.y,pinching,true);
+            rightPinchActive=pinching;
+          }else{live3d?.handControl?.(0,0,false,false);rightPinchActive=false;}
+          if(leftHand){
+            lastHandSeenAt=now;
+            const gesture=handGesture(leftHand,'left'),handledGesture=processGesture(gesture,now);
+            const thumbTip=leftHand[4],indexTip=leftHand[8],palm=Math.max(.08,distance2D(leftHand[0],leftHand[9]));
+            const pinchRatio=distance2D(indexTip,thumbTip)/palm;
+            const writing=!drawingLocked&&!handledGesture&&!live3d?.isSentenceMode()&&(pinchActive?pinchRatio<.48:pinchRatio<.34);
+            const raw=cameraPointToStage(indexTip,rect),point=stabilizePoint(raw,now);
+            const cursor=$('penCursor');cursor.hidden=false;cursor.style.left=point.x+'px';cursor.style.top=point.y+'px';cursor.classList.toggle('active',writing);
+            if(writing){
+              if(recognitionController)invalidateRecognition();
+              if(!pinchActive){beginNewInk();airStroke=[];strokes.push(airStroke);live3d?.beginStroke(strokes.length-1,airStroke);}
+              if(airStroke?.length&&lastPointAt&&now-lastPointAt>45){
                 const gap=distance2D(airStroke[airStroke.length-1],point);
-                // Fill the whole gap, including fast movements, instead of drawing isolated fragments.
-                if (now-lastPointAt<400 && gap<700) appendInterpolated(airStroke,point);
-                else { airStroke=[]; strokes.push(airStroke); appendInterpolated(airStroke,point); }
-              } else if (airStroke) appendInterpolated(airStroke,point);
-              // A short pause now produces a partial-character candidate without
-              // forcing the learner to finish every stroke first.
-              live3d?.updateStroke(strokes.length-1, airStroke);
-              scheduleLiveRecognition();
-            } else {
-              if (pinchActive) { if (!live3d?.isAssemblyMode()) live3d?.finishStroke(strokes.length-1); scheduleLiveRecognition(); redraw(); }
-              airStroke=null; cursor.classList.remove('active');
+                if(now-lastPointAt<400&&gap<700)appendInterpolated(airStroke,point);
+                else{airStroke=[];strokes.push(airStroke);appendInterpolated(airStroke,point);}
+              }else if(airStroke)appendInterpolated(airStroke,point);
+              live3d?.updateStroke(strokes.length-1,airStroke);scheduleLiveRecognition();
+            }else{
+              if(pinchActive){if(!live3d?.isSentenceMode())live3d?.finishStroke(strokes.length-1);scheduleLiveRecognition();redraw();}
+              airStroke=null;cursor.classList.remove('active');
             }
-            pinchActive=writing; lastPoint=writing?point:null; lastRawPoint=raw;
-            lastPointAt=writing?now:0;
-          } else {
-            if (pinchActive && lastHandSeenAt && now-lastHandSeenAt<350 && !drawingLocked) {
-              $('penCursor').hidden=false; $('penCursor').classList.add('active');
-            } else {
-              if (pinchActive) { if (!live3d?.isAssemblyMode()) live3d?.finishStroke(strokes.length-1); scheduleLiveRecognition(); }
-              airStroke=null; pinchActive=false; lastPoint=null; lastRawPoint=null; lastPointAt=0;
-              $('penCursor').hidden=true;
-            }
+            pinchActive=writing;lastPoint=writing?point:null;lastRawPoint=raw;lastPointAt=writing?now:0;
+          }else{
+            if(pinchActive){scheduleLiveRecognition();redraw();}
+            airStroke=null;pinchActive=false;lastPoint=null;lastRawPoint=null;lastPointAt=0;
+            $('penCursor').hidden=true;gestureCandidate='';gestureSince=0;gestureLatched=false;
           }
-        } catch (error) {
-          cancelAnimationFrame(raf); raf=0;
-          if (landmarkerDelegate !== 'CPU') recoverTrackingOnCpu(error).then(ok=>{if(ok&&stream)track();});
+        }catch(error){
+          cancelAnimationFrame(raf);raf=0;
+          if(landmarkerDelegate!=='CPU')recoverTrackingOnCpu(error).then(ok=>{if(ok&&stream)track();});
           else status('Гар таних системийн алдаа: '+(error?.message||'Тодорхойгүй алдаа')+'. Камерыг дахин асааж үзнэ үү.');
           return;
         }
@@ -588,11 +614,12 @@ import { buildVocabulary, matchSentence, searchVocabulary, searchPhraseMatches, 
     cancelAnimationFrame(raf); raf = 0;
     if (stream) stream.getTracks().forEach(track => track.stop());
     stream = null; video.pause(); video.srcObject = null; lastVideoTime = -1; lastFrameTimestamp = 0;
-    live3d?.setAssemblyMode(false); live3d?.setEnabled(false);
+    live3d?.setSentenceMode(false); live3d?.setEnabled(false);
     stage.classList.remove('camera-on','aw-live3d-active'); $('liveDot').hidden = true; $('cameraQuality').hidden = true;
     $('stroke3dBtn').textContent = '🧩 3D зураас эвлүүлэх';
     airStroke = null; pinchActive = false; lastPoint = null; lastRawPoint = null; lastPointAt = 0; resetStabilizer(); $('penCursor').hidden = true;
     if (mode === 'air') mode = 'draw';
+    rightPinchActive=false;
     $('cameraBtn').textContent = '📷 Камер асаах';
   }
   function setDrawMode() {
@@ -603,20 +630,18 @@ import { buildVocabulary, matchSentence, searchVocabulary, searchPhraseMatches, 
 
   $('clearBtn').addEventListener('click', clear);
   $('stabilizationControl').addEventListener('input',e=>{stabilization=Number(e.target.value);$('stabilizationValue').textContent=stabilization<=3?'Зөөлөн':stabilization<=7?'Дунд':'Хүчтэй';});
-  $('undoBtn').addEventListener('click', () => { if (strokes.length) strokes.pop(); live3d?.syncStrokes(strokes); airStroke=null; invalidateRecognition(); redraw(); status('↶ Сүүлийн зурлагыг буцаалаа.'); });
+  $('undoBtn').addEventListener('click', undoLast);
   $('recognizeBtn').addEventListener('click', () => recognize());
   $('stroke3dBtn').addEventListener('click', () => {
-    if (stream && live3d) {
-      const enabled = !live3d.isAssemblyMode();
-      if (enabled && !strokes.some(points => points.length > 1)) { status('Эхлээд камераар ханзаа хэд хэдэн зураасаар бичээрэй.'); return; }
-      live3d.setAssemblyMode(enabled);
-      $('stroke3dBtn').textContent = enabled ? '✍️ Live зурах горим' : '🧩 Live 3D угсрах';
-      status(enabled ? '3D угсралт: өнгөт зураасуудыг камераар харагдаж буй самбар дээр чирж чиглүүлэгчтэй тааруулна.' : 'Live камер дээр дахин агаарт бичиж болно.');
+    if(stream&&live3d){
+      const enabled=!live3d.isSentenceMode();live3d.setSentenceMode(enabled);
+      $('stroke3dBtn').textContent=enabled?'✍️ 3D өгүүлбэрээс гарах':'🧱 3D өгүүлбэр бүтээх';
+      status(enabled?'Хоёр гарын горим: зүүн гараар ханзаа бич. Танигдсан ханз дээр дарж 3D-д нэм. Баруун гараараа бүтэн ханзыг зөө.':'Энгийн Air Write горим идэвхтэй.');
       return;
     }
-    const ink = strokes.filter(points => points.length > 1).map(points => points.map(point => ({x:point.x,y:point.y})));
-    if (!ink.length) { status('Эхлээд ханзаа хэд хэдэн зурлагаар зурна уу.'); return; }
-    openStrokeAssembler(ink, { width: canvas.clientWidth || 900, height: canvas.clientHeight || 520 });
+    const ink=strokes.filter(points=>points.length>1).map(points=>points.map(point=>({x:point.x,y:point.y})));
+    if(!ink.length){status('Эхлээд ханзаа зурна уу.');return;}
+    openStrokeAssembler(ink,{width:canvas.clientWidth||900,height:canvas.clientHeight||520});
   });
   $('liveRecognizeToggle').addEventListener('change', e => {
     liveRecognitionEnabled = e.target.checked; clearTimeout(liveTimer);
