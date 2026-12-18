@@ -223,7 +223,7 @@ import { buildVocabulary, matchSentence, searchVocabulary, searchPhraseMatches, 
   }
   async function searchSentence() {
     const raw=$('sentenceInput').value.trim(), output=$('sentenceResults'), requestId=++sentenceSearchRevision;
-    const query=raw.normalize('NFC').replace(/[\\s，。！？、；：,.!?;:'"“”‘’（）()\\[\\]【】《》]/gu,'');
+    const query=raw.normalize('NFC').replace(/[\s，。！？、；：,.!?;:'"“”‘’（）()\[\]【】《》]/gu,'')
     if(!query){output.replaceChildren();return;}
     output.textContent='Холбоо үг, өгүүлбэрийн бүтцийг хайж байна…';
     try {
