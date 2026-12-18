@@ -159,12 +159,6 @@ export function createHanziSentenceLayer(stage) {
     glyph.position.z=11.4;
     glyph.renderOrder=2;
     group.add(glyph);
-    const rim=new THREE.Mesh(
-      createRoundedTileGeometry(128,128,3,14),
-      new THREE.MeshStandardMaterial({color:0x7cc8f5,metalness:.72,roughness:.24})
-    );
-    rim.position.z=-1.8;
-    group.add(rim);
     const index=characters.length;
     const cell=142,columns=Math.max(1,Math.floor((width-32)/cell));
     const row=Math.floor(index/columns),column=index%columns;
