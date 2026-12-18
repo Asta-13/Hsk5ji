@@ -12,7 +12,7 @@ import { buildVocabulary, matchSentence, searchVocabulary, searchPhraseMatches, 
   let stabilization = 8, filteredPoint = null, lastFilterRaw = null, filteredVelocity = {x:0,y:0}, lastFilterAt = 0, rawPointHistory = [];
   let recognitionRevision = 0, vocabularyPromise = null, sentenceSearchTimer = 0, sentenceSearchRevision = 0, dictionarySearchRevision = 0;
   let landmarkerDelegate = 'GPU', cameraRecovering = false, lastVideoTime = -1, lastFrameTimestamp = 0, visionTasks = null;
-  const recognitionCache = new Map(), LIVE_RECOGNITION_DELAY = 420;
+  const recognitionCache = new Map(), LIVE_RECOGNITION_DELAY = 260;
   const MODEL_URL = 'https://storage.googleapis.com/mediapipe-models/hand_landmarker/hand_landmarker/float16/1/hand_landmarker.task';
   const WASM_URL = 'https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@0.10.14/wasm';
   const status = message => { $('awStatus').textContent = message; };
@@ -27,7 +27,7 @@ import { buildVocabulary, matchSentence, searchVocabulary, searchPhraseMatches, 
   function redraw() {
     const rect = canvas.getBoundingClientRect();
     ctx.clearRect(0, 0, rect.width, rect.height);
-    ctx.strokeStyle = '#182b40'; ctx.lineWidth = 8.2;
+    ctx.strokeStyle = '#182b40'; ctx.lineWidth = 10.5;
     ctx.lineCap = 'round'; ctx.lineJoin = 'round';
     strokes.forEach(points => {
       if (!points.length) return;
@@ -52,9 +52,9 @@ import { buildVocabulary, matchSentence, searchVocabulary, searchPhraseMatches, 
   function drawLatestPoint(points) {
     if (points.length < 2) {
       const p = points[0]; if (!p) return;
-      ctx.beginPath(); ctx.arc(p.x, p.y, 4.1, 0, Math.PI * 2); ctx.fillStyle = '#182b40'; ctx.fill(); return;
+      ctx.beginPath(); ctx.arc(p.x, p.y, 5.25, 0, Math.PI * 2); ctx.fillStyle = '#182b40'; ctx.fill(); return;
     }
-    ctx.strokeStyle = '#182b40'; ctx.lineWidth = 8.2; ctx.lineCap = 'round'; ctx.lineJoin = 'round';
+    ctx.strokeStyle = '#182b40'; ctx.lineWidth = 10.5; ctx.lineCap = 'round'; ctx.lineJoin = 'round';
     ctx.beginPath();
     if (points.length === 2) {
       const a=points[0], b=points[1]; ctx.moveTo(a.x,a.y); ctx.lineTo((a.x+b.x)/2,(a.y+b.y)/2);
@@ -96,6 +96,7 @@ import { buildVocabulary, matchSentence, searchVocabulary, searchPhraseMatches, 
     if (!painting) return;
     const events = typeof e.getCoalescedEvents === 'function' ? e.getCoalescedEvents() : [e];
     events.forEach(event => { if (appendPoint(stroke, pointerPoint(event))) drawLatestPoint(stroke); });
+    scheduleLiveRecognition();
   });
   ['pointerup', 'pointercancel', 'lostpointercapture'].forEach(name =>
     canvas.addEventListener(name, () => { const hadInk = painting && stroke.length >= 3; painting = false; stroke = []; if (hadInk) scheduleLiveRecognition(); })
@@ -150,7 +151,7 @@ import { buildVocabulary, matchSentence, searchVocabulary, searchPhraseMatches, 
       active = '';
       renderCandidates(live);
       $('resultStatus').textContent = results.length
-        ? (live ? '⚡ Live танилт · Ханзаа сонгоно уу.' : 'Тохирох ханзнаас сонгоно уу.')
+        ? (live ? '⚡ Хэсэгчилсэн / Live танилт · Таарсан ханзаа сонгоно уу.' : 'Тохирох ханзнаас сонгоно уу.')
         : 'Ханз танигдсангүй. Илүү тод, том зурж дахин оролдоорой.';
     } catch (error) {
       if (error.name === 'AbortError') return;
@@ -163,7 +164,7 @@ import { buildVocabulary, matchSentence, searchVocabulary, searchPhraseMatches, 
     }
   }
   function renderCandidates(isLive = false) {
-    $('resultStatus').textContent = results.length ? (isLive ? '⚡ Live танилт · Ханзаа сонгоно уу.' : 'Тохирох ханзнаас сонгоно уу.') : 'Ханз танигдсангүй. Илүү тод, том зурж дахин оролдоорой.';
+    $('resultStatus').textContent = results.length ? (isLive ? '⚡ Хэсэгчилсэн / Live танилт · Таарсан ханзаа сонгоно уу.' : 'Тохирох ханзнаас сонгоно уу.') : 'Ханз танигдсангүй. Илүү тод, том зурж дахин оролдоорой.';
     const list=$('candidates'); list.replaceChildren();
     if(!results.length){const empty=document.createElement('span');empty.className='aw-empty';empty.textContent='Ханз танигдсангүй.';list.append(empty);}
     results.forEach((character,index)=>{const group=document.createElement('span');group.className='aw-candidate-item';const button=document.createElement('button');button.type='button';button.lang='zh';button.dataset.candidate=String(index);button.textContent=character;button.setAttribute('aria-label',character+' сонгох');button.addEventListener('click',()=>select(results[index]));const add=document.createElement('button');add.type='button';add.className='aw-candidate-add';add.textContent='＋';add.title='Өгүүлбэрт нэмэх';add.setAttribute('aria-label',character+' өгүүлбэрт нэмэх');add.addEventListener('click',()=>appendToSentence(character));group.append(button,add);list.append(group);});
@@ -449,8 +450,8 @@ import { buildVocabulary, matchSentence, searchVocabulary, searchPhraseMatches, 
     const dx=(sample.x-lastFilterRaw.x)/dt, dy=(sample.y-lastFilterRaw.y)/dt;
     // Stronger One-Euro filter: median removes single-frame jumps; lower
     // minimum cutoff damps hand tremor, velocity adapts for faster strokes.
-    const minCutoff=1.55-stabilization*.105;
-    const beta=.0016;
+    const minCutoff=1.15-stabilization*.045;
+    const beta=.004;
     const derivativeCutoff=1.05;
     const derivativeAlpha=1/(1+(1/(2*Math.PI*derivativeCutoff))/dt);
     filteredVelocity.x+=(dx-filteredVelocity.x)*derivativeAlpha;
@@ -463,7 +464,7 @@ import { buildVocabulary, matchSentence, searchVocabulary, searchPhraseMatches, 
     filteredPoint.y+=(sample.y-filteredPoint.y)*alphaY;
     lastFilterRaw={...sample}; lastFilterAt=now;
     // Tiny prediction compensates smoothing latency without reintroducing jitter.
-    return {x:filteredPoint.x+filteredVelocity.x*.008,y:filteredPoint.y+filteredVelocity.y*.008};
+    return {x:filteredPoint.x+filteredVelocity.x*.012,y:filteredPoint.y+filteredVelocity.y*.012};
   }
   function resetStabilizer() {
     filteredPoint=null; lastFilterRaw=null; filteredVelocity={x:0,y:0}; lastFilterAt=0; rawPointHistory=[];
@@ -504,6 +505,8 @@ import { buildVocabulary, matchSentence, searchVocabulary, searchPhraseMatches, 
             const cursor=$('penCursor'); cursor.hidden=false; cursor.style.left=point.x+'px'; cursor.style.top=point.y+'px';
             cursor.classList.toggle('active',writing);
             if (writing) {
+              // A resumed stroke makes the previous partial-ink result stale.
+              if (recognitionController) invalidateRecognition();
               if (!pinchActive) { beginNewInk(); airStroke=[]; strokes.push(airStroke); }
               if (airStroke?.length && lastPointAt && now-lastPointAt>45) {
                 const gap=distance2D(airStroke[airStroke.length-1],point);
@@ -511,6 +514,9 @@ import { buildVocabulary, matchSentence, searchVocabulary, searchPhraseMatches, 
                 if (now-lastPointAt<400 && gap<700) appendInterpolated(airStroke,point);
                 else { airStroke=[]; strokes.push(airStroke); appendInterpolated(airStroke,point); }
               } else if (airStroke) appendInterpolated(airStroke,point);
+              // A short pause now produces a partial-character candidate without
+              // forcing the learner to finish every stroke first.
+              scheduleLiveRecognition();
             } else {
               if (pinchActive) { scheduleLiveRecognition(); redraw(); }
               airStroke=null; cursor.classList.remove('active');
