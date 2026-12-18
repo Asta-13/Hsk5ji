@@ -127,7 +127,13 @@ export function openStrokeAssembler(strokes, dimensions = {}) {
     pointerStart = { x: event.clientX, y: event.clientY, rotationX: root.rotation.x, rotationY: root.rotation.y };
     if (hits.length) {
       dragging = hits[0].object;
-      if (raycaster.ray.intersectPlane(dragPlane, hitPoint)) dragOffset.copy(dragging.position).sub(hitPoint);
+      const worldNormal = new THREE.Vector3(0, 0, 1).applyQuaternion(root.quaternion).normalize();
+      const worldOrigin = root.localToWorld(new THREE.Vector3(0, 0, 0));
+      dragPlane.setFromNormalAndCoplanarPoint(worldNormal, worldOrigin);
+      if (raycaster.ray.intersectPlane(dragPlane, hitPoint)) {
+        const localHit = root.worldToLocal(hitPoint.clone());
+        dragOffset.copy(dragging.position).sub(localHit);
+      }
       dragging.material.emissive.setHex(0x183b62);
       renderer.domElement.setPointerCapture(event.pointerId);
     } else {
@@ -141,8 +147,9 @@ export function openStrokeAssembler(strokes, dimensions = {}) {
     if (dragging) {
       setPointer(event);
       if (raycaster.ray.intersectPlane(dragPlane, hitPoint)) {
-        dragging.position.copy(hitPoint).add(dragOffset);
-        dragging.position.z = 0.42;
+        const localHit = root.worldToLocal(hitPoint.clone());
+        dragging.position.copy(localHit).add(dragOffset);
+        dragging.position.z = Math.max(0.28, dragging.position.z);
       }
     } else {
       root.rotation.y = pointerStart.rotationY + (event.clientX - pointerStart.x) * 0.006;
