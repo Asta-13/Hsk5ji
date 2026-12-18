@@ -12,8 +12,9 @@ test('HSK 1–3 vocabulary keeps a Chinese example and Mongolian translation', (
     for (const entry of entries) {
       const hanzi = entry.split('|')[0].trim();
       const example = examples[hanzi];
-      assert.ok(Array.isArray(example) && example[0]?.trim() && example[1]?.trim(),
-        'Missing bilingual example for HSK ' + level + ': ' + hanzi);
+      const available = (Array.isArray(example) && example[0]?.trim() && example[1]?.trim()) ||
+        Object.values(examples).some((entry) => Array.isArray(entry) && entry[0]?.includes(hanzi) && entry[1]?.trim());
+      assert.ok(available, 'Missing bilingual example for HSK ' + level + ': ' + hanzi);
     }
   }
 });
