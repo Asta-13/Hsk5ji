@@ -60,7 +60,7 @@ export function createLiveStrokeLayer(stage) {
   function clearGuides(){for(const guide of guides){if(!guide)continue;group.remove(guide);guide.geometry?.dispose();guide.material?.dispose();}guides.length=0;}
   function createGuides(){
     clearGuides();
-    pieces.forEach((piece,index)=>{if(!piece)return;const guide=new THREE.Mesh(piece.geometry.clone(),new THREE.MeshBasicMaterial({color:0x8bb7e2,transparent:true,opacity:.24,depthWrite:false}));guide.position.copy(piece.userData.home);guide.position.z=-4;group.add(guide);guides[index]=guide;});
+    pieces.forEach((piece,index)=>{if(!piece)return;const guide=new THREE.Mesh(piece.geometry.clone(),new THREE.MeshBasicMaterial({color:0x8bb7e2,transparent:true,opacity:.24,depthWrite:false}));guide.position.copy(piece.userData.home);guide.scale.copy(piece.scale);guide.position.z=-4;group.add(guide);guides[index]=guide;});
   }
   function setSize(w,h){
     width=Math.max(1,w||stage.clientWidth||1);height=Math.max(1,h||stage.clientHeight||1);
@@ -83,6 +83,9 @@ export function createLiveStrokeLayer(stage) {
     piece.position.set(built.center.x,height-built.center.y,assembly?2:0);
     piece.userData.shadow.position.copy(piece.position);piece.userData.shadow.position.z-=3.2;
     piece.userData.home.set(piece.position.x,piece.position.y,0);
+    piece.userData.originalHome ||= new THREE.Vector3();
+    piece.userData.originalHome.set(piece.position.x,piece.position.y,0);
+    piece.userData.sourcePoints = points.map(point => ({x:point.x,y:point.y}));
     piece.visible=true;
   }
   function addPiece(index,points){
@@ -94,6 +97,8 @@ export function createLiveStrokeLayer(stage) {
     shadow.position.copy(mesh.position);shadow.position.z-=3.2;
     mesh.userData.shadow=shadow;
     mesh.userData.home=new THREE.Vector3(mesh.position.x,mesh.position.y,0);
+    mesh.userData.originalHome=mesh.userData.home.clone();
+    mesh.userData.sourcePoints=points.map(point=>({x:point.x,y:point.y}));
     mesh.userData.solved=false;mesh.userData.index=index;
     group.add(shadow,mesh);pieces[index]=mesh;
     return mesh;
@@ -119,6 +124,33 @@ export function createLiveStrokeLayer(stage) {
   function beginStroke(index,points=[]){if(!enabled||assembly)return;removeAfter(index);addPiece(index,points);}
   function updateStroke(index,points){if(!enabled||assembly)return;const piece=pieces[index];if(!piece)addPiece(index,points);else updatePiece(piece,points);}
   function finishStroke(index,points){if(points?.length)updateStroke(index,points);}
+  function centerPieces(){
+    const valid=pieces.filter(piece=>piece?.userData.sourcePoints?.length);
+    if(!valid.length)return;
+    const all=valid.flatMap(piece=>piece.userData.sourcePoints);
+    const minX=Math.min(...all.map(point=>point.x)),maxX=Math.max(...all.map(point=>point.x));
+    const minY=Math.min(...all.map(point=>point.y)),maxY=Math.max(...all.map(point=>point.y));
+    const rangeX=Math.max(1,maxX-minX),rangeY=Math.max(1,maxY-minY);
+    const scale=THREE.MathUtils.clamp(Math.min(width*.68/rangeX,height*.68/rangeY),.55,3.8);
+    const centerX=(minX+maxX)/2,centerY=(minY+maxY)/2;
+    pieces.forEach(piece=>{
+      if(!piece)return;
+      const original=piece.userData.originalHome;
+      piece.scale.setScalar(scale);
+      piece.userData.shadow.scale.setScalar(scale);
+      piece.position.set(width/2+(original.x-centerX)*scale,height/2+(original.y-(height-centerY))*scale,2);
+      piece.userData.home.copy(piece.position);piece.userData.home.z=0;
+    });
+  }
+  function restoreOriginalPieces(){
+    pieces.forEach(piece=>{
+      if(!piece)return;
+      piece.scale.setScalar(1);piece.userData.shadow.scale.setScalar(1);
+      piece.position.copy(piece.userData.originalHome);piece.userData.home.copy(piece.userData.originalHome);
+      piece.userData.solved=false;piece.material.emissive.setHex(0x000000);
+      piece.userData.shadow.position.copy(piece.position);piece.userData.shadow.position.z-=3.2;
+    });
+  }
   function scatter(){
     pieces.forEach((piece,index)=>{
       if(!piece)return;
@@ -133,8 +165,8 @@ export function createLiveStrokeLayer(stage) {
     assembly=Boolean(value);stage.classList.toggle('aw-live3d-assembling',assembly);
     renderer.domElement.style.pointerEvents=assembly?'auto':'none';
     progress.hidden=!assembly;controls.hidden=!assembly;
-    if(assembly){createGuides();scatter();updateProgress();resetView();}
-    else{clearGuides();pieces.forEach(piece=>{if(piece){piece.position.copy(piece.userData.home);piece.userData.shadow.position.copy(piece.position);piece.userData.shadow.position.z-=3.2;piece.userData.solved=false;piece.material.emissive.setHex(0x000000);}});rotating=false;dragging=null;}
+    if(assembly){centerPieces();createGuides();scatter();updateProgress();resetView();}
+    else{clearGuides();restoreOriginalPieces();rotating=false;dragging=null;}
   }
   function updateProgress(){
     const solved=pieces.filter(p=>p?.userData.solved).length,total=pieces.filter(Boolean).length;
@@ -144,7 +176,7 @@ export function createLiveStrokeLayer(stage) {
   }
   function resetView(){viewYaw=0;viewPitch=0;viewZoom=1;updateCamera();}
   function onDown(event){
-    if(!assembly||event.button!==0)return;
+    if(!assembly||(event.button!==0&&event.pointerType!=='touch'))return;
     setPointer(event);
     const hits=raycaster.intersectObjects(pieces.filter(p=>p&&!p.userData.solved),false);
     pointerStart={x:event.clientX,y:event.clientY,yaw:viewYaw,pitch:viewPitch};
