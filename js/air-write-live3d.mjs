@@ -36,10 +36,10 @@ export function createLiveStrokeLayer(stage) {
   const guides=[];
   const progress=document.createElement('div');progress.className='aw-live3d-progress';progress.hidden=true;progress.setAttribute('aria-live','polite');stage.append(progress);
   function render(){if(disposed||!enabled){frame=0;return;}renderer.render(scene,camera);frame=requestAnimationFrame(render);}
-  function clearGuides(){while(guides.length){const guide=guides.pop();group.remove(guide);guide.geometry?.dispose();guide.material?.dispose();}}
+  function clearGuides(){for(const guide of guides){if(!guide)continue;group.remove(guide);guide.geometry?.dispose();guide.material?.dispose();}guides.length=0;}
   function createGuides(){
     clearGuides();
-    pieces.forEach((piece,index)=>{if(!piece)return;const guide=new THREE.Mesh(piece.geometry.clone(),new THREE.MeshBasicMaterial({color:0xffffff,transparent:true,opacity:.22,depthWrite:false}));guide.position.copy(piece.userData.home);guide.position.z=-2;group.add(guide);guides[index]=guide;});
+    pieces.forEach((piece,index)=>{if(!piece)return;const guide=new THREE.Mesh(piece.geometry.clone(),new THREE.MeshBasicMaterial({color:0x16324c,transparent:true,opacity:.3,depthWrite:false}));guide.position.copy(piece.userData.home);guide.position.z=-2;group.add(guide);guides[index]=guide;});
   }
   function setSize(w,h){
     width=Math.max(1,w||stage.clientWidth||1);height=Math.max(1,h||stage.clientHeight||1);
@@ -61,7 +61,7 @@ export function createLiveStrokeLayer(stage) {
     piece.visible=true;
   }
   function addPiece(index,points){
-    const built=buildStroke(points);if(!built)return null;
+    const built=buildStroke(points);if(!built){pieces[index]=null;return null;}
     const material=new THREE.MeshStandardMaterial({color:COLORS[index%COLORS.length],roughness:.32,metalness:.12});
     const mesh=new THREE.Mesh(built.geometry,material);
     mesh.position.set(built.center.x,height-built.center.y,0);
@@ -71,8 +71,8 @@ export function createLiveStrokeLayer(stage) {
     return mesh;
   }
   function removeAfter(length){
-    for(let i=pieces.length-1;i>=length;i--){
-      const p=pieces[i];if(!p)continue;group.remove(p);p.geometry?.dispose();p.material?.dispose();pieces.pop();
+    while(pieces.length>length){
+      const p=pieces.pop();if(!p)continue;group.remove(p);p.geometry?.dispose();p.material?.dispose();
     }
   }
   function syncStrokes(strokes){
