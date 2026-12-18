@@ -79,7 +79,7 @@ test('Air Write places recognition candidates at the camera bottom and supports 
   assert.match(js, /className='aw-candidate-add'/);
   assert.match(js, /className='aw-inline-add'/);
   assert.match(css, /\.aw-camera-results/);
-  assert.match(css, /\.aw-camera-results\\{pointer-events:none;/);
+  assert.match(css, /\.aw-camera-results\{pointer-events:none;/);
   assert.match(js, /LIVE_RECOGNITION_DELAY = 420/);
   assert.match(js, /Math\.min\(window\.devicePixelRatio \|\| 1, 1\.5\)/);
 });
