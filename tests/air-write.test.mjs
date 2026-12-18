@@ -26,7 +26,7 @@ test('Air Write keeps a no-camera drawing mode and camera hand tracking', () => 
   assert.match(js, /recognitionCache/);
   assert.match(js, /recognitionRevision/);
   assert.match(js, /setTimeout\(searchSentence,260\)/);
-  assert.match(js, /searchVocabulary/);
+  assert.match(js, /searchVocabulary/);\n  assert.match(js, /beginNewInk/);\n  assert.match(js, /searchDictionary\(\);/);
   assert.match(js, /AbortController/);
   assert.match(js, /1000 \/ 30/);
 });
