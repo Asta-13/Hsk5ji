@@ -1,7 +1,5 @@
 import * as THREE from 'https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js';
 
-const PALETTE = [0x3b9cff,0x21c99a,0xffad55,0xb18aff,0x43d8e8,0xff7896,0xa7cf5b,0xe0b56b];
-
 function createRoundedTileGeometry(width,height,depth,radius) {
   const x=width/2,y=height/2,r=Math.min(radius,x,y);
   const shape=new THREE.Shape();
