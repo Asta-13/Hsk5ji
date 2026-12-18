@@ -28,7 +28,7 @@ test('search index supports exact, prefix and internal multi-Hanzi matches',()=>
 test('finds multi-character words inside a longer Chinese sentence and ranks longer phrases first',()=>{
  const v=buildVocabulary({legacy:{1:'我|wǒ,今天|jīn tiān,今天早上|jīn tiān zǎo shang,想|xiǎng,学习|xué xí,中文|zhōng wén,中文课|zhōng wén kè'}});
  const r=searchPhraseMatches(v,'我今天早上想学习中文课。');
- assert.deepEqual(r.map(x=>x.word),['今天早上','学习','中文课']);
+ assert.deepEqual(r.map(x=>x.word),['今天早上','今天','学习','中文课','中文']);
 });
 test('phrase search ignores Chinese punctuation and whitespace',()=>{
  const v=buildVocabulary({legacy:{1:'今天|jīn tiān,学习|xué xí'}});
