@@ -9,6 +9,7 @@ try{level=+(localStorage.getItem(LEVEL_KEY)||0)}catch(e){}
 function read(key,fallback){try{return JSON.parse(localStorage.getItem(key))||fallback}catch(e){return fallback}}
 function write(key,value){try{localStorage.setItem(key,JSON.stringify(value))}catch(e){}}
 var wrong=read(WRONG_KEY,[]),stats=read(STATS_KEY,{correct:0,answered:0,best:0});
+function lvChips(){return '<div class="review-lv" role="group" aria-label="HSK түвшин">'+[0,1,2,3,4,5,6].map(function(n){return '<button type="button" data-lv="'+n+'" class="'+(n===level?'active':'')+'" aria-pressed="'+(n===level)+'">'+(n?'HSK '+n:'Бүгд')+'</button>'}).join('')+'</div>'}
 function esc(v){return W.esc(v)}
 function pool(){var p=words.filter(function(w){return !level||w.lv===level});if(mode==='wrong'){var keys={};wrong.forEach(function(w){keys[w.h+'|'+w.lv]=1});p=p.filter(function(w){return keys[w.h+'|'+w.lv]})}return p}
 function makeQuestion(){
@@ -22,10 +23,10 @@ function makeQuestion(){
 }
 function draw(){
  q=makeQuestion();locked=false;
- if(!q){root.innerHTML='<section class="review-card"><div class="review-head"><div><span class="review-kicker">⏳ ХҮЛЭЭХ ЗУУРАА ДАВТ</span><h2>Үгийн богино сорил</h2></div></div><div class="review-controls"><label>Түвшин<select data-level aria-label="HSK түвшин">'+[0,1,2,3,4,5,6].map(function(n){return '<option value="'+n+'"'+(n===level?' selected':'')+'>'+(n?'HSK '+n:'Бүх түвшин')+'</option>'}).join('')+'</select></label><div class="review-modes"><button type="button" data-mode="all">Бүх үг</button><button type="button" data-mode="wrong" class="active">Алдсан ('+wrong.length+')</button></div></div><p class="review-empty">'+(mode==='wrong'?'Алдсан үг одоогоор алга. Сайн байна!':'Энэ түвшний үг олдсонгүй.')+'</p><button type="button" data-mode="all">Бүх үгээс давтах →</button></section>';return}
+ if(!q){root.innerHTML='<section class="review-card"><div class="review-head"><div><span class="review-kicker">⏳ ХҮЛЭЭХ ЗУУРАА ДАВТ</span><h2>Үгийн богино сорил</h2></div></div><div class="review-controls">'+lvChips()+'<div class="review-modes"><button type="button" data-mode="all">Бүх үг</button><button type="button" data-mode="wrong" class="active">Алдсан ('+wrong.length+')</button></div></div><p class="review-empty">'+(mode==='wrong'?'Алдсан үг одоогоор алга. Сайн байна!':'Энэ түвшний үг олдсонгүй.')+'</p><button type="button" data-mode="all">Бүх үгээс давтах →</button></section>';return}
  root.innerHTML='<section class="review-card" aria-label="HSK үг давтах">'+
  '<div class="review-head"><div><span class="review-kicker">⏳ ХҮЛЭЭХ ЗУУРАА ДАВТ</span><h2>Үгийн богино сорил</h2></div><span class="review-stats">✓ '+stats.correct+' <small>· 🔥 '+streak+'</small></span></div>'+
- '<div class="review-controls"><label>Түвшин<select data-level aria-label="HSK түвшин">'+[0,1,2,3,4,5,6].map(function(n){return '<option value="'+n+'"'+(n===level?' selected':'')+'>'+(n?'HSK '+n:'Бүх түвшин')+'</option>'}).join('')+'</select></label>'+
+ '<div class="review-controls">'+lvChips()+''+
  '<div class="review-modes"><button type="button" data-mode="all" class="'+(mode==='all'?'active':'')+'">Бүх үг</button><button type="button" data-mode="wrong" class="'+(mode==='wrong'?'active':'')+'">Алдсан ('+wrong.length+')</button></div></div>'+
  '<div class="review-question"><div class="review-hanzi" lang="zh">'+esc(q.word.h)+'</div><div class="review-pinyin">'+esc(q.word.p)+'</div><p>Монгол утгыг сонгоорой</p></div>'+
  '<div class="review-choices">'+q.choices.map(function(c,i){return '<button type="button" data-choice="'+i+'">'+esc(c.m)+'</button>'}).join('')+'</div>'+
@@ -51,6 +52,7 @@ function answer(i,button){
 root.addEventListener('click',function(e){
  var b=e.target.closest('button');if(!b)return;
  if(b.hasAttribute('data-next')){draw();return}
+ if(b.dataset.lv!==undefined){level=+b.dataset.lv;try{localStorage.setItem(LEVEL_KEY,String(level))}catch(x){}draw();return}
  if(b.dataset.mode){mode=b.dataset.mode;draw();return}
  if(b.dataset.choice!==undefined)answer(+b.dataset.choice,b);
 });

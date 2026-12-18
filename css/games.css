@@ -100,3 +100,5 @@ button:focus-visible,a:focus-visible{outline:3px solid var(--accent);outline-off
 .g-card-merge:before{background:linear-gradient(#34d399,#059669)}.g-card-laoshi:before{background:linear-gradient(#54e6ff,#8b8bff)}
 .games-home-note{margin:0;text-align:center;font-size:.82rem;color:var(--muted);padding:8px}
 @media(max-width:520px){.games-grid{grid-template-columns:1fr}.games-grid .g-card{min-height:150px}.games-hero{padding:20px 17px}}
+.review-lv{display:flex;gap:5px;flex-wrap:wrap}.review-lv button{font-size:.74rem;padding:6px 9px;border-radius:999px;background:transparent;border:1px solid var(--line);color:var(--muted)}
+.review-lv button.active{background:var(--accent);border-color:var(--accent);color:#fff;font-weight:800}
