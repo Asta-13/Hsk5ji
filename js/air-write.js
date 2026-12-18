@@ -8,7 +8,9 @@ import { buildVocabulary, matchSentence, searchVocabulary, loadNotes, storeNote,
   let mode = 'draw', stream = null, landmarker = null, raf = 0;
   let painting = false, strokes = [], stroke = [], airStroke = null;
   let results = [], active = '', lastPoint = null, pinchActive = false, vocabulary = [], savedNotes = loadNotes();
-  let lastDetectionAt = 0, liveTimer = 0, recognitionController = null, liveRecognitionEnabled = true;\n  let recognitionRevision = 0, vocabularyPromise = null, sentenceSearchTimer = 0, sentenceSearchRevision = 0;\n  const recognitionCache = new Map(), LIVE_RECOGNITION_DELAY = 620;
+  let lastDetectionAt = 0, liveTimer = 0, recognitionController = null, liveRecognitionEnabled = true;
+  let recognitionRevision = 0, vocabularyPromise = null, sentenceSearchTimer = 0, sentenceSearchRevision = 0;
+  const recognitionCache = new Map(), LIVE_RECOGNITION_DELAY = 620;
   const MODEL_URL = 'https://storage.googleapis.com/mediapipe-models/hand_landmarker/hand_landmarker/float16/1/hand_landmarker.task';
   const WASM_URL = 'https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@0.10.14/wasm';
   const status = message => { $('awStatus').textContent = message; };
