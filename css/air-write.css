@@ -75,3 +75,22 @@
 
 /* Bolder ink and clearer partial-recognition choices */
 .aw-camera-results .aw-candidates button{font-weight:650;text-shadow:0 0 .2px currentColor}.aw-camera-results .aw-candidate-item{box-shadow:0 2px 5px #10243b12}.aw-stabilization input{touch-action:pan-y}
+
+
+/* Air Write 3D stroke-by-stroke assembly */
+.aw-3d-launch{border:1px solid #8bb5e4!important;background:#eaf3ff!important;color:#174d83!important;font-weight:800!important}
+.aw3d-overlay{position:fixed;inset:0;z-index:10000;display:grid;place-items:center;padding:clamp(8px,2vw,24px);background:#071321d9;backdrop-filter:blur(10px)}
+.aw3d-panel{width:min(1100px,100%);height:min(850px,94dvh);display:grid;grid-template-rows:auto minmax(0,1fr) auto;gap:12px;padding:clamp(12px,2vw,20px);border:1px solid #cbd8e6;border-radius:22px;background:#f7faff;color:#15283e;box-shadow:0 24px 90px #0008}
+.aw3d-head{display:flex;align-items:flex-start;justify-content:space-between;gap:12px}
+.aw3d-head h2{margin:0;font-size:clamp(1.1rem,3vw,1.6rem)}
+.aw3d-head p{margin:5px 0 0;color:#60748a;font-size:.88rem}
+.aw3d-close,.aw3d-actions button{min-height:42px;border:1px solid #d2dfec;border-radius:11px;padding:8px 13px;background:#fff;color:#24415f;font:700 .9rem system-ui;cursor:pointer}
+.aw3d-viewport{position:relative;min-height:0;overflow:hidden;border:1px solid #cbd9e8;border-radius:16px;background:radial-gradient(ellipse at 50% 35%,#fff,#e6eef8 75%);touch-action:none}
+.aw3d-viewport canvas{display:block;width:100%;height:100%;touch-action:none}
+.aw3d-hint{position:absolute;left:12px;right:12px;bottom:10px;margin:0;padding:8px 11px;border:1px solid #d5e1ed;border-radius:10px;background:#ffffffd9;color:#425b75;font-size:.8rem;text-align:center;pointer-events:none}
+.aw3d-foot{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.aw3d-status{margin:0;color:#36516d;font-size:.88rem;font-weight:700}
+.aw3d-actions{display:flex;gap:8px;flex-wrap:wrap}
+.aw3d-actions .aw3d-primary{background:#173d68;color:#fff;border-color:#173d68}
+.aw3d-actions button:disabled{opacity:.45;cursor:not-allowed}
+@media(max-width:620px){.aw3d-panel{height:96dvh;border-radius:16px}.aw3d-foot{align-items:stretch;display:grid}.aw3d-actions{display:grid;grid-template-columns:1fr 1fr}.aw3d-actions button{width:100%}.aw3d-status{min-height:2.5em}}

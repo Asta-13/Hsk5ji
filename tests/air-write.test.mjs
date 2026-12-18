@@ -6,7 +6,7 @@ const read = (p) => readFileSync(new URL('../' + p, import.meta.url), 'utf8');
 test('Air Write is discoverable from the main navigation and cached offline', () => {
   assert.match(read('index.html'), /href="air-write\.html"/);
   const sw = read('sw.js');
-  for (const asset of ['air-write.html','js/air-write.js','js/air-write-search.mjs','data/hsk5-official-vocab-batch1.json','css/air-write.css']) assert.ok(sw.includes(asset), asset);
+  for (const asset of ['air-write.html','js/air-write.js','js/air-write-search.mjs','js/air-write-3d.mjs','data/hsk5-official-vocab-batch1.json','css/air-write.css']) assert.ok(sw.includes(asset), asset);
 });
 
 test('Air Write keeps a no-camera drawing mode and camera hand tracking', () => {
@@ -134,4 +134,18 @@ test('Air Write uses thicker ink with a more responsive adaptive hand filter',()
  assert.match(js,/beta=\.004/);
  assert.match(js,/filteredVelocity\.x\*\.012/);
  assert.match(html,/id="stabilizationControl"[^>]*value="6"/);
+});
+
+
+test('Air Write offers a 3D stroke assembler that treats each drawn stroke as a separate movable piece',()=>{
+ const html=read('air-write.html'); const js=read('js/air-write.js'); const module=read('js/air-write-3d.mjs'); const css=read('css/air-write.css');
+ assert.match(html,/id="stroke3dBtn"/);
+ assert.match(js,/import \{ openStrokeAssembler \} from '\.\/air-write-3d\.mjs'/);
+ assert.match(js,/strokes\.filter\(points => points\.length > 1\)/);
+ assert.match(js,/openStrokeAssembler\(ink/);
+ assert.match(module,/TubeGeometry/);
+ assert.match(module,/Raycaster/);
+ assert.match(module,/function resetPieces/);
+ assert.match(module,/snapDistance/);
+ assert.match(css,/\.aw3d-overlay/);
 });
