@@ -109,3 +109,6 @@
 .aw-stage.camera-on .aw-camera-results{z-index:7}
 .aw-stage.camera-on .aw-gesture-lock{z-index:5}
 @media(max-width:620px){.aw-camera-quality{right:8px;top:43px}.aw-stage.aw-live3d-assembling .aw-live3d-canvas{touch-action:none}}
+
+.aw-live3d-progress{position:absolute;z-index:6;left:12px;bottom:54px;padding:7px 11px;border:1px solid #ffffffa6;border-radius:999px;background:#10263ddf;color:#fff;font-size:.78rem;font-weight:800;box-shadow:0 4px 16px #07132140;pointer-events:none}
+.aw-live3d-progress[hidden]{display:none!important}
