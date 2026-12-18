@@ -208,6 +208,18 @@ test('Air Write keeps drawing available when only one hand is detected',()=>{
  assert.match(js,/if\(leftHand\)/);
 });
 
+test('recognized Hanzi becomes a clean 3D glyph instead of a traced ink mesh',()=>{
+ const js=read('js/air-write.js');
+ const scene=read('js/air-write-3d-sentence.mjs');
+ assert.match(js,/const recognizedInkCount=strokes\.length-currentCharacterStart/);
+ assert.match(js,/live3d\.addCharacter\(character,recognizedInkCount\)/);
+ assert.match(scene,/function createGlyphTexture\(character\)/);
+ assert.match(scene,/ctx\.fillText\(character/);
+ assert.match(scene,/new THREE\.CanvasTexture\(canvas\)/);
+ assert.match(scene,/createRoundedTileGeometry\(124,124,22,12\)/);
+ assert.doesNotMatch(scene,/TubeGeometry|CatmullRomCurve3/);
+});
+
 test('Air Write supports a two-hand 3D Hanzi sentence workspace',()=>{
  const html=read('air-write.html');
  const js=read('js/air-write.js');
