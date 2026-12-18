@@ -151,38 +151,26 @@ test('Air Write offers a 3D stroke assembler that treats each drawn stroke as a 
 });
 
 
-test('Air Write live camera supports an overlaid 3D stroke layer and direct in-camera assembly',()=>{
- const js=read('js/air-write.js'); const html=read('air-write.html'); const css=read('css/air-write.css'); const module=read('js/air-write-live3d.mjs'); const sw=read('sw.js');
- assert.match(js,/createLiveStrokeLayer/);
- assert.ok(js.includes('live3d?.beginStroke'));
- assert.match(js,/live3d\?\.updateStroke/);
- assert.match(js,/live3d\.setAssemblyMode\(enabled\)/);
+test('Air Write camera uses a centered two-hand 3D Hanzi sentence layer',()=>{
+ const js=read('js/air-write.js'); const html=read('air-write.html'); const css=read('css/air-write.css'); const module=read('js/air-write-3d-sentence.mjs'); const sw=read('sw.js');
+ assert.match(js,/createHanziSentenceLayer/);
+ assert.match(js,/numHands: 2/);
+ assert.match(js,/live3d\.setSentenceMode\(enabled\)/);
+ assert.match(js,/live3d\.handControl\(/);
+ assert.match(js,/live3d\.addCharacter\(character,characterStrokes\)/);
  assert.match(js,/cameraPointToStage/);
-  assert.match(js, /width: \{ ideal: 1920, max: 2560 \}/);
  assert.match(js,/function optimizeCameraTrack/);
  assert.match(html,/id="cameraQuality"/);
+ assert.match(html,/Хоёр гарын 3D горим/);
  assert.match(css,/\.aw-live3d-canvas/);
- assert.match(module,/export function createLiveStrokeLayer/);
- assert.match(module,/TubeGeometry/);
- assert.match(module,/setAssemblyMode/);
- assert.match(module,/pointerdown/);
- assert.match(sw,/air-write-live3d\.mjs/);
- assert.match(module,/OrthographicCamera\(0,1,1,0,0\.1,3000\)/);
- assert.match(module,/camera\.position\.set\(cx\+Math\.sin\(viewYaw\)/);
- assert.match(module,/function buildStroke\(points\)/);
- assert.match(module,/TubeGeometry/);
+ assert.match(css,/\.aw-stage\.aw-live3d-sentence/);
+ assert.match(module,/export function createHanziSentenceLayer/);
+ assert.match(module,/function addCharacter\(character,strokes\)/);
+ assert.match(module,/function handControl\(x,y,pinch,active=true\)/);
+ assert.match(module,/function startDrag\(x,y\)/);
+ assert.match(module,/function removeCharacter\(\)/);
  assert.match(module,/MeshPhysicalMaterial/);
- assert.match(module,/clearcoat:\.9/);
- assert.match(module,/userData\.shadow/);
- assert.match(module,/viewYaw/);
- assert.match(module,/viewPitch/);
- assert.match(module,/viewZoom/);
- assert.match(module,/function onWheel/);
- assert.match(module,/function resetView/);
- assert.match(module,/data-view="zoom-in"/);
- assert.match(module,/data-view="zoom-out"/);
- assert.match(module,/function onMove\(event\)[\s\S]*?rotating/);
- assert.match(css,/\.aw-live3d-controls/);
+ assert.match(sw,/air-write-3d-sentence\.mjs/);
 });
 
 
