@@ -20,8 +20,8 @@ function walk(rel) {
 for (const n of readdirSync(join(root, 'data')).sort()) {
   if (n.endsWith('.json') && statSync(join(root, 'data', n)).isFile()) files.push(join('data', n));
 }
-// Hash every root HTML page as well as CSS/JS so direct-entry tools like Air Write
-// invalidate their offline shell when their markup changes.
+// Hash every root HTML page as well as CSS/JS so direct-entry pages invalidate
+// their offline shell when their markup changes.
 for (const n of readdirSync(root).sort()) {
   if (n.endsWith('.html') && statSync(join(root, n)).isFile()) files.push(n);
 }
