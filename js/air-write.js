@@ -114,7 +114,7 @@ import { buildVocabulary, matchSentence, searchVocabulary, searchPhraseMatches, 
     ]);
   }
   function clear() {
-    strokes = []; live3d?.clear(); painting = false; stroke = []; airStroke = null; lastPoint = null; lastRawPoint = null; lastPointAt = 0; pinchActive = false;
+    strokes = []; live3d?.setAssemblyMode(false); live3d?.clear(); $('stroke3dBtn').textContent = '🧩 Live 3D угсрах'; painting = false; stroke = []; airStroke = null; lastPoint = null; lastRawPoint = null; lastPointAt = 0; pinchActive = false;
     clearTimeout(liveTimer); invalidateRecognition(); $('penCursor').hidden = true;
     redraw(); results = []; active = '';
     $('candidates').innerHTML = '<span class="aw-empty">Самбар цэвэрлэгдлээ.</span>';
@@ -608,6 +608,7 @@ import { buildVocabulary, matchSentence, searchVocabulary, searchPhraseMatches, 
   $('stroke3dBtn').addEventListener('click', () => {
     if (stream && live3d) {
       const enabled = !live3d.isAssemblyMode();
+      if (enabled && !strokes.some(points => points.length > 1)) { status('Эхлээд камераар ханзаа хэд хэдэн зураасаар бичээрэй.'); return; }
       live3d.setAssemblyMode(enabled);
       $('stroke3dBtn').textContent = enabled ? '✍️ Live зурах горим' : '🧩 Live 3D угсрах';
       status(enabled ? '3D угсралт: өнгөт зураасуудыг камераар харагдаж буй самбар дээр чирж чиглүүлэгчтэй тааруулна.' : 'Live камер дээр дахин агаарт бичиж болно.');
