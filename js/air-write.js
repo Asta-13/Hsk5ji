@@ -389,10 +389,32 @@ import { buildVocabulary, matchSentence, searchVocabulary, searchPhraseMatches, 
             const cursor = $('penCursor'); cursor.hidden = false; cursor.style.left = point.x + 'px'; cursor.style.top = point.y + 'px'; cursor.classList.toggle('active', writing);
             if (writing) {
               if (!pinchActive) { beginNewInk(); airStroke = []; strokes.push(airStroke); }
+              // Bridge a brief landmark dropout when the hand returns quickly.
+              if (pinchActive && airStroke?.length && lastPointAt && now - lastPointAt > 55 && now - lastPointAt < 145) {
+                const previous = airStroke[airStroke.length - 1];
+                const gap = Math.hypot(point.x - previous.x, point.y - previous.y);
+                if (gap < 125) {
+                  const steps = Math.min(4, Math.max(1, Math.ceil(gap / 28)));
+                  for (let i = 1; i < steps; i++) appendPoint(airStroke, { x: previous.x + (point.x - previous.x) * i / steps, y: previous.y + (point.y - previous.y) * i / steps });
+                }
+              }
               if (appendPoint(airStroke, point)) drawLatestPoint(airStroke);
-            } else { if (pinchActive) scheduleLiveRecognition(); airStroke = null; cursor.classList.remove('active'); }
-            pinchActive = writing; lastPoint = point;
-          } else { if (pinchActive) scheduleLiveRecognition(); airStroke = null; pinchActive = false; lastPoint = null; $('penCursor').hidden = true; }
+            } else {
+              if (pinchActive) scheduleLiveRecognition();
+              airStroke = null; cursor.classList.remove('active');
+            }
+            pinchActive = writing; lastPoint = point; lastPointAt = writing ? now : 0; lastHandSeenAt = now;
+          } else {
+            // Ignore a few missed frames during quick movement instead of ending the stroke.
+            if (pinchActive && lastHandSeenAt && now - lastHandSeenAt < 125) {
+              $('penCursor').hidden = false;
+              $('penCursor').classList.add('active');
+            } else {
+              if (pinchActive) scheduleLiveRecognition();
+              airStroke = null; pinchActive = false; lastPoint = null; lastPointAt = 0;
+              $('penCursor').hidden = true;
+            }
+          }
         } catch (error) {
           cancelAnimationFrame(raf); raf = 0;
           if (landmarkerDelegate !== 'CPU') {
