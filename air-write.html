@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="mn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#081321">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline'; connect-src 'self' https://inputtools.google.com https://cdn.jsdelivr.net; img-src 'self' data: blob:; media-src 'self' blob:; worker-src 'self' blob:; object-src 'none'; base-uri 'self'">
+<title>Air Write · HSK 5жи</title>
+<link rel="stylesheet" href="css/style.css">
+<link rel="stylesheet" href="css/experience-system.css">
+<link rel="stylesheet" href="css/air-write.css">
+<script type="module" src="js/air-write.js"></script>
+</head>
+<body class="airwrite-page">
+<header class="aw-head"><a href="index.html">← HSK 5жи</a><div><span>汉字 · AIR WRITE</span><h1>Агаарт бичээд хайх</h1><p>Хуруугаараа агаарт эсвэл дэлгэцэн дээр ханз бичээрэй.</p></div></header>
+<main class="aw-main">
+<section class="aw-card">
+ <div class="aw-toolbar"><div><b>Бичих самбар</b><small id="awStatus" role="status">Камергүйгээр шууд зурж болно.</small></div><div class="aw-actions"><button id="cameraBtn" type="button">📷 Камер асаах</button><button id="clearBtn" type="button" class="secondary">Цэвэрлэх</button></div></div>
+ <div class="aw-stage" id="stage">
+  <canvas id="drawCanvas" width="900" height="520" aria-label="Ханз зурах самбар"></canvas>
+  <video id="camera" playsinline muted></video>
+  <div class="aw-hint" id="awHint">Энд хуруугаараа эсвэл mouse-аар ханзаа зурна уу</div>
+  <span class="aw-live" id="liveDot" hidden>● LIVE</span>
+ </div>
+ <div class="aw-toolbar aw-bottom"><div class="aw-modes"><button id="drawMode" class="active" type="button">✍️ Дэлгэцээр зурах</button><button id="airMode" type="button">☝️ Агаарт бичих</button></div><button id="recognizeBtn" type="button" class="primary">Ханз таних →</button></div>
+ <p class="aw-note">Камерын дүрс таны төхөөрөмж дээр боловсруулагдана. Зөвхөн таних хүсэлт илгээх үед зурсан мөр Google Input Tools руу явна.</p>
+</section>
+<section class="aw-card aw-results">
+ <div class="aw-result-head"><div><b>Танигдсан ханз</b><small id="resultStatus">Зураад “Ханз таних” дээр дараарай.</small></div><button id="searchBtn" type="button" disabled>HSK сангаас хайх</button></div>
+ <div id="candidates" class="aw-candidates"><span class="aw-empty">Таны бичсэн ханз энд гарч ирнэ.</span></div>
+ <div id="dictionary" class="aw-dictionary" hidden></div>
+</section>
+</main>
+</body>
+</html>
