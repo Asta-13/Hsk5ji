@@ -123,3 +123,18 @@
 .aw-stage.aw-live3d-assembling .aw-live3d-canvas:active{cursor:grabbing}
 .aw-live3d-progress{max-width:calc(100% - 24px);white-space:normal}
 @media(max-width:620px){.aw-live3d-controls{top:82px;right:8px;gap:5px;padding:5px}.aw-live3d-controls button{width:36px;height:36px}.aw-live3d-progress{left:8px;bottom:48px;font-size:.72rem}}
+
+/* Two-hand 3D Hanzi sentence mode */
+.aw-stage.aw-live3d-sentence.aw-live3d-active canvas#drawCanvas{opacity:.68!important;z-index:4;pointer-events:none}
+.aw-stage.aw-live3d-sentence .aw-live3d-canvas{z-index:3;pointer-events:auto}
+.aw-stage.aw-live3d-sentence .aw-camera-results{z-index:8}
+.aw-right-hand-cursor{position:absolute;z-index:9;width:38px;height:38px;display:grid;place-items:center;border:2px solid #58c8ff;border-radius:50%;background:#0c315dcc;color:#fff;font:800 .62rem system-ui;transform:translate(-50%,-50%);box-shadow:0 0 0 7px #58c8ff28,0 0 24px #58c8ff88;pointer-events:none;transition:background .08s ease,border-color .08s ease}
+.aw-right-hand-cursor[hidden]{display:none!important}
+.aw-right-hand-cursor.is-pinching{background:#0c8d70e8;border-color:#8dffcf;box-shadow:0 0 0 9px #25c99535,0 0 28px #25c995aa}
+.aw-right-hand-cursor span{letter-spacing:.04em}
+.aw-hanzi-sentence-hud{position:absolute;z-index:8;top:12px;left:12px;display:grid;gap:3px;padding:9px 12px;border:1px solid #ffffff80;border-radius:13px;background:#0b2038d9;color:#fff;box-shadow:0 6px 22px #06172b55;pointer-events:none}
+.aw-hanzi-sentence-hud[hidden]{display:none!important}
+.aw-hanzi-sentence-hud b{font-size:.68rem;letter-spacing:.14em;color:#83d5ff}
+.aw-hanzi-sentence-hud span{font-size:.95rem;font-weight:800}
+.aw-hanzi-sentence-hud small{font-size:.68rem;color:#d3e4f4}
+@media(max-width:620px){.aw-right-hand-cursor{width:32px;height:32px}.aw-hanzi-sentence-hud{top:7px;left:7px;padding:7px 9px}.aw-hanzi-sentence-hud small{max-width:210px}}
