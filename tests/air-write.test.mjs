@@ -30,6 +30,6 @@ test('Air Write camera permission is user initiated and camera stream stops on p
 test('Air Write Content Security Policy permits the hand tracking module but not arbitrary origins', () => {
   const html = read('air-write.html');
   assert.match(html, /script-src 'self' https:\/\/cdn\.jsdelivr\.net/);
-  assert.match(html, /connect-src 'self' https:\/\/inputtools\.google\.com https:\/\/cdn\.jsdelivr\.net/);
+  assert.match(html, /connect-src 'self' https:\/\/inputtools\.google\.com https:\/\/cdn\.jsdelivr\.net https:\/\/storage\.googleapis\.com/);
   assert.match(html, /object-src 'none'/);
 });
