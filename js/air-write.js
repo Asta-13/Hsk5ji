@@ -405,7 +405,8 @@ import { buildVocabulary, matchSentence, searchVocabulary, searchPhraseMatches, 
         live3d ||= createLiveStrokeLayer(stage);
         live3d.setEnabled(true);
         live3d.syncStrokes(strokes);
-      } catch (error) { live3d = null; status('3D давхарга энэ төхөөрөмж дээр ажиллахгүй байна. Камерын 2D горимоор үргэлжлүүлнэ.'); }
+        stage.classList.add('aw-live3d-active');
+      } catch (error) { live3d = null; stage.classList.remove('aw-live3d-active'); status('3D давхарга энэ төхөөрөмж дээр ажиллахгүй байна. Камерын 2D горимоор үргэлжлүүлнэ.'); }
       stage.classList.add('camera-on'); $('liveDot').hidden = false; $('cameraQuality').hidden = false; $('awHint').hidden = true;
       mode = 'air'; $('airMode').classList.add('active'); $('drawMode').classList.remove('active');
       await createLandmarker(landmarkerDelegate === 'CPU');
@@ -558,7 +559,7 @@ import { buildVocabulary, matchSentence, searchVocabulary, searchPhraseMatches, 
               live3d?.updateStroke(strokes.length-1, airStroke);
               scheduleLiveRecognition();
             } else {
-              if (pinchActive) { live3d?.finishStroke(strokes.length-1); scheduleLiveRecognition(); redraw(); }
+              if (pinchActive) { if (!live3d?.isAssemblyMode()) live3d?.finishStroke(strokes.length-1); scheduleLiveRecognition(); redraw(); }
               airStroke=null; cursor.classList.remove('active');
             }
             pinchActive=writing; lastPoint=writing?point:null; lastRawPoint=raw;
@@ -567,7 +568,7 @@ import { buildVocabulary, matchSentence, searchVocabulary, searchPhraseMatches, 
             if (pinchActive && lastHandSeenAt && now-lastHandSeenAt<350 && !drawingLocked) {
               $('penCursor').hidden=false; $('penCursor').classList.add('active');
             } else {
-              if (pinchActive) { live3d?.finishStroke(strokes.length-1); scheduleLiveRecognition(); }
+              if (pinchActive) { if (!live3d?.isAssemblyMode()) live3d?.finishStroke(strokes.length-1); scheduleLiveRecognition(); }
               airStroke=null; pinchActive=false; lastPoint=null; lastRawPoint=null; lastPointAt=0;
               $('penCursor').hidden=true;
             }
@@ -588,7 +589,7 @@ import { buildVocabulary, matchSentence, searchVocabulary, searchPhraseMatches, 
     if (stream) stream.getTracks().forEach(track => track.stop());
     stream = null; video.pause(); video.srcObject = null; lastVideoTime = -1; lastFrameTimestamp = 0;
     live3d?.setAssemblyMode(false); live3d?.setEnabled(false);
-    stage.classList.remove('camera-on'); $('liveDot').hidden = true; $('cameraQuality').hidden = true;
+    stage.classList.remove('camera-on','aw-live3d-active'); $('liveDot').hidden = true; $('cameraQuality').hidden = true;
     $('stroke3dBtn').textContent = '🧩 3D зураас эвлүүлэх';
     airStroke = null; pinchActive = false; lastPoint = null; lastRawPoint = null; lastPointAt = 0; resetStabilizer(); $('penCursor').hidden = true;
     if (mode === 'air') mode = 'draw';
