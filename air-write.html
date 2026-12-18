@@ -22,9 +22,10 @@
   <div class="aw-hint" id="awHint">Энд хуруугаараа эсвэл mouse-аар ханзаа зурна уу</div>
   <span class="aw-live" id="liveDot" hidden>● LIVE</span>
   <span class="aw-pen-cursor" id="penCursor" hidden aria-hidden="true"></span>
+  <div class="aw-camera-results" aria-label="Камерын доорх ханзны үр дүн"><small id="resultStatus" aria-live="polite">Зураад ханзаа танина уу.</small><div id="candidates" class="aw-candidates"><span class="aw-empty">Танигдсан ханз энд гарна.</span></div></div>
  </div>
  <div class="aw-toolbar aw-bottom"><div class="aw-modes"><button id="drawMode" class="active" type="button">✍️ Дэлгэцээр зурах</button><button id="airMode" type="button">☝️ Агаарт бичих</button></div><div class="aw-recognition-tools"><label class="aw-live-toggle"><input id="liveRecognizeToggle" type="checkbox" checked> <span>⚡ Зурах үед автоматаар таних</span></label><button id="recognizeBtn" type="button" class="primary">Ханз таних →</button></div></div>
- <p class="aw-note">Камерын дүрс таны төхөөрөмж дээр боловсруулагдана. Автомат танилт асаалттай үед зурсан мөрийг 0.62 секунд завсарласны дараа Google Input Tools руу илгээнэ. Видео дүрс илгээгдэхгүй.</p>
+ <p class="aw-note">Камерын дүрс таны төхөөрөмж дээр боловсруулагдана. Автомат танилт асаалттай үед зурсан мөрийг 0.42 секунд завсарласны дараа Google Input Tools руу илгээнэ. Видео дүрс илгээгдэхгүй.</p>
  <div class="aw-text-search">
   <div class="aw-search-heading"><div><span class="aw-search-kicker">SMART HANZI SEARCH</span><b>Ханз, үг, өгүүлбэрийн ухаалаг хайлт</b><small>Ханз эсвэл үгээ оруул. Өгүүлбэр бол үгсэд нь автоматаар задалж, HSK түвшин болон Монгол орчуулгыг харуулна.</small></div><span class="aw-search-pulse">● LIVE</span></div>
   <div class="aw-search-entry"><textarea id="sentenceInput" rows="2" maxlength="500" placeholder="汉字 / 中文词语 / 我今天想学习中文。" lang="zh" aria-label="Хятад ханз, үг эсвэл өгүүлбэр хайх"></textarea><div class="aw-search-actions"><button id="sentenceSearchBtn" type="button" class="primary">Ухаалгаар хайх <span>→</span></button><button id="clearSearchBtn" type="button" class="aw-clear-search">Арилгах</button></div></div>
@@ -33,8 +34,7 @@
  </div>
 </section>
 <section class="aw-card aw-results">
- <div class="aw-result-head"><div><b>Танигдсан ханз</b><small id="resultStatus">Зураад “Ханз таних” дээр дараарай.</small></div><button id="searchBtn" type="button" disabled>HSK сангаас хайх</button></div>
- <div id="candidates" class="aw-candidates"><span class="aw-empty">Таны бичсэн ханз энд гарч ирнэ.</span></div>
+ <div class="aw-result-head"><div><b>Ханзны тайлбар ба HSK үгс</b><small>Камерын доорх ханзаа сонгоод үгсийг өгүүлбэртээ нэмээрэй.</small></div><button id="searchBtn" type="button" disabled>HSK сангаас хайх</button></div>
  <div id="dictionary" class="aw-dictionary" hidden></div>
 </section>
 <section class="aw-card aw-notes" id="notesPanel"><div class="aw-result-head"><div><b>Миний тэмдэглэл</b><small>Хайсан үг, өгүүлбэрийн тайлбар, жишээг хадгал.</small></div></div>

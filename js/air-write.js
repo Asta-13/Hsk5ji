@@ -11,13 +11,13 @@ import { buildVocabulary, matchSentence, searchVocabulary, loadNotes, storeNote,
   let lastDetectionAt = 0, liveTimer = 0, recognitionController = null, liveRecognitionEnabled = true;
   let recognitionRevision = 0, vocabularyPromise = null, sentenceSearchTimer = 0, sentenceSearchRevision = 0, dictionarySearchRevision = 0;
   let landmarkerDelegate = 'GPU', cameraRecovering = false, lastVideoTime = -1, lastFrameTimestamp = 0, visionTasks = null;
-  const recognitionCache = new Map(), LIVE_RECOGNITION_DELAY = 620;
+  const recognitionCache = new Map(), LIVE_RECOGNITION_DELAY = 420;
   const MODEL_URL = 'https://storage.googleapis.com/mediapipe-models/hand_landmarker/hand_landmarker/float16/1/hand_landmarker.task';
   const WASM_URL = 'https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@0.10.14/wasm';
   const status = message => { $('awStatus').textContent = message; };
 
   function fit() {
-    const rect = canvas.getBoundingClientRect(), dpr = Math.min(window.devicePixelRatio || 1, 2);
+    const rect = canvas.getBoundingClientRect(), dpr = Math.min(window.devicePixelRatio || 1, 1.5);
     canvas.width = Math.max(1, Math.round(rect.width * dpr));
     canvas.height = Math.max(1, Math.round(rect.height * dpr));
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
@@ -37,9 +37,9 @@ import { buildVocabulary, matchSentence, searchVocabulary, loadNotes, storeNote,
   }
   function appendPoint(points, p) {
     const prev = points[points.length - 1];
-    if (prev && Math.hypot(p.x - prev.x, p.y - prev.y) <= 1.25) return false;
+    if (prev && Math.hypot(p.x - prev.x, p.y - prev.y) <= .9) return false;
     points.push(p);
-    if (points.length > 1600) points.shift();
+    if (points.length > 1800) points.splice(0, points.length - 1600);
     return true;
   }
   function drawLatestPoint(points) {
@@ -49,7 +49,7 @@ import { buildVocabulary, matchSentence, searchVocabulary, loadNotes, storeNote,
     }
     const a = points[points.length - 2], b = points[points.length - 1];
     ctx.beginPath(); ctx.moveTo(a.x, a.y); ctx.lineTo(b.x, b.y); ctx.strokeStyle = '#182b40';
-    ctx.lineWidth = 6.5; ctx.lineCap = 'round'; ctx.lineJoin = 'round'; ctx.stroke();
+    ctx.lineWidth = 5.8; ctx.lineCap = 'round'; ctx.lineJoin = 'round'; ctx.stroke();
   }
   function scheduleLiveRecognition() {
     if (!liveRecognitionEnabled || !strokes.some(points => points.length >= 3)) return;
@@ -152,8 +152,20 @@ import { buildVocabulary, matchSentence, searchVocabulary, loadNotes, storeNote,
     $('resultStatus').textContent = results.length ? (isLive ? '⚡ Live танилт · Ханзаа сонгоно уу.' : 'Тохирох ханзнаас сонгоно уу.') : 'Ханз танигдсангүй. Илүү тод, том зурж дахин оролдоорой.';
     const list=$('candidates'); list.replaceChildren();
     if(!results.length){const empty=document.createElement('span');empty.className='aw-empty';empty.textContent='Ханз танигдсангүй.';list.append(empty);}
-    results.forEach((character,index)=>{const button=document.createElement('button');button.type='button';button.lang='zh';button.dataset.candidate=String(index);button.textContent=character;button.addEventListener('click',()=>select(results[index]));list.append(button);});
+    results.forEach((character,index)=>{const group=document.createElement('span');group.className='aw-candidate-item';const button=document.createElement('button');button.type='button';button.lang='zh';button.dataset.candidate=String(index);button.textContent=character;button.setAttribute('aria-label',character+' сонгох');button.addEventListener('click',()=>select(results[index]));const add=document.createElement('button');add.type='button';add.className='aw-candidate-add';add.textContent='＋';add.title='Өгүүлбэрт нэмэх';add.setAttribute('aria-label',character+' өгүүлбэрт нэмэх');add.addEventListener('click',()=>appendToSentence(character));group.append(button,add);list.append(group);});
     $('searchBtn').disabled = !results.length;
+  }
+  function appendToSentence(value) {
+    const input = $('sentenceInput');
+    const start = input.selectionStart ?? input.value.length;
+    const end = input.selectionEnd ?? input.value.length;
+    input.value = input.value.slice(0, start) + value + input.value.slice(end);
+    input.focus();
+    const caret = start + value.length;
+    input.setSelectionRange(caret, caret);
+    clearTimeout(sentenceSearchTimer);
+    ++sentenceSearchRevision;
+    searchSentence();
   }
   function select(character) {
     active = character;
@@ -184,9 +196,11 @@ import { buildVocabulary, matchSentence, searchVocabulary, loadNotes, storeNote,
       const level=document.createElement('span'); level.textContent='HSK '+item.level; line.append(word,level);
       const py=document.createElement('small'); py.textContent=item.pinyin||'';
       const mn=document.createElement('p'); mn.textContent=item.translation||'Монгол орчуулга одоогоор алга.';
-      const save=document.createElement('button'); save.type='button'; save.className='aw-inline-save'; save.textContent='✎ Тэмдэглэл нэмэх';
+      const actions=document.createElement('div'); actions.className='aw-word-actions';
+      const add=document.createElement('button'); add.type='button'; add.className='aw-inline-add'; add.textContent='＋ Өгүүлбэрт нэмэх'; add.addEventListener('click',()=>appendToSentence(item.word));
+      const save=document.createElement('button'); save.type='button'; save.className='aw-inline-save'; save.textContent='✎ Тэмдэглэл';
       save.addEventListener('click',()=>{$('noteTarget').value=item.word;$('noteText').focus();$('notesPanel').scrollIntoView({behavior:'smooth',block:'center'});});
-      card.append(line,py,mn,save); container.append(card);
+      actions.append(add,save); card.append(line,py,mn,actions); container.append(card);
     });
   }
   async function searchDictionary() {

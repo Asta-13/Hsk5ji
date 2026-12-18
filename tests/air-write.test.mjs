@@ -22,7 +22,7 @@ test('Air Write keeps a no-camera drawing mode and camera hand tracking', () => 
   assert.match(js, /air-write-search\.mjs/);
   assert.match(js, /getCoalescedEvents/);
   assert.match(js, /scheduleLiveRecognition/);
-  assert.match(js, /LIVE_RECOGNITION_DELAY = 620/);
+  assert.match(js, /LIVE_RECOGNITION_DELAY = 420/);
   assert.match(js, /recognitionCache/);
   assert.match(js, /recognitionRevision/);
   assert.match(js, /function invalidateRecognition\(\)/);
@@ -67,4 +67,19 @@ test('Air Write falls back to CPU and provides actionable camera diagnostics', (
   assert.match(js, /if \(!vocabularyPromise\) vocabularyPromise =/);
   assert.match(js, /clearSearchBtn/);
   assert.match(js, /data-search-query/);
+});
+
+test('Air Write places recognition candidates at the camera bottom and supports one-tap sentence building', () => {
+  const html = read('air-write.html');
+  const js = read('js/air-write.js');
+  const css = read('css/air-write.css');
+  assert.match(html, /class="aw-camera-results"/);
+  assert.match(html, /id="resultStatus"/);
+  assert.match(js, /function appendToSentence\(value\)/);
+  assert.match(js, /className='aw-candidate-add'/);
+  assert.match(js, /className='aw-inline-add'/);
+  assert.match(css, /\.aw-camera-results/);
+  assert.match(css, /\.aw-camera-results\{pointer-events:none;/);
+  assert.match(js, /LIVE_RECOGNITION_DELAY = 420/);
+  assert.match(js, /Math\.min\(window\.devicePixelRatio \|\| 1, 1\.5\)/);
 });

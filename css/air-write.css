@@ -40,3 +40,19 @@
  .aw-search-shortcuts{gap:6px}
  .aw-dictionary-head{align-items:flex-start;flex-direction:column;gap:3px}
 }
+
+/* Live recognition overlay and faster sentence composition */
+.aw-stage{isolation:isolate}
+.aw-camera-results{pointer-events:none;position:absolute;z-index:6;left:10px;right:10px;bottom:10px;display:grid;gap:5px;padding:9px 10px;border:1px solid #ffffff9c;border-radius:14px;background:#f8fbf2eF;backdrop-filter:blur(12px);box-shadow:0 5px 22px #10243b24;max-height:34%;overflow:auto;pointer-events:none}
+.aw-camera-results>small{font-size:.72rem;font-weight:700;color:#344c64;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.aw-camera-results .aw-candidates{pointer-events:auto;margin:0;display:flex;gap:7px;flex-wrap:nowrap;overflow-x:auto;overscroll-behavior-x:contain;padding:2px 0 4px}
+.aw-candidate-item{display:inline-flex;align-items:center;flex:0 0 auto;gap:2px;border:1px solid #d4e0ec;border-radius:11px;background:#fff;overflow:hidden}
+.aw-camera-results .aw-candidates button{min-width:42px;min-height:46px;padding:4px 7px;border:0;border-radius:0;background:transparent;font-size:1.7rem}
+.aw-camera-results .aw-candidates button.selected{background:#e4f0ff;box-shadow:inset 0 0 0 2px #3675c5}
+.aw-camera-results .aw-candidates .aw-candidate-add{min-width:28px;min-height:36px;padding:0 6px;border-left:1px solid #e1e8f0;color:#1761a7;font:700 1rem/1 sans-serif}
+.aw-word-actions{display:flex;gap:7px;flex-wrap:wrap;margin-top:4px}
+.aw-word-actions button{min-height:36px;padding:7px 10px;border:1px solid #d8e2ed;border-radius:9px;background:#f5f8fc;color:#234b73;font:600 .82rem/1.2 system-ui,sans-serif}
+.aw-word-actions .aw-inline-add{background:#eaf3ff;border-color:#c9ddf4;color:#155b9c}
+.aw-word-actions .aw-inline-save{background:transparent;color:#5a6b7c}
+.aw-camera-results .aw-empty{color:#60758b;font-size:.8rem;padding:5px}
+@media(max-width:620px){.aw-camera-results{left:7px;right:7px;bottom:7px;padding:7px 8px;max-height:31%}.aw-camera-results .aw-candidates button{min-width:38px;min-height:42px;font-size:1.55rem}}
