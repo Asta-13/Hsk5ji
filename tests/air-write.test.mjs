@@ -170,7 +170,8 @@ test('Air Write camera uses a centered two-hand 3D Hanzi sentence layer',()=>{
  assert.match(module,/function startDrag\(x,y\)/);
  assert.match(module,/function removeCharacter\(\)/);
  assert.match(module,/MeshPhysicalMaterial/);
- assert.match(module,/RoundedBoxGeometry/);
+ assert.match(module,/createRoundedTileGeometry/);
+ assert.match(module,/ExtrudeGeometry/);
  assert.match(module,/CanvasTexture/);
  assert.match(module,/ctx\.fillText\(character/);
  assert.doesNotMatch(module,/TubeGeometry|CatmullRomCurve3/);
