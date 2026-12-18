@@ -8,6 +8,7 @@ import { buildVocabulary, matchSentence, loadNotes, storeNote, removeNote } from
   let mode = 'draw', stream = null, landmarker = null, raf = 0;
   let painting = false, strokes = [], stroke = [], airStroke = null;
   let results = [], active = '', lastPoint = null, pinchActive = false, vocabulary = [], savedNotes = loadNotes();
+  let lastDetectionAt = 0, liveTimer = 0, recognitionController = null, liveRecognitionEnabled = true;
   const MODEL_URL = 'https://storage.googleapis.com/mediapipe-models/hand_landmarker/hand_landmarker/float16/1/hand_landmarker.task';
   const WASM_URL = 'https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@0.10.14/wasm';
   const status = message => { $('awStatus').textContent = message; };
@@ -33,8 +34,24 @@ import { buildVocabulary, matchSentence, loadNotes, storeNote, removeNote } from
   }
   function appendPoint(points, p) {
     const prev = points[points.length - 1];
-    if (!prev || Math.hypot(p.x - prev.x, p.y - prev.y) > 1.5) points.push(p);
+    if (prev && Math.hypot(p.x - prev.x, p.y - prev.y) <= 1.25) return false;
+    points.push(p);
     if (points.length > 1600) points.shift();
+    return true;
+  }
+  function drawLatestPoint(points) {
+    if (points.length < 2) {
+      const p = points[0]; if (!p) return;
+      ctx.beginPath(); ctx.arc(p.x, p.y, 3.2, 0, Math.PI * 2); ctx.fillStyle = '#182b40'; ctx.fill(); return;
+    }
+    const a = points[points.length - 2], b = points[points.length - 1];
+    ctx.beginPath(); ctx.moveTo(a.x, a.y); ctx.lineTo(b.x, b.y); ctx.strokeStyle = '#182b40';
+    ctx.lineWidth = 6.5; ctx.lineCap = 'round'; ctx.lineJoin = 'round'; ctx.stroke();
+  }
+  function scheduleLiveRecognition() {
+    if (!liveRecognitionEnabled || !strokes.some(points => points.length >= 3)) return;
+    clearTimeout(liveTimer);
+    liveTimer = setTimeout(() => recognize({ live: true }), 900);
   }
   function pointerPoint(e) {
     const r = canvas.getBoundingClientRect();
@@ -43,14 +60,15 @@ import { buildVocabulary, matchSentence, loadNotes, storeNote, removeNote } from
   canvas.addEventListener('pointerdown', e => {
     if (mode !== 'draw') return;
     canvas.setPointerCapture(e.pointerId);
-    painting = true; stroke = []; strokes.push(stroke); appendPoint(stroke, pointerPoint(e)); redraw();
+    painting = true; stroke = []; strokes.push(stroke); appendPoint(stroke, pointerPoint(e)); drawLatestPoint(stroke);
   });
   canvas.addEventListener('pointermove', e => {
     if (!painting) return;
-    appendPoint(stroke, pointerPoint(e)); redraw();
+    const events = typeof e.getCoalescedEvents === 'function' ? e.getCoalescedEvents() : [e];
+    events.forEach(event => { if (appendPoint(stroke, pointerPoint(event))) drawLatestPoint(stroke); });
   });
   ['pointerup', 'pointercancel', 'lostpointercapture'].forEach(name =>
-    canvas.addEventListener(name, () => { painting = false; stroke = []; })
+    canvas.addEventListener(name, () => { const hadInk = painting && stroke.length >= 3; painting = false; stroke = []; if (hadInk) scheduleLiveRecognition(); })
   );
 
   function normalizedStrokes() {
@@ -62,32 +80,45 @@ import { buildVocabulary, matchSentence, loadNotes, storeNote, removeNote } from
   }
   function clear() {
     strokes = []; painting = false; stroke = []; airStroke = null; lastPoint = null; pinchActive = false;
+    clearTimeout(liveTimer); if (recognitionController) recognitionController.abort(); $('penCursor').hidden = true;
     redraw(); results = []; active = '';
     $('candidates').innerHTML = '<span class="aw-empty">Самбар цэвэрлэгдлээ.</span>';
     $('searchBtn').disabled = true; $('dictionary').hidden = true;
     $('resultStatus').textContent = 'Зураад “Ханз таних” дээр дараарай.';
   }
-  async function recognize() {
+  async function recognize({ live = false } = {}) {
+    clearTimeout(liveTimer);
     const ink = normalizedStrokes();
-    if (!ink.length) { $('resultStatus').textContent = 'Эхлээд ханз зурна уу.'; return; }
-    $('recognizeBtn').disabled = true; $('resultStatus').textContent = 'Таних гэж байна…';
+    if (!ink.length) { if (!live) $('resultStatus').textContent = 'Эхлээд ханз зурна уу.'; return; }
+    if (recognitionController) recognitionController.abort();
+    const controller = new AbortController(); recognitionController = controller;
+    if (!live) $('recognizeBtn').disabled = true;
+    $('resultStatus').textContent = live ? '⚡ Google Input Tools-д зурсан мөрийг таньж байна…' : 'Таних гэж байна…';
     try {
       const response = await fetch('https://inputtools.google.com/request?itc=zh-t-i0-handwrit&app=demopage', {
-        method: 'POST', headers: { 'Content-Type': 'application/json' },
+        method: 'POST', headers: { 'Content-Type': 'application/json' }, signal: controller.signal,
         body: JSON.stringify({ input_type: 0, requests: [{ writing_guide: { width: 1000, height: 1000 }, ink, language: 'zh', pre_context: '', max_num_results: 8 }] })
       });
       if (!response.ok) throw new Error('HTTP ' + response.status);
       const data = await response.json();
       if (data[0] !== 'SUCCESS') throw new Error('Recognition service rejected the request');
+      if (controller.signal.aborted) return;
       results = (data[1]?.[0]?.[1] || []).map(item => item[0]).filter(Boolean);
-      renderCandidates();
+      renderCandidates(live);
+      $('resultStatus').textContent = results.length
+        ? (live ? '⚡ Live танилт · Тохирох ханзыг сонгоно уу.' : 'Тохирох ханзнаас сонгоно уу.')
+        : 'Ханз танигдсангүй. Илүү тод, том зурж дахин оролдоорой.';
     } catch (error) {
-      $('resultStatus').textContent = 'Ханз таних үйлчилгээ холбогдсонгүй. Интернэт эсвэл VPN-ээ шалгаад дахин оролдоно уу.';
-      $('candidates').innerHTML = '<span class="aw-empty">Таних сервер түр боломжгүй байна. Дэлгэцээр зурсан мөр устахгүй.</span>';
-    } finally { $('recognizeBtn').disabled = false; }
+      if (error.name === 'AbortError') return;
+      if (!live) $('resultStatus').textContent = 'Ханз таних үйлчилгээ холбогдсонгүй. Интернэт эсвэл VPN-ээ шалгаад дахин оролдоно уу.';
+      $('candidates').innerHTML = '<span class="aw-empty">Google Input Tools түр боломжгүй байна. Зурсан мөр хадгалагдсан.</span>';
+    } finally {
+      if (recognitionController === controller) recognitionController = null;
+      if (!live) $('recognizeBtn').disabled = false;
+    }
   }
-  function renderCandidates() {
-    $('resultStatus').textContent = results.length ? 'Тохирох ханзнаас сонгоно уу.' : 'Ханз танигдсангүй. Илүү тод, том зурж дахин оролдоорой.';
+  function renderCandidates(isLive = false) {
+    $('resultStatus').textContent = results.length ? (isLive ? '⚡ Live танилт · Тохирох ханзыг сонгоно уу.' : 'Тохирох ханзнаас сонгоно уу.') : 'Ханз танигдсангүй. Илүү тод, том зурж дахин оролдоорой.';
     $('candidates').innerHTML = results.map((c, i) => '<button type="button" data-candidate="' + i + '" lang="zh">' + c + '</button>').join('') || '<span class="aw-empty">Ханз танигдсангүй.</span>';
     $('searchBtn').disabled = !results.length;
     $('candidates').querySelectorAll('button').forEach(button =>
@@ -215,7 +246,9 @@ import { buildVocabulary, matchSentence, loadNotes, storeNote, removeNote } from
     cancelAnimationFrame(raf);
     const loop = () => {
       if (!stream) return;
-      if (landmarker && video.readyState >= 2) {
+      const now = performance.now();
+      if (landmarker && video.readyState >= 2 && now - lastDetectionAt >= 1000 / 30) {
+        lastDetectionAt = now;
         try {
           const output = landmarker.detectForVideo(video, performance.now());
           const landmarks = output.landmarks?.[0];
@@ -224,14 +257,15 @@ import { buildVocabulary, matchSentence, loadNotes, storeNote, removeNote } from
             const distance = Math.hypot(indexTip.x - thumbTip.x, indexTip.y - thumbTip.y);
             const rect = canvas.getBoundingClientRect();
             const raw = { x: (1 - indexTip.x) * rect.width, y: indexTip.y * rect.height };
-            const point = lastPoint ? { x: lastPoint.x * .55 + raw.x * .45, y: lastPoint.y * .55 + raw.y * .45 } : raw;
+            const point = lastPoint ? { x: lastPoint.x * .65 + raw.x * .35, y: lastPoint.y * .65 + raw.y * .35 } : raw;
             const writing = pinchActive ? distance < .075 : distance < .045;
+            const cursor = $('penCursor'); cursor.hidden = false; cursor.style.left = point.x + 'px'; cursor.style.top = point.y + 'px'; cursor.classList.toggle('active', writing);
             if (writing) {
               if (!pinchActive) { airStroke = []; strokes.push(airStroke); }
-              appendPoint(airStroke, point); redraw();
-            } else { airStroke = null; }
+              if (appendPoint(airStroke, point)) drawLatestPoint(airStroke);
+            } else { if (pinchActive) scheduleLiveRecognition(); airStroke = null; cursor.classList.remove('active'); }
             pinchActive = writing; lastPoint = point;
-          } else { airStroke = null; pinchActive = false; lastPoint = null; }
+          } else { if (pinchActive) scheduleLiveRecognition(); airStroke = null; pinchActive = false; lastPoint = null; $('penCursor').hidden = true; }
         } catch (error) {
           cancelAnimationFrame(raf); status('Гар таних явцад алдаа гарлаа. Камерыг унтрааж дахин асаана уу.'); return;
         }
@@ -245,7 +279,7 @@ import { buildVocabulary, matchSentence, loadNotes, storeNote, removeNote } from
     if (stream) stream.getTracks().forEach(track => track.stop());
     stream = null; video.pause(); video.srcObject = null;
     stage.classList.remove('camera-on'); $('liveDot').hidden = true;
-    airStroke = null; pinchActive = false; lastPoint = null;
+    airStroke = null; pinchActive = false; lastPoint = null; $('penCursor').hidden = true;
     if (mode === 'air') mode = 'draw';
     $('cameraBtn').textContent = '📷 Камер асаах';
   }
@@ -256,7 +290,12 @@ import { buildVocabulary, matchSentence, loadNotes, storeNote, removeNote } from
   }
 
   $('clearBtn').addEventListener('click', clear);
-  $('recognizeBtn').addEventListener('click', recognize);
+  $('recognizeBtn').addEventListener('click', () => recognize());
+  $('liveRecognizeToggle').addEventListener('change', e => {
+    liveRecognitionEnabled = e.target.checked; clearTimeout(liveTimer);
+    if (liveRecognitionEnabled) $('resultStatus').textContent = 'Автоматик танилт асаалттай. Зураад түр завсарлахад Google Input Tools-д илгээнэ.';
+    else { if (recognitionController) recognitionController.abort(); $('resultStatus').textContent = 'Автомат танилт унтарсан. “Ханз таних” товчоор гараар танина.'; }
+  });
   $('searchBtn').addEventListener('click', searchDictionary);
   $('sentenceSearchBtn').addEventListener('click',searchSentence);
   $('sentenceInput').addEventListener('keydown',e=>{if(e.key==='Enter'&&(e.ctrlKey||e.metaKey)){e.preventDefault();searchSentence();}});
