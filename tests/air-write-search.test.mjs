@@ -34,3 +34,10 @@ test('phrase search ignores Chinese punctuation and whitespace',()=>{
  const v=buildVocabulary({legacy:{1:'今天|jīn tiān,学习|xué xí'}});
  assert.deepEqual(searchPhraseMatches(v,'我 今天，学习！').map(x=>x.word),['今天','学习']);
 });
+
+test('phrase search reports distinct long phrases and counts repeated occurrences',()=>{
+ const v=buildVocabulary({legacy:{1:'今天|jīn tiān,今天早上|jīn tiān zǎo shang,学习|xué xí,中文课|zhōng wén kè'}});
+ const r=searchPhraseMatches(v,'今天早上学习中文课，今天早上');
+ assert.deepEqual(r.map(x=>x.word),['今天早上','今天','学习','中文课']);
+ assert.equal(r.find(x=>x.word==='今天早上').occurrences,2);
+});

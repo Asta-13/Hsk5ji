@@ -9,7 +9,7 @@ import { buildVocabulary, matchSentence, searchVocabulary, searchPhraseMatches, 
   let painting = false, strokes = [], stroke = [], airStroke = null;
   let results = [], active = '', lastPoint = null, pinchActive = false, vocabulary = [], savedNotes = loadNotes();
   let lastDetectionAt = 0, liveTimer = 0, recognitionController = null, liveRecognitionEnabled = true, lastHandSeenAt = 0, lastPointAt = 0;
-  let stabilization = 6, filteredPoint = null, filteredVelocity = {x:0,y:0}, lastFilterAt = 0;
+  let stabilization = 6, filteredPoint = null, lastFilterRaw = null, filteredVelocity = {x:0,y:0}, lastFilterAt = 0;
   let recognitionRevision = 0, vocabularyPromise = null, sentenceSearchTimer = 0, sentenceSearchRevision = 0, dictionarySearchRevision = 0;
   let landmarkerDelegate = 'GPU', cameraRecovering = false, lastVideoTime = -1, lastFrameTimestamp = 0, visionTasks = null;
   const recognitionCache = new Map(), LIVE_RECOGNITION_DELAY = 420;
@@ -423,30 +423,31 @@ import { buildVocabulary, matchSentence, searchVocabulary, searchPhraseMatches, 
   const clamp = (value,min,max) => Math.max(min,Math.min(max,value));
   function stabilizePoint(raw, now) {
     if (!filteredPoint || !lastFilterAt) {
-      filteredPoint={...raw}; filteredVelocity={x:0,y:0}; lastFilterAt=now;
+      filteredPoint={...raw}; lastFilterRaw={...raw}; filteredVelocity={x:0,y:0}; lastFilterAt=now;
       return {...raw};
     }
-    const dt=clamp(now-lastFilterAt,1,80), dx=raw.x-filteredPoint.x, dy=raw.y-filteredPoint.y;
-    const distance=Math.hypot(dx,dy), deadZone=.45+stabilization*.24;
-    const target=distance<deadZone?filteredPoint:raw;
-    const speed=distance/dt;
-    // Stronger stabilization at rest; automatically loosens while the hand moves quickly.
-    const tau=(.018+stabilization*.008)/(1+speed*.018);
-    const alpha=clamp(1-Math.exp(-dt/tau),.12,.92);
-    const previous={...filteredPoint};
-    filteredPoint.x+=(target.x-filteredPoint.x)*alpha;
-    filteredPoint.y+=(target.y-filteredPoint.y)*alpha;
-    const instantVelocity={x:(filteredPoint.x-previous.x)/dt,y:(filteredPoint.y-previous.y)/dt};
-    const velocityAlpha=clamp(1-Math.exp(-dt/.045),.08,.75);
-    filteredVelocity.x+=(instantVelocity.x-filteredVelocity.x)*velocityAlpha;
-    filteredVelocity.y+=(instantVelocity.y-filteredVelocity.y)*velocityAlpha;
+    const dt=clamp((now-lastFilterAt)/1000,.001,.08);
+    const dx=(raw.x-lastFilterRaw.x)/dt, dy=(raw.y-lastFilterRaw.y)/dt;
+    // One-Euro style adaptive low-pass: strong tremor suppression while still,
+    // progressively higher cutoff while the fingertip moves quickly.
+    const minCutoff=2.15-stabilization*.135;
+    const beta=.018-stabilization*.00115;
+    const derivativeCutoff=1.15;
+    const derivativeAlpha=1/(1+(1/(2*Math.PI*derivativeCutoff))/dt);
+    filteredVelocity.x+=(dx-filteredVelocity.x)*derivativeAlpha;
+    filteredVelocity.y+=(dy-filteredVelocity.y)*derivativeAlpha;
+    const cutoffX=minCutoff+beta*Math.abs(filteredVelocity.x);
+    const cutoffY=minCutoff+beta*Math.abs(filteredVelocity.y);
+    const alphaX=1/(1+(1/(2*Math.PI*cutoffX))/dt);
+    const alphaY=1/(1+(1/(2*Math.PI*cutoffY))/dt);
+    filteredPoint.x+=(raw.x-filteredPoint.x)*alphaX;
+    filteredPoint.y+=(raw.y-filteredPoint.y)*alphaY;
+    lastFilterRaw={...raw};
     lastFilterAt=now;
-    // A little velocity compensation offsets filter lag without amplifying tremor.
-    const lead=clamp(dt*.28,0,9);
-    return {x:filteredPoint.x+filteredVelocity.x*lead,y:filteredPoint.y+filteredVelocity.y*lead};
+    return {...filteredPoint};
   }
   function resetStabilizer() {
-    filteredPoint=null; filteredVelocity={x:0,y:0}; lastFilterAt=0;
+    filteredPoint=null; lastFilterRaw=null; filteredVelocity={x:0,y:0}; lastFilterAt=0;
   }
   function appendInterpolated(points, next) {
     const previous = points[points.length - 1];
