@@ -13,7 +13,7 @@ export function buildVocabulary({legacy={},translations='',hsk4=[],hsk5={}}={}) 
 
 function getIndex(vocabulary) {
  if(indexes.has(vocabulary)) return indexes.get(vocabulary);
- const root={next:new Map(),value:null}, byCharacter=new Map(), exact=new Map();
+ const root={next:new Map(),value:null}, byCharacter=new Map(), byBigram=new Map(), exact=new Map();
  for(const item of vocabulary) {
   exact.set(item.word,item);
   const seen=new Set(item.word);
@@ -28,7 +28,7 @@ function getIndex(vocabulary) {
   }
   node.value=item;
  }
- const index={root,byCharacter,exact};
+ const index={root,byCharacter,byBigram,exact};
  indexes.set(vocabulary,index);
  return index;
 }
@@ -36,7 +36,7 @@ function getIndex(vocabulary) {
 export function searchVocabulary(vocabulary=[],query='',limit=80) {
  const q=String(query||'').normalize('NFC').trim();
  if(!q||!Array.isArray(vocabulary)||!vocabulary.length) return [];
- const {byCharacter,exact}=getIndex(vocabulary);
+ const {byCharacter,byBigram,exact}=getIndex(vocabulary);
  const exactItem=exact.get(q);
  let candidates;
  if(Array.from(q).length===1) candidates=byCharacter.get(q)||[];
