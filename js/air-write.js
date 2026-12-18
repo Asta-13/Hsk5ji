@@ -1,5 +1,5 @@
 import { FilesetResolver, HandLandmarker } from 'https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@0.10.14/+esm';
-import { buildVocabulary, matchSentence, loadNotes, storeNote, removeNote } from './air-write-search.js';
+import { buildVocabulary, matchSentence, loadNotes, storeNote, removeNote } from './air-write-search.mjs';
 
 (() => {
   const $ = id => document.getElementById(id);
