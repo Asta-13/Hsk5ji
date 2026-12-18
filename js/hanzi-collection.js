@@ -6,10 +6,10 @@
   var $=function(s,r){return (r||document).querySelector(s)};
   var L='mn';try{L=localStorage.getItem('hsk-lang')||document.documentElement.lang||'mn'}catch(e){}
   var C={
-    mn:{menu:'Ханзны цуглуулга',menuD:'Бүх иероглиф карт болсон',title:'🃏 Ханзны цуглуулга',seen:'үзсэн',all:'Бүгд',ph:'Иероглиф, пиньинь хайх',words:'үг',wordsH:'Энэ ханзтай үгс',partsH:'Бүрдэл хэсэг',exH:'Жишээ',close:'Хаах',none:'Олдсонгүй',load:'Ачаалж байна…',more:'Дахин нэг',lvl:'HSK',modeC:'Ханз',modeW:'Үг',phW:'Олон үгийг зай, таслал эсвэл мөрөөр салгаж хайх',charsH:'Ханзнууд',chars:'ханз',res:'үр дүн',dict:'Толь (HSK-ээс гадуур)',clr:'Цэвэрлэх',back:'Буцах',menu:'Цэс',top:'Дээш',peek:'Карт',all:'Бүгдийг харах'},
-    en:{menu:'Hanzi collection',menuD:'Every character as a card',title:'🃏 Hanzi collection',seen:'seen',all:'All',ph:'Search character or pinyin',words:'words',wordsH:'Words with this character',partsH:'Components',exH:'Examples',close:'Close',none:'Nothing found',load:'Loading…',more:'More',lvl:'HSK',modeC:'Characters',modeW:'Words',phW:'Separate multiple words with spaces, commas or new lines',charsH:'Characters',chars:'chars',res:'results',dict:'Dictionary (outside HSK)',clr:'Clear',back:'Back',menu:'Menu',top:'Top',peek:'Cards',all:'See all'},
-    ru:{menu:'Коллекция иероглифов',menuD:'Каждый иероглиф — карточка',title:'🃏 Коллекция иероглифов',seen:'просмотрено',all:'Все',ph:'Иероглиф или пиньинь',words:'слов',wordsH:'Слова с этим иероглифом',partsH:'Составные части',exH:'Примеры',close:'Закрыть',none:'Ничего не найдено',load:'Загрузка…',more:'Ещё',lvl:'HSK',modeC:'Иероглифы',modeW:'Слова',phW:'Разделяйте слова пробелом, запятой или новой строкой',charsH:'Иероглифы',chars:'иер.',res:'результатов',dict:'Словарь (вне HSK)',clr:'Сброс',back:'Назад',menu:'Меню',top:'Вверх',peek:'Карточки',all:'Все'},
-    ja:{menu:'漢字コレクション',menuD:'すべての漢字をカードに',title:'🃏 漢字コレクション',seen:'閲覧済み',all:'すべて',ph:'漢字・ピンインで検索',words:'語',wordsH:'この漢字を含む単語',partsH:'構成要素',exH:'例文',close:'閉じる',none:'見つかりません',load:'読み込み中…',more:'もっと',lvl:'HSK',modeC:'漢字',modeW:'単語',phW:'複数の語は空白・読点・改行で区切って検索',charsH:'漢字',chars:'字',res:'件',dict:'辞書 (HSK外)',clr:'クリア',back:'戻る',menu:'メニュー',top:'上へ',peek:'カード',all:'すべて'}
+    mn:{menu:'Ханзны цуглуулга',menuD:'Бүх иероглиф карт болсон',title:'🃏 Ханзны цуглуулга',seen:'үзсэн',all:'Бүгд',ph:'Иероглиф, пиньинь хайх',words:'үг',wordsH:'Энэ ханзтай үгс',partsH:'Бүрдэл хэсэг',exH:'Жишээ өгүүлбэр',noEx:'Энэ үгэнд жишээ өгүүлбэр хараахан нэмэгдээгүй байна.',close:'Хаах',none:'Олдсонгүй',load:'Ачаалж байна…',more:'Дахин нэг',lvl:'HSK',modeC:'Ханз',modeW:'Үг',phW:'Олон үгийг зай, таслал эсвэл мөрөөр салгаж хайх',charsH:'Ханзнууд',chars:'ханз',res:'үр дүн',dict:'Толь (HSK-ээс гадуур)',clr:'Цэвэрлэх',back:'Буцах',menu:'Цэс',top:'Дээш',peek:'Карт',all:'Бүгдийг харах'},
+    en:{menu:'Hanzi collection',menuD:'Every character as a card',title:'🃏 Hanzi collection',seen:'seen',all:'All',ph:'Search character or pinyin',words:'words',wordsH:'Words with this character',partsH:'Components',exH:'Example sentences',noEx:'No example sentence has been added for this word yet.',close:'Close',none:'Nothing found',load:'Loading…',more:'More',lvl:'HSK',modeC:'Characters',modeW:'Words',phW:'Separate multiple words with spaces, commas or new lines',charsH:'Characters',chars:'chars',res:'results',dict:'Dictionary (outside HSK)',clr:'Clear',back:'Back',menu:'Menu',top:'Top',peek:'Cards',all:'See all'},
+    ru:{menu:'Коллекция иероглифов',menuD:'Каждый иероглиф — карточка',title:'🃏 Коллекция иероглифов',seen:'просмотрено',all:'Все',ph:'Иероглиф или пиньинь',words:'слов',wordsH:'Слова с этим иероглифом',partsH:'Составные части',exH:'Примеры',noEx:'Для этого слова пример пока не добавлен.',close:'Закрыть',none:'Ничего не найдено',load:'Загрузка…',more:'Ещё',lvl:'HSK',modeC:'Иероглифы',modeW:'Слова',phW:'Разделяйте слова пробелом, запятой или новой строкой',charsH:'Иероглифы',chars:'иер.',res:'результатов',dict:'Словарь (вне HSK)',clr:'Сброс',back:'Назад',menu:'Меню',top:'Вверх',peek:'Карточки',all:'Все'},
+    ja:{menu:'漢字コレクション',menuD:'すべての漢字をカードに',title:'🃏 漢字コレクション',seen:'閲覧済み',all:'すべて',ph:'漢字・ピンインで検索',words:'語',wordsH:'この漢字を含む単語',partsH:'構成要素',exH:'例文',noEx:'この単語の例文はまだありません。',close:'閉じる',none:'見つかりません',load:'読み込み中…',more:'もっと',lvl:'HSK',modeC:'漢字',modeW:'単語',phW:'複数の語は空白・読点・改行で区切って検索',charsH:'漢字',chars:'字',res:'件',dict:'辞書 (HSK外)',clr:'クリア',back:'戻る',menu:'メニュー',top:'上へ',peek:'カード',all:'すべて'}
   };
   var T=C[L]||C.mn;
   var stk=[],curObj=null,prevOv='',HIDE_OLD_BANK=true,KEY='hsk-hzc-seen',KEYW='hsk-hzc-seenw',mode='c',RICH=['','common','common','rare','epic','legend','champ'];
@@ -273,14 +273,30 @@
     if(now||reduce){fin();return}
     d.classList.add('out');setTimeout(fin,220);
   }
+  function wordExamples(word,ex){
+    var direct=ex[word],out=[];
+    if(Array.isArray(direct)&&direct[0])out.push(direct);
+    Object.keys(ex||{}).some(function(key){
+      var row=ex[key];
+      if(!Array.isArray(row)||!row[0]||row[0].indexOf(word)<0||out.some(function(x){return x[0]===row[0]}))return false;
+      out.push(row);return out.length>=3;
+    });
+    return out.slice(0,3);
+  }
   function fillBack(o){
     var b=$('.hzd-back .hzd-in'),n=$('#hzcDet');if(!b)return;
     b.innerHTML=back(o);
     if(o.k!=='w')animWr($('#hzdWr'),o.c);
     loadEx().then(function(ex){
-      var out='';var k=0;
-      var src=o.k==='w'?[{w:o.w}]:o.w;for(var i=0;i<src.length&&k<(o.k==='w'?3:2);i++){var e=ex[src[i].w];if(e&&e[0]){out+='<div class="hzd-s"><span lang="zh">'+esc(e[0])+'</span><br><span class="m">'+esc(e[1]||'')+'</span></div>';k++}}
-      var box=$('.hzd-ex',n);if(box&&out)box.innerHTML='<h4>'+esc(T.exH)+'</h4>'+out;
+      var out='',k=0,src=o.k==='w'?[{w:o.w}]:o.w;
+      for(var i=0;i<src.length&&k<(o.k==='w'?3:2);i++){
+        var word=src[i].w,rows=wordExamples(word,ex);
+        for(var j=0;j<rows.length&&k<(o.k==='w'?3:2);j++){
+          var e=rows[j];out+='<div class="hzd-s"><span lang="zh">'+esc(e[0])+'</span><br><span class="m">'+esc(e[1]||'')+'</span></div>';k++;
+        }
+      }
+      var box=$('.hzd-ex',n);
+      if(box)box.innerHTML='<h4>'+esc(T.exH)+'</h4>'+(out||'<p class="hzd-noex">'+esc(T.noEx)+'</p>');
     });
   }
   function openCard(i,src,dir){
