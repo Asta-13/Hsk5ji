@@ -52,12 +52,12 @@ function doMove(seat,pid,di){
   const o=pid>>2,i=pid&3,p=S.pc[o][i],np=p<0?0:p+v,nm=S.seats[seat].n||CN[seat];S.dv[di]=0;let cap=false,blk=false;
   if(np<=50){const a=(13*o+np)%52;if(!isSafe(a))for(let q=0;q<4;q++){if(q===o||!active(S.seats[q].t)||mate(q,o))continue;
     S.pc[q].forEach((x,j)=>{if(x>=0&&x<=50&&(13*q+x)%52===a){if(S.bs[q]||(S.tm&&S.bs[(q+2)%4])){blk=true}else if(S.sh[q][j]){S.sh[q][j]=false;blk=true}else{S.pc[q][j]=-1;cap=true}}})}}
-  S.pc[o][i]=np;let got='';if(np<=50){const cell=(13*o+np)%52;for(let k=S.it.length-1;k>=0;k--){const item=S.it[k];if(item.c!==cell)continue;if(item.k==='e'){S.it.splice(k,1);S.bn=true;S.ex=true;got=got||'e';continue}if(['c','b','r'].includes(item.k)&&S.sk[seat].length<3){S.sk[seat].push(item.k);S.it.splice(k,1);got=got||item.k}}}
+  S.pc[o][i]=np;let got='',fullItem=false;if(np<=50){const cell=(13*o+np)%52;for(let k=S.it.length-1;k>=0;k--){const item=S.it[k];if(item.c!==cell)continue;if(item.k==='e'){S.it.splice(k,1);S.bn=true;S.ex=true;got=got||'e';continue}if(['c','b','r'].includes(item.k)){if(S.sk[seat].length<3){S.sk[seat].push(item.k);S.it.splice(k,1);got=got||item.k}else fullItem=true}}}
   if(own(seat).every(q=>S.pc[q].every(x=>x===56))){S.st='over';S.win=seat;S.msg=S.tm?'Баг ялалаа!':nm+' ялалаа!';pub();return}
   let m=nm+': '+v+' нүүлээ';
   if(cap){S.bn=true;m=nm+' хөл идлээ! Дахин шидэнэ'}
   else if(blk)m=nm+': бамбай хамгаалж, хөл идэгдсэнгүй'; 
-  if(got==='e')m+=' · +1 нүдэнд зогсов, дахин шидэнэ';else if(got)m+=' · '+SKN[got]+' авлаа';
+  if(got==='e')m+=' · +1 нүдэнд зогсов, дахин шидэнэ';else if(got)m+=' · '+SKN[got]+' авлаа';if(fullItem)m+=' · чадварын цүнх дүүрсэн тул item самбар дээр үлдлээ';
   if(np===56){S.bn=true;m+=' · гэртээ орлоо, дахин шидэнэ'}
   else if(S.bn&&!cap&&S.dd.includes(6))m+=' · 6 буусан тул дахин шидэнэ';
   S.msg=m;
@@ -261,7 +261,7 @@ function renderGame(){
     r:['#e8871e','<rect x="-.19" y="-.19" width=".38" height=".38" rx=".07" fill="#fff"/><circle cx="-.08" cy="-.08" r=".05" fill="#222"/><circle cx=".08" cy=".08" r=".05" fill="#222"/><circle r=".05" fill="#222"/>'],
     b:['#2f6fdb','<path d="M0,-.26 L.22,-.15 V.04 C.22,.18 0,.28 0,.28 C0,.28 -.22,.18 -.22,.04 V-.15Z" fill="#fff"/><path d="M0,-.14 L.1,-.08 V.04 C.1,.1 0,.15 0,.15 C0,.15 -.1,.1 -.1,.04 V-.08Z" fill="#2f6fdb"/>'],
     e:['#2f9e55','<text y=".14" text-anchor="middle" font-size=".4" font-weight="700" fill="#fff">+1</text>']};
-  $('#items').innerHTML=(S.it||[]).map(x=>{const c=T[x.c],v=IC[x.k];return `<g transform="translate(${c[0]+.5},${c[1]+.5})"><circle r=".4" fill="${v[0]}" stroke="#fff" stroke-width=".07"><animate attributeName="r" values=".37;.43;.37" dur="1.6s" repeatCount="indefinite"/></circle>${v[1]}</g>`}).join('');
+  $('#items').innerHTML=(S.it||[]).map(x=>{const c=T[x.c],v=IC[x.k],occupied=S.pc.some((r,q)=>r.some(p=>p>=0&&p<=50&&(13*q+p)%52===x.c));return `<g transform="translate(${c[0]+.5},${c[1]+.5}) scale(${occupied?.72:1})" opacity="${occupied?.82:1}"><circle r=".4" fill="${v[0]}" stroke="#fff" stroke-width=".07"><animate attributeName="r" values=".37;.43;.37" dur="1.6s" repeatCount="indefinite"/></circle>${v[1]}</g>`}).join('');
   for(let s=0;s<4;s++){const q=$('#q'+s);if(q)q.setAttribute('opacity',playing&&S.turn===s?'1':'0')}
   // status
   const tname=S.seats[S.turn].n||CN[S.turn];let line='';
