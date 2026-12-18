@@ -14,6 +14,10 @@ import { buildVocabulary, matchSentence, searchVocabulary, searchPhraseMatches, 
   let stabilization = 8, filteredPoint = null, lastFilterRaw = null, filteredVelocity = {x:0,y:0}, lastFilterAt = 0, rawPointHistory = [];
   let recognitionRevision = 0, vocabularyPromise = null, sentenceSearchTimer = 0, sentenceSearchRevision = 0, dictionarySearchRevision = 0;
   let landmarkerDelegate = 'GPU', cameraRecovering = false, lastVideoTime = -1, lastFrameTimestamp = 0, visionTasks = null;
+  // Run MediaPipe on a lightweight frame while keeping the displayed camera feed HD.
+  const inferenceCanvas = document.createElement('canvas');
+  const inferenceContext = inferenceCanvas.getContext('2d', { alpha: false, desynchronized: true });
+  const INFERENCE_MAX_WIDTH = 720;
   const recognitionCache = new Map(), LIVE_RECOGNITION_DELAY = 260;
   let rightPinchActive = false;
   const MODEL_URL = 'https://storage.googleapis.com/mediapipe-models/hand_landmarker/hand_landmarker/float16/1/hand_landmarker.task';
@@ -152,6 +156,12 @@ import { buildVocabulary, matchSentence, searchVocabulary, searchPhraseMatches, 
     }
     if (recognitionController) recognitionController.abort();
     const controller = new AbortController(); recognitionController = controller;
+    let recognitionTimedOut = false;
+    const requestTimeout = setTimeout(() => {
+      recognitionTimedOut = true;
+      controller.abort();
+      if (revision === recognitionRevision) $('resultStatus').textContent = 'Танилт удаж байна. Сүлжээгээ шалгах эсвэл дахин оролдоно уу.';
+    }, 9000);
     if (!live) $('recognizeBtn').disabled = true;
     $('resultStatus').textContent = live ? '⚡ Ханз таньж байна…' : 'Таних гэж байна…';
     try {
@@ -172,11 +182,15 @@ import { buildVocabulary, matchSentence, searchVocabulary, searchPhraseMatches, 
         ? (live ? '⚡ Хэсэгчилсэн / Live танилт · Таарсан ханзаа сонгоно уу.' : 'Тохирох ханзнаас сонгоно уу.')
         : 'Ханз танигдсангүй. Илүү тод, том зурж дахин оролдоорой.';
     } catch (error) {
-      if (error.name === 'AbortError') return;
+      if (error.name === 'AbortError') {
+        if (recognitionTimedOut && revision === recognitionRevision) $('candidates').innerHTML = '<span class="aw-empty">Таних үйлчилгээ 9 секундэд хариу өгсөнгүй. Дахин оролдоно уу.</span>';
+        return;
+      }
       if (revision !== recognitionRevision) return;
       $('resultStatus').textContent = 'Ханз таних үйлчилгээ холбогдсонгүй. Интернэт эсвэл VPN-ээ шалгаад дахин оролдоно уу.';
       $('candidates').innerHTML = '<span class="aw-empty">Google Input Tools түр боломжгүй байна. Зурсан мөр хадгалагдсан.</span>';
     } finally {
+      clearTimeout(requestTimeout);
       if (recognitionController === controller) recognitionController = null;
       if (!live) $('recognizeBtn').disabled = false;
     }
@@ -518,8 +532,8 @@ import { buildVocabulary, matchSentence, searchVocabulary, searchPhraseMatches, 
     const dx=(sample.x-lastFilterRaw.x)/dt, dy=(sample.y-lastFilterRaw.y)/dt;
     // Stronger One-Euro filter: median removes single-frame jumps; lower
     // minimum cutoff damps hand tremor, velocity adapts for faster strokes.
-    const minCutoff=1.15-stabilization*.045;
-    const beta=.004;
+    const minCutoff=1.45-stabilization*.055;
+    const beta=.012;
     const derivativeCutoff=1.05;
     const derivativeAlpha=1/(1+(1/(2*Math.PI*derivativeCutoff))/dt);
     filteredVelocity.x+=(dx-filteredVelocity.x)*derivativeAlpha;
@@ -532,7 +546,7 @@ import { buildVocabulary, matchSentence, searchVocabulary, searchPhraseMatches, 
     filteredPoint.y+=(sample.y-filteredPoint.y)*alphaY;
     lastFilterRaw={...sample}; lastFilterAt=now;
     // Tiny prediction compensates smoothing latency without reintroducing jitter.
-    return {x:filteredPoint.x+filteredVelocity.x*.012,y:filteredPoint.y+filteredVelocity.y*.012};
+    return {x:filteredPoint.x+filteredVelocity.x*.018,y:filteredPoint.y+filteredVelocity.y*.018};
   }
   function resetStabilizer() {
     filteredPoint=null; lastFilterRaw=null; filteredVelocity={x:0,y:0}; lastFilterAt=0; rawPointHistory=[];
@@ -553,12 +567,18 @@ import { buildVocabulary, matchSentence, searchVocabulary, searchPhraseMatches, 
       if (!stream) return;
       const now=performance.now();
       const actualFps=Number(stream?.getVideoTracks?.()[0]?.getSettings?.().frameRate)||30;
-      const frameInterval = 1000 / Math.min(30, Math.max(24, actualFps));
+      const targetFps=landmarkerDelegate==='CPU'?24:(actualFps>=50?40:30);
+      const frameInterval = 1000 / Math.min(targetFps, Math.max(20, actualFps));
       if(landmarker&&video.readyState>=2&&video.videoWidth > 0 && video.currentTime !== lastVideoTime&&now-lastDetectionAt>=frameInterval){
         lastDetectionAt=now;lastVideoTime=video.currentTime;
         try{
+          const sourceWidth=video.videoWidth,sourceHeight=video.videoHeight;
+          const inferenceWidth=Math.min(INFERENCE_MAX_WIDTH,sourceWidth);
+          const inferenceHeight=Math.max(1,Math.round(inferenceWidth*sourceHeight/sourceWidth));
+          if(inferenceCanvas.width!==inferenceWidth||inferenceCanvas.height!==inferenceHeight){inferenceCanvas.width=inferenceWidth;inferenceCanvas.height=inferenceHeight;}
+          inferenceContext.drawImage(video,0,0,inferenceWidth,inferenceHeight);
           const timestamp = Math.max(now, lastFrameTimestamp + 1); lastFrameTimestamp = timestamp;
-          const output=landmarker.detectForVideo(video,timestamp);
+          const output=landmarker.detectForVideo(inferenceCanvas,timestamp);
           const rect=canvas.getBoundingClientRect(),hands=resolveHands(output,rect);
           let leftHand=hands.left,rightHand=hands.right;
           // Keep writing available if only one hand is in frame. Reserve the right hand
