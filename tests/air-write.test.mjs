@@ -135,3 +135,17 @@ test('Air Write uses thicker ink with a more responsive adaptive hand filter',()
  assert.match(js,/filteredVelocity\.x\*\.012/);
  assert.match(html,/id="stabilizationControl"[^>]*value="6"/);
 });
+
+
+test('Air Write offers a 3D stroke assembler that treats each drawn stroke as a separate movable piece',()=>{
+ const html=read('air-write.html'); const js=read('js/air-write.js'); const module=read('js/air-write-3d.mjs'); const css=read('css/air-write.css');
+ assert.match(html,/id="stroke3dBtn"/);
+ assert.match(js,/import \{ openStrokeAssembler \} from '\.\/air-write-3d\.mjs'/);
+ assert.match(js,/strokes\.filter\(points => points\.length > 1\)/);
+ assert.match(js,/openStrokeAssembler\(ink/);
+ assert.match(module,/TubeGeometry/);
+ assert.match(module,/Raycaster/);
+ assert.match(module,/function resetPieces/);
+ assert.match(module,/snapDistance/);
+ assert.match(css,/\.aw3d-overlay/);
+});
