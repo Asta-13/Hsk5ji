@@ -1,5 +1,5 @@
 import { FilesetResolver, HandLandmarker } from 'https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@0.10.14/+esm';
-import { buildVocabulary, matchSentence, loadNotes, storeNote, removeNote } from './air-write-search.mjs';
+import { buildVocabulary, matchSentence, searchVocabulary, loadNotes, storeNote, removeNote } from './air-write-search.mjs';
 
 (() => {
   const $ = id => document.getElementById(id);
@@ -9,6 +9,8 @@ import { buildVocabulary, matchSentence, loadNotes, storeNote, removeNote } from
   let painting = false, strokes = [], stroke = [], airStroke = null;
   let results = [], active = '', lastPoint = null, pinchActive = false, vocabulary = [], savedNotes = loadNotes();
   let lastDetectionAt = 0, liveTimer = 0, recognitionController = null, liveRecognitionEnabled = true;
+  let recognitionRevision = 0, vocabularyPromise = null, sentenceSearchTimer = 0, sentenceSearchRevision = 0;
+  const recognitionCache = new Map(), LIVE_RECOGNITION_DELAY = 620;
   const MODEL_URL = 'https://storage.googleapis.com/mediapipe-models/hand_landmarker/hand_landmarker/float16/1/hand_landmarker.task';
   const WASM_URL = 'https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@0.10.14/wasm';
   const status = message => { $('awStatus').textContent = message; };
@@ -51,7 +53,13 @@ import { buildVocabulary, matchSentence, loadNotes, storeNote, removeNote } from
   function scheduleLiveRecognition() {
     if (!liveRecognitionEnabled || !strokes.some(points => points.length >= 3)) return;
     clearTimeout(liveTimer);
-    liveTimer = setTimeout(() => recognize({ live: true }), 900);
+    liveTimer = setTimeout(() => recognize({ live: true }), LIVE_RECOGNITION_DELAY);
+  }
+  function beginNewInk() {
+    clearTimeout(liveTimer); invalidateRecognition(); results=[]; active='';
+    $('searchBtn').disabled=true; $('dictionary').hidden=true;
+    const list=$('candidates'); list.replaceChildren();
+    const hint=document.createElement('span'); hint.className='aw-empty'; hint.textContent='Шинэ зурлагыг танихад бэлэн.'; list.append(hint);
   }
   function pointerPoint(e) {
     const r = canvas.getBoundingClientRect();
@@ -86,31 +94,46 @@ import { buildVocabulary, matchSentence, loadNotes, storeNote, removeNote } from
     $('searchBtn').disabled = true; $('dictionary').hidden = true;
     $('resultStatus').textContent = 'Зураад “Ханз таних” дээр дараарай.';
   }
+  function inkSignature(ink) {
+    return ink.map(([xs, ys]) => xs.map((x, i) => x + ',' + ys[i]).join(';')).join('|');
+  }
   async function recognize({ live = false } = {}) {
     clearTimeout(liveTimer);
     const ink = normalizedStrokes();
     if (!ink.length) { if (!live) $('resultStatus').textContent = 'Эхлээд ханз зурна уу.'; return; }
+    const revision = recognitionRevision, signature = inkSignature(ink);
+    const cached = recognitionCache.get(signature);
+    if (cached) {
+      results = cached.slice(); active = '';
+      renderCandidates(live);
+      $('resultStatus').textContent = '⚡ Хадгалсан танилтын үр дүн · Шууд гаргалаа.';
+      return;
+    }
     if (recognitionController) recognitionController.abort();
     const controller = new AbortController(); recognitionController = controller;
     if (!live) $('recognizeBtn').disabled = true;
-    $('resultStatus').textContent = live ? '⚡ Google Input Tools-д зурсан мөрийг таньж байна…' : 'Таних гэж байна…';
+    $('resultStatus').textContent = live ? '⚡ Ханз таньж байна…' : 'Таних гэж байна…';
     try {
       const response = await fetch('https://inputtools.google.com/request?itc=zh-t-i0-handwrit&app=demopage', {
         method: 'POST', headers: { 'Content-Type': 'application/json' }, signal: controller.signal,
-        body: JSON.stringify({ input_type: 0, requests: [{ writing_guide: { width: 1000, height: 1000 }, ink, language: 'zh', pre_context: '', max_num_results: 8 }] })
+        body: JSON.stringify({ input_type: 0, requests: [{ writing_guide: { width: 1000, height: 1000 }, ink, language: 'zh', pre_context: '', max_num_results: 6 }] })
       });
       if (!response.ok) throw new Error('HTTP ' + response.status);
       const data = await response.json();
       if (data[0] !== 'SUCCESS') throw new Error('Recognition service rejected the request');
-      if (controller.signal.aborted) return;
+      if (controller.signal.aborted || revision !== recognitionRevision || recognitionController !== controller) return;
       results = (data[1]?.[0]?.[1] || []).map(item => item[0]).filter(Boolean);
+      recognitionCache.set(signature, results.slice());
+      if (recognitionCache.size > 24) recognitionCache.delete(recognitionCache.keys().next().value);
+      active = '';
       renderCandidates(live);
       $('resultStatus').textContent = results.length
-        ? (live ? '⚡ Live танилт · Тохирох ханзыг сонгоно уу.' : 'Тохирох ханзнаас сонгоно уу.')
+        ? (live ? '⚡ Live танилт · Ханзаа сонгоно уу.' : 'Тохирох ханзнаас сонгоно уу.')
         : 'Ханз танигдсангүй. Илүү тод, том зурж дахин оролдоорой.';
     } catch (error) {
       if (error.name === 'AbortError') return;
-      if (!live) $('resultStatus').textContent = 'Ханз таних үйлчилгээ холбогдсонгүй. Интернэт эсвэл VPN-ээ шалгаад дахин оролдоно уу.';
+      if (revision !== recognitionRevision) return;
+      $('resultStatus').textContent = 'Ханз таних үйлчилгээ холбогдсонгүй. Интернэт эсвэл VPN-ээ шалгаад дахин оролдоно уу.';
       $('candidates').innerHTML = '<span class="aw-empty">Google Input Tools түр боломжгүй байна. Зурсан мөр хадгалагдсан.</span>';
     } finally {
       if (recognitionController === controller) recognitionController = null;
@@ -118,17 +141,17 @@ import { buildVocabulary, matchSentence, loadNotes, storeNote, removeNote } from
     }
   }
   function renderCandidates(isLive = false) {
-    $('resultStatus').textContent = results.length ? (isLive ? '⚡ Live танилт · Тохирох ханзыг сонгоно уу.' : 'Тохирох ханзнаас сонгоно уу.') : 'Ханз танигдсангүй. Илүү тод, том зурж дахин оролдоорой.';
-    $('candidates').innerHTML = results.map((c, i) => '<button type="button" data-candidate="' + i + '" lang="zh">' + c + '</button>').join('') || '<span class="aw-empty">Ханз танигдсангүй.</span>';
+    $('resultStatus').textContent = results.length ? (isLive ? '⚡ Live танилт · Ханзаа сонгоно уу.' : 'Тохирох ханзнаас сонгоно уу.') : 'Ханз танигдсангүй. Илүү тод, том зурж дахин оролдоорой.';
+    const list=$('candidates'); list.replaceChildren();
+    if(!results.length){const empty=document.createElement('span');empty.className='aw-empty';empty.textContent='Ханз танигдсангүй.';list.append(empty);}
+    results.forEach((character,index)=>{const button=document.createElement('button');button.type='button';button.lang='zh';button.dataset.candidate=String(index);button.textContent=character;button.addEventListener('click',()=>select(results[index]));list.append(button);});
     $('searchBtn').disabled = !results.length;
-    $('candidates').querySelectorAll('button').forEach(button =>
-      button.addEventListener('click', () => select(results[Number(button.dataset.candidate)]))
-    );
   }
   function select(character) {
     active = character;
     $('candidates').querySelectorAll('button').forEach(button => button.classList.toggle('selected', button.textContent === character));
     $('searchBtn').disabled = false;
+    searchDictionary();
   }
   async function loadVocabulary() {
     if (vocabulary.length) return vocabulary;
@@ -153,20 +176,30 @@ import { buildVocabulary, matchSentence, loadNotes, storeNote, removeNote } from
     });
   }
   async function searchDictionary() {
-    if(!active)return; const box=$('dictionary'); box.hidden=false; box.textContent='HSK үгийн сангаас хайж байна…';
-    try { const vocab=await loadVocabulary(); const found=vocab.filter(x=>x.word.includes(active)).slice(0,80); box.replaceChildren(); const h=document.createElement('h3');h.textContent=active;box.append(h);renderWordCards(box,found); }
+    if(!active)return; const box=$('dictionary'); box.hidden=false; box.textContent='HSK сангаас хайж байна…';
+    try { const vocab=await loadVocabulary(); const found=searchVocabulary(vocab,active,80); box.replaceChildren(); const h=document.createElement('h3');h.textContent=active;box.append(h);renderWordCards(box,found); }
     catch(error){box.textContent='Үгийн санг ачаалж чадсангүй. Интернэтээ шалгана уу.';}
   }
   async function searchSentence() {
-    const query=$('sentenceInput').value.trim(), output=$('sentenceResults');
-    if(!query){output.textContent='Хайх ханз, үг эсвэл өгүүлбэрээ оруулна уу.';return;}
-    output.textContent='Өгүүлбэрийг HSK үгийн сантай тулгаж байна…';
+    const query=$('sentenceInput').value.trim(), output=$('sentenceResults'), requestId=++sentenceSearchRevision;
+    if(!query){output.replaceChildren();return;}
+    output.textContent='Хайж байна…';
     try {
-      const result=matchSentence(query,await loadVocabulary()); output.replaceChildren();
+      const vocab=await loadVocabulary();
+      if(requestId!==sentenceSearchRevision)return;
+      output.replaceChildren();
       const original=document.createElement('p');original.className='aw-query-preview';original.lang='zh';original.textContent=query;output.append(original);
+      if(Array.from(query).length<=4) {
+        const direct=searchVocabulary(vocab,query,80);
+        if(direct.length) {
+          const summary=document.createElement('p');summary.className='aw-match-summary';summary.textContent=direct.length+' тохирох HSK үг · үгийн эхлэл болон доторх ханзаар хайв';output.append(summary);
+          renderWordCards(output,direct);$('noteTarget').value=query;return;
+        }
+      }
+      const result=matchSentence(query,vocab);
       const summary=document.createElement('p');summary.className='aw-match-summary';summary.textContent=result.matches.length+' үгийн тааралт · '+result.unmatched.length+' танигдаагүй тэмдэгт';output.append(summary);
       renderWordCards(output,result.matches);$('noteTarget').value=query;
-    } catch(error){output.textContent='Үгийн сан ачаалж чадсангүй. Дахин оролдоно уу.';}
+    } catch(error){if(requestId===sentenceSearchRevision)output.textContent='Үгийн сан ачаалж чадсангүй. Дахин оролдоно уу.';}
   }
   function renderNotes() {
     const list=$('savedNotes');list.replaceChildren();
@@ -261,7 +294,7 @@ import { buildVocabulary, matchSentence, loadNotes, storeNote, removeNote } from
             const writing = pinchActive ? distance < .075 : distance < .045;
             const cursor = $('penCursor'); cursor.hidden = false; cursor.style.left = point.x + 'px'; cursor.style.top = point.y + 'px'; cursor.classList.toggle('active', writing);
             if (writing) {
-              if (!pinchActive) { airStroke = []; strokes.push(airStroke); }
+              if (!pinchActive) { beginNewInk(); airStroke = []; strokes.push(airStroke); }
               if (appendPoint(airStroke, point)) drawLatestPoint(airStroke);
             } else { if (pinchActive) scheduleLiveRecognition(); airStroke = null; cursor.classList.remove('active'); }
             pinchActive = writing; lastPoint = point;
@@ -298,7 +331,8 @@ import { buildVocabulary, matchSentence, loadNotes, storeNote, removeNote } from
   });
   $('searchBtn').addEventListener('click', searchDictionary);
   $('sentenceSearchBtn').addEventListener('click',searchSentence);
-  $('sentenceInput').addEventListener('keydown',e=>{if(e.key==='Enter'&&(e.ctrlKey||e.metaKey)){e.preventDefault();searchSentence();}});
+  $('sentenceInput').addEventListener('input',()=>{clearTimeout(sentenceSearchTimer);sentenceSearchTimer=setTimeout(searchSentence,260);});
+  $('sentenceInput').addEventListener('keydown',e=>{if(e.key==='Enter'&&(e.ctrlKey||e.metaKey)){e.preventDefault();clearTimeout(sentenceSearchTimer);searchSentence();}});
   $('saveNoteBtn').addEventListener('click',saveCurrentNote);
   renderNotes();
   $('cameraBtn').addEventListener('click', () => stream ? setDrawMode() : startCamera());
