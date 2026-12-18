@@ -44,20 +44,34 @@
 
   /* Searchable navigation menu; filters the existing tabs without changing tab permissions. */
   if(menu&&menuGrid){
-    menuInput=document.createElement('input');
-    menuInput.type='search';
-    menuInput.id='menuSearch';
-    menuInput.className='menu-search';
+    /* Reuse the accessible search field already present in index.html.
+       Creating another #menuSearch here caused duplicate IDs and split filtering
+       between the shell and Today enhancements. */
+    menuInput=$('#menuSearch',menu);
+    if(!menuInput){
+      var searchLabel=document.createElement('label');
+      searchLabel.className='menu-search-wrap';
+      menuInput=document.createElement('input');
+      menuInput.type='search';
+      menuInput.id='menuSearch';
+      menuInput.className='menu-search';
+      searchLabel.appendChild(menuInput);
+      menuGrid.insertAdjacentElement('beforebegin',searchLabel);
+    }
     menuInput.placeholder=W.menu;
     menuInput.setAttribute('aria-label',W.menu);
     menuInput.setAttribute('autocomplete','off');
     menuInput.setAttribute('enterkeyhint','search');
-    menuGrid.insertAdjacentElement('beforebegin',menuInput);
-    noResults=document.createElement('p');
-    noResults.className='menu-empty';
-    noResults.textContent=W.empty;
-    noResults.hidden=true;
-    menuGrid.insertAdjacentElement('afterend',noResults);
+    noResults=$('#menuSearchEmpty',menu);
+    if(!noResults){
+      noResults=document.createElement('p');
+      noResults.className='menu-empty';
+      noResults.textContent=W.empty;
+      noResults.hidden=true;
+      menuGrid.insertAdjacentElement('afterend',noResults);
+    } else {
+      noResults.textContent=W.empty;
+    }
 
     /* Organize the existing destinations into a simple learning journey.
        Buttons remain direct descendants so the app's existing tab/permission logic is preserved. */

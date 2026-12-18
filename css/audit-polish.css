@@ -1,0 +1,39 @@
+/* Final shell polish: clearer mobile navigation, comfortable touch targets and safe-area spacing. */
+.quicknav{
+  display:flex;gap:8px;overflow-x:auto;overscroll-behavior-x:contain;
+  padding:3px 1px 8px;margin:4px 0 2px;scrollbar-width:none;
+  -webkit-overflow-scrolling:touch;scroll-snap-type:x proximity;
+}
+.quicknav::-webkit-scrollbar{display:none}
+.quicknav button,.quicknav a{
+  flex:1 0 76px;min-width:76px;min-height:58px;padding:7px 8px;
+  border-radius:16px;scroll-snap-align:start;touch-action:manipulation;
+  transition:background-color .18s,border-color .18s,transform .18s;
+}
+.quicknav button:active,.quicknav a:active{transform:scale(.97)}
+.quicknav i{font-size:1.25rem;line-height:1.25}
+.topbar{scroll-margin-top:8px}
+#menuSheet .mpanel{
+  max-height:min(88dvh,900px);overflow-y:auto;overscroll-behavior:contain;
+  padding-bottom:calc(20px + env(safe-area-inset-bottom,0px));
+}
+#menuSheet .mgrid .tab.mi{min-height:80px}
+#menuSheet .menu-search-wrap{position:sticky;top:0;z-index:2;padding:7px 0;background:var(--surface)}
+#menuSheet .menu-search{font-size:16px}
+.card,.hero,.banner{min-width:0}
+.card{transition:border-color .18s,box-shadow .18s}
+.card:focus-within{border-color:color-mix(in srgb,var(--accent) 48%,var(--line))}
+button,.btn,.chip,.tab{touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+button:disabled,.btn:disabled{cursor:not-allowed}
+.footbar{padding-bottom:max(7px,env(safe-area-inset-bottom,0px))}
+#backToTop{width:44px;height:44px;display:grid;place-items:center;font-size:1.2rem}
+#backToTop[hidden]{display:none}
+@media(min-width:760px){
+  .quicknav{overflow:visible}
+  .quicknav button,.quicknav a{flex:1 1 0}
+  #menuSheet .mpanel{border-radius:22px;bottom:3vh;max-height:88dvh}
+}
+@media(prefers-reduced-motion:reduce){
+  .quicknav button,.quicknav a,.card{transition:none}
+  .quicknav button:active,.quicknav a:active{transform:none}
+}
