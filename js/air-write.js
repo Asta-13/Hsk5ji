@@ -210,14 +210,21 @@ import { buildVocabulary, matchSentence, searchVocabulary, loadNotes, storeNote,
       output.replaceChildren();
       const original=document.createElement('p');original.className='aw-query-preview';original.lang='zh';original.textContent=query;output.append(original);
       if(Array.from(query).length<=4) {
-        const direct=searchVocabulary(vocab,query,80);
+        const direct=searchVocabulary(vocab,query,24);
         if(direct.length) {
-          const summary=document.createElement('p');summary.className='aw-match-summary';summary.textContent=direct.length+' тохирох HSK үг · үгийн эхлэл болон доторх ханзаар хайв';output.append(summary);
+          const section=document.createElement('div');section.className='aw-search-section';
+          const heading=document.createElement('b');heading.textContent='Тохирох үгс';
+          const summary=document.createElement('span');summary.className='aw-match-summary';summary.textContent=direct.length+' үр дүн · ханз агуулсан HSK үгс';
+          section.append(heading,summary);output.append(section);
           renderWordCards(output,direct);$('noteTarget').value=query;return;
         }
       }
       const result=matchSentence(query,vocab);
-      const summary=document.createElement('p');summary.className='aw-match-summary';summary.textContent=result.matches.length+' үгийн тааралт · '+result.unmatched.length+' танигдаагүй тэмдэгт';output.append(summary);
+      const section=document.createElement('div');section.className='aw-search-section';
+      const heading=document.createElement('b');heading.textContent='Өгүүлбэрийн задлал';
+      const summary=document.createElement('span');summary.className='aw-match-summary';summary.textContent=result.matches.length+' үгийн тааралт · '+result.unmatched.length+' танигдаагүй ханз';
+      section.append(heading,summary);output.append(section);
+      if(result.unmatched.length){const unknown=document.createElement('p');unknown.className='aw-unmatched';unknown.textContent='Санд олдоогүй: '+[...new Set(result.unmatched)].join('、');output.append(unknown);}
       renderWordCards(output,result.matches);$('noteTarget').value=query;
     } catch(error){if(requestId===sentenceSearchRevision)output.textContent='Үгийн сан ачаалж чадсангүй. Дахин оролдоно уу.';}
   }
@@ -377,8 +384,10 @@ import { buildVocabulary, matchSentence, searchVocabulary, loadNotes, storeNote,
   });
   $('searchBtn').addEventListener('click', searchDictionary);
   $('sentenceSearchBtn').addEventListener('click',searchSentence);
-  $('sentenceInput').addEventListener('input',()=>{clearTimeout(sentenceSearchTimer);sentenceSearchTimer=setTimeout(searchSentence,260);});
+  $('sentenceInput').addEventListener('input',()=>{++sentenceSearchRevision;clearTimeout(sentenceSearchTimer);sentenceSearchTimer=setTimeout(searchSentence,220);});
   $('sentenceInput').addEventListener('keydown',e=>{if(e.key==='Enter'&&(e.ctrlKey||e.metaKey)){e.preventDefault();clearTimeout(sentenceSearchTimer);searchSentence();}});
+  $('clearSearchBtn').addEventListener('click',()=>{++sentenceSearchRevision;clearTimeout(sentenceSearchTimer);$('sentenceInput').value='';$('sentenceResults').replaceChildren();$('sentenceInput').focus();});
+  document.querySelectorAll('[data-search-query]').forEach(button=>button.addEventListener('click',()=>{$('sentenceInput').value=button.dataset.searchQuery;searchSentence();}));
   $('saveNoteBtn').addEventListener('click',saveCurrentNote);
   renderNotes();
   $('cameraBtn').addEventListener('click', () => stream ? setDrawMode() : startCamera());
