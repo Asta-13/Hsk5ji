@@ -441,7 +441,7 @@ import { buildVocabulary, matchSentence, searchVocabulary, searchPhraseMatches, 
       stage.classList.add('camera-on'); $('liveDot').hidden = false; $('cameraQuality').hidden = false; $('awHint').hidden = true;
       mode = 'air'; $('airMode').classList.add('active'); $('drawMode').classList.remove('active');
       await createLandmarker(landmarkerDelegate === 'CPU');
-      status('Эрхий + долоовор: зурах · эрхий + дунд: Undo · эрхий + ядам: Clear · эрхий + чигчий: түгжээ.');
+      status('Зүүн гар: бичих / Undo / Clear / түгжээ · Баруун гар: 3D ханз барьж зөөх.');
       track();
     } catch (error) {
       stopCamera();
