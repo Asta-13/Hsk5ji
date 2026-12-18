@@ -8,7 +8,7 @@ import { buildVocabulary, matchSentence, searchVocabulary, searchPhraseMatches, 
   let mode = 'draw', stream = null, landmarker = null, raf = 0;
   let painting = false, strokes = [], stroke = [], airStroke = null;
   let results = [], active = '', lastPoint = null, pinchActive = false, vocabulary = [], savedNotes = loadNotes();
-  let lastDetectionAt = 0, liveTimer = 0, recognitionController = null, liveRecognitionEnabled = true;
+  let lastDetectionAt = 0, liveTimer = 0, recognitionController = null, liveRecognitionEnabled = true, lastHandSeenAt = 0, lastPointAt = 0;
   let recognitionRevision = 0, vocabularyPromise = null, sentenceSearchTimer = 0, sentenceSearchRevision = 0, dictionarySearchRevision = 0;
   let landmarkerDelegate = 'GPU', cameraRecovering = false, lastVideoTime = -1, lastFrameTimestamp = 0, visionTasks = null;
   const recognitionCache = new Map(), LIVE_RECOGNITION_DELAY = 420;
@@ -298,7 +298,7 @@ import { buildVocabulary, matchSentence, searchVocabulary, searchPhraseMatches, 
     visionTasks ||= FilesetResolver.forVisionTasks(WASM_URL);
     const vision = await visionTasks;
     const base = { modelAssetPath: MODEL_URL };
-    const options = { baseOptions: { ...base, delegate: forceCPU ? 'CPU' : 'GPU' }, runningMode: 'VIDEO', numHands: 1, minHandDetectionConfidence: .55, minHandPresenceConfidence: .5, minTrackingConfidence: .5 };
+    const options = { baseOptions: { ...base, delegate: forceCPU ? 'CPU' : 'GPU' }, runningMode: 'VIDEO', numHands: 1, minHandDetectionConfidence: .5, minHandPresenceConfidence: .4, minTrackingConfidence: .35 };
     try {
       landmarker = await HandLandmarker.createFromOptions(vision, options);
       landmarkerDelegate = forceCPU ? 'CPU' : 'GPU';
@@ -335,7 +335,7 @@ import { buildVocabulary, matchSentence, searchVocabulary, searchPhraseMatches, 
     return 'Камер/гар таних эхлүүлэлт амжилтгүй боллоо: ' + (error?.message || error?.name || 'тодорхойгүй алдаа');
   }
   async function openCameraStream() {
-    const preferred = { audio: false, video: { facingMode: { ideal: 'user' }, width: { ideal: 640 }, height: { ideal: 480 } } };
+    const preferred = { audio: false, video: { facingMode: { ideal: 'user' }, width: { ideal: 480 }, height: { ideal: 360 }, frameRate: { ideal: 30, max: 30 } } };
     try { return await navigator.mediaDevices.getUserMedia(preferred); }
     catch (firstError) {
       if (firstError.name === 'OverconstrainedError' || firstError.name === 'NotFoundError') {
@@ -380,15 +380,41 @@ import { buildVocabulary, matchSentence, searchVocabulary, searchPhraseMatches, 
             const distance = Math.hypot(indexTip.x - thumbTip.x, indexTip.y - thumbTip.y);
             const rect = canvas.getBoundingClientRect();
             const raw = { x: (1 - indexTip.x) * rect.width, y: indexTip.y * rect.height };
-            const point = lastPoint ? { x: lastPoint.x * .65 + raw.x * .35, y: lastPoint.y * .65 + raw.y * .35 } : raw;
-            const writing = pinchActive ? distance < .075 : distance < .045;
+            const elapsed = lastPointAt ? Math.max(1, now - lastPointAt) : 33;
+            const movement = lastPoint ? Math.hypot(raw.x - lastPoint.x, raw.y - lastPoint.y) : 0;
+            // Slow movement gets a little smoothing; fast movement follows the fingertip immediately.
+            const follow = movement > 18 || elapsed > 65 ? .82 : .58;
+            const point = lastPoint ? { x: lastPoint.x * (1 - follow) + raw.x * follow, y: lastPoint.y * (1 - follow) + raw.y * follow } : raw;
+            const writing = pinchActive ? distance < .085 : distance < .055;
             const cursor = $('penCursor'); cursor.hidden = false; cursor.style.left = point.x + 'px'; cursor.style.top = point.y + 'px'; cursor.classList.toggle('active', writing);
             if (writing) {
               if (!pinchActive) { beginNewInk(); airStroke = []; strokes.push(airStroke); }
+              // Bridge a brief landmark dropout when the hand returns quickly.
+              if (pinchActive && airStroke?.length && lastPointAt && now - lastPointAt > 55 && now - lastPointAt < 145) {
+                const previous = airStroke[airStroke.length - 1];
+                const gap = Math.hypot(point.x - previous.x, point.y - previous.y);
+                if (gap < 125) {
+                  const steps = Math.min(4, Math.max(1, Math.ceil(gap / 28)));
+                  for (let i = 1; i < steps; i++) appendPoint(airStroke, { x: previous.x + (point.x - previous.x) * i / steps, y: previous.y + (point.y - previous.y) * i / steps });
+                }
+              }
               if (appendPoint(airStroke, point)) drawLatestPoint(airStroke);
-            } else { if (pinchActive) scheduleLiveRecognition(); airStroke = null; cursor.classList.remove('active'); }
-            pinchActive = writing; lastPoint = point;
-          } else { if (pinchActive) scheduleLiveRecognition(); airStroke = null; pinchActive = false; lastPoint = null; $('penCursor').hidden = true; }
+            } else {
+              if (pinchActive) scheduleLiveRecognition();
+              airStroke = null; cursor.classList.remove('active');
+            }
+            pinchActive = writing; lastPoint = point; lastPointAt = writing ? now : 0; lastHandSeenAt = now;
+          } else {
+            // Ignore a few missed frames during quick movement instead of ending the stroke.
+            if (pinchActive && lastHandSeenAt && now - lastHandSeenAt < 125) {
+              $('penCursor').hidden = false;
+              $('penCursor').classList.add('active');
+            } else {
+              if (pinchActive) scheduleLiveRecognition();
+              airStroke = null; pinchActive = false; lastPoint = null; lastPointAt = 0;
+              $('penCursor').hidden = true;
+            }
+          }
         } catch (error) {
           cancelAnimationFrame(raf); raf = 0;
           if (landmarkerDelegate !== 'CPU') {
