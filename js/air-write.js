@@ -55,7 +55,13 @@ import { buildVocabulary, matchSentence, searchVocabulary, loadNotes, storeNote,
     clearTimeout(liveTimer);
     liveTimer = setTimeout(() => recognize({ live: true }), LIVE_RECOGNITION_DELAY);
   }
-  function beginNewInk() {\n    clearTimeout(liveTimer); invalidateRecognition(); results=[]; active='';\n    $('searchBtn').disabled=true; $('dictionary').hidden=true;\n    const list=$('candidates'); list.replaceChildren();\n    const hint=document.createElement('span'); hint.className='aw-empty'; hint.textContent='Шинэ зурлагыг танихад бэлэн.'; list.append(hint);\n  }\n  function pointerPoint(e) {
+  function beginNewInk() {
+    clearTimeout(liveTimer); invalidateRecognition(); results=[]; active='';
+    $('searchBtn').disabled=true; $('dictionary').hidden=true;
+    const list=$('candidates'); list.replaceChildren();
+    const hint=document.createElement('span'); hint.className='aw-empty'; hint.textContent='Шинэ зурлагыг танихад бэлэн.'; list.append(hint);
+  }
+  function pointerPoint(e) {
     const r = canvas.getBoundingClientRect();
     return { x: e.clientX - r.left, y: e.clientY - r.top };
   }
