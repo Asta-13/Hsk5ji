@@ -1,4 +1,5 @@
 import { FilesetResolver, HandLandmarker } from 'https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@0.10.14/+esm';
+import { openStrokeAssembler } from './air-write-3d.mjs';
 import { buildVocabulary, matchSentence, searchVocabulary, searchPhraseMatches, loadNotes, storeNote, removeNote } from './air-write-search.mjs';
 
 (() => {
@@ -562,6 +563,11 @@ import { buildVocabulary, matchSentence, searchVocabulary, searchPhraseMatches, 
   $('stabilizationControl').addEventListener('input',e=>{stabilization=Number(e.target.value);$('stabilizationValue').textContent=stabilization<=3?'Зөөлөн':stabilization<=7?'Дунд':'Хүчтэй';});
   $('undoBtn').addEventListener('click', () => { if (strokes.length) strokes.pop(); airStroke=null; invalidateRecognition(); redraw(); status('↶ Сүүлийн зурлагыг буцаалаа.'); });
   $('recognizeBtn').addEventListener('click', () => recognize());
+  $('stroke3dBtn').addEventListener('click', () => {
+    const ink = strokes.filter(points => points.length > 1).map(points => points.map(point => ({x:point.x,y:point.y})));
+    if (!ink.length) { status('Эхлээд ханзаа хэд хэдэн зурлагаар зурна уу.'); return; }
+    openStrokeAssembler(ink, { width: canvas.clientWidth || 900, height: canvas.clientHeight || 520 });
+  });
   $('liveRecognizeToggle').addEventListener('change', e => {
     liveRecognitionEnabled = e.target.checked; clearTimeout(liveTimer);
     if (!liveRecognitionEnabled) invalidateRecognition();
