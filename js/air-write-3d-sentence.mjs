@@ -1,15 +1,37 @@
 import * as THREE from 'https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js';
 
-const PALETTE = [0x3b9cff,0x21c99a,0xffad55,0xb18aff,0x43d8e8,0xff7896,0xa7cf5b,0xe0b56b];
+function createRoundedTileGeometry(width,height,depth,radius) {
+  const x=width/2,y=height/2,r=Math.min(radius,x,y);
+  const shape=new THREE.Shape();
+  shape.moveTo(-x+r,-y);
+  shape.lineTo(x-r,-y);shape.quadraticCurveTo(x,-y,x,-y+r);
+  shape.lineTo(x,y-r);shape.quadraticCurveTo(x,y,x-r,y);
+  shape.lineTo(-x+r,y);shape.quadraticCurveTo(-x,y,-x,y-r);
+  shape.lineTo(-x,-y+r);shape.quadraticCurveTo(-x,-y,-x+r,-y);
+  const geometry=new THREE.ExtrudeGeometry(shape,{depth,bevelEnabled:true,bevelSegments:4,steps:1,bevelSize:2.5,bevelThickness:2.5,curveSegments:8});
+  geometry.center();
+  return geometry;
+}
 
-function buildStroke(points, centerX, centerY) {
-  const valid=(Array.isArray(points)?points:[]).filter(p=>Number.isFinite(p.x)&&Number.isFinite(p.y));
-  if(!valid.length)return null;
-  const local=valid.map(p=>new THREE.Vector3(p.x-centerX,centerY-p.y,0));
-  if(local.length<2||local.every(p=>p.distanceTo(local[0])<1))return new THREE.SphereGeometry(5.5,18,14);
-  const sampled=local.filter((p,i)=>i===0||i===local.length-1||i%2===0);
-  const curve=new THREE.CatmullRomCurve3(sampled);
-  return new THREE.TubeGeometry(curve,Math.max(16,Math.min(240,sampled.length*3)),5.5,14,false);
+function createGlyphTexture(character) {
+  const canvas=document.createElement('canvas');
+  canvas.width=512;canvas.height=512;
+  const ctx=canvas.getContext('2d');
+  ctx.clearRect(0,0,512,512);
+  ctx.textAlign='center';ctx.textBaseline='middle';
+  ctx.font='600 344px "Noto Sans CJK SC","Microsoft YaHei","PingFang SC","SimHei",sans-serif';
+  ctx.lineJoin='round';ctx.lineCap='round';
+  ctx.shadowColor='#071a31';ctx.shadowBlur=15;ctx.shadowOffsetX=8;ctx.shadowOffsetY=12;
+  ctx.lineWidth=18;ctx.strokeStyle='#102c4a';ctx.strokeText(character,256,260,430);
+  ctx.shadowColor='transparent';ctx.shadowBlur=0;ctx.shadowOffsetX=0;ctx.shadowOffsetY=0;
+  const gradient=ctx.createLinearGradient(130,95,390,420);
+  gradient.addColorStop(0,'#fff8d9');gradient.addColorStop(.42,'#ffe08a');gradient.addColorStop(1,'#e9a83c');
+  ctx.fillStyle=gradient;ctx.fillText(character,256,260,430);
+  ctx.lineWidth=3;ctx.strokeStyle='#fff4ce';ctx.strokeText(character,256,260,430);
+  const texture=new THREE.CanvasTexture(canvas);
+  texture.colorSpace=THREE.SRGBColorSpace;
+  texture.anisotropy=8;
+  return texture;
 }
 
 export function createHanziSentenceLayer(stage) {
@@ -115,48 +137,45 @@ export function createHanziSentenceLayer(stage) {
       x+=item.width+gap;
     });
   }
-  function addCharacter(character,strokes){
-    if(disposed||!character||!Array.isArray(strokes)||!strokes.length)return false;
-    const points=strokes.flat().filter(p=>Number.isFinite(p.x)&&Number.isFinite(p.y));
-    if(!points.length)return false;
-    const minX=Math.min(...points.map(p=>p.x)),maxX=Math.max(...points.map(p=>p.x));
-    const minY=Math.min(...points.map(p=>p.y)),maxY=Math.max(...points.map(p=>p.y));
-    const centerX=(minX+maxX)/2,centerY=(minY+maxY)/2;
-    const rawW=Math.max(1,maxX-minX),rawH=Math.max(1,maxY-minY);
-    const fit=Math.min(1,112/rawW,112/rawH);
+  function addCharacter(character,strokeCount=1){
+    if(disposed||typeof character!=='string'||!character.trim())return false;
     const group=new THREE.Group();
-    group.scale.setScalar(fit);
     group.userData.character=character;
-    group.userData.strokeCount=strokes.length;
+    group.userData.strokeCount=Math.max(1,Number(strokeCount)||1);
     group.userData.selected=false;
-    strokes.forEach((points,index)=>{
-      const geometry=buildStroke(points,centerX,centerY);if(!geometry)return;
-      const material=new THREE.MeshPhysicalMaterial({color:PALETTE[characters.length%PALETTE.length],roughness:.2,metalness:.18,clearcoat:1,clearcoatRoughness:.16,emissive:0x071321,emissiveIntensity:.1});
-      const mesh=new THREE.Mesh(geometry,material);
-      mesh.userData.characterRoot=group;
-      mesh.position.z=5+index*.18;
-      group.add(mesh);
-      const shadow=new THREE.Mesh(geometry.clone(),new THREE.MeshBasicMaterial({color:0x06172b,transparent:true,opacity:.2,depthWrite:false}));
-      shadow.scale.setScalar(1.3);shadow.position.z=-3;group.add(shadow);
-    });
-    const widthPx=Math.max(76,rawW*fit+24);
-    const heightPx=Math.max(76,rawH*fit+24);
-    const halo=new THREE.Mesh(new THREE.PlaneGeometry(widthPx,heightPx),new THREE.MeshBasicMaterial({color:0x8fc8ff,transparent:true,opacity:.055,depthWrite:false}));
-    halo.position.z=-5;group.add(halo);
+    const tile=new THREE.Mesh(
+      createRoundedTileGeometry(124,124,22,12),
+      new THREE.MeshPhysicalMaterial({color:0x17436a,roughness:.24,metalness:.34,clearcoat:1,clearcoatRoughness:.12})
+    );
+    tile.position.z=0;
+    group.add(tile);
+    const texture=createGlyphTexture(character);
+    const glyph=new THREE.Mesh(
+      new THREE.PlaneGeometry(108,108),
+      new THREE.MeshBasicMaterial({map:texture,transparent:true,toneMapped:false,depthWrite:false})
+    );
+    glyph.position.z=14.2;
+    glyph.renderOrder=2;
+    group.add(glyph);
+    const index=characters.length;
+    const cell=142,columns=Math.max(1,Math.floor((width-32)/cell));
+    const row=Math.floor(index/columns),column=index%columns;
+    const rowCount=Math.min(columns,index-row*columns);
+    const rowWidth=rowCount*cell-18;
+    const x=(width-rowWidth)/2+column*cell+62;
+    const totalRows=Math.ceil((index+1)/columns);
+    const y=height*.52+(row-(totalRows-1)/2)*cell;
     scene.add(group);
-    characters.push({group,width:widthPx,height:heightPx,character,strokeCount:strokes.length});
-    const last=characters[characters.length-2];
-    let x=last?last.group.position.x+last.width/2+24+widthPx/2:width/2;
-    let y=last?last.group.position.y:height*.53;
-    if(x+widthPx/2>width-18){x=Math.max(widthPx/2+18,width*.24);y=Math.min(height-70,y+height*.2);}
-    group.position.set(x,y,0);updateHud();return true;
+    group.position.set(x,y,0);
+    characters.push({group,width:124,height:124,character,strokeCount:group.userData.strokeCount});
+    updateHud();return true;
   }
   function removeCharacter(){
     const item=characters.pop();if(!item)return 0;
     scene.remove(item.group);
     item.group.traverse(object=>{
       if(object.geometry)object.geometry.dispose();
-      if(object.material){if(Array.isArray(object.material))object.material.forEach(m=>m.dispose());else object.material.dispose();}
+      if(object.material){if(Array.isArray(object.material))object.material.forEach(m=>{m.map?.dispose();m.dispose();});else{object.material.map?.dispose();object.material.dispose();}}
     });
     updateHud();return item.strokeCount;
   }

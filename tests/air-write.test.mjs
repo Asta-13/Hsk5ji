@@ -157,7 +157,7 @@ test('Air Write camera uses a centered two-hand 3D Hanzi sentence layer',()=>{
  assert.match(js,/numHands: 2/);
  assert.match(js,/live3d\.setSentenceMode\(enabled\)/);
  assert.match(js,/live3d\.handControl\(/);
- assert.match(js,/live3d\.addCharacter\(character,characterStrokes\)/);
+ assert.match(js,/live3d\.addCharacter\(character,recognizedInkCount\)/);
  assert.match(js,/cameraPointToStage/);
  assert.match(js,/function optimizeCameraTrack/);
  assert.match(html,/id="cameraQuality"/);
@@ -165,11 +165,17 @@ test('Air Write camera uses a centered two-hand 3D Hanzi sentence layer',()=>{
  assert.match(css,/\.aw-live3d-canvas/);
  assert.match(css,/\.aw-stage\.aw-live3d-sentence/);
  assert.match(module,/export function createHanziSentenceLayer/);
- assert.match(module,/function addCharacter\(character,strokes\)/);
+ assert.match(module,/function addCharacter\(character,strokeCount=1\)/);
  assert.match(module,/function handControl\(x,y,pinch,active=true\)/);
  assert.match(module,/function startDrag\(x,y\)/);
  assert.match(module,/function removeCharacter\(\)/);
  assert.match(module,/MeshPhysicalMaterial/);
+ assert.match(module,/createRoundedTileGeometry/);
+ assert.match(module,/ExtrudeGeometry/);
+ assert.match(module,/CanvasTexture/);
+ assert.match(module,/ctx\.fillText\(character/);
+ assert.doesNotMatch(module,/TubeGeometry|CatmullRomCurve3/);
+ assert.match(js,/live3d\.addCharacter\(character,recognizedInkCount\)/);
  assert.match(sw,/air-write-3d-sentence\.mjs/);
 });
 
@@ -202,6 +208,18 @@ test('Air Write keeps drawing available when only one hand is detected',()=>{
  assert.match(js,/if\(leftHand\)/);
 });
 
+test('recognized Hanzi becomes a clean 3D glyph instead of a traced ink mesh',()=>{
+ const js=read('js/air-write.js');
+ const scene=read('js/air-write-3d-sentence.mjs');
+ assert.match(js,/const recognizedInkCount=strokes\.length-currentCharacterStart/);
+ assert.match(js,/live3d\.addCharacter\(character,recognizedInkCount\)/);
+ assert.match(scene,/function createGlyphTexture\(character\)/);
+ assert.match(scene,/ctx\.fillText\(character/);
+ assert.match(scene,/new THREE\.CanvasTexture\(canvas\)/);
+ assert.match(scene,/createRoundedTileGeometry\(124,124,22,12\)/);
+ assert.doesNotMatch(scene,/TubeGeometry|CatmullRomCurve3/);
+});
+
 test('Air Write supports a two-hand 3D Hanzi sentence workspace',()=>{
  const html=read('air-write.html');
  const js=read('js/air-write.js');
@@ -212,10 +230,10 @@ test('Air Write supports a two-hand 3D Hanzi sentence workspace',()=>{
  assert.match(js,/hands\.left/);
  assert.match(js,/hands\.right/);
  assert.match(js,/live3d\.handControl\(/);
- assert.match(js,/live3d\.addCharacter\(character,characterStrokes\)/);
+ assert.match(js,/live3d\.addCharacter\(character,recognizedInkCount\)/);
  assert.match(js,/currentCharacterStart/);
  assert.match(scene,/export function createHanziSentenceLayer/);
- assert.match(scene,/function addCharacter\(character,strokes\)/);
+ assert.match(scene,/function addCharacter\(character,strokeCount=1\)/);
  assert.match(scene,/function handControl\(x,y,pinch,active=true\)/);
  assert.match(scene,/function startDrag\(x,y\)/);
  assert.match(scene,/function removeCharacter\(\)/);
