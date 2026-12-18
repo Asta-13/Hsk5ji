@@ -577,7 +577,7 @@ import { buildVocabulary, matchSentence, searchVocabulary, searchPhraseMatches, 
             const gesture=handGesture(leftHand,'left'),handledGesture=processGesture(gesture,now);
             const thumbTip=leftHand[4],indexTip=leftHand[8],palm=Math.max(.08,distance2D(leftHand[0],leftHand[9]));
             const pinchRatio=distance2D(indexTip,thumbTip)/palm;
-            const writing=!drawingLocked&&!handledGesture&&!live3d?.isSentenceMode()&&(pinchActive?pinchRatio<.48:pinchRatio<.34);
+            const writing=!drawingLocked&&!handledGesture&&(pinchActive?pinchRatio<.48:pinchRatio<.34);
             const raw=cameraPointToStage(indexTip,rect),point=stabilizePoint(raw,now);
             const cursor=$('penCursor');cursor.hidden=false;cursor.style.left=point.x+'px';cursor.style.top=point.y+'px';cursor.classList.toggle('active',writing);
             if(writing){
@@ -616,7 +616,7 @@ import { buildVocabulary, matchSentence, searchVocabulary, searchPhraseMatches, 
     stream = null; video.pause(); video.srcObject = null; lastVideoTime = -1; lastFrameTimestamp = 0;
     live3d?.setSentenceMode(false); live3d?.setEnabled(false);
     stage.classList.remove('camera-on','aw-live3d-active'); $('liveDot').hidden = true; $('cameraQuality').hidden = true;
-    $('stroke3dBtn').textContent = '🧩 3D зураас эвлүүлэх';
+    $('stroke3dBtn').textContent = '🧱 3D өгүүлбэр бүтээх';
     airStroke = null; pinchActive = false; lastPoint = null; lastRawPoint = null; lastPointAt = 0; resetStabilizer(); $('penCursor').hidden = true;
     if (mode === 'air') mode = 'draw';
     rightPinchActive=false;
