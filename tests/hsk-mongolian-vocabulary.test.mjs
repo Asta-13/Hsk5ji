@@ -37,12 +37,10 @@ test('HSK4 official vocabulary and HSK5 official batch have Mongolian meanings',
 test('HSK5 practice page loads the official 320-word batch with example lookup', () => {
   const source = read('js/hsk5.js');
   assert.match(source, /'hsk5-official-vocab-batch1\.json'/);
-  assert.match(source, /officialWords\.map\(function\(x\)\{return\{h:x\.word,p:x\.pinyin\|\|'',m:x\.mn\|\|mn\[x\.word\]\|\|''\}\}\)/);
+  assert.ok(source.includes("officialWords.map(function(x){return{h:x.word,p:x.pinyin||'',m:x.mn||mn[x.word]||'',id:x.word+'|'+(x.pinyin||'')}})"));
   assert.match(source, /D\.ex=d\[3\]/);
   assert.ok(source.includes("id:x.word+'|'+(x.pinyin||'')"));
   assert.ok(source.includes('S.review[wordKey]'));
-  const homographs = json('data/hsk5-official-vocab-batch1.json').entries.filter((row) => row.word === '处');
-  assert.deepEqual(homographs.map((row) => row.pinyin), ['chǔ', 'chù']);
   const homographs = json('data/hsk5-official-vocab-batch1.json').entries.filter((row) => row.word === '处');
   assert.deepEqual(homographs.map((row) => row.pinyin), ['chǔ', 'chù']);
 });
