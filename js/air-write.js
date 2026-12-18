@@ -216,12 +216,28 @@ import { buildVocabulary, matchSentence, searchVocabulary, searchPhraseMatches, 
   }
   function select(character) {
     active = character;
+    // Candidate selection must never depend on WebGL succeeding.
     if (live3d?.isSentenceMode()) {
-      const recognizedInkCount=strokes.length-currentCharacterStart;
-      if (recognizedInkCount>0 && live3d.addCharacter(character,recognizedInkCount)) {
-        characterStrokeCounts.push(recognizedInkCount);currentCharacterStart=strokes.length;
-        $('resultStatus').textContent='✓ Цэвэр '+character+' ханз 3D блок болж өгүүлбэрт нэмэгдлээ. Дараагийн ханзаа зүүн гараараа зур.';
-        status('Цэвэр 3D ханз нэмэгдлээ: '+character+' · Баруун гараараа бүхэлд нь зөөж болно.');redraw();
+      const recognizedInkCount = strokes.length - currentCharacterStart;
+      if (recognizedInkCount > 0) {
+        try {
+          if (live3d.addCharacter(character, recognizedInkCount)) {
+            characterStrokeCounts.push(recognizedInkCount);
+            currentCharacterStart = strokes.length;
+            $('resultStatus').textContent = '✓ ' + character + ' ханз 3D өгүүлбэрт нэмэгдлээ.';
+            status('3D ханз нэмэгдлээ. Баруун гараараа зөөж болно.');
+            redraw();
+          }
+        } catch (error) {
+          live3d.setSentenceMode(false);
+          live3d.setEnabled(false);
+          stage.classList.remove('aw-live3d-active', 'aw-live3d-sentence');
+          const inkCanvas = $('drawCanvas');
+          inkCanvas.style.opacity = '1';
+          inkCanvas.style.zIndex = '3';
+          status('3D давхаргын алдаа гарлаа. 2D горимд үргэлжлүүлж байна.');
+          $('resultStatus').textContent = 'Ханз сонгогдлоо. 3D түр ажиллахгүй тул 2D горимоор үргэлжлүүлнэ.';
+        }
       }
     }
     $('candidates').querySelectorAll('button').forEach(button => button.classList.toggle('selected', button.textContent === character));
