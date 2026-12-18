@@ -42,6 +42,6 @@ test('new shared styles and sentence builder are included in the offline shell c
 
 test('game page stylesheets contain real line breaks, not literal backslash-n text', () => {
   for (const page of ['ludo.html','word-merge.html']) {
-    assert.doesNotMatch(read(page), /\\\\n<link/);
+    assert.ok(!read(page).includes('\\n<link'), page + ' must not contain literal backslash-n markup');
   }
 });
