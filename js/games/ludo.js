@@ -11,6 +11,7 @@ const HOME=[[1,2,3,4,5].map(x=>[x,7]),[1,2,3,4,5].map(y=>[7,y]),[13,12,11,10,9].
 const ORG=[[0,0],[9,0],[9,9],[0,9]];
 const DIR=[[-1,0],[0,-1],[1,0],[0,1]];
 const isSafe=a=>a%13===0||a%13===8;
+const ITEM_KINDS=['c','b','r','e'];
 function pos(s,p,i){
   if(p<0)return[ORG[s][0]+(i%2?4:2),ORG[s][1]+(i>1?4:2)];
   if(p<=50){const c=T[(13*s+p)%52];return[c[0]+.5,c[1]+.5]}
@@ -32,8 +33,7 @@ const own=seat=>S.tm?[seat,(seat+2)%4]:[seat];
 const mate=(a,b)=>S.tm&&a%2===b%2;
 function legalV(seat,v){const out=[];if(!v)return out;own(seat).forEach(o=>S.pc[o].forEach((p,i)=>{if(p<0?v===6:(p<56&&p+v<=56))out.push(o*4+i)}));return out}
 function combos(seat){const set=new Set(),out=[];S.dv.forEach((v,di)=>legalV(seat,v).forEach(pid=>{const k=v+':'+pid;if(!set.has(k)){set.add(k);out.push({pid,di,v})}}));return out}
-function spawnItems(){let n=0;for(const k of 'cbre'){while(S.it.filter(x=>x.k===k).length<2&&n++<400){const c=rnd(52);if(isSafe(c)||S.it.some(x=>x.c===c))continue;
-  if(S.pc.some((r,q)=>r.some(p=>p>=0&&p<=50&&(13*q+p)%52===c)))continue;S.it.push({c,k})}}}
+function spawnItems(){let n=0;for(const k of ITEM_KINDS){let attempts=0;while(S.it.filter(x=>x.k===k).length<2&&attempts++<160&&n++<ITEM_KINDS.length*160){const c=rnd(52);if(isSafe(c)||S.it.some(x=>x.c===c))continue;if(S.pc.some((r,q)=>r.some(p=>p>=0&&p<=50&&(13*q+p)%52===c)))continue;S.it.push({c,k});}}}
 function nextTurn(note){S.bn=false;S.ex=false;S.dv=[];let t=S.turn;
   for(let k=0;k<4;k++){t=(t+1)%4;if(active(S.seats[t].t))break}
   S.turn=t;S.bs[t]=false;S.qz[t]=false;S.ph='roll';spawnItems();S.msg=note||''}
@@ -52,8 +52,7 @@ function doMove(seat,pid,di){
   const o=pid>>2,i=pid&3,p=S.pc[o][i],np=p<0?0:p+v,nm=S.seats[seat].n||CN[seat];S.dv[di]=0;let cap=false,blk=false;
   if(np<=50){const a=(13*o+np)%52;if(!isSafe(a))for(let q=0;q<4;q++){if(q===o||!active(S.seats[q].t)||mate(q,o))continue;
     S.pc[q].forEach((x,j)=>{if(x>=0&&x<=50&&(13*q+x)%52===a){if(S.bs[q]||(S.tm&&S.bs[(q+2)%4])){blk=true}else if(S.sh[q][j]){S.sh[q][j]=false;blk=true}else{S.pc[q][j]=-1;cap=true}}})}}
-  S.pc[o][i]=np;let got='';
-  if(np<=50){const a=(13*o+np)%52,k=S.it.findIndex(x=>x.c===a);if(k>=0){const w=S.it[k].k;if(w==='e'){S.it.splice(k,1);S.bn=true;S.ex=true;got='e'}else if(S.sk[seat].length<3){got=w;S.sk[seat].push(w);S.it.splice(k,1)}}}
+  S.pc[o][i]=np;let got='';if(np<=50){const cell=(13*o+np)%52;for(let k=S.it.length-1;k>=0;k--){const item=S.it[k];if(item.c!==cell)continue;if(item.k==='e'){S.it.splice(k,1);S.bn=true;S.ex=true;got=got||'e';continue}if(['c','b','r'].includes(item.k)&&S.sk[seat].length<3){S.sk[seat].push(item.k);S.it.splice(k,1);got=got||item.k}}}
   if(own(seat).every(q=>S.pc[q].every(x=>x===56))){S.st='over';S.win=seat;S.msg=S.tm?'Баг ялалаа!':nm+' ялалаа!';pub();return}
   let m=nm+': '+v+' нүүлээ';
   if(cap){S.bn=true;m=nm+' хөл идлээ! Дахин шидэнэ'}
