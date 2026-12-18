@@ -9,6 +9,7 @@ import { buildVocabulary, matchSentence, searchVocabulary, searchPhraseMatches, 
   let painting = false, strokes = [], stroke = [], airStroke = null;
   let results = [], active = '', lastPoint = null, pinchActive = false, vocabulary = [], savedNotes = loadNotes();
   let lastDetectionAt = 0, liveTimer = 0, recognitionController = null, liveRecognitionEnabled = true, lastHandSeenAt = 0, lastPointAt = 0;
+  let stabilization = 6, filteredPoint = null, filteredVelocity = {x:0,y:0}, lastFilterAt = 0;
   let recognitionRevision = 0, vocabularyPromise = null, sentenceSearchTimer = 0, sentenceSearchRevision = 0, dictionarySearchRevision = 0;
   let landmarkerDelegate = 'GPU', cameraRecovering = false, lastVideoTime = -1, lastFrameTimestamp = 0, visionTasks = null;
   const recognitionCache = new Map(), LIVE_RECOGNITION_DELAY = 420;
@@ -367,20 +368,27 @@ import { buildVocabulary, matchSentence, searchVocabulary, searchPhraseMatches, 
   let drawingLocked = false, gestureCandidate = '', gestureSince = 0, gestureLatched = false, lastGestureAt = 0;
   let lastRawPoint = null, lastVelocity = { x: 0, y: 0 };
   const distance2D = (a,b) => Math.hypot(a.x-b.x,a.y-b.y);
+  let smoothedGestureRatios = null;
   function handGesture(landmarks) {
     const palm = Math.max(.08, distance2D(landmarks[0], landmarks[9]));
-    const thumb = landmarks[4], index = landmarks[8], middle = landmarks[12], ring = landmarks[16], little = landmarks[20];
-    const ratios = [index,middle,ring,little].map(tip => distance2D(thumb,tip)/palm);
-    const [i,m,r,l] = ratios;
-    if (m < .34 && i > .48 && r > .42 && l > .42) return 'undo';
-    if (r < .34 && i > .48 && m > .44 && l > .42) return 'clear';
-    if (l < .34 && i > .48 && m > .44 && r > .42) return 'lock';
-    if (i < .34) return 'draw';
-    return '';
+    const thumb = landmarks[4], tips = [landmarks[8],landmarks[12],landmarks[16],landmarks[20]];
+    const rawRatios = tips.map(tip => distance2D(thumb,tip)/palm);
+    // Smooth noisy fingertip landmarks so one shaky camera frame cannot change the gesture.
+    smoothedGestureRatios = smoothedGestureRatios
+      ? smoothedGestureRatios.map((v,i)=>v*.62+rawRatios[i]*.38)
+      : rawRatios;
+    const ranked = smoothedGestureRatios.map((ratio,index)=>({ratio,index})).sort((a,b)=>a.ratio-b.ratio);
+    const [nearest,second] = ranked;
+    if (!nearest || nearest.ratio > .48) return '';
+    // Drawing uses thumb-index. Other actions require that finger to be clearly
+    // closer to the thumb than the other fingertips, reducing accidental triggers.
+    if (nearest.index === 0) return 'draw';
+    if (second && second.ratio-nearest.ratio < .09) return '';
+    return ['draw','undo','clear','lock'][nearest.index];
   }
   function runGestureAction(gesture) {
     const now = performance.now();
-    if (now - lastGestureAt < 650) return;
+    if (now - lastGestureAt < 850) return;
     lastGestureAt = now;
     if (gesture === 'undo') {
       if (strokes.length) strokes.pop();
@@ -407,10 +415,38 @@ import { buildVocabulary, matchSentence, searchVocabulary, searchPhraseMatches, 
       gestureCandidate = gesture; gestureSince = now; gestureLatched = false;
       return true;
     }
-    if (!gestureLatched && now - gestureSince >= 190) {
+    if (!gestureLatched && now - gestureSince >= 240) {
       gestureLatched = true; runGestureAction(gesture);
     }
     return true;
+  }
+  const clamp = (value,min,max) => Math.max(min,Math.min(max,value));
+  function stabilizePoint(raw, now) {
+    if (!filteredPoint || !lastFilterAt) {
+      filteredPoint={...raw}; filteredVelocity={x:0,y:0}; lastFilterAt=now;
+      return {...raw};
+    }
+    const dt=clamp(now-lastFilterAt,1,80), dx=raw.x-filteredPoint.x, dy=raw.y-filteredPoint.y;
+    const distance=Math.hypot(dx,dy), deadZone=.45+stabilization*.24;
+    const target=distance<deadZone?filteredPoint:raw;
+    const speed=distance/dt;
+    // Stronger stabilization at rest; automatically loosens while the hand moves quickly.
+    const tau=(.018+stabilization*.008)/(1+speed*.018);
+    const alpha=clamp(1-Math.exp(-dt/tau),.12,.92);
+    const previous={...filteredPoint};
+    filteredPoint.x+=(target.x-filteredPoint.x)*alpha;
+    filteredPoint.y+=(target.y-filteredPoint.y)*alpha;
+    const instantVelocity={x:(filteredPoint.x-previous.x)/dt,y:(filteredPoint.y-previous.y)/dt};
+    const velocityAlpha=clamp(1-Math.exp(-dt/.045),.08,.75);
+    filteredVelocity.x+=(instantVelocity.x-filteredVelocity.x)*velocityAlpha;
+    filteredVelocity.y+=(instantVelocity.y-filteredVelocity.y)*velocityAlpha;
+    lastFilterAt=now;
+    // A little velocity compensation offsets filter lag without amplifying tremor.
+    const lead=clamp(dt*.28,0,9);
+    return {x:filteredPoint.x+filteredVelocity.x*lead,y:filteredPoint.y+filteredVelocity.y*lead};
+  }
+  function resetStabilizer() {
+    filteredPoint=null; filteredVelocity={x:0,y:0}; lastFilterAt=0;
   }
   function appendInterpolated(points, next) {
     const previous = points[points.length - 1];
@@ -444,12 +480,7 @@ import { buildVocabulary, matchSentence, searchVocabulary, searchPhraseMatches, 
             const writing = !drawingLocked && !handledGesture && (pinchActive ? pinchRatio < .48 : pinchRatio < .34);
             const rect = canvas.getBoundingClientRect();
             const raw = {x:(1-indexTip.x)*rect.width,y:indexTip.y*rect.height};
-            const elapsed = lastPointAt ? Math.max(1,now-lastPointAt) : 16;
-            const movement = lastRawPoint ? distance2D(raw,lastRawPoint) : 0;
-            const speed = movement / elapsed;
-            // Follow fast movement almost immediately; retain only light smoothing at low speed.
-            const follow = speed > .55 ? .98 : speed > .22 ? .92 : .84;
-            const point = lastPoint ? {x:lastPoint.x*(1-follow)+raw.x*follow,y:lastPoint.y*(1-follow)+raw.y*follow} : raw;
+            const point = stabilizePoint(raw,now);
             const cursor=$('penCursor'); cursor.hidden=false; cursor.style.left=point.x+'px'; cursor.style.top=point.y+'px';
             cursor.classList.toggle('active',writing);
             if (writing) {
@@ -491,7 +522,7 @@ import { buildVocabulary, matchSentence, searchVocabulary, searchPhraseMatches, 
     if (stream) stream.getTracks().forEach(track => track.stop());
     stream = null; video.pause(); video.srcObject = null; lastVideoTime = -1; lastFrameTimestamp = 0;
     stage.classList.remove('camera-on'); $('liveDot').hidden = true;
-    airStroke = null; pinchActive = false; lastPoint = null; lastRawPoint = null; lastPointAt = 0; $('penCursor').hidden = true;
+    airStroke = null; pinchActive = false; lastPoint = null; lastRawPoint = null; lastPointAt = 0; resetStabilizer(); $('penCursor').hidden = true;
     if (mode === 'air') mode = 'draw';
     $('cameraBtn').textContent = '📷 Камер асаах';
   }
@@ -502,6 +533,7 @@ import { buildVocabulary, matchSentence, searchVocabulary, searchPhraseMatches, 
   }
 
   $('clearBtn').addEventListener('click', clear);
+  $('stabilizationControl').addEventListener('input',e=>{stabilization=Number(e.target.value);$('stabilizationValue').textContent=stabilization<=3?'Бага':stabilization<=7?'Дунд':'Өндөр';});
   $('undoBtn').addEventListener('click', () => { if (strokes.length) strokes.pop(); airStroke=null; invalidateRecognition(); redraw(); status('↶ Сүүлийн зурлагыг буцаалаа.'); });
   $('recognizeBtn').addEventListener('click', () => recognize());
   $('liveRecognizeToggle').addEventListener('change', e => {

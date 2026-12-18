@@ -100,3 +100,7 @@ test('Air Write sentence search exposes phrase matches and clickable segmented w
 
 
 test('Air Write supports stable hand gestures and continuous fast stroke interpolation',()=>{const js=read('js/air-write.js');const html=read('air-write.html');assert.match(js,/function handGesture\(landmarks\)/);assert.match(js,/gesture === 'undo'/);assert.match(js,/gesture === 'clear'/);assert.match(js,/gesture === 'lock'/);assert.match(js,/function appendInterpolated\(/);assert.match(js,/Math\.ceil\(gap \/ 7\)/);assert.match(js,/frameInterval = 1000 \/ 60/);assert.match(html,/id="undoBtn"/);assert.match(html,/id="gestureLock"/);assert.match(html,/эрхий \+ дунд: Undo/);});
+
+test('Air Write includes adjustable adaptive hand stabilization',()=>{const js=read('js/air-write.js');const html=read('air-write.html');assert.match(js,/function stabilizePoint\(raw, now\)/);assert.match(js,/deadZone=\.45\+stabilization\*\.24/);assert.match(js,/const tau=\(\.018\+stabilization\*\.008\)\/\(1\+speed\*\.018\)/);assert.match(js,/velocityAlpha/);assert.match(html,/id="stabilizationControl"/);assert.match(html,/id="stabilizationValue"/);});
+
+test('Air Write finger gestures use smoothed nearest-finger classification with ambiguity guard',()=>{const js=read('js/air-write.js');assert.match(js,/smoothedGestureRatios = null/);assert.match(js,/v\*\.62\+rawRatios\[i\]\*\.38/);assert.match(js,/second\.ratio-nearest\.ratio < \.09/);assert.match(js,/now - gestureSince >= 240/);assert.match(js,/now - lastGestureAt < 850/);});
