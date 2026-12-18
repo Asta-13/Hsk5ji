@@ -21,6 +21,12 @@ function getIndex(vocabulary) {
    if(!byCharacter.has(character)) byCharacter.set(character,[]);
    byCharacter.get(character).push(item);
   }
+  const seenPairs=new Set();
+  for(let i=0;i<item.word.length-1;i++) seenPairs.add(item.word.slice(i,i+2));
+  for(const pair of seenPairs) {
+   if(!byBigram.has(pair)) byBigram.set(pair,[]);
+   byBigram.get(pair).push(item);
+  }
   let node=root;
   for(const character of item.word) {
    if(!node.next.has(character)) node.next.set(character,{next:new Map(),value:null});
@@ -40,6 +46,7 @@ export function searchVocabulary(vocabulary=[],query='',limit=80) {
  const exactItem=exact.get(q);
  let candidates;
  if(Array.from(q).length===1) candidates=byCharacter.get(q)||[];
+ else if(q.length>=2) candidates=(byBigram.get(q.slice(0,2))||[]).filter(item=>item.word.includes(q));
  else candidates=vocabulary.filter(item=>item.word.includes(q));
  const ranked=candidates.slice().sort((a,b)=>{
   const aExact=a.word===q?0:a.word.startsWith(q)?1:2;
@@ -54,7 +61,7 @@ export function matchSentence(sentence,vocabulary=[]) {
  const text=String(sentence||'').normalize('NFC'),matches=[],unmatched=[],{root}=getIndex(vocabulary);let i=0;
  while(i<text.length) {
   const c=text[i];
-  if(/\\s|[，。！？、；：,.!?;:'"“”‘’（）()\\[\\]【】《》]/u.test(c)){i++;continue;}
+  if(/\s|[，。！？、；：,.!?;:'"“”‘’（）()\[\]【】《》]/u.test(c)){i++;continue;}
   let node=root,j=i,best=null,bestEnd=i;
   while(j<text.length&&(node=node.next.get(text[j]))) {j++;if(node.value){best=node.value;bestEnd=j;}}
   if(best){matches.push({...best,start:i,end:bestEnd});i=bestEnd;}
