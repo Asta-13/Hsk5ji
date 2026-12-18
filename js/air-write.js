@@ -419,9 +419,8 @@ import { buildVocabulary, matchSentence, searchVocabulary, searchPhraseMatches, 
     const steps = Math.min(36, Math.max(1, Math.ceil(gap / 7)));
     for (let step=1; step<=steps; step++) {
       const ratio=step/steps;
-      appendPoint(points,{x:previous.x+(next.x-previous.x)*ratio,y:previous.y+(next.y-previous.y)*ratio});
+      if (appendPoint(points,{x:previous.x+(next.x-previous.x)*ratio,y:previous.y+(next.y-previous.y)*ratio})) drawLatestPoint(points);
     }
-    drawLatestPoint(points);
   }
   function track() {
     cancelAnimationFrame(raf);
@@ -468,7 +467,7 @@ import { buildVocabulary, matchSentence, searchVocabulary, searchPhraseMatches, 
             pinchActive=writing; lastPoint=writing?point:null; lastRawPoint=raw;
             lastPointAt=writing?now:0;
           } else {
-            if (pinchActive && lastHandSeenAt && now-lastHandSeenAt<210 && !drawingLocked) {
+            if (pinchActive && lastHandSeenAt && now-lastHandSeenAt<350 && !drawingLocked) {
               $('penCursor').hidden=false; $('penCursor').classList.add('active');
             } else {
               if (pinchActive) scheduleLiveRecognition();
