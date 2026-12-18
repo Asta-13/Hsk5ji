@@ -6,7 +6,7 @@ const read = (p) => readFileSync(new URL('../' + p, import.meta.url), 'utf8');
 test('Air Write is discoverable from the main navigation and cached offline', () => {
   assert.match(read('index.html'), /href="air-write\.html"/);
   const sw = read('sw.js');
-  for (const asset of ['air-write.html','js/air-write.js','css/air-write.css']) assert.ok(sw.includes(asset), asset);
+  for (const asset of ['air-write.html','js/air-write.js','js/air-write-search.mjs','data/hsk5-official-vocab-batch1.json','css/air-write.css']) assert.ok(sw.includes(asset), asset);
 });
 
 test('Air Write keeps a no-camera drawing mode and camera hand tracking', () => {
@@ -18,6 +18,8 @@ test('Air Write keeps a no-camera drawing mode and camera hand tracking', () => 
   assert.match(js, /pointerdown/);
   assert.match(js, /itc=zh-t-i0-handwrit/);
   assert.match(js, /data\/hsk-words\.json/);
+  for (const id of ['sentenceInput','sentenceSearchBtn','noteTarget','noteText','saveNoteBtn','savedNotes']) assert.match(html, new RegExp('id="' + id + '"'));
+  assert.match(js, /air-write-search\.mjs/);
 });
 
 test('Air Write camera permission is user initiated and camera stream stops on page exit', () => {
@@ -29,7 +31,8 @@ test('Air Write camera permission is user initiated and camera stream stops on p
 
 test('Air Write Content Security Policy permits the hand tracking module but not arbitrary origins', () => {
   const html = read('air-write.html');
-  assert.match(html, /script-src 'self' https:\/\/cdn\.jsdelivr\.net/);
+  assert.match(html, /script-src 'self' 'wasm-unsafe-eval' https:\/\/cdn\.jsdelivr\.net/);
+  assert.doesNotMatch(html, /'unsafe-eval'/);
   assert.match(html, /connect-src 'self' https:\/\/inputtools\.google\.com https:\/\/cdn\.jsdelivr\.net https:\/\/storage\.googleapis\.com/);
   assert.match(html, /object-src 'none'/);
 });

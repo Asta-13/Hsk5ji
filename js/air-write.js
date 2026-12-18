@@ -1,4 +1,5 @@
 import { FilesetResolver, HandLandmarker } from 'https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@0.10.14/+esm';
+import { buildVocabulary, matchSentence, loadNotes, storeNote, removeNote } from './air-write-search.mjs';
 
 (() => {
   const $ = id => document.getElementById(id);
@@ -6,7 +7,7 @@ import { FilesetResolver, HandLandmarker } from 'https://cdn.jsdelivr.net/npm/@m
   const stage = $('stage');
   let mode = 'draw', stream = null, landmarker = null, raf = 0;
   let painting = false, strokes = [], stroke = [], airStroke = null;
-  let results = [], active = '', lastPoint = null, pinchActive = false;
+  let results = [], active = '', lastPoint = null, pinchActive = false, vocabulary = [], savedNotes = loadNotes();
   const MODEL_URL = 'https://storage.googleapis.com/mediapipe-models/hand_landmarker/hand_landmarker/float16/1/hand_landmarker.task';
   const WASM_URL = 'https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@0.10.14/wasm';
   const status = message => { $('awStatus').textContent = message; };
@@ -98,28 +99,63 @@ import { FilesetResolver, HandLandmarker } from 'https://cdn.jsdelivr.net/npm/@m
     $('candidates').querySelectorAll('button').forEach(button => button.classList.toggle('selected', button.textContent === character));
     $('searchBtn').disabled = false;
   }
+  async function loadVocabulary() {
+    if (vocabulary.length) return vocabulary;
+    const responses = await Promise.all(['data/hsk-words.json','data/hsk-mongolian.json','data/hsk4-official-vocab.json','data/hsk5-official-vocab-batch1.json'].map(url=>fetch(url)));
+    if (responses.some(r=>!r.ok)) throw new Error('Vocabulary data unavailable');
+    const [legacy,mn,hsk4,hsk5]=await Promise.all(responses.map(r=>r.json()));
+    vocabulary=buildVocabulary({legacy,translations:mn,hsk4,hsk5}); return vocabulary;
+  }
+  function renderWordCards(container, items) {
+    container.replaceChildren();
+    if (!items.length) { const p=document.createElement('p'); p.className='aw-empty'; p.textContent='HSK үгийн сангаас тохирох үг олдсонгүй.'; container.append(p); return; }
+    items.forEach(item=>{
+      const card=document.createElement('article'); card.className='aw-word-card';
+      const line=document.createElement('div'); line.className='aw-word-line';
+      const word=document.createElement('b'); word.lang='zh'; word.textContent=item.word;
+      const level=document.createElement('span'); level.textContent='HSK '+item.level; line.append(word,level);
+      const py=document.createElement('small'); py.textContent=item.pinyin||'';
+      const mn=document.createElement('p'); mn.textContent=item.translation||'Монгол орчуулга одоогоор алга.';
+      const save=document.createElement('button'); save.type='button'; save.className='aw-inline-save'; save.textContent='✎ Тэмдэглэл нэмэх';
+      save.addEventListener('click',()=>{$('noteTarget').value=item.word;$('noteText').focus();$('notesPanel').scrollIntoView({behavior:'smooth',block:'center'});});
+      card.append(line,py,mn,save); container.append(card);
+    });
+  }
   async function searchDictionary() {
-    if (!active) return;
-    const box = $('dictionary'); box.hidden = false; box.innerHTML = '<p>HSK үгийн сангаас хайж байна…</p>';
+    if(!active)return; const box=$('dictionary'); box.hidden=false; box.textContent='HSK үгийн сангаас хайж байна…';
+    try { const vocab=await loadVocabulary(); const found=vocab.filter(x=>x.word.includes(active)).slice(0,80); box.replaceChildren(); const h=document.createElement('h3');h.textContent=active;box.append(h);renderWordCards(box,found); }
+    catch(error){box.textContent='Үгийн санг ачаалж чадсангүй. Интернэтээ шалгана уу.';}
+  }
+  async function searchSentence() {
+    const query=$('sentenceInput').value.trim(), output=$('sentenceResults');
+    if(!query){output.textContent='Хайх ханз, үг эсвэл өгүүлбэрээ оруулна уу.';return;}
+    output.textContent='Өгүүлбэрийг HSK үгийн сантай тулгаж байна…';
     try {
-      const urls = ['data/hsk-words.json', 'data/hsk-mongolian.json', 'data/hanzi.json'];
-      const responses = await Promise.all(urls.map(url => fetch(url)));
-      if (responses.some(response => !response.ok)) throw new Error('Dictionary request failed');
-      const [words, mn, hanzi] = await Promise.all(responses.map(response => response.json()));
-      const found = [];
-      Object.keys(words).forEach(level => String(words[level] || '').split(',').forEach(row => {
-        const [word, pinyin] = row.split('|');
-        if (word && word.includes(active)) found.push({ word, pinyin, level });
-      }));
-      const translations = {};
-      if (typeof mn === 'string') mn.split('|').forEach(entry => {
-        const i = entry.indexOf('='); if (i > 0) translations[entry.slice(0, i)] = entry.slice(i + 1);
-      });
-      box.innerHTML = '<h3>' + active + ' <small>' + ((hanzi[active] || [])[0] || '') + '</small></h3>' +
-        (found.length ? found.slice(0, 60).map(item =>
-          '<article><b lang="zh">' + item.word + '</b><span>' + (item.pinyin || '') + '</span><small>HSK ' + item.level + ' · ' + (translations[item.word] || 'Монгол орчуулга байхгүй') + '</small></article>'
-        ).join('') : '<p>Энэ ханз орсон үг HSK сангаас олдсонгүй.</p>');
-    } catch (error) { box.textContent = 'Үгийн санг ачаалж чадсангүй. Интернэтээ шалгана уу.'; }
+      const result=matchSentence(query,await loadVocabulary()); output.replaceChildren();
+      const original=document.createElement('p');original.className='aw-query-preview';original.lang='zh';original.textContent=query;output.append(original);
+      const summary=document.createElement('p');summary.className='aw-match-summary';summary.textContent=result.matches.length+' үгийн тааралт · '+result.unmatched.length+' танигдаагүй тэмдэгт';output.append(summary);
+      renderWordCards(output,result.matches);$('noteTarget').value=query;
+    } catch(error){output.textContent='Үгийн сан ачаалж чадсангүй. Дахин оролдоно уу.';}
+  }
+  function renderNotes() {
+    const list=$('savedNotes');list.replaceChildren();
+    if(!savedNotes.length){const p=document.createElement('p');p.className='aw-empty';p.textContent='Одоогоор хадгалсан тэмдэглэл алга.';list.append(p);return;}
+    savedNotes.slice().reverse().forEach(note=>{
+      const card=document.createElement('article');card.className='aw-saved-note';
+      const target=document.createElement('b');target.lang='zh';target.textContent=note.target;
+      const body=document.createElement('p');body.textContent=note.text;
+      const date=document.createElement('small');date.textContent=new Date(note.updatedAt).toLocaleString();
+      const actions=document.createElement('div');actions.className='aw-note-actions';
+      const edit=document.createElement('button');edit.type='button';edit.textContent='Засах';edit.addEventListener('click',()=>{$('noteTarget').value=note.target;$('noteText').value=note.text;$('noteText').focus();});
+      const del=document.createElement('button');del.type='button';del.textContent='Устгах';del.addEventListener('click',()=>{savedNotes=removeNote(savedNotes,note.id);localStorage.setItem('hsk5ji-airwrite-notes',JSON.stringify(savedNotes));renderNotes();});
+      actions.append(edit,del);card.append(target,body,date,actions);list.append(card);
+    });
+  }
+  function saveCurrentNote() {
+    const target=$('noteTarget').value.trim(), textValue=$('noteText').value.trim();
+    if(!target||!textValue){$('noteStatus').textContent='Үг/өгүүлбэр болон тэмдэглэлээ хоёуланг нь оруулна уу.';return;}
+    try{savedNotes=storeNote(savedNotes,{target,text:textValue});localStorage.setItem('hsk5ji-airwrite-notes',JSON.stringify(savedNotes));$('noteText').value='';$('noteStatus').textContent='Тэмдэглэл энэ төхөөрөмжид хадгалагдлаа.';renderNotes();}
+    catch(error){$('noteStatus').textContent='Хадгалах боломжгүй байна. Storage тохиргоог шалгана уу.';}
   }
 
   async function createLandmarker() {
@@ -222,6 +258,10 @@ import { FilesetResolver, HandLandmarker } from 'https://cdn.jsdelivr.net/npm/@m
   $('clearBtn').addEventListener('click', clear);
   $('recognizeBtn').addEventListener('click', recognize);
   $('searchBtn').addEventListener('click', searchDictionary);
+  $('sentenceSearchBtn').addEventListener('click',searchSentence);
+  $('sentenceInput').addEventListener('keydown',e=>{if(e.key==='Enter'&&(e.ctrlKey||e.metaKey)){e.preventDefault();searchSentence();}});
+  $('saveNoteBtn').addEventListener('click',saveCurrentNote);
+  renderNotes();
   $('cameraBtn').addEventListener('click', () => stream ? setDrawMode() : startCamera());
   $('drawMode').addEventListener('click', setDrawMode);
   $('airMode').addEventListener('click', startCamera);

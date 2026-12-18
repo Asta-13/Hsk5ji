@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#081321">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline'; connect-src 'self' https://inputtools.google.com https://cdn.jsdelivr.net https://storage.googleapis.com; img-src 'self' data: blob:; media-src 'self' blob:; worker-src 'self' blob:; object-src 'none'; base-uri 'self'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'wasm-unsafe-eval' https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline'; connect-src 'self' https://inputtools.google.com https://cdn.jsdelivr.net https://storage.googleapis.com; img-src 'self' data: blob:; media-src 'self' blob:; worker-src 'self' blob:; object-src 'none'; base-uri 'self'">
 <title>Air Write · HSK 5жи</title>
 <link rel="stylesheet" href="css/style.css">
 <link rel="stylesheet" href="css/experience-system.css">
@@ -24,12 +24,18 @@
  </div>
  <div class="aw-toolbar aw-bottom"><div class="aw-modes"><button id="drawMode" class="active" type="button">✍️ Дэлгэцээр зурах</button><button id="airMode" type="button">☝️ Агаарт бичих</button></div><button id="recognizeBtn" type="button" class="primary">Ханз таних →</button></div>
  <p class="aw-note">Камерын дүрс таны төхөөрөмж дээр боловсруулагдана. Зөвхөн таних хүсэлт илгээх үед зурсан мөр Google Input Tools руу явна.</p>
+ <div class="aw-text-search"><div><b>Бүтэн үг, өгүүлбэрээр хайх</b><small>Хятад текстээ бүхлээр нь оруул. Систем өгүүлбэр доторх HSK үгсийг ялгана.</small></div>
+ <textarea id="sentenceInput" rows="3" maxlength="500" placeholder="Жишээ: 我今天想去图书馆学习中文。" lang="zh"></textarea><button id="sentenceSearchBtn" type="button" class="primary">Өгүүлбэрээр хайх →</button><div id="sentenceResults" class="aw-sentence-results" aria-live="polite"></div></div>
 </section>
 <section class="aw-card aw-results">
  <div class="aw-result-head"><div><b>Танигдсан ханз</b><small id="resultStatus">Зураад “Ханз таних” дээр дараарай.</small></div><button id="searchBtn" type="button" disabled>HSK сангаас хайх</button></div>
  <div id="candidates" class="aw-candidates"><span class="aw-empty">Таны бичсэн ханз энд гарч ирнэ.</span></div>
  <div id="dictionary" class="aw-dictionary" hidden></div>
 </section>
+<section class="aw-card aw-notes" id="notesPanel"><div class="aw-result-head"><div><b>Миний тэмдэглэл</b><small>Хайсан үг, өгүүлбэрийн тайлбар, жишээг хадгал.</small></div></div>
+<label for="noteTarget">Үг / өгүүлбэр</label><input id="noteTarget" type="text" maxlength="160" placeholder="保存する単語 / 句子">
+<label for="noteText">Тайлбар, жишээ өгүүлбэр, санамж</label><textarea id="noteText" rows="3" maxlength="2000" placeholder="Монгол утга, хэрэглээ, өөрийн жишээ..."></textarea>
+<button id="saveNoteBtn" type="button" class="primary">Тэмдэглэл хадгалах</button><small id="noteStatus" role="status"></small><div id="savedNotes" class="aw-saved-notes"></div></section>
 </main>
 </body>
 </html>
