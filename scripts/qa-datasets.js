@@ -147,3 +147,35 @@ for(const row of falseFriends){requireText(row[2],'Chinese false friend '+row[0]
 
 console.log('Mongolian translation QA passed: '+hskDict.size+' HSK dictionary entries, '+Object.keys(hanziMn).length+' character glosses, '+Object.keys(cedict).length+' CEDICT entries, '+Object.keys(examples).length+' example translations, '+grammarRows.length+' grammar rows, '+official.items.length+' official grammar rows, '+hsk4v.length+' HSK4 and '+hsk5v.entries.length+' HSK5 vocabulary translations, '+book.w.length+' book words, '+courses.length+' lessons, '+scenarios.length+' dialogues, '+talks.sc.length+' role-play scenarios, '+world.items.length+' world facts.');
 console.log('Dataset structural QA passed: '+grammarCount+' grammar rows, '+grammarDuplicates+' duplicate grammar keys, '+Object.keys(words).length+' HSK levels, '+Object.keys(translations).length+' grammar translations, '+mongolian.length+' Mongolian dictionary rows, '+Object.keys(examples).length+' examples.');
+
+// Editorial quality guard: reviewed examples must not regress to generic filler.
+// The audit also reports the remaining obvious template debt by HSK level for follow-up batches.
+const reviewedExampleWords = ["爱好","班","帮忙","包子","杯","半年","出租车","打电话","对不起","放学","起床","休息","学校","星期","安静","安全","报名","不好意思","差不多","出发","地铁","方便","发现","复习","关心","机会","交通","旅行","按照","办理","保持","保存","保险","保证","成绩","出现","负责","改变","感到","计划","经过","百货","比分","冰雪","茶叶","唱片","诚信","尺寸","虫子","窗台","春季","大哥","大姐","大众","电动车","冬季","多样","耳机","二手","夫妻","构造","含量","毫升","口语","括号","岸上","白酒","悲剧","餐馆","餐饮","厂长","辞典","儿女","二维码","法制","高跟鞋","高温","高原","工作日","盒饭","贺卡","胡同儿","胡子","华语","画面","回信","火腿","机制","剪子","胶带","背心","奔跑","本地","本期","本土","笔试","必将","便是","遍地","表面上","病房","波动","补助","不仅仅","不怎么","不怎么样","不值","不至于","残疾人","层面","差异","常规","厂商","场馆","场景","车牌","车展","城区","赶不上","赶忙","刚好","高科技","高手","稿子","歌词","公众"];
+const genericExamplePatterns = [
+  /我对.+很感兴趣[。！？!?]?/,
+  /我对.+感兴趣[。！？!?]?/,
+  /这个地方很[\u4e00-\u9fff]{1,8}[。！？!?]?/,
+  /这个东西很[\u4e00-\u9fff]{1,8}[。！？!?]?/,
+  /我对.+很有兴趣[。！？!?]?/
+];
+for (const word of reviewedExampleWords) {
+  const sentence = examples[word]?.[0] || '';
+  if (!sentence || genericExamplePatterns.some(pattern => pattern.test(sentence))) {
+    throw new Error('Reviewed HSK example regressed to generic filler: ' + word);
+  }
+}
+const exampleLevel = new Map();
+for (let level = 1; level <= 6; level++) {
+  for (const entry of words[level].split(',')) {
+    const word = entry.split('|')[0].trim();
+    if (word && !exampleLevel.has(word)) exampleLevel.set(word, level);
+  }
+}
+const genericDebt = Array.from(exampleLevel.entries()).filter(([word]) => {
+  const sentence = examples[word]?.[0] || '';
+  return genericExamplePatterns.some(pattern => pattern.test(sentence));
+});
+const debtByLevel = Object.fromEntries(Array.from({length:6}, (_, i) => [i + 1, 0]));
+for (const [word] of genericDebt) debtByLevel[exampleLevel.get(word)]++;
+console.log('Editorial quality review: ' + reviewedExampleWords.length + ' curated examples protected from generic-template regression');
+console.log('Remaining obvious generic-template candidates by HSK level: ' + JSON.stringify(debtByLevel) + ' (reported for staged editorial review)');
