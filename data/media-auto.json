@@ -1,6 +1,70 @@
 {
   "items": [
     {
+      "id": "workflow-2026-12-20-words5-0081",
+      "kind": "video",
+      "level": 4,
+      "title": "📚 Өнөөдрийн хэрэгтэй үгс · HSK 4 · 81/200",
+      "titleZh": "汉字老师 · HSK 视频课",
+      "srcType": "file",
+      "src": "https://raw.githubusercontent.com/Asta-13/Hsk5ji/reels/days/2026-12-20/words5-0081.mp4",
+      "lines": [
+        {
+          "zh": "促进",
+          "mn": "дэмжих, хурдасгах, ахиулах",
+          "pinyin": "cù jìn"
+        },
+        {
+          "zh": "反映",
+          "mn": "тусгах, мэдээлэх",
+          "pinyin": "fǎn yìng"
+        },
+        {
+          "zh": "既然",
+          "mn": "өөрөөр хэлбэл, ... болохоор",
+          "pinyin": "jì rán"
+        },
+        {
+          "zh": "期待",
+          "mn": "хүлээх, найдах",
+          "pinyin": "qī dài"
+        },
+        {
+          "zh": "身份",
+          "mn": "статус, иргэний үнэмлэх",
+          "pinyin": "shēn fèn"
+        },
+        {
+          "zh": "招呼",
+          "mn": "мэндлэх, дуудах",
+          "pinyin": "zhāo hu"
+        },
+        {
+          "zh": "着急",
+          "mn": "яарах, түгших",
+          "pinyin": "zháo jí"
+        },
+        {
+          "zh": "征求",
+          "mn": "санал авах",
+          "pinyin": "zhēng qiú"
+        },
+        {
+          "zh": "装修",
+          "mn": "засвар хийх, өрөө засах",
+          "pinyin": "zhuāng xiū"
+        },
+        {
+          "zh": "背景",
+          "mn": "арын дэвсгэр; гарал үүсэл, нөхцөл байдал",
+          "pinyin": "bèi jǐng"
+        }
+      ],
+      "auto": false,
+      "workflow": true,
+      "createdAt": "2026-12-20"
+    },
+    {
       "id": "workflow-2026-12-20-words5-0080",
       "kind": "video",
       "level": 4,
@@ -808,5 +872,5 @@
       "createdAt": "2026-12-18"
     }
   ],
-  "updated_at": "2026-12-19T19:55:52.785434+00:00"
+  "updated_at": "2026-12-19T23:30:45.913610+00:00"
 }
