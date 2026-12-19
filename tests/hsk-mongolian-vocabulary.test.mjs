@@ -105,3 +105,44 @@ test('adaptive HSK4/HSK5 multiple-choice options always retain the correct answe
   assert.equal(new Set(options).size, options.length, 'answer options must be unique');
   assert.equal(options.filter((x) => x === 'баавгай').length, 1);
 });
+
+test('HSK5 study pool contains only level-five words plus official level-five batch entries', () => {
+  const levels = json('data/hsk-words.json');
+  const parse = (value) => value.split(',').map((entry) => entry.slice(0, entry.lastIndexOf('|')));
+  const lower = new Set(['1', '2', '3', '4'].flatMap((level) => parse(levels[level])));
+  const core5 = parse(levels['5']);
+  assert.equal(core5.length, 1327);
+  assert.equal(core5.filter((word) => lower.has(word)).length, 0, 'core HSK5 must not contain HSK1–4 words');
+  const official = json('data/hsk5-official-vocab-batch1.json').entries;
+  assert.equal(official.length, 320);
+  const combined = new Set(core5.concat(official.map((entry) => entry.word)));
+  assert.equal(combined.size, 1567, 'combined HSK5 pool must deduplicate official/core overlaps');
+  for (const entry of official) assert.ok(combined.has(entry.word), 'missing official HSK5 word: ' + entry.word);
+  const page = read('js/hsk5.js');
+  assert.doesNotMatch(page, /hsk5-words30\\.json/, 'legacy mixed-level list must not feed HSK5 study');
+  assert.match(page, /d\[1\]\s*&&\s*d\[1\]\['5'\]/, 'HSK5 page must use the level-five core list');
+});
+
+test('adaptive HSK5 shuffle completes the current cycle before repeating words', () => {
+  const source = read('src/app/04-words-srs-community-admin.js');
+  const start = source.indexOf('function h5qNextBatch(pool,seen,limit){');
+  assert.notEqual(start, -1, 'shuffle-cycle helper must exist');
+  const end = source.indexOf('\\n  }', start);
+  assert.notEqual(end, -1, 'shuffle-cycle helper must close');
+  const helper = source.slice(start, end + 4);
+  const pick = new Function('h5qPick', helper + '; return h5qNextBatch;');
+  const nextBatch = pick((items, count) => items.slice(0, count));
+  const pool = [{h:'甲'}, {h:'乙'}, {h:'丙'}, {h:'丁'}, {h:'戊'}];
+  let seen = {};
+  const first = nextBatch(pool, seen, 3);
+  assert.equal(first.items.length, 3);
+  assert.equal(first.reset, false);
+  first.items.forEach((item) => { first.seen[item.h] = 1; });
+  const second = nextBatch(pool, first.seen, 3);
+  assert.deepEqual(second.items.map((item) => item.h), ['丁', '戊']);
+  assert.equal(second.reset, false, 'last partial batch must not recycle seen words');
+  second.items.forEach((item) => { second.seen[item.h] = 1; });
+  const third = nextBatch(pool, second.seen, 3);
+  assert.equal(third.reset, true, 'only an exhausted pool may begin a new shuffle cycle');
+  assert.deepEqual(third.items.map((item) => item.h), ['甲', '乙', '丙']);
+});
