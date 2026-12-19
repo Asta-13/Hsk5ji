@@ -14,6 +14,16 @@ jobs:
           node-version: 20
       - name: Validate learning datasets
         run: node scripts/qa-datasets.js
+      - name: Verify grammar example pinyin coverage
+        run: node scripts/build-grammar-pinyin.mjs --check data/grammar-pinyin.json
+      - name: Audit HSK grammar examples and translations
+        run: node scripts/audit-grammar-examples.mjs --write /tmp/grammar-example-audit.json
+      - name: Upload grammar editorial audit
+        uses: actions/upload-artifact@v4
+        with:
+          name: grammar-example-editorial-audit
+          path: /tmp/grammar-example-audit.json
+          if-no-files-found: error
       - name: Generate full HSK example editorial audit
         run: node scripts/audit-hsk-examples.mjs --write /tmp/hsk-example-audit.json
       - name: Upload HSK example audit report
