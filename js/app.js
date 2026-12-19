@@ -1868,14 +1868,20 @@ var DATA=window.DATA;
     if(!H45CARDMAP){H45CARDMAP={};var rows=DATA.H45CARDS&&DATA.H45CARDS.cards||[];rows.forEach(function(x){if(x&&x.word)H45CARDMAP[x.word]=x})}
     var c=H45CARDMAP[w.h];return c&&c.level===H5Q.level?c:null;
   }
-  /* HSK4 нь албан ёсны 3.0 жагсаалтаас, HSK5 нь үндсэн HSK үгийн сангаас */
-  function h5qLevelPool(){return H5Q.level===4?hsk4Pool().filter(function(x){return h5qMean(x)}):hskPool().filter(function(x){return x.l===5&&h5qMean(x)})}
+  /* HSK4 нь албан ёсны 3.0 сан; HSK5 нь түвшин 5 үндсэн сан + албан ёсны 2025 batch */
+  function h5qLevelPool(){
+    if(H5Q.level===4)return hsk4Pool().filter(function(x){return h5qMean(x)});
+    var by={},base=hskPool().filter(function(x){return x.l===5}),official=DATA.HSK5OFFICIAL&&DATA.HSK5OFFICIAL.entries||[];
+    base.forEach(function(x){by[x.h]={h:x.h,p:x.p||'',m:hM(x.h)||'',l:5}});
+    official.forEach(function(x){if(x&&x.word)by[x.word]={h:x.word,p:x.pinyin||'',m:x.mn||hM(x.word)||'',l:5,official:true}});
+    return Object.keys(by).map(function(h){return by[h]}).filter(function(x){return h5qMean(x)});
+  }
   function h5qMean(w){var c=h5qContext(w);return(c&&c.meaning)||w.m||hM(w.h)||''}
   function h5qPinyin(w){return hP(w.h,w.p)||''}
   function h5qCount(){
     var el=$('h5qPoolCount');if(!el)return;var pool=h5qLevelPool(),learned,due;
     if(H5Q.level===4){var ids4=hsk4Learned();learned=pool.filter(function(x){return ids4.indexOf(x.id)>=0}).length}
-    else learned=Object.keys((S.profile&&S.profile.hk)||{}).filter(function(h){return hskLookup(h)&&hskLookup(h).l===5}).length;
+    else learned=pool.filter(function(x){return !!((S.profile&&S.profile.hk)||{})[x.h]}).length;
     var dueSet={};srsDue().forEach(function(h){dueSet[h]=1});due=pool.filter(function(x){return dueSet[x.h]}).length;
     el.textContent='Нийт '+pool.length+' үг · сурсан '+learned+' · давтах '+due+' · өгүүлбэртэй '+pool.filter(function(x){return !!h5qContext(x)}).length;
   }
@@ -1887,6 +1893,11 @@ var DATA=window.DATA;
     h5qCount();
   }
   function h5qPick(list,n){var a=list.slice();for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1)),t=a[i];a[i]=a[j];a[j]=t}return a.slice(0,n)}
+  function h5qNextBatch(pool,seen,limit){
+    var fresh=pool.filter(function(x){return !seen[x.h]}),reset=false;
+    if(!fresh.length){seen={};fresh=pool.slice();reset=true}
+    return {items:h5qPick(fresh,Math.min(limit,fresh.length)),seen:seen,reset:reset};
+  }
   function h5qMount(){
     var deck=$('deck');if(!deck||$('hsk5Quiz'))return;
     var wrap=document.createElement('section');wrap.id='hsk5Quiz';wrap.className='card';
@@ -1923,10 +1934,9 @@ var DATA=window.DATA;
       var rank=function(x){return dueSet[x.h]?0:(h5qContext(x)?1:(H5Q.level===4&&learned.indexOf(x.id)>=0?3:2))};
       return rank(a)-rank(b);
     });
-    var fresh=pool.filter(function(x){return !H5Q.seen[x.h]});
     var size=$('h5qSize')?$('h5qSize').value:'10',limit=size==='all'?pool.length:Math.max(1,Number(size)||10);
-    var source=fresh.length>=limit?fresh:pool;
-    source=source.slice(0,Math.min(limit,source.length));
+    var batch=h5qNextBatch(pool,H5Q.seen,limit);H5Q.seen=batch.seen;
+    var source=batch.items;
     H5Q.items=source;H5Q.total=source.length;H5Q.i=0;H5Q.ok=0;H5Q.no=0;H5Q.recovered=0;H5Q.retry={};H5Q.streak=0;H5Q.lastWrong=false;H5Q.active=true;H5Q.answered=false;
     $('h5qStart').textContent='Дахин холих';h5qRender();
   }
