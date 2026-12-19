@@ -1,6 +1,70 @@
 {
   "items": [
     {
+      "id": "workflow-2026-12-20-words5-0080",
+      "kind": "video",
+      "level": 4,
+      "title": "📚 Өнөөдрийн хэрэгтэй үгс · HSK 4 · 80/200",
+      "titleZh": "汉字老师 · HSK 视频课",
+      "srcType": "file",
+      "src": "https://raw.githubusercontent.com/Asta-13/Hsk5ji/reels/days/2026-12-20/words5-0080.mp4",
+      "lines": [
+        {
+          "zh": "办事",
+          "mn": "ажил явуулах, хэрэг хөөх",
+          "pinyin": "bàn shì"
+        },
+        {
+          "zh": "操作",
+          "mn": "ажиллуулах, үйлдэл хийх",
+          "pinyin": "cāo zuò"
+        },
+        {
+          "zh": "发挥",
+          "mn": "ил гаргах, ашиглах; нөлөө үзүүлэх",
+          "pinyin": "fā huī"
+        },
+        {
+          "zh": "家务",
+          "mn": "гэрийн ажил",
+          "pinyin": "jiā wù"
+        },
+        {
+          "zh": "善良",
+          "mn": "сайхан сэтгэлтэй",
+          "pinyin": "shàn liáng"
+        },
+        {
+          "zh": "上门",
+          "mn": "айлд очих, гэрт нь очих",
+          "pinyin": "shàng mén"
+        },
+        {
+          "zh": "失业",
+          "mn": "ажилгүй болох",
+          "pinyin": "shī yè"
+        },
+        {
+          "zh": "食堂",
+          "mn": "хоолны газар, цайны газар",
+          "pinyin": "shí táng"
+        },
+        {
+          "zh": "营业",
+          "mn": "үйл ажиллагаа явуулах",
+          "pinyin": "yíng yè"
+        },
+        {
+          "zh": "红包",
+          "mn": "улаан дугтуй",
+          "pinyin": "hóng bāo"
+        }
+      ],
+      "auto": false,
+      "workflow": true,
+      "createdAt": "2026-12-20"
+    },
+    {
       "id": "workflow-2026-12-20-words5-0079",
       "kind": "video",
       "level": 4,
@@ -744,5 +808,5 @@
       "createdAt": "2026-12-18"
     }
   ],
-  "updated_at": "2026-12-19T16:30:27.878979+00:00"
+  "updated_at": "2026-12-19T19:55:52.785434+00:00"
 }
