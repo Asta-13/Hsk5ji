@@ -273,28 +273,50 @@
     if(now||reduce){fin();return}
     d.classList.add('out');setTimeout(fin,220);
   }
+  function validExample(key,row){
+    return Array.isArray(row)&&!!row[0]&&!!row[1]&&String(row[0]).indexOf(key)>=0&&String(row[1]).trim().length>0;
+  }
   function wordExamples(word,ex){
     var direct=ex[word],out=[];
-    if(Array.isArray(direct)&&direct[0])out.push(direct);
+    if(validExample(word,direct))out.push(direct);
+    if(Array.from(word).length<2)return out;
     Object.keys(ex||{}).some(function(key){
       var row=ex[key];
-      if(!Array.isArray(row)||!row[0]||row[0].indexOf(word)<0||out.some(function(x){return x[0]===row[0]}))return false;
+      if(key===word||!validExample(key,row)||String(row[0]).indexOf(word)<0||out.some(function(x){return x[0]===row[0]}))return false;
       out.push(row);return out.length>=3;
     });
     return out.slice(0,3);
+  }
+  /* Ханз картын жишээг зөвхөн эхний 1–2 үгээр хязгаарлахгүй.
+     Тухайн ханзыг агуулсан, өөрийн толгой үг нь өгүүлбэртээ бодитоор орсон
+     хятад+монгол хос жишээг бүх сангаас хайж, давхардалгүй сонгоно. */
+  function characterExamples(o,ex){
+    var out=[],used={};
+    function add(key,row){
+      if(!key||String(key).indexOf(o.c)<0||!validExample(key,row)||used[row[0]])return;
+      used[row[0]]=1;out.push(row);
+    }
+    add(o.c,ex[o.c]);
+    (o.w||[]).forEach(function(item){
+      if(out.length>=2)return;
+      add(item.w,ex[item.w]);
+    });
+    if(out.length<2)Object.keys(ex||{}).some(function(key){
+      if(out.length>=2)return true;
+      if(String(key).indexOf(o.c)<0)return false;
+      add(key,ex[key]);return out.length>=2;
+    });
+    return out.slice(0,2);
   }
   function fillBack(o){
     var b=$('.hzd-back .hzd-in'),n=$('#hzcDet');if(!b)return;
     b.innerHTML=back(o);
     if(o.k!=='w')animWr($('#hzdWr'),o.c);
     loadEx().then(function(ex){
-      var out='',k=0,src=o.k==='w'?[{w:o.w}]:o.w;
-      for(var i=0;i<src.length&&k<(o.k==='w'?3:2);i++){
-        var word=src[i].w,rows=wordExamples(word,ex);
-        for(var j=0;j<rows.length&&k<(o.k==='w'?3:2);j++){
-          var e=rows[j];out+='<div class="hzd-s"><span lang="zh">'+esc(e[0])+'</span><br><span class="m">'+esc(e[1]||'')+'</span></div>';k++;
-        }
-      }
+      var out='',rows=o.k==='w'?wordExamples(o.w,ex):characterExamples(o,ex);
+      rows.forEach(function(e){
+        out+='<div class="hzd-s"><span lang="zh">'+esc(e[0])+'</span><br><span class="m">'+esc(e[1])+'</span></div>';
+      });
       var box=$('.hzd-ex',n);
       if(box)box.innerHTML='<h4>'+esc(T.exH)+'</h4>'+(out||'<p class="hzd-noex">'+esc(T.noEx)+'</p>');
     });
