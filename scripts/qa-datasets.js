@@ -122,7 +122,7 @@ const hsk5ByWord=Object.fromEntries(hsk5v.entries.map(row=>[row.word,row]));
 if(!/авьяас|чадвар/.test(hsk5ByWord['才']?.mn||'')||!/дөнгөж|зөвхөн/.test(hsk5ByWord['才']?.mn||''))throw new Error('HSK5 才 meanings must cover talent and adverbial senses');
 if(hsk5ByWord['当']?.pinyin!=='dāng'||!examples['当']?.[0]?.includes('当老师'))throw new Error('HSK5 当 pronunciation and example must match the become/act-as sense');
 if(hsk5ByWord['倒']?.pinyin!=='dǎo'||!hsk5ByWord['倒']?.example?.includes('树倒了')||!examples['倒']?.[0]?.includes('倒杯水'))throw new Error('HSK5 倒 example must match dǎo while the shared dictionary example remains dào');
-if(!/асгах|юүлэх/.test(hskDict.get('倒')||'')||/дахин|давтан/.test(hskDict.get('重')||'')||!/амралтаа өнгөрүүлэх/.test(hskDict.get('度')||''))throw new Error('Polysemous core meanings must match their HSK pinyin and example senses');
+if(!/dǎo: унах, хөмрөх/.test(hskDict.get('倒')||'')||!/dào: асгах, юүлэх/.test(hskDict.get('倒')||'')||!/градус; хэмжээ, зэрэг/.test(hskDict.get('度')||'')||/амралтаа өнгөрүүлэх/.test(hskDict.get('度')||'')||!/chǔ: байрлуулах/.test(hskDict.get('处')||'')||!/chù: газар, байр/.test(hskDict.get('处')||''))throw new Error('Polysemous meanings must be separated by pronunciation and word sense');
 if(!/битгий/.test(hsk5ByWord['别']?.mn||''))throw new Error('HSK5 别 must include the prohibitive sense');
 const book=loadJson('data/book-words.json');
 for(const row of book.w)requireText(row[3],'book vocabulary '+row[0]);
