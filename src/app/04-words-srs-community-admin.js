@@ -238,82 +238,111 @@
     }catch(e){}
   })();
 
-  /* ---------- HSK 5 four-choice Mongolian meaning quiz ---------- */
-  var H5Q={items:[],i:0,ok:0,answered:false,active:false,seen:{},level:5};
-  /* HSK4 нь албан ёсны 3.0 жагсаалтаас, HSK5 нь үндсэн сангаас */
-  function h5qLevelPool(){return H5Q.level===4?hsk4Pool().filter(function(x){return h5qMean(x)}):hskPool().filter(function(x){return x.l===5&&hM(x.h)})}
+  /* ---------- Adaptive HSK4/HSK5 flashcard quiz ---------- */
+  var H5Q={items:[],i:0,ok:0,no:0,recovered:0,total:0,answered:false,active:false,seen:{},retry:{},streak:0,lastWrong:false,level:5};
+  var H45CARDMAP=null;
+  function h5qContext(w){
+    if(!H45CARDMAP){H45CARDMAP={};var rows=DATA.H45CARDS&&DATA.H45CARDS.cards||[];rows.forEach(function(x){if(x&&x.word)H45CARDMAP[x.word]=x})}
+    var c=H45CARDMAP[w.h];return c&&c.level===H5Q.level?c:null;
+  }
+  /* HSK4 нь албан ёсны 3.0 жагсаалтаас, HSK5 нь үндсэн HSK үгийн сангаас */
+  function h5qLevelPool(){return H5Q.level===4?hsk4Pool().filter(function(x){return h5qMean(x)}):hskPool().filter(function(x){return x.l===5&&h5qMean(x)})}
   function h5qMean(w){return hM(w.h)||w.m||''}
+  function h5qPinyin(w){return hP(w.h,w.p)||''}
   function h5qCount(){
     var el=$('h5qPoolCount');if(!el)return;var pool=h5qLevelPool(),learned,due;
     if(H5Q.level===4){var ids4=hsk4Learned();learned=pool.filter(function(x){return ids4.indexOf(x.id)>=0}).length}
     else learned=Object.keys((S.profile&&S.profile.hk)||{}).filter(function(h){return hskLookup(h)&&hskLookup(h).l===5}).length;
     var dueSet={};srsDue().forEach(function(h){dueSet[h]=1});due=pool.filter(function(x){return dueSet[x.h]}).length;
-    el.textContent='Нийт '+pool.length+' үг · сурсан '+learned+' · давтах '+due;
+    el.textContent='Нийт '+pool.length+' үг · сурсан '+learned+' · давтах '+due+' · жишээтэй '+pool.filter(function(x){return !!h5qContext(x)}).length;
   }
   function h5qSetLevel(level){
-    H5Q.level=level;H5Q.active=false;var box=$('h5qBody');if(box){box.hidden=true;box.innerHTML=''}
-    var t=$('h5qTitle');if(t)t.textContent='🎯 HSK '+level+' · Утга сонгох';
+    H5Q.level=level;H5Q.active=false;H5Q.lastWrong=false;var box=$('h5qBody');if(box){box.hidden=true;box.innerHTML=''}
+    var t=$('h5qTitle');if(t)t.textContent='🎯 HSK '+level+' · Ухаалаг карт';
     var b=$('h5qStart');if(b)b.textContent='Холиж эхлэх';
     document.querySelectorAll('[data-h5qlv]').forEach(function(x){x.setAttribute('aria-pressed',+x.dataset.h5qlv===level)});
     h5qCount();
   }
   function h5qPick(list,n){var a=list.slice();for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1)),t=a[i];a[i]=a[j];a[j]=t}return a.slice(0,n)}
-  function h5qMount(){
-    var deck=$('deck');if(!deck||$('hsk5Quiz'))return;
-    var wrap=document.createElement('section');wrap.id='hsk5Quiz';wrap.className='card';
-    wrap.style.cssText='margin-bottom:12px;border:1px solid var(--line);';
-    wrap.innerHTML='<div class="between" style="align-items:center;gap:10px;flex-wrap:wrap"><div class="chips" style="width:100%"><button type="button" class="chip" data-h5qlv="4" aria-pressed="false">HSK4 шинэ үг</button><button type="button" class="chip" data-h5qlv="5" aria-pressed="true">HSK5 үг</button></div><div><b id="h5qTitle">🎯 HSK 5 · Утга сонгох</b><div class="hint" id="h5qPoolCount">Үгийн санг тоолж байна…</div></div><div class="row" style="gap:6px"><select id="h5qSize" aria-label="Нэг удаагийн үгийн тоо" style="width:auto;min-width:82px;padding:7px 9px"><option value="10">10 үг</option><option value="20">20 үг</option><option value="50">50 үг</option><option value="all">Бүгд</option></select><button type="button" class="btn small" id="h5qStart">Холиж эхлэх</button></div></div><div id="h5qBody" hidden aria-live="polite" style="margin-top:8px"></div>';
-    deck.parentNode.insertBefore(wrap,deck);
-    $('h5qStart').addEventListener('click',function(){h5qStart()});
-    h5qCount();
-    wrap.querySelectorAll('[data-h5qlv]').forEach(function(b){b.addEventListener('click',function(){h5qSetLevel(+b.dataset.h5qlv)})});
-    wrap.addEventListener('click',function(e){var b=e.target.closest('[data-h5q]');if(!b||H5Q.answered||!H5Q.active)return;h5qAnswer(b.dataset.h5q)});
+  function h5qUniqueOptions(correct,candidates){
+    var seen={},out=[];[correct].concat(candidates||[]).forEach(function(v){v=String(v||'').trim();if(v&&!seen[v]){seen[v]=1;out.push(v)}});
+    return h5qPick(out,Math.min(4,out.length));
+  }
+  function h5qOptionsFor(w,type,ctx){
+    var pool=h5qLevelPool(),correct,candidates=[];
+    if(type==='context'){
+      correct=w.h;candidates=pool.filter(function(x){return x.h!==w.h}).map(function(x){return x.h});
+    }else if(type==='pinyin'){
+      correct=h5qPinyin(w);candidates=pool.filter(function(x){return x.h!==w.h}).map(h5qPinyin);
+    }else{
+      correct=h5qMean(w);candidates=pool.filter(function(x){return x.h!==w.h}).map(h5qMean);
+    }
+    return h5qUniqueOptions(correct,candidates);
   }
   function h5qStart(){
-    var pool=h5qLevelPool();
-    var due=srsDue(),dueSet={};due.forEach(function(h){dueSet[h]=1});
-    /* давтах үг эхэнд; HSK4 дээр дараа нь сураагүй үг */
+    var pool=h5qLevelPool(),due=srsDue(),dueSet={};due.forEach(function(h){dueSet[h]=1});
     var learned=H5Q.level===4?hsk4Learned():[];
-    var rank=function(x){return dueSet[x.h]?0:(H5Q.level===4&&learned.indexOf(x.id)>=0?2:1)};
-    pool=h5qPick(pool,pool.length).sort(function(a,b){return rank(a)-rank(b)});
+    pool=h5qPick(pool,pool.length).sort(function(a,b){
+      var rank=function(x){return dueSet[x.h]?0:(h5qContext(x)?1:(H5Q.level===4&&learned.indexOf(x.id)>=0?3:2))};
+      return rank(a)-rank(b);
+    });
     var fresh=pool.filter(function(x){return !H5Q.seen[x.h]});
     var size=$('h5qSize')?$('h5qSize').value:'10',limit=size==='all'?pool.length:Math.max(1,Number(size)||10);
     var source=fresh.length>=limit?fresh:pool;
     source=source.slice(0,limit);
-    H5Q.items=h5qPick(source,Math.min(limit,source.length));H5Q.i=0;H5Q.ok=0;H5Q.active=true;H5Q.answered=false;
+    H5Q.items=source;H5Q.total=source.length;H5Q.i=0;H5Q.ok=0;H5Q.no=0;H5Q.recovered=0;H5Q.retry={};H5Q.streak=0;H5Q.lastWrong=false;H5Q.active=true;H5Q.answered=false;
     $('h5qStart').textContent='Дахин холих';h5qRender();
   }
   function h5qRender(){
     var box=$('h5qBody');if(!box)return;box.hidden=false;
     if(H5Q.i>=H5Q.items.length){
-      box.innerHTML='<div style="text-align:center;padding:12px 4px"><div class="label">Үр дүн</div><div style="font-size:30px;font-weight:850">'+H5Q.ok+' / '+H5Q.items.length+'</div><p class="hint">Зөв хариулсан үгс давтлагын хуваарьт бүртгэгдлээ.</p><button type="button" class="btn" id="h5qAgain">Дахин дасгал хийх</button></div>';
-      $('h5qAgain').onclick=h5qStart;return;
+      H5Q.active=false;
+      box.innerHTML='<div style="text-align:center;padding:14px 4px"><div class="label">Дасгалын үр дүн</div><div style="font-size:30px;font-weight:850">'+H5Q.ok+' / '+H5Q.total+'</div><p class="hint">Эхний оролдлогоор зөв: '+H5Q.ok+' · Алдсан: '+H5Q.no+' · Давтан зөв болгосон: '+H5Q.recovered+'</p><p class="hint">Алдсан үгсийг session дотор дахин асууж дуусгалаа.</p><button type="button" class="btn" id="h5qAgain">Дахин дасгал хийх</button></div>';
+      $('h5qAgain').onclick=h5qStart;h5qCount();return;
     }
-    var w=H5Q.items[H5Q.i],correct=h5qMean(w),others=h5qPick(h5qLevelPool().filter(function(x){return x.h!==w.h&&h5qMean(x)!==correct}).map(h5qMean).filter(function(m,i,a){return a.indexOf(m)===i}),3);
-    var opts=h5qPick([correct].concat(others),4);
-    H5Q.current={word:w,correct:correct,opts:opts};H5Q.answered=false;
-    box.innerHTML='<div class="between"><span class="badge">HSK '+H5Q.level+' · '+(H5Q.i+1)+' / '+H5Q.items.length+'</span><span class="hint">Зөв: '+H5Q.ok+'</span></div><div class="bar" style="margin:10px 0"><i style="width:'+Math.round(H5Q.i/H5Q.items.length*100)+'%"></i></div><div style="text-align:center;padding:12px 4px"><div lang="zh" style="font-family:var(--font-han);font-size:clamp(36px,9vw,54px);font-weight:850">'+esc(w.h)+'</div><div class="hint" style="font-size:16px;margin-top:4px">'+esc(hP(w.h,w.p))+'</div><div class="hint" style="margin-top:8px">Зөв Монгол утгыг сонго</div></div><div style="display:grid;grid-template-columns:1fr 1fr;gap:8px">'+opts.map(function(m,i){return '<button type="button" class="btn ghost" data-h5q="'+i+'" style="min-height:58px;white-space:normal;line-height:1.35">'+esc(m)+'</button>'}).join('')+'</div><div id="h5qFeedback" class="hint" style="margin-top:10px;min-height:24px"></div>';
-    H5Q.current.correctIndex=opts.indexOf(correct);
+    var w=H5Q.items[H5Q.i],ctx=h5qContext(w),type='meaning';
+    if(!H5Q.lastWrong&&H5Q.i%3===1)type='pinyin';
+    if(!H5Q.lastWrong&&H5Q.i%3===2&&ctx)type='context';
+    H5Q.lastWrong=false;
+    var opts=h5qOptionsFor(w,type,ctx);
+    if(opts.length<4&&type!=='meaning'){type='meaning';opts=h5qOptionsFor(w,type,ctx)}
+    if(opts.length<2){box.innerHTML='<div class="empty">Энэ түвшний сонголт хүрэлцэхгүй байна.</div>';return}
+    var correct=type==='context'?w.h:type==='pinyin'?h5qPinyin(w):h5qMean(w);
+    var prompt=type==='context'?'Өгүүлбэрийн хоосон зайд тохирох үгийг сонго':type==='pinyin'?'Зөв пиньинь аль нь вэ?':'Зөв Монгол утгыг сонго';
+    var visual=type==='context'
+      ?'<div lang="zh" style="font-family:var(--font-han);font-size:clamp(20px,5vw,28px);line-height:1.7;font-weight:700">'+esc(ctx.sentence.replace(w.h,'＿＿＿'))+'</div><div class="hint" style="margin-top:8px">'+esc(ctx.translation)+'</div>'
+      :'<div lang="zh" style="font-family:var(--font-han);font-size:clamp(36px,9vw,54px);font-weight:850">'+esc(w.h)+'</div><div class="hint" style="font-size:15px;margin-top:6px">'+(type==='pinyin'?esc(h5qMean(w)):esc(h5qPinyin(w)))+'</div>';
+    H5Q.current={word:w,correct:correct,opts:opts,type:type,context:ctx,correctIndex:opts.indexOf(correct),retry:!!H5Q.retry[w.h]};
+    H5Q.answered=false;
+    var retryLabel=H5Q.retry[w.h]?' · Давтан асуулт':'';
+    box.innerHTML='<div class="between"><span class="badge">HSK '+H5Q.level+' · '+(H5Q.i+1)+' / '+H5Q.items.length+retryLabel+'</span><span class="hint">Эхний зөв: '+H5Q.ok+'</span></div><div class="bar" style="margin:10px 0"><i style="width:'+Math.round(H5Q.i/H5Q.items.length*100)+'%"></i></div><div style="text-align:center;padding:12px 4px"><div class="hint" style="margin-bottom:8px">'+prompt+'</div>'+visual+'</div><div style="display:grid;grid-template-columns:1fr 1fr;gap:8px">'+opts.map(function(m,i){return '<button type="button" class="btn ghost" data-h5q="'+i+'" style="min-height:58px;white-space:normal;line-height:1.35">'+esc(m)+'</button>'}).join('')+'</div><div id="h5qFeedback" class="hint" style="margin-top:10px;min-height:24px"></div>';
   }
   function h5qAnswer(index){
-    var q=H5Q.current;if(!q)return;H5Q.answered=true;H5Q.seen[q.word.h]=1;
-    var ok=Number(index)===q.correctIndex;
+    var q=H5Q.current;if(!q||H5Q.answered)return;H5Q.answered=true;H5Q.seen[q.word.h]=1;
+    var ok=Number(index)===q.correctIndex,isRetry=!!H5Q.retry[q.word.h],w=q.word,ctx=q.context||h5qContext(w);
     if(ok){
-      H5Q.ok++;
-      try{gCorrect({h:q.word.h,p:q.word.p,m:q.correct})}catch(e){srsGrade(q.word.h,2)}
-      if(hasProfile()){if(!S.profile.hk)S.profile.hk={};S.profile.hk[q.word.h]=1;hkDirty++}
-      if(H5Q.level===4){markHsk4Learned(q.word.id,true);h5qCount();renderModes()}
+      if(isRetry)H5Q.recovered++;else H5Q.ok++;
+      H5Q.streak++;
+      try{gCorrect({h:w.h,p:w.p||h5qPinyin(w),m:h5qMean(w)})}catch(e){srsGrade(w.h,2)}
+      if(hasProfile()){if(!S.profile.hk)S.profile.hk={};S.profile.hk[w.h]=1;hkDirty++}
+      if(H5Q.level===4){markHsk4Learned(w.id,true);h5qCount();renderModes()}
     }else{
-      try{gMiss({h:q.word.h,p:q.word.p,m:q.correct})}catch(e){missAdd({h:q.word.h,p:q.word.p,m:q.correct})}
-      srsGrade(q.word.h,0);hkDirty++;
+      H5Q.no++;H5Q.streak=0;H5Q.lastWrong=true;
+      try{gMiss({h:w.h,p:w.p||h5qPinyin(w),m:h5qMean(w)})}catch(e){missAdd({h:w.h,p:w.p||h5qPinyin(w),m:h5qMean(w)})}
+      srsGrade(w.h,0);hkDirty++;
+      if(!isRetry){H5Q.retry[w.h]=1;H5Q.items.push(w)}
     }
     hkFlush();
-    var buttons=document.querySelectorAll('#h5qBody [data-h5q]');
-    buttons.forEach(function(b){var n=Number(b.dataset.h5q);b.disabled=true;if(n===q.correctIndex){b.style.background='var(--ok)';b.style.color='#fff'}else if(n===Number(index)&&!ok){b.style.background='var(--bad)';b.style.color='#fff'}});
-    var box=$('h5qBody');
-    box.innerHTML='<div class="h5q-result '+(ok?'is-correct':'is-wrong')+'" role="status"><span>'+(ok?'✓ Зөв':'✕ Дахин давтаарай')+'</span><b>'+esc(q.correct)+'</b><button type="button" class="btn small" id="h5qNext">'+(H5Q.i+1>=H5Q.items.length?'Үр дүн харах':'Дараагийн үг →')+'</button></div>';
+    var example=ctx?ctx.sentence:(w.e||exSent(w.h)),translation=ctx?ctx.translation:'';
+    var feedback='<div class="h5q-result '+(ok?'is-correct':'is-wrong')+'" role="status"><span>'+(ok?'✓ Зөв хариуллаа':'✕ Зөв хариулт')+'</span><b>'+esc(q.correct)+'</b></div>'+
+      '<div style="margin-top:10px;padding:12px;border:1px solid var(--line);border-radius:14px"><div lang="zh" style="font-family:var(--font-han);font-size:24px;font-weight:800">'+esc(w.h)+'</div><div class="hint" style="margin-top:3px">'+esc(h5qPinyin(w))+' · '+esc(h5qMean(w))+'</div>'+
+      (example?'<div lang="zh" style="margin-top:10px;line-height:1.65">'+esc(example)+'</div>':'')+(translation?'<div class="hint" style="margin-top:4px">'+esc(translation)+'</div>':'')+
+      '<div class="hint" style="margin-top:8px">'+(ok?(isRetry?'Алдсан үгээ энэ удаа зөв болголоо.':'Сайн байна!'):(!isRetry?'Энэ үгийг session-ийн төгсгөлд дахин асууна.':'Дахин алдсан тул энэ session-д дахин давтахгүй.'))+'</div></div>'+
+      '<button type="button" class="btn small" id="h5qNext" style="margin-top:10px">'+(H5Q.i+1>=H5Q.items.length?'Үр дүн харах':'Дараагийн даалгавар →')+'</button>';
+    $('h5qBody').innerHTML=feedback;
     $('h5qNext').onclick=function(){H5Q.i++;h5qRender();if(H5Q.i>=H5Q.items.length)hkFlush()};
   }
+  // Mounted from 05-hsk-dict-books.js after HSKED and HSKMN are initialized.
   // Mounted from 05-hsk-dict-books.js after HSKED and HSKMN are initialized.
   function customWordLists(){return hasProfile()&&S.profile.wordLists&&typeof S.profile.wordLists==='object'?S.profile.wordLists:{}}
   function selectedWordList(){var lists=customWordLists();return lists[F.customList]||null}
