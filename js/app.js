@@ -1899,8 +1899,11 @@ var DATA=window.DATA;
     wrap.addEventListener('click',function(e){var b=e.target.closest('[data-h5q]');if(!b||H5Q.answered||!H5Q.active)return;h5qAnswer(b.dataset.h5q)});
   }
   function h5qUniqueOptions(correct,candidates){
-    var seen={},out=[];[correct].concat(candidates||[]).forEach(function(v){v=String(v||'').trim();if(v&&!seen[v]){seen[v]=1;out.push(v)}});
-    return h5qPick(out,Math.min(4,out.length));
+    var answer=String(correct||'').trim(),seen={},out=[];
+    if(!answer)return[];
+    seen[answer]=1;
+    (candidates||[]).forEach(function(v){v=String(v||'').trim();if(v&&!seen[v]){seen[v]=1;out.push(v)}});
+    return h5qPick([answer].concat(h5qPick(out,3)),4);
   }
   function h5qOptionsFor(w,type,ctx){
     var pool=h5qLevelPool(),correct,candidates=[];
