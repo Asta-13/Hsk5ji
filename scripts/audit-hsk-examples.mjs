@@ -24,10 +24,6 @@ const patterns = [
   ['place-template', /这个地方很[\u3400-\u9fff]{1,10}[。！？!?]?/],
   ['thing-template', /这个东西很[\u3400-\u9fff]{1,10}[。！？!?]?/],
   ['generic-place-template', /这个地方(?:很)?[\u3400-\u9fff]{1,10}[。！？!?]?/],
-  ['bare-should-template', /^(?:我们|大家|你们)应该[^。！？!?]{1,12}[。！？!?]$/],
-  ['bare-need-template', /^(?:我们|大家|你们)需要[^。！？!?]{1,12}[。！？!?]$/],
-  ['bare-must-template', /^(?:我们|大家|你们)必须[^。！？!?]{1,12}[。！？!?]$/],
-  ['bare-should-act-template', /^(?:我们|大家)要[^。！？!?]{1,8}[。！？!?]$/]
 ];
 const findings = {
   missingExamples: [],
@@ -37,6 +33,7 @@ const findings = {
   chineseCharactersInMongolian: [],
   genericSentenceCandidates: [],
   genericTranslationCandidates: [],
+  formulaicTranslationCandidates: [],
   shortSentenceCandidates: [],
   shortTranslationCandidates: [],
   missingMongolianPunctuation: [],
@@ -79,6 +76,9 @@ for (const [word, level] of levels) {
     findings.chineseCharactersInMongolian.push({ word, level, translation });
   }
   const matched = patterns.filter(([, regex]) => regex.test(sentence)).map(([name]) => name);
+  const barePrefixes = ['我们应该', '我们要', '我们需要', '我们必须', '我们可以', '我们应当', '大家应该'];
+  const sentenceWithoutPunctuation = sentence.replace(/[。！？!?]$/, '');
+  if (barePrefixes.some((prefix) => sentenceWithoutPunctuation === prefix + word)) matched.push('bare-prefix-template');
   if (matched.length) {
     findings.genericSentenceCandidates.push({ word, level, sentence, patterns: matched });
     stat.generic++;
@@ -87,8 +87,11 @@ for (const [word, level] of levels) {
     findings.shortSentenceCandidates.push({ word, level, sentence, characters: sentence.length });
     stat.shortCandidates++;
   }
-  if (/^Би .+ талаар их сонирхдог[.!?。]?$|^Энэ газар .+ байна[.!?。]?$|^Бид .{1,24} хэрэгтэй[.!?。]?$/.test(translation)) {
+  if (/^Би .+ талаар их сонирхдог[.!?。]?$|^Энэ газар .+ байна[.!?。]?$/.test(translation)) {
     findings.genericTranslationCandidates.push({ word, level, translation });
+  }
+  if (/^Бид .{1,32} (?:хэрэгтэй|ёстой)[.!?]?$/.test(translation)) {
+    findings.formulaicTranslationCandidates.push({ word, level, translation });
   }
   if (translation.length < 8) findings.shortTranslationCandidates.push({ word, level, translation, characters: translation.length });
   if (!/[.!?]$/.test(translation)) findings.missingMongolianPunctuation.push({ word, level, translation });
