@@ -8,7 +8,8 @@ function count(k){var d=S.day[tk]||(S.day[tk]={});d[k]=(d[k]||0)+1;save();head()
 // шалгалтын өмнөх сүүлийн 5 хоногийг давталтад үлдээнэ
 function quota(total){return Math.ceil(total/Math.max(1,left-5))}
 function el(t,c,x){var e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e}
-function zh(t,c,x){var e=el(t,c,x);e.lang='zh-CN';return e}\nfunction grammarExample(parent,sentence){parent.append(zh('p','zh grammar-hanzi',sentence));var py=D.pinyin&&D.pinyin[sentence];if(py)parent.append(el('p','grammar-pinyin',py))}
+function zh(t,c,x){var e=el(t,c,x);e.lang='zh-CN';return e}
+function grammarExample(parent,sentence){parent.append(zh('p','zh grammar-hanzi',sentence));var py=D.pinyin&&D.pinyin[sentence];if(py)parent.append(el('p','grammar-pinyin',py))}
 function btn(x,f,c){var b=el('button',c,x);b.addEventListener('click',f);return b}
 function shuf(a){a=a.slice();for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1)),t=a[i];a[i]=a[j];a[j]=t}return a}
 // өгүүлбэрээр нь хувааж уншина (урт текст тасрахгүй); 男/女 мөрийг өнгөөр ялгана
