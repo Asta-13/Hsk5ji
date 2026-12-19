@@ -54,6 +54,43 @@ for (const [word, pinyin] of Object.entries(FALLBACK)) {
 const keys = [...map.keys()].sort((a, b) =>
   Array.from(b).length - Array.from(a).length || a.localeCompare(b, 'zh-CN')
 );
+const PY_INIT = ['zh','ch','sh','b','p','m','f','d','t','n','l','g','k','h','j','q','x','r','z','c','s','y','w'];
+const PY_FIN = ['iang','iong','uang','ang','eng','ing','ong','ian','iao','uai','uan','üan','ia','ie','iu','ua','uo','ui','un','üe','ün','ai','ei','ao','ou','an','en','in','er','a','o','e','i','u','ü'];
+const PY_TONE = {'ā':'a','á':'a','ǎ':'a','à':'a','ē':'e','é':'e','ě':'e','è':'e','ī':'i','í':'i','ǐ':'i','ì':'i','ō':'o','ó':'o','ǒ':'o','ò':'o','ū':'u','ú':'u','ǔ':'u','ù':'u','ǖ':'ü','ǘ':'ü','ǚ':'ü','ǜ':'ü','v':'ü'};
+function splitSyllables(token) {
+  const plain = Array.from(token.toLowerCase()).map((char) => PY_TONE[char] || char).join('').replace(/([jqxy])u(?=e|an|n|$)/g, '$1ü');
+  const memo = new Map();
+  function solve(position, first) {
+    const key = position + '|' + first;
+    if (memo.has(key)) return memo.get(key);
+    if (position === plain.length) return { cost: 0, parts: [] };
+    let best = null;
+    const rest = plain.slice(position);
+    for (const initial of [...PY_INIT, '']) {
+      if (initial && !rest.startsWith(initial)) continue;
+      const afterInitial = rest.slice(initial.length);
+      for (const final of PY_FIN) {
+        if (!afterInitial.startsWith(final)) continue;
+        const next = solve(position + initial.length + final.length, false);
+        if (!next) continue;
+        const cost = 1 + next.cost + ((!initial && !first) ? 10 : 0);
+        if (!best || cost < best.cost) best = { cost, parts: [token.slice(position, position + initial.length + final.length), ...next.parts] };
+      }
+    }
+    memo.set(key, best);
+    return best;
+  }
+  const result = solve(0, true);
+  return result ? result.parts : [token];
+}
+function normalizePinyin(value) {
+  const result = [];
+  for (const token of String(value || '').split(/\\s+/).filter(Boolean)) {
+    const pieces = token.split(/['’-]/).flatMap(splitSyllables);
+    result.push(...pieces);
+  }
+  return result;
+}
 const punctuation = /^[，。！？；：、,.!?;:）》】」』”’%％]+$/;
 function sentencePinyin(sentence) {
   const tokens = [];
