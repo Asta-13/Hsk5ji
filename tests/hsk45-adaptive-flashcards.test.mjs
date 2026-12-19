@@ -25,6 +25,7 @@ test('adaptive quiz supports meaning, pinyin, context, and an end-of-session ret
   const source = read('src/app/04-words-srs-community-admin.js');
   const loader = read('js/loader.js');
   const app = read('js/app.js');
+  const sw = read('sw.js');
   assert.match(loader, /H45CARDS:'data\/hsk45-flashcards\.json'/);
   assert.match(source, /type==='pinyin'/);
   assert.match(source, /type==='context'/);
