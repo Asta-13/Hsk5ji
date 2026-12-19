@@ -8,10 +8,10 @@ test('HSK5 meaning quiz keeps feedback compact and advances explicitly', () => {
   const js = read('src/app/04-words-srs-community-admin.js');
   assert.match(js, /h5qPoolCount/);
   assert.match(js, /h5qSize/);
-  assert.match(js, /source=source\.slice\(0,Math\.min\(limit,source\.length\)\)/);
+  assert.match(js, /function h5qNextBatch\\(pool,seen,limit\\)/);
   assert.match(js, /h5q-result/);
   assert.match(js, /h5qNext/);
-  assert.match(js, /var source=fresh\.length>=limit\?fresh:pool/);
+  assert.match(js, /var batch=h5qNextBatch\\(pool,H5Q\\.seen,limit\\)/);
   assert.doesNotMatch(js, /setTimeout\(function\(\)\{H5Q\.i\+\+;h5qRender\(\)/);
 });
 
