@@ -93,7 +93,7 @@ for (const [word, level] of levels) {
   if (translation.length < 8) findings.shortTranslationCandidates.push({ word, level, translation, characters: translation.length });
   if (!/[.!?]$/.test(translation)) findings.missingMongolianPunctuation.push({ word, level, translation });
   if (/[，。！？；：]/.test(translation)) findings.ChinesePunctuationInMongolian.push({ word, level, translation });
-  const normalizedTranslation = translation.replace(/[\\s，,。！？!?；;：:、“”\"'‘’（）()]/g, '');
+  const normalizedTranslation = translation.replace(/[\s，,。！？!?；;：:、“”"'‘’（）()]/g, '');
   if (!translationGroups.has(normalizedTranslation)) translationGroups.set(normalizedTranslation, []);
   translationGroups.get(normalizedTranslation).push({ word, level, translation });
   const normalized = sentence.replace(/[\s，,。！？!?；;：:、“”"'‘’（）()]/g, '');
