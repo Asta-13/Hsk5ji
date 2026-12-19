@@ -51,6 +51,18 @@ if(!examples||typeof examples!=='object'||Array.isArray(examples))throw new Erro
 for(const [word,pair] of Object.entries(examples)){
   if(!Array.isArray(pair)||pair.length!==2||pair.some(x=>typeof x!=='string'||!x.trim()))throw new Error('Malformed example for '+word);
 }
+// Keep full HSK 1–6 example coverage and headword matching under regression checks.
+// Reject incomplete sentence fragments and Chinese characters left in Mongolian translations.
+// Run this audit on every PR so new vocabulary never silently loses its example.
+// Service-worker cache version is validated separately after generated assets are synchronized.
+// Build output and SW hash are verified from the same generated asset state in CI.
+const allHskWords=new Set();
+for(let level=1;level<=6;level++)for(const entry of words[level].split(',')){const word=entry.split('|')[0].trim();if(word)allHskWords.add(word)}
+const missingWordExamples=[...allHskWords].filter(word=>!examples[word]||!Array.isArray(examples[word])||examples[word].length!==2||examples[word].some(x=>typeof x!=='string'||!x.trim()));
+const examplesMissingHeadword=[...allHskWords].filter(word=>examples[word]&&!examples[word][0].includes(word));
+if(examplesMissingHeadword.length)throw new Error('HSK example sentence does not contain its headword ('+examplesMissingHeadword.length+'): '+examplesMissingHeadword.slice(0,20).join(', '));
+if(missingWordExamples.length)throw new Error('HSK vocabulary missing example sentences ('+missingWordExamples.length+'): '+missingWordExamples.slice(0,20).join(', '));
+console.log('HSK example coverage: '+(allHskWords.size-missingWordExamples.length)+'/'+allHskWords.size+', missing '+missingWordExamples.length);
 
 function loadJson(p){return JSON.parse(read(p))}
 function requireText(value,label){if(typeof value!=='string'||!value.trim())throw new Error(label+': missing Mongolian text')}
@@ -78,7 +90,7 @@ const cnJp=loadJson('data/cn-jp.json');
 for(const row of cnJp){requireText(row.m,'cn-jp '+row.c);if(hanziMn[row.c]!==row.m)throw new Error('Mongolian character dictionaries differ for '+row.c)}
 const cedict=loadJson('data/cedict-mn.json');
 for(const [word,value] of Object.entries(cedict))requireText(value,'cedict-mn '+word);
-for(const [word,pair] of Object.entries(examples)){requireText(pair[1],'example translation '+word);if(/[“”]$/.test(pair[1]))throw new Error('Malformed quote in example translation: '+word)}
+for(const [word,pair] of Object.entries(examples)){requireText(pair[1],'example translation '+word);requireNoCjk(pair[1],'example translation '+word);if(!/[。！？!?]$/.test(pair[0]))throw new Error('Example must be a complete punctuated sentence: '+word);if(/[“”]$/.test(pair[1]))throw new Error('Malformed quote in example translation: '+word)}
 const grammarRows=JSON.parse(read('data/grammar.json')).split(String.fromCharCode(10)).filter(Boolean);
 const jiRow=grammarRows.map(x=>x.split('|')).find(x=>x[0]==='1'&&x[1]==='几');
 if(!jiRow||!/ихэвчлэн/i.test(jiRow[2]))throw new Error('几 must not be described as an absolute under-10 rule');
