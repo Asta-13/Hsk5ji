@@ -22,3 +22,11 @@ jobs:
           name: hsk-example-editorial-audit
           path: /tmp/hsk-example-audit.json
           if-no-files-found: error
+      - name: Generate HSK collocation review queue
+        run: node scripts/audit-hsk-collocations.mjs --write /tmp/hsk-example-collocation-audit.json
+      - name: Upload HSK collocation audit report
+        uses: actions/upload-artifact@v4
+        with:
+          name: hsk-example-collocation-audit
+          path: /tmp/hsk-example-collocation-audit.json
+          if-no-files-found: error
