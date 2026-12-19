@@ -1887,6 +1887,17 @@ var DATA=window.DATA;
     h5qCount();
   }
   function h5qPick(list,n){var a=list.slice();for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1)),t=a[i];a[i]=a[j];a[j]=t}return a.slice(0,n)}
+  function h5qMount(){
+    var deck=$('deck');if(!deck||$('hsk5Quiz'))return;
+    var wrap=document.createElement('section');wrap.id='hsk5Quiz';wrap.className='card';
+    wrap.style.cssText='margin-bottom:12px;border:1px solid var(--line);';
+    wrap.innerHTML='<div class="between" style="align-items:center;gap:10px;flex-wrap:wrap"><div class="chips" style="width:100%"><button type="button" class="chip" data-h5qlv="4" aria-pressed="false">HSK4 шинэ үг</button><button type="button" class="chip" data-h5qlv="5" aria-pressed="true">HSK5 үг</button></div><div><b id="h5qTitle">🎯 HSK 5 · Ухаалаг карт</b><div class="hint" id="h5qPoolCount">Үгийн санг тоолж байна…</div></div><div class="row" style="gap:6px"><select id="h5qSize" aria-label="Нэг удаагийн үгийн тоо" style="width:auto;min-width:82px;padding:7px 9px"><option value="10">10 үг</option><option value="20">20 үг</option><option value="50">50 үг</option><option value="all">Бүгд</option></select><button type="button" class="btn small" id="h5qStart">Холиж эхлэх</button></div></div><div id="h5qBody" hidden aria-live="polite" style="margin-top:8px"></div>';
+    deck.parentNode.insertBefore(wrap,deck);
+    $('h5qStart').addEventListener('click',function(){h5qStart()});
+    h5qCount();
+    wrap.querySelectorAll('[data-h5qlv]').forEach(function(b){b.addEventListener('click',function(){h5qSetLevel(+b.dataset.h5qlv)})});
+    wrap.addEventListener('click',function(e){var b=e.target.closest('[data-h5q]');if(!b||H5Q.answered||!H5Q.active)return;h5qAnswer(b.dataset.h5q)});
+  }
   function h5qUniqueOptions(correct,candidates){
     var seen={},out=[];[correct].concat(candidates||[]).forEach(function(v){v=String(v||'').trim();if(v&&!seen[v]){seen[v]=1;out.push(v)}});
     return h5qPick(out,Math.min(4,out.length));
