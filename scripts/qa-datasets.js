@@ -55,6 +55,7 @@ for(const [word,pair] of Object.entries(examples)){
 // Reject incomplete sentence fragments and Chinese characters left in Mongolian translations.
 // Run this audit on every PR so new vocabulary never silently loses its example.
 // Service-worker cache version is validated separately after generated assets are synchronized.
+// Build output and SW hash are verified from the same generated asset state in CI.
 const allHskWords=new Set();
 for(let level=1;level<=6;level++)for(const entry of words[level].split(',')){const word=entry.split('|')[0].trim();if(word)allHskWords.add(word)}
 const missingWordExamples=[...allHskWords].filter(word=>!examples[word]||!Array.isArray(examples[word])||examples[word].length!==2||examples[word].some(x=>typeof x!=='string'||!x.trim()));
