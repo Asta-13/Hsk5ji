@@ -17,6 +17,8 @@ test('visible HSK6 Hanzi collection words have contextual bilingual examples', (
 test('Hanzi collection falls back to corpus sentences and shows an explicit empty state', () => {
   const source = readFileSync(new URL('../js/hanzi-collection.js', import.meta.url), 'utf8');
   assert.match(source, /function wordExamples\(word,ex\)/);
-  assert.match(source, /row\[0\]\.indexOf\(word\)<0/);
+  assert.match(source, /String\(row\[0\]\)\.indexOf\(word\)<0/);
+  assert.match(source, /function characterExamples\(o,ex\)/);
+  assert.match(source, /validExample\(key,row\)/);
   assert.match(source, /T\.noEx/);
 });
