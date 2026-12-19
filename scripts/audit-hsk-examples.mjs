@@ -23,7 +23,11 @@ const patterns = [
   ['interest-template', /我对.+(?:很)?感兴趣[。！？!?]?/],
   ['place-template', /这个地方很[\u3400-\u9fff]{1,10}[。！？!?]?/],
   ['thing-template', /这个东西很[\u3400-\u9fff]{1,10}[。！？!?]?/],
-  ['generic-place-template', /这个地方(?:很)?[\u3400-\u9fff]{1,10}[。！？!?]?/]
+  ['generic-place-template', /这个地方(?:很)?[\u3400-\u9fff]{1,10}[。！？!?]?/],
+  ['bare-should-template', /^(?:我们|大家|你们)应该[^。！？!?]{1,12}[。！？!?]$/],
+  ['bare-need-template', /^(?:我们|大家|你们)需要[^。！？!?]{1,12}[。！？!?]$/],
+  ['bare-must-template', /^(?:我们|大家|你们)必须[^。！？!?]{1,12}[。！？!?]$/],
+  ['bare-should-act-template', /^(?:我们|大家)要[^。！？!?]{1,8}[。！？!?]$/]
 ];
 const findings = {
   missingExamples: [],
@@ -34,9 +38,14 @@ const findings = {
   genericSentenceCandidates: [],
   genericTranslationCandidates: [],
   shortSentenceCandidates: [],
-  duplicateSentenceGroups: []
+  shortTranslationCandidates: [],
+  missingMongolianPunctuation: [],
+  ChinesePunctuationInMongolian: [],
+  duplicateSentenceGroups: [],
+  duplicateTranslationGroups: []
 };
 const sentenceGroups = new Map();
+const translationGroups = new Map();
 const perLevel = Object.fromEntries(Array.from({ length: 6 }, (_, i) => [String(i + 1), {
   words: 0, examples: 0, missing: 0, malformed: 0, missingHeadword: 0,
   generic: 0, shortCandidates: 0, duplicateMemberships: 0
@@ -78,9 +87,15 @@ for (const [word, level] of levels) {
     findings.shortSentenceCandidates.push({ word, level, sentence, characters: sentence.length });
     stat.shortCandidates++;
   }
-  if (/^Би .+ талаар их сонирхдог[.!?。]?$|^Энэ газар .+ байна[.!?。]?$/.test(translation)) {
+  if (/^Би .+ талаар их сонирхдог[.!?。]?$|^Энэ газар .+ байна[.!?。]?$|^Бид .{1,24} хэрэгтэй[.!?。]?$/.test(translation)) {
     findings.genericTranslationCandidates.push({ word, level, translation });
   }
+  if (translation.length < 8) findings.shortTranslationCandidates.push({ word, level, translation, characters: translation.length });
+  if (!/[.!?]$/.test(translation)) findings.missingMongolianPunctuation.push({ word, level, translation });
+  if (/[，。！？；：]/.test(translation)) findings.ChinesePunctuationInMongolian.push({ word, level, translation });
+  const normalizedTranslation = translation.replace(/[\\s，,。！？!?；;：:、“”\"'‘’（）()]/g, '');
+  if (!translationGroups.has(normalizedTranslation)) translationGroups.set(normalizedTranslation, []);
+  translationGroups.get(normalizedTranslation).push({ word, level, translation });
   const normalized = sentence.replace(/[\s，,。！？!?；;：:、“”"'‘’（）()]/g, '');
   if (!sentenceGroups.has(normalized)) sentenceGroups.set(normalized, []);
   sentenceGroups.get(normalized).push({ word, level, sentence });
@@ -92,6 +107,8 @@ for (const group of sentenceGroups.values()) {
   }
 }
 findings.duplicateSentenceGroups.sort((a, b) => b.length - a.length);
+for (const group of translationGroups.values()) if (group.length > 1) findings.duplicateTranslationGroups.push(group);
+findings.duplicateTranslationGroups.sort((a, b) => b.length - a.length);
 
 const summary = {
   vocabularyWords: levels.size,
