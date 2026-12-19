@@ -12,6 +12,17 @@ on:
       - 'scripts/build-app.mjs'
       - 'scripts/sw-version.mjs'
       - '.github/workflows/sync-generated-assets.yml'
+  pull_request:
+    branches: [main]
+    paths:
+      - 'src/app/**'
+      - 'data/*.json'
+      - 'index.html'
+      - 'css/**'
+      - 'manifest.json'
+      - 'scripts/build-app.mjs'
+      - 'scripts/sw-version.mjs'
+      - '.github/workflows/sync-generated-assets.yml'
   workflow_dispatch:
 
 concurrency:
