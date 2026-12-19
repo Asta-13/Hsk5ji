@@ -186,4 +186,16 @@ if (write >= 0) {
   fs.mkdirSync(path.dirname(path.resolve(target)), { recursive: true });
   fs.writeFileSync(target, JSON.stringify(output, null, 2) + '\n', 'utf8');
 }
+const check = process.argv.indexOf('--check');
+if (check >= 0) {
+  const target = process.argv[check + 1];
+  if (!target) throw new Error('--check requires an existing data path');
+  const existing = readJson(target);
+  if (JSON.stringify(existing) !== JSON.stringify(output)) {
+    console.error('Grammar pinyin data is stale. Run: node scripts/build-grammar-pinyin.mjs --write data/grammar-pinyin.json');
+    process.exitCode = 1;
+  } else {
+    console.log('Grammar pinyin data matches all source examples.');
+  }
+}
 console.log(JSON.stringify(report, null, 2));
