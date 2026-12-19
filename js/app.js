@@ -1891,7 +1891,7 @@ var DATA=window.DATA;
     var t=$('h5qTitle');if(t)t.textContent='🎯 HSK '+level+' · Ухаалаг карт';
     var b=$('h5qStart');if(b)b.textContent='Холиж эхлэх';
     document.querySelectorAll('[data-h5qlv]').forEach(function(x){x.setAttribute('aria-pressed',+x.dataset.h5qlv===level)});
-    h5qCount();
+    H5Q.seen={};h5qGroupFill();h5qCount();
   }
   function h5qKey(w){return w.id||w.h}
   function h5qPick(list,n){var a=list.slice();for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1)),t=a[i];a[i]=a[j];a[j]=t}return a.slice(0,n)}
@@ -1900,13 +1900,26 @@ var DATA=window.DATA;
     if(!fresh.length){seen={};fresh=pool.slice();reset=true}
     return {items:h5qPick(fresh,Math.min(limit,fresh.length)),seen:seen,reset:reset};
   }
+  /* 50 үгтэй багц: сангийн тогтвортой эрэмбээр хуваана */
+  var H5G=50;
+  function h5qGroupKey(){return 'hsk-h5q-group-'+H5Q.level}
+  function h5qGroupGet(){try{return +localStorage.getItem(h5qGroupKey())||0}catch(e){return 0}}
+  function h5qGroupSet(n){try{localStorage.setItem(h5qGroupKey(),String(n))}catch(e){}}
+  function h5qStable(pool){return pool.slice().sort(function(a,b){return a.h<b.h?-1:a.h>b.h?1:(a.p<b.p?-1:a.p>b.p?1:0)})}
+  function h5qGroups(pool){var st=h5qStable(pool),out=[];for(var i=0;i<st.length;i+=H5G)out.push(st.slice(i,i+H5G));return out}
+  function h5qGroupFill(){
+    var el=$('h5qGroup');if(!el)return;var g=h5qGroups(h5qLevelPool()),cur=Math.min(h5qGroupGet(),g.length);
+    el.innerHTML='<option value="0">Бүх үг холин</option>'+g.map(function(a,i){return '<option value="'+(i+1)+'">Багц '+(i+1)+' · '+(i*H5G+1)+'–'+(i*H5G+a.length)+'</option>'}).join('');
+    el.value=String(cur);
+  }
   function h5qMount(){
     var deck=$('deck');if(!deck||$('hsk5Quiz'))return;
     var wrap=document.createElement('section');wrap.id='hsk5Quiz';wrap.className='card';
     wrap.style.cssText='margin-bottom:12px;border:1px solid var(--line);';
-    wrap.innerHTML='<div class="between" style="align-items:center;gap:10px;flex-wrap:wrap"><div class="chips" style="width:100%"><button type="button" class="chip" data-h5qlv="4" aria-pressed="false">HSK4 шинэ үг</button><button type="button" class="chip" data-h5qlv="5" aria-pressed="true">HSK5 үг</button></div><div><b id="h5qTitle">🎯 HSK 5 · Ухаалаг карт</b><div class="hint" id="h5qPoolCount">Үгийн санг тоолж байна…</div></div><div class="row" style="gap:6px"><select id="h5qSize" aria-label="Нэг удаагийн үгийн тоо" style="width:auto;min-width:82px;padding:7px 9px"><option value="10">10 үг</option><option value="20">20 үг</option><option value="50">50 үг</option><option value="all">Бүгд</option></select><button type="button" class="btn small" id="h5qStart">Холиж эхлэх</button></div></div><div id="h5qBody" hidden aria-live="polite" style="margin-top:8px"></div>';
+    wrap.innerHTML='<div class="between" style="align-items:center;gap:10px;flex-wrap:wrap"><div class="chips" style="width:100%"><button type="button" class="chip" data-h5qlv="4" aria-pressed="false">HSK4 шинэ үг</button><button type="button" class="chip" data-h5qlv="5" aria-pressed="true">HSK5 үг</button></div><div><b id="h5qTitle">🎯 HSK 5 · Ухаалаг карт</b><div class="hint" id="h5qPoolCount">Үгийн санг тоолж байна…</div></div><div class="row" style="gap:6px"><select id="h5qGroup" aria-label="50 үгтэй багц" style="width:auto;min-width:120px;padding:7px 9px"></select><select id="h5qSize" aria-label="Нэг удаагийн үгийн тоо" style="width:auto;min-width:82px;padding:7px 9px"><option value="10">10 үг</option><option value="20">20 үг</option><option value="50">50 үг</option><option value="all">Бүгд</option></select><button type="button" class="btn small" id="h5qStart">Холиж эхлэх</button></div></div><div id="h5qBody" hidden aria-live="polite" style="margin-top:8px"></div>';
     deck.parentNode.insertBefore(wrap,deck);
     $('h5qStart').addEventListener('click',function(){h5qStart()});
+    h5qGroupFill();$('h5qGroup').addEventListener('change',function(){h5qGroupSet(+this.value);H5Q.seen={};H5Q.active=false;var bx=$('h5qBody');if(bx){bx.hidden=true;bx.innerHTML=''}});
     h5qCount();
     wrap.querySelectorAll('[data-h5qlv]').forEach(function(b){b.addEventListener('click',function(){h5qSetLevel(+b.dataset.h5qlv)})});
     wrap.addEventListener('click',function(e){var b=e.target.closest('[data-h5q]');if(!b||H5Q.answered||!H5Q.active)return;h5qAnswer(b.dataset.h5q)});
@@ -1931,6 +1944,7 @@ var DATA=window.DATA;
   }
   function h5qStart(){
     var pool=h5qLevelPool(),due=srsDue(),dueSet={};due.forEach(function(h){dueSet[h]=1});
+    var gi=h5qGroupGet(),grp=h5qGroups(pool);if(gi>0&&grp[gi-1])pool=grp[gi-1];
     var learned=H5Q.level===4?hsk4Learned():[];
     pool=h5qPick(pool,pool.length).sort(function(a,b){
       var rank=function(x){return dueSet[x.h]?0:(h5qContext(x)?1:(H5Q.level===4&&learned.indexOf(x.id)>=0?3:2))};
