@@ -64,8 +64,22 @@ test('polysemous HSK5 translations and example sentences agree', () => {
   assert.match(byWord['倒'].exampleMn, /мод унажээ/);
   assert.match(examples['倒'][0], /倒杯水/);
   const dict = new Map(json('data/hsk-mongolian.json').split('|').map((entry) => { const i = entry.indexOf('='); return [entry.slice(0, i), entry.slice(i + 1)]; }));
-  assert.match(dict.get('倒'), /асгах|юүлэх/);
-  assert.doesNotMatch(dict.get('重'), /дахин|давтан/);
-  assert.match(dict.get('度'), /амралтаа өнгөрүүлэх/);
+  assert.match(dict.get('倒'), /dǎo: унах, хөмрөх/);\n  assert.match(dict.get('倒'), /dào: асгах, юүлэх/);
+  assert.match(dict.get('倒'), /dǎo: унах/);
+  assert.match(dict.get('度'), /градус; хэмжээ, зэрэг/);\n  assert.doesNotMatch(dict.get('度'), /амралтаа өнгөрүүлэх/);\n  assert.match(dict.get('处'), /chǔ:.*харьцах/);\n  assert.match(dict.get('处'), /chù: газар, байр/);
   assert.match(byWord['别'].mn, /битгий/);
+});
+
+
+test('HSK5 legacy meanings align with verified official entries when word and pinyin match', () => {
+  const core = new Map(json('data/hsk-words.json')['5'].split(',').map((entry) => { const [word, pinyin] = entry.split('|'); return [word, pinyin]; }));
+  const dict = new Map(json('data/hsk-mongolian.json').split('|').map((entry) => { const i = entry.indexOf('='); return [entry.slice(0, i), entry.slice(i + 1)]; }));
+  const verified = json('data/hsk5-official-vocab-batch1.json').entries.filter((row) => core.get(row.word) === row.pinyin && !/[：:]/.test(row.word));
+  assert.equal(verified.length, 78);
+  for (const row of verified) assert.equal(dict.get(row.word), row.mn, 'HSK5 meaning mismatch: ' + row.word);
+});
+
+test('adaptive flashcards prefer curated word-specific meanings over generic dictionary senses', () => {
+  const source = read('src/app/04-words-srs-community-admin.js');
+  assert.match(source, /function h5qMean\(w\)\{var c=h5qContext\(w\);return\(c&&c\.meaning\)\|\|w\.m\|\|hM\(w\.h\)\|\|''\}/);
 });
