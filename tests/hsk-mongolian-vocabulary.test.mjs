@@ -39,13 +39,15 @@ test('HSK4 official vocabulary and HSK5 official batch have Mongolian meanings',
   assert.ok(hsk4.every((row) => dictionary.has(row.word)));
 });
 
-test('HSK5 practice page loads the official 320-word batch with example lookup', () => {
+test('HSK5 practice page loads the full level-five core list and official entries', () => {
   const source = read('js/hsk5.js');
-  assert.match(source, /'hsk5-official-vocab-batch1\.json'/);
-  assert.ok(source.includes("officialWords.map(function(x){return{h:x.word,p:x.pinyin||'',m:x.mn||mn[x.word]||'',id:x.word+'|'+(x.pinyin||''),example:x.example||'',exampleMn:x.exampleMn||''}})"));
+  assert.match(source, /'hsk5-official-vocab-batch1\\.json'/);
+  assert.ok(source.includes('officialWords.forEach(function(x){if(x&&x.word)addHsk5Word'));
+  assert.ok(source.includes("d[1]&&d[1]['5']"));
+  assert.ok(source.includes("var py=String(p||'').replace(/\\\\s+/g,'').toLowerCase(),id=h+'|'+py"));
   assert.ok(source.includes('var example=w.example&&w.exampleMn?'));
-  assert.match(source, /D\.ex=d\[3\]/);
-  assert.ok(source.includes("id:x.word+'|'+(x.pinyin||'')"));
+  assert.match(source, /D\\.ex=d\\[3\\]/);
+  assert.ok(source.includes("id:id"));
   assert.ok(source.includes('S.review[wordKey]'));
   const homographs = json('data/hsk5-official-vocab-batch1.json').entries.filter((row) => row.word === '处');
   assert.deepEqual(homographs.map((row) => row.pinyin), ['chǔ', 'chù']);
@@ -116,7 +118,10 @@ test('HSK5 study pool contains only level-five words plus official level-five ba
   const official = json('data/hsk5-official-vocab-batch1.json').entries;
   assert.equal(official.length, 320);
   const combined = new Set(core5.concat(official.map((entry) => entry.word)));
-  assert.equal(combined.size, 1567, 'combined HSK5 pool must deduplicate official/core overlaps');
+  assert.equal(combined.size, 1566, 'combined HSK5 headword pool must deduplicate official/core overlaps');
+  const key = (word, pinyin) => word + '|' + String(pinyin || '').replace(/\\s+/g, '').toLowerCase();
+  const lexicalEntries = new Set(core5.map((word) => { const row = levels['5'].split(',').find((entry) => entry.startsWith(word + '|')); return key(word, row.slice(row.lastIndexOf('|') + 1)); }).concat(official.map((entry) => key(entry.word, entry.pinyin))));
+  assert.equal(lexicalEntries.size, 1569, 'distinct official homograph readings must remain separate entries');
   for (const entry of official) assert.ok(combined.has(entry.word), 'missing official HSK5 word: ' + entry.word);
   const page = read('js/hsk5.js');
   assert.doesNotMatch(page, /hsk5-words30\.json/, 'legacy mixed-level list must not feed HSK5 study');
