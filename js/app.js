@@ -1877,7 +1877,7 @@ var DATA=window.DATA;
     if(H5Q.level===4){var ids4=hsk4Learned();learned=pool.filter(function(x){return ids4.indexOf(x.id)>=0}).length}
     else learned=Object.keys((S.profile&&S.profile.hk)||{}).filter(function(h){return hskLookup(h)&&hskLookup(h).l===5}).length;
     var dueSet={};srsDue().forEach(function(h){dueSet[h]=1});due=pool.filter(function(x){return dueSet[x.h]}).length;
-    el.textContent='Нийт '+pool.length+' үг · сурсан '+learned+' · давтах '+due+' · жишээтэй '+pool.filter(function(x){return !!h5qContext(x)}).length;
+    el.textContent='Нийт '+pool.length+' үг · сурсан '+learned+' · давтах '+due+' · өгүүлбэртэй '+pool.filter(function(x){return !!h5qContext(x)}).length;
   }
   function h5qSetLevel(level){
     H5Q.level=level;H5Q.active=false;H5Q.lastWrong=false;var box=$('h5qBody');if(box){box.hidden=true;box.innerHTML=''}
