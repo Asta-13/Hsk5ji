@@ -58,3 +58,6 @@
 .h4-tabs button{flex:none}
 .more-box>summary{cursor:pointer;font-weight:700;padding:14px 4px}
 .h4-tabs button{width:auto;min-width:112px}
+
+/* Pinyin line for grammar examples */
+.grammar-pinyin{margin:-5px 0 10px;color:var(--muted);font-size:.94rem;line-height:1.6;letter-spacing:.025em;font-family:system-ui,sans-serif}.grammar-hanzi{margin-bottom:4px}

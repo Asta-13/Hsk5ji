@@ -14,3 +14,6 @@ textarea{width:100%;font:inherit;font-size:18px;color:var(--text);background:var
 .h5-tabs{position:sticky;top:0;z-index:5;display:flex;flex-wrap:nowrap;overflow-x:auto;gap:8px;padding:8px 0;background:inherit;backdrop-filter:blur(12px);scrollbar-width:none}
 .h5-tabs button{flex:none}
 .more-box>summary{cursor:pointer;font-weight:700;padding:14px 4px}
+
+/* Grammar examples: Hanzi first, pinyin directly underneath. */
+.grammar-pinyin{margin:-5px 0 12px;color:var(--muted);font-size:.94rem;line-height:1.65;letter-spacing:.025em;font-family:system-ui,sans-serif}.grammar-hanzi{margin-bottom:4px}
