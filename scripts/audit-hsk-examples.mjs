@@ -21,9 +21,9 @@ for (let level = 1; level <= 6; level++) {
 
 const patterns = [
   ['interest-template', /我对.+(?:很)?感兴趣[。！？!?]?/],
-  ['place-template', /这个地方很[\\u3400-\\u9fff]{1,10}[。！？!?]?/],
-  ['thing-template', /这个东西很[\\u3400-\\u9fff]{1,10}[。！？!?]?/],
-  ['generic-place-template', /这个地方(?:很)?[\\u3400-\\u9fff]{1,10}[。！？!?]?/]
+  ['place-template', /这个地方很[\u3400-\u9fff]{1,10}[。！？!?]?/],
+  ['thing-template', /这个东西很[\u3400-\u9fff]{1,10}[。！？!?]?/],
+  ['generic-place-template', /这个地方(?:很)?[\u3400-\u9fff]{1,10}[。！？!?]?/]
 ];
 const findings = {
   missingExamples: [],
@@ -66,7 +66,7 @@ for (const [word, level] of levels) {
   if (!/[。！？!?]$/.test(sentence)) {
     findings.missingChinesePunctuation.push({ word, level, sentence });
   }
-  if (/[\\u3400-\\u9fff]/.test(translation)) {
+  if (/[\u3400-\u9fff]/.test(translation)) {
     findings.chineseCharactersInMongolian.push({ word, level, translation });
   }
   const matched = patterns.filter(([, regex]) => regex.test(sentence)).map(([name]) => name);
@@ -81,7 +81,7 @@ for (const [word, level] of levels) {
   if (/^Би .+ талаар их сонирхдог[.!?。]?$|^Энэ газар .+ байна[.!?。]?$/.test(translation)) {
     findings.genericTranslationCandidates.push({ word, level, translation });
   }
-  const normalized = sentence.replace(/[\\s，,。！？!?；;：:、“”"'‘’（）()]/g, '');
+  const normalized = sentence.replace(/[\s，,。！？!?；;：:、“”"'‘’（）()]/g, '');
   if (!sentenceGroups.has(normalized)) sentenceGroups.set(normalized, []);
   sentenceGroups.get(normalized).push({ word, level, sentence });
 }
@@ -106,7 +106,7 @@ if (out >= 0) {
   const target = process.argv[out + 1];
   if (!target) throw new Error('--write requires an output path');
   fs.mkdirSync(path.dirname(path.resolve(target)), { recursive: true });
-  fs.writeFileSync(target, JSON.stringify(summary, null, 2) + '\\n', 'utf8');
+  fs.writeFileSync(target, JSON.stringify(summary, null, 2) + '\n', 'utf8');
 }
 console.log(JSON.stringify({
   vocabularyWords: summary.vocabularyWords,
