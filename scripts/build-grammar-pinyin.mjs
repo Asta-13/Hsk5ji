@@ -89,7 +89,14 @@ function splitSyllables(token) {
 function normalizePinyin(value) {
   const result = [];
   for (const token of String(value || '').split(/\\s+/).filter(Boolean)) {
-    const pieces = token.split(/['’-]/).flatMap(splitSyllables);
+    if (token === 'r' && result.length) {
+      result[result.length - 1] += 'r';
+      continue;
+    }
+    const erhua = token.endsWith('r') && !['ér','ěr','èr'].includes(token);
+    const base = erhua ? token.slice(0, -1) : token;
+    const pieces = base.split(/['’-]/).flatMap(splitSyllables);
+    if (erhua && pieces.length) pieces[pieces.length - 1] += 'r';
     result.push(...pieces);
   }
   return result;
