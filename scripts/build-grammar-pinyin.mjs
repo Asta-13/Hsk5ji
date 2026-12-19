@@ -192,6 +192,8 @@ if (check >= 0) {
   if (!target) throw new Error('--check requires an existing data path');
   const existing = readJson(target);
   if (JSON.stringify(existing) !== JSON.stringify(output)) {
+    const differences = Object.keys(output).filter((sentence) => existing[sentence] !== output[sentence] || !Object.prototype.hasOwnProperty.call(existing, sentence));
+    console.error(JSON.stringify(differences.slice(0, 20).map((sentence) => ({ sentence, expected: output[sentence], actual: existing[sentence] || null })), null, 2));
     console.error('Grammar pinyin data is stale. Run: node scripts/build-grammar-pinyin.mjs --write data/grammar-pinyin.json');
     process.exitCode = 1;
   } else {
