@@ -1923,7 +1923,7 @@ var DATA=window.DATA;
     var fresh=pool.filter(function(x){return !H5Q.seen[x.h]});
     var size=$('h5qSize')?$('h5qSize').value:'10',limit=size==='all'?pool.length:Math.max(1,Number(size)||10);
     var source=fresh.length>=limit?fresh:pool;
-    source=source.slice(0,limit);
+    source=source.slice(0,Math.min(limit,source.length));
     H5Q.items=source;H5Q.total=source.length;H5Q.i=0;H5Q.ok=0;H5Q.no=0;H5Q.recovered=0;H5Q.retry={};H5Q.streak=0;H5Q.lastWrong=false;H5Q.active=true;H5Q.answered=false;
     $('h5qStart').textContent='Дахин холих';h5qRender();
   }
