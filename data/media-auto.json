@@ -1,6 +1,70 @@
 {
   "items": [
     {
+      "id": "workflow-2026-12-20-words5-0079",
+      "kind": "video",
+      "level": 4,
+      "title": "📚 Өнөөдрийн хэрэгтэй үгс · HSK 4 · 79/200",
+      "titleZh": "汉字老师 · HSK 视频课",
+      "srcType": "file",
+      "src": "https://raw.githubusercontent.com/Asta-13/Hsk5ji/reels/days/2026-12-20/words5-0079.mp4",
+      "lines": [
+        {
+          "zh": "遇到",
+          "mn": "таарах",
+          "pinyin": "yù dào"
+        },
+        {
+          "zh": "加班",
+          "mn": "илүү цагаар ажиллах",
+          "pinyin": "jiā bān"
+        },
+        {
+          "zh": "商务",
+          "mn": "худалдаа, бизнесийн ажил",
+          "pinyin": "shāng wù"
+        },
+        {
+          "zh": "疗养",
+          "mn": "эрүүлжих, амрах",
+          "pinyin": "liáo yǎng"
+        },
+        {
+          "zh": "沉重",
+          "mn": "хүнд, дарамттай",
+          "pinyin": "chén zhòng"
+        },
+        {
+          "zh": "流传",
+          "mn": "дэлгэрэх, дамжих",
+          "pinyin": "liú chuán"
+        },
+        {
+          "zh": "维护",
+          "mn": "хамгаалах, засвар үйлчилгээ хийх",
+          "pinyin": "wéi hù"
+        },
+        {
+          "zh": "维修",
+          "mn": "засвар үйлчилгээ хийх, засах",
+          "pinyin": "wéi xiū"
+        },
+        {
+          "zh": "恶心",
+          "mn": "дотор муухайрах",
+          "pinyin": "ě xīn"
+        },
+        {
+          "zh": "议论",
+          "mn": "хэлэлцэх, шүүмжлэн ярих",
+          "pinyin": "yì lùn"
+        }
+      ],
+      "auto": false,
+      "workflow": true,
+      "createdAt": "2026-12-20"
+    },
+    {
       "id": "workflow-2026-12-19-words5-0078",
       "kind": "video",
       "level": 4,
@@ -316,6 +380,19 @@
           "pinyin": "chāo jí"
         }
       ],
+      "auto": false,
+      "workflow": true,
+      "createdAt": "2026-12-19"
+    },
+    {
+      "id": "workflow-2026-12-19-scene-0019",
+      "kind": "video",
+      "level": 2,
+      "title": "Ярианы дасгал · 🎬 聊爱好 — Хобби ярилцах",
+      "titleZh": "汉字老师 · HSK 视频课",
+      "srcType": "file",
+      "src": "https://raw.githubusercontent.com/Asta-13/Hsk5ji/reels/days/2026-12-19/scene-0019.mp4",
+      "lines": [],
       "auto": false,
       "workflow": true,
       "createdAt": "2026-12-19"
@@ -665,340 +742,7 @@
       "auto": false,
       "workflow": true,
       "createdAt": "2026-12-18"
-    },
-    {
-      "id": "workflow-2026-12-17-words5-0068",
-      "kind": "video",
-      "level": 3,
-      "title": "📚 Өнөөдрийн хэрэгтэй үгс · HSK 3 · 68/200",
-      "titleZh": "汉字老师 · HSK 视频课",
-      "srcType": "file",
-      "src": "https://raw.githubusercontent.com/Asta-13/Hsk5ji/reels/days/2026-12-17/words5-0068.mp4",
-      "lines": [
-        {
-          "zh": "思想",
-          "mn": "үзэл санаа",
-          "pinyin": "sī xiǎng"
-        },
-        {
-          "zh": "提问",
-          "mn": "асуулт тавих",
-          "pinyin": "tí wèn"
-        },
-        {
-          "zh": "体会",
-          "mn": "мэдрэх, ойлгох",
-          "pinyin": "tǐ huì"
-        },
-        {
-          "zh": "体现",
-          "mn": "тусгах",
-          "pinyin": "tǐ xiàn"
-        },
-        {
-          "zh": "听力",
-          "mn": "сонсгол",
-          "pinyin": "tīng lì"
-        },
-        {
-          "zh": "同意",
-          "mn": "зөвшөөрөх",
-          "pinyin": "tóng yì"
-        },
-        {
-          "zh": "团体",
-          "mn": "нийгэмлэг, баг",
-          "pinyin": "tuán tǐ"
-        },
-        {
-          "zh": "退休",
-          "mn": "тэтгэвэрт гарах",
-          "pinyin": "tuì xiū"
-        },
-        {
-          "zh": "屋子",
-          "mn": "өрөө, байшин",
-          "pinyin": "wū zi"
-        },
-        {
-          "zh": "写作",
-          "mn": "бичих, зохиол бичих",
-          "pinyin": "xiě zuò"
-        }
-      ],
-      "auto": false,
-      "workflow": true,
-      "createdAt": "2026-12-17"
-    },
-    {
-      "id": "workflow-2026-12-17-words5-0067",
-      "kind": "video",
-      "level": 3,
-      "title": "📚 Өнөөдрийн хэрэгтэй үгс · HSK 3 · 67/200",
-      "titleZh": "汉字老师 · HSK 视频课",
-      "srcType": "file",
-      "src": "https://raw.githubusercontent.com/Asta-13/Hsk5ji/reels/days/2026-12-17/words5-0067.mp4",
-      "lines": [
-        {
-          "zh": "上来",
-          "mn": "дээш гарч ирэх",
-          "pinyin": "shàng lái"
-        },
-        {
-          "zh": "上去",
-          "mn": "дээш гарах",
-          "pinyin": "shàng qù"
-        },
-        {
-          "zh": "上衣",
-          "mn": "дээл, дээд хувцас",
-          "pinyin": "shàng yī"
-        },
-        {
-          "zh": "设计",
-          "mn": "дизайн, зохион бүтээх",
-          "pinyin": "shè jì"
-        },
-        {
-          "zh": "社会",
-          "mn": "нийгэм",
-          "pinyin": "shè huì"
-        },
-        {
-          "zh": "深入",
-          "mn": "гүнзгийрэх, нэвтрэх",
-          "pinyin": "shēn rù"
-        },
-        {
-          "zh": "生产",
-          "mn": "үйлдвэрлэх",
-          "pinyin": "shēng chǎn"
-        },
-        {
-          "zh": "试题",
-          "mn": "шалгалтын асуулт",
-          "pinyin": "shì tí"
-        },
-        {
-          "zh": "试验",
-          "mn": "туршилт, туршиж үзэх",
-          "pinyin": "shì yàn"
-        },
-        {
-          "zh": "数量",
-          "mn": "тоо хэмжээ",
-          "pinyin": "shù liàng"
-        }
-      ],
-      "auto": false,
-      "workflow": true,
-      "createdAt": "2026-12-17"
-    },
-    {
-      "id": "workflow-2026-12-17-words5-0066",
-      "kind": "video",
-      "level": 3,
-      "title": "📚 Өнөөдрийн хэрэгтэй үгс · HSK 3 · 66/200",
-      "titleZh": "汉字老师 · HSK 视频课",
-      "srcType": "file",
-      "src": "https://raw.githubusercontent.com/Asta-13/Hsk5ji/reels/days/2026-12-17/words5-0066.mp4",
-      "lines": [
-        {
-          "zh": "拍",
-          "mn": "алгадах, зураг авах",
-          "pinyin": "pāi"
-        },
-        {
-          "zh": "派",
-          "mn": "томилох, илгээх",
-          "pinyin": "pài"
-        },
-        {
-          "zh": "判断",
-          "mn": "дүгнэх",
-          "pinyin": "pàn duàn"
-        },
-        {
-          "zh": "批准",
-          "mn": "батлах",
-          "pinyin": "pī zhǔn"
-        },
-        {
-          "zh": "其实",
-          "mn": "үнэн хэрэгтээ",
-          "pinyin": "qí shí"
-        },
-        {
-          "zh": "千万",
-          "mn": "заавал, ямар ч байсан",
-          "pinyin": "qiān wàn"
-        },
-        {
-          "zh": "庆祝",
-          "mn": "тэмдэглэх",
-          "pinyin": "qìng zhù"
-        },
-        {
-          "zh": "区",
-          "mn": "дүүрэг, бүс нутаг",
-          "pinyin": "oū"
-        },
-        {
-          "zh": "确实",
-          "mn": "үнэхээр",
-          "pinyin": "què shí"
-        },
-        {
-          "zh": "认可",
-          "mn": "хүлээн зөвшөөрөх",
-          "pinyin": "rèn kě"
-        }
-      ],
-      "auto": false,
-      "workflow": true,
-      "createdAt": "2026-12-17"
-    },
-    {
-      "id": "workflow-2026-12-17-words5-0065",
-      "kind": "video",
-      "level": 3,
-      "title": "📚 Өнөөдрийн хэрэгтэй үгс · HSK 3 · 65/200",
-      "titleZh": "汉字老师 · HSK 视频课",
-      "srcType": "file",
-      "src": "https://raw.githubusercontent.com/Asta-13/Hsk5ji/reels/days/2026-12-17/words5-0065.mp4",
-      "lines": [
-        {
-          "zh": "旅馆",
-          "mn": "зочид буудал",
-          "pinyin": "lǚ guǎn"
-        },
-        {
-          "zh": "绿茶",
-          "mn": "ногоон цай",
-          "pinyin": "lǜ chá"
-        },
-        {
-          "zh": "乱",
-          "mn": "эмх замбараагүй",
-          "pinyin": "luàn"
-        },
-        {
-          "zh": "慢慢",
-          "mn": "аажуухан, удаанаар",
-          "pinyin": "màn màn"
-        },
-        {
-          "zh": "媒体",
-          "mn": "хэвлэл мэдээлэл",
-          "pinyin": "méi tǐ"
-        },
-        {
-          "zh": "美好",
-          "mn": "гайхамшигтай, сайхан",
-          "pinyin": "měi hǎo"
-        },
-        {
-          "zh": "母亲",
-          "mn": "эх, ээж",
-          "pinyin": "mǔ qīn"
-        },
-        {
-          "zh": "奶茶",
-          "mn": "сүүтэй цай",
-          "pinyin": "nǎi chá"
-        },
-        {
-          "zh": "难道",
-          "mn": "гэж үү",
-          "pinyin": "nán dào"
-        },
-        {
-          "zh": "年代",
-          "mn": "он жилүүд",
-          "pinyin": "nián dài"
-        }
-      ],
-      "auto": false,
-      "workflow": true,
-      "createdAt": "2026-12-17"
-    },
-    {
-      "id": "workflow-2026-12-17-words5-0064",
-      "kind": "video",
-      "level": 3,
-      "title": "📚 Өнөөдрийн хэрэгтэй үгс · HSK 3 · 64/200",
-      "titleZh": "汉字老师 · HSK 视频课",
-      "srcType": "file",
-      "src": "https://raw.githubusercontent.com/Asta-13/Hsk5ji/reels/days/2026-12-17/words5-0064.mp4",
-      "lines": [
-        {
-          "zh": "经历",
-          "mn": "туршлага, туулах",
-          "pinyin": "jīng lì"
-        },
-        {
-          "zh": "举办",
-          "mn": "зохион байгуулах",
-          "pinyin": "jǔ bàn"
-        },
-        {
-          "zh": "具有",
-          "mn": "эзэмшиж байх, шинжтэй байх",
-          "pinyin": "jù yǒu"
-        },
-        {
-          "zh": "据说",
-          "mn": "дуулснаар",
-          "pinyin": "jù shuō"
-        },
-        {
-          "zh": "开发",
-          "mn": "хөгжүүлэх",
-          "pinyin": "kāi fā"
-        },
-        {
-          "zh": "课程",
-          "mn": "хичээлийн хөтөлбөр",
-          "pinyin": "kè chéng"
-        },
-        {
-          "zh": "理发",
-          "mn": "үс засах",
-          "pinyin": "lǐ fà"
-        },
-        {
-          "zh": "凉水",
-          "mn": "хүйтэн ус, буцалгаагүй ус",
-          "pinyin": "liáng shuǐ"
-        },
-        {
-          "zh": "留学",
-          "mn": "гадаадад сурах",
-          "pinyin": "liú xué"
-        },
-        {
-          "zh": "录",
-          "mn": "бичих, бичлэг хийх",
-          "pinyin": "lù"
-        }
-      ],
-      "auto": false,
-      "workflow": true,
-      "createdAt": "2026-12-17"
-    },
-    {
-      "id": "workflow-2026-12-17-scene-0016",
-      "kind": "video",
-      "level": 2,
-      "title": "Ярианы дасгал · 🎬 买衣服 — Хувцас худалдаж авах",
-      "titleZh": "汉字老师 · HSK 视频课",
-      "srcType": "file",
-      "src": "https://raw.githubusercontent.com/Asta-13/Hsk5ji/reels/days/2026-12-17/scene-0016.mp4",
-      "lines": [],
-      "auto": false,
-      "workflow": true,
-      "createdAt": "2026-12-17"
     }
   ],
-  "updated_at": "2026-12-19T06:56:31.176576+00:00"
+  "updated_at": "2026-12-19T16:30:27.878979+00:00"
 }
