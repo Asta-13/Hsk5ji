@@ -86,7 +86,7 @@ const cnJp=loadJson('data/cn-jp.json');
 for(const row of cnJp){requireText(row.m,'cn-jp '+row.c);if(hanziMn[row.c]!==row.m)throw new Error('Mongolian character dictionaries differ for '+row.c)}
 const cedict=loadJson('data/cedict-mn.json');
 for(const [word,value] of Object.entries(cedict))requireText(value,'cedict-mn '+word);
-for(const [word,pair] of Object.entries(examples)){requireText(pair[1],'example translation '+word);if(/[“”]$/.test(pair[1]))throw new Error('Malformed quote in example translation: '+word)}
+for(const [word,pair] of Object.entries(examples)){requireText(pair[1],'example translation '+word);requireNoCjk(pair[1],'example translation '+word);if(!/[。！？!?]$/.test(pair[0]))throw new Error('Example must be a complete punctuated sentence: '+word);if(/[“”]$/.test(pair[1]))throw new Error('Malformed quote in example translation: '+word)}
 const grammarRows=JSON.parse(read('data/grammar.json')).split(String.fromCharCode(10)).filter(Boolean);
 const jiRow=grammarRows.map(x=>x.split('|')).find(x=>x[0]==='1'&&x[1]==='几');
 if(!jiRow||!/ихэвчлэн/i.test(jiRow[2]))throw new Error('几 must not be described as an absolute under-10 rule');
