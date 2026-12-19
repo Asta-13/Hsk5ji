@@ -86,3 +86,19 @@ test('adaptive flashcards prefer curated word-specific meanings over generic dic
   const source = read('src/app/04-words-srs-community-admin.js');
   assert.match(source, /function h5qMean\(w\)\{var c=h5qContext\(w\);return\(c&&c\.meaning\)\|\|w\.m\|\|hM\(w\.h\)\|\|''\}/);
 });
+
+test('adaptive HSK4/HSK5 multiple-choice options always retain the correct answer', () => {
+  const source = read('src/app/04-words-srs-community-admin.js');
+  const match = source.match(/function h5qUniqueOptions\\(correct,candidates\\)\\{[\\s\\S]*?\\n  \\}/);
+  assert.ok(match, 'h5qUniqueOptions helper must exist');
+  const pick = new Function('h5qPick', match[0] + '; return h5qUniqueOptions;');
+  const deterministicPick = (items, count) => items.slice().reverse().slice(0, count);
+  const options = pick(deterministicPick)('баавгай', [
+    'бөөлжих, гаргах', 'хонхны дуу, хонхны чимээ',
+    'арай л ..., бараг', 'эрвээхэй', 'баавгай', 'эрвээхэй'
+  ]);
+  assert.equal(options.length, 4);
+  assert.ok(options.includes('баавгай'), 'correct meaning must never be shuffled out');
+  assert.equal(new Set(options).size, options.length, 'answer options must be unique');
+  assert.equal(options.filter((x) => x === 'баавгай').length, 1);
+});
