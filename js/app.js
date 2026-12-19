@@ -1872,9 +1872,10 @@ var DATA=window.DATA;
   function h5qLevelPool(){
     if(H5Q.level===4)return hsk4Pool().filter(function(x){return h5qMean(x)});
     var by={},base=hskPool().filter(function(x){return x.l===5}),official=DATA.HSK5OFFICIAL&&DATA.HSK5OFFICIAL.entries||[];
-    base.forEach(function(x){by[x.h]={h:x.h,p:x.p||'',m:hM(x.h)||'',l:5}});
-    official.forEach(function(x){if(x&&x.word)by[x.word]={h:x.word,p:x.pinyin||'',m:x.mn||hM(x.word)||'',l:5,official:true}});
-    return Object.keys(by).map(function(h){return by[h]}).filter(function(x){return h5qMean(x)});
+    function put(h,p,m,isOfficial){var py=String(p||'').replace(/\s+/g,'').toLowerCase(),id=h+'|'+py;by[id]={id:id,h:h,p:p||'',m:m||hM(h)||'',l:5,official:!!isOfficial}}
+    base.forEach(function(x){put(x.h,x.p,hM(x.h),false)});
+    official.forEach(function(x){if(x&&x.word)put(x.word,x.pinyin,x.mn,true)});
+    return Object.keys(by).map(function(id){return by[id]}).filter(function(x){return h5qMean(x)});
   }
   function h5qMean(w){var c=h5qContext(w);return(c&&c.meaning)||w.m||hM(w.h)||''}
   function h5qPinyin(w){return hP(w.h,w.p)||''}
@@ -1892,9 +1893,10 @@ var DATA=window.DATA;
     document.querySelectorAll('[data-h5qlv]').forEach(function(x){x.setAttribute('aria-pressed',+x.dataset.h5qlv===level)});
     h5qCount();
   }
+  function h5qKey(w){return w.id||w.h}
   function h5qPick(list,n){var a=list.slice();for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1)),t=a[i];a[i]=a[j];a[j]=t}return a.slice(0,n)}
   function h5qNextBatch(pool,seen,limit){
-    var fresh=pool.filter(function(x){return !seen[x.h]}),reset=false;
+    var fresh=pool.filter(function(x){return !seen[h5qKey(x)]}),reset=false;
     if(!fresh.length){seen={};fresh=pool.slice();reset=true}
     return {items:h5qPick(fresh,Math.min(limit,fresh.length)),seen:seen,reset:reset};
   }
@@ -1959,14 +1961,14 @@ var DATA=window.DATA;
     var visual=type==='context'
       ?'<div lang="zh" style="font-family:var(--font-han);font-size:clamp(20px,5vw,28px);line-height:1.7;font-weight:700">'+esc(ctx.sentence.replace(w.h,'＿＿＿'))+'</div><div class="hint" style="margin-top:8px">'+esc(ctx.translation)+'</div>'
       :'<div lang="zh" style="font-family:var(--font-han);font-size:clamp(36px,9vw,54px);font-weight:850">'+esc(w.h)+'</div><div class="hint" style="font-size:15px;margin-top:6px">'+(type==='pinyin'?esc(h5qMean(w)):esc(h5qPinyin(w)))+'</div>';
-    H5Q.current={word:w,correct:correct,opts:opts,type:type,context:ctx,correctIndex:opts.indexOf(correct),retry:!!H5Q.retry[w.h]};
+    H5Q.current={word:w,correct:correct,opts:opts,type:type,context:ctx,correctIndex:opts.indexOf(correct),retry:!!H5Q.retry[h5qKey(w)]};
     H5Q.answered=false;
-    var retryLabel=H5Q.retry[w.h]?' · Давтан асуулт':'';
+    var retryLabel=H5Q.retry[h5qKey(w)]?' · Давтан асуулт':'';
     box.innerHTML='<div class="between"><span class="badge">HSK '+H5Q.level+' · '+(H5Q.i+1)+' / '+H5Q.items.length+retryLabel+'</span><span class="hint">Эхний зөв: '+H5Q.ok+'</span></div><div class="bar" style="margin:10px 0"><i style="width:'+Math.round(H5Q.i/H5Q.items.length*100)+'%"></i></div><div style="text-align:center;padding:12px 4px"><div class="hint" style="margin-bottom:8px">'+prompt+'</div>'+visual+'</div><div style="display:grid;grid-template-columns:1fr 1fr;gap:8px">'+opts.map(function(m,i){return '<button type="button" class="btn ghost" data-h5q="'+i+'" style="min-height:58px;white-space:normal;line-height:1.35">'+esc(m)+'</button>'}).join('')+'</div><div id="h5qFeedback" class="hint" style="margin-top:10px;min-height:24px"></div>';
   }
   function h5qAnswer(index){
-    var q=H5Q.current;if(!q||H5Q.answered)return;H5Q.answered=true;H5Q.seen[q.word.h]=1;
-    var ok=Number(index)===q.correctIndex,isRetry=!!H5Q.retry[q.word.h],w=q.word,ctx=q.context||h5qContext(w);
+    var q=H5Q.current;if(!q||H5Q.answered)return;H5Q.answered=true;var key=h5qKey(q.word);H5Q.seen[key]=1;
+    var ok=Number(index)===q.correctIndex,isRetry=!!H5Q.retry[key],w=q.word,ctx=q.context||h5qContext(w);
     if(ok){
       if(isRetry)H5Q.recovered++;else H5Q.ok++;
       H5Q.streak++;
@@ -1977,7 +1979,7 @@ var DATA=window.DATA;
       H5Q.no++;H5Q.streak=0;H5Q.lastWrong=true;
       try{gMiss({h:w.h,p:w.p||h5qPinyin(w),m:h5qMean(w)})}catch(e){missAdd({h:w.h,p:w.p||h5qPinyin(w),m:h5qMean(w)})}
       srsGrade(w.h,0);hkDirty++;
-      if(!isRetry){H5Q.retry[w.h]=1;H5Q.items.push(w)}
+      if(!isRetry){H5Q.retry[key]=1;H5Q.items.push(w)}
     }
     hkFlush();
     var example=ctx?ctx.sentence:(w.e||exSent(w.h)),translation=ctx?ctx.translation:'';
