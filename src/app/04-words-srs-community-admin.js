@@ -249,7 +249,7 @@
   function h5qLevelPool(){
     if(H5Q.level===4)return hsk4Pool().filter(function(x){return h5qMean(x)});
     var by={},base=hskPool().filter(function(x){return x.l===5}),official=DATA.HSK5OFFICIAL&&DATA.HSK5OFFICIAL.entries||[];
-    function put(h,p,m,isOfficial){var py=String(p||'').replace(/\\s+/g,'').toLowerCase(),id=h+'|'+py;by[id]={id:id,h:h,p:p||'',m:m||hM(h)||'',l:5,official:!!isOfficial}}
+    function put(h,p,m,isOfficial){var py=String(p||'').replace(/\s+/g,'').toLowerCase(),id=h+'|'+py;by[id]={id:id,h:h,p:p||'',m:m||hM(h)||'',l:5,official:!!isOfficial}}
     base.forEach(function(x){put(x.h,x.p,hM(x.h),false)});
     official.forEach(function(x){if(x&&x.word)put(x.word,x.pinyin,x.mn,true)});
     return Object.keys(by).map(function(id){return by[id]}).filter(function(x){return h5qMean(x)});
