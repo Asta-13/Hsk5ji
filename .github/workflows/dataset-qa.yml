@@ -14,3 +14,11 @@ jobs:
           node-version: 20
       - name: Validate learning datasets
         run: node scripts/qa-datasets.js
+      - name: Generate full HSK example editorial audit
+        run: node scripts/audit-hsk-examples.mjs --write /tmp/hsk-example-audit.json
+      - name: Upload HSK example audit report
+        uses: actions/upload-artifact@v4
+        with:
+          name: hsk-example-editorial-audit
+          path: /tmp/hsk-example-audit.json
+          if-no-files-found: error
