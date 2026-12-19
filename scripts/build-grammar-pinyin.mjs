@@ -44,12 +44,15 @@ const FALLBACK = {
   橘:'jú', 韩:'hán', 泰:'tài', 京:'jīng', 庆:'qìng', 昨:'zuó',
   明:'míng', 卫:'wèi', 桌:'zhuō', 物:'wù', 食:'shí', 別:'bié',
   激:'jī', 凌:'líng', 馆:'guǎn', 今:'jīn', 房:'fáng', 玫:'méi',
-  瑰:'guī', 销:'xiāo', 朋:'péng', 寒:'hán', 糕:'gāo', 婚:'hūn',
+  瑰:'guī', 销:'xiāo', 朋:'péng', 寒:'hán', 糕:'gāo', 婚:'hūn', 椅:'yǐ',
   思:'sī', 谢:'xiè', 诊:'zhěn', 果:'guǒ'
 };
 for (const [word, pinyin] of Object.entries(FALLBACK)) {
   if (!map.has(word)) map.set(word, pinyin);
 }
+// Correct known source-list omissions and keep erhua attached to the preceding syllable.
+map.set('照顾', 'zhào gù');
+map.set('聊天儿', 'liáo tiānr');
 
 const keys = [...map.keys()].sort((a, b) =>
   Array.from(b).length - Array.from(a).length || a.localeCompare(b, 'zh-CN')
@@ -113,7 +116,10 @@ function sentencePinyin(sentence) {
     const word = keys.find((candidate) => sentence.startsWith(candidate, i));
     if (word) {
       const syllables = map.get(word).split(/\s+/).filter(Boolean);
-      if (word === '儿' && syllables[0] === 'r' && tokens.length) {
+      if (word.endsWith('儿') && syllables[syllables.length - 1] === 'r' && tokens.length) {
+        tokens.push(...syllables.slice(0, -1));
+        tokens[tokens.length - 1] += 'r';
+      } else if (word === '儿' && syllables[0] === 'r' && tokens.length) {
         tokens[tokens.length - 1] += 'r';
       } else {
         tokens.push(...syllables);
