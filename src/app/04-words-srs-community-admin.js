@@ -247,7 +247,7 @@
   }
   /* HSK4 нь албан ёсны 3.0 жагсаалтаас, HSK5 нь үндсэн HSK үгийн сангаас */
   function h5qLevelPool(){return H5Q.level===4?hsk4Pool().filter(function(x){return h5qMean(x)}):hskPool().filter(function(x){return x.l===5&&h5qMean(x)})}
-  function h5qMean(w){return hM(w.h)||w.m||''}
+  function h5qMean(w){var c=h5qContext(w);return(c&&c.meaning)||w.m||hM(w.h)||''}
   function h5qPinyin(w){return hP(w.h,w.p)||''}
   function h5qCount(){
     var el=$('h5qPoolCount');if(!el)return;var pool=h5qLevelPool(),learned,due;
