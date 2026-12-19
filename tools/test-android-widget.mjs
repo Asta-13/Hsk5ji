@@ -43,7 +43,7 @@ assert.ok(fs.readFileSync(path.join(root, 'js/app.js'), 'utf8').includes("new UR
 assert.ok(fs.readFileSync(path.join(root, 'js/app.js'), 'utf8').endsWith(fs.readFileSync(path.join(root, 'src/app/999-widget-entry.js'), 'utf8')), 'generated app bundle is not synced with widget entry source');
 
 const learningSource = fs.readFileSync(path.join(root, 'src/app/04-words-srs-community-admin.js'), 'utf8');
-for (const token of ['HSK 5 · Утга сонгох', 'function h5qStart()', 'function h5qAnswer(index)', 'srsGrade(q.word.h,2)', 'missAdd({h:q.word.h', "params.get('widget')!=='grade'", 'history.replaceState']) {
+for (const token of ['HSK 5 · Ухаалаг карт', 'function h5qMount()', 'function h5qStart()', 'function h5qAnswer(index)', 'srsGrade(w.h,2)', 'missAdd({h:w.h', "params.get('widget')!=='grade'", 'history.replaceState']) {
   assert.ok(learningSource.includes(token), 'HSK5 quiz / widget SRS bridge missing ' + token);
 }
 assert.ok(provider.includes('widget=grade&h='), 'native widget actions must send a one-shot SRS grade to the PWA');
