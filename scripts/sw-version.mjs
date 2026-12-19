@@ -29,7 +29,9 @@ files.push('manifest.json');
 
 const h = createHash('sha256');
 for (const f of files.sort()) {
-  const bytes = readFileSync(join(root, f));
+  // Normalize Windows CRLF and legacy CR line endings so hashes match Linux CI and Git's canonical text blobs.
+  const text = readFileSync(join(root, f), 'utf8').replace(/\r\n?/g, '\n');
+  const bytes = Buffer.from(text, 'utf8');
   const blob = createHash('sha1').update('blob ' + bytes.length + '\0').update(bytes).digest('hex');
   h.update(f + '\0').update(blob).update('\0');
 }
