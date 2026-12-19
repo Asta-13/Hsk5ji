@@ -134,8 +134,8 @@ test('adaptive HSK5 shuffle completes the current cycle before repeating words',
   const end = source.indexOf('\n  }', start);
   assert.notEqual(end, -1, 'shuffle-cycle helper must close');
   const helper = source.slice(start, end + 4);
-  const pick = new Function('h5qPick', helper + '; return h5qNextBatch;');
-  const nextBatch = pick((items, count) => items.slice(0, count));
+  const pick = new Function('h5qPick', 'h5qKey', helper + '; return h5qNextBatch;');
+  const nextBatch = pick((items, count) => items.slice(0, count), (item) => item.id || item.h);
   const pool = [{h:'甲'}, {h:'乙'}, {h:'丙'}, {h:'丁'}, {h:'戊'}];
   let seen = {};
   const first = nextBatch(pool, seen, 3);
