@@ -52,7 +52,7 @@ const report = {
   pinyinCoverage: Object.keys(pinyin).length,
   structuralErrors: errors.length,
   duplicatePracticeExamples: duplicateGroups.length,
-  reviewCandidates: candidates.length,
+  reviewCandidateCount: candidates.length,
   practiceByLevel: Object.fromEntries([1,2,3,4,5,6].map((level) => [level, {
     count: records.filter((record) => record.level === level).length,
     shortCandidates: records.filter((record) => record.level === level && record.hanziCount < 10).length
@@ -74,6 +74,6 @@ console.log(JSON.stringify({
   pinyinCoverage: report.pinyinCoverage,
   structuralErrors: report.structuralErrors,
   duplicatePracticeExamples: report.duplicatePracticeExamples,
-  reviewCandidates: report.reviewCandidates
+  reviewCandidates: report.reviewCandidateCount
 }, null, 2));
 if (errors.length) process.exitCode = 1;
