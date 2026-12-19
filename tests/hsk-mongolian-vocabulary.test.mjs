@@ -66,8 +66,10 @@ test('polysemous HSK5 translations and example sentences agree', () => {
   const dict = new Map(json('data/hsk-mongolian.json').split('|').map((entry) => { const i = entry.indexOf('='); return [entry.slice(0, i), entry.slice(i + 1)]; }));
   assert.match(dict.get('倒'), /dǎo: унах, хөмрөх/);
   assert.match(dict.get('倒'), /dào: асгах, юүлэх/);
-  assert.match(dict.get('倒'), /dǎo: унах/);
-  assert.match(dict.get('度'), /градус; хэмжээ, зэрэг/);\n  assert.doesNotMatch(dict.get('度'), /амралтаа өнгөрүүлэх/);\n  assert.match(dict.get('处'), /chǔ:.*харьцах/);\n  assert.match(dict.get('处'), /chù: газар, байр/);
+  assert.match(dict.get('度'), /градус; хэмжээ, зэрэг/);
+  assert.doesNotMatch(dict.get('度'), /амралтаа өнгөрүүлэх/);
+  assert.match(dict.get('处'), /chǔ:.*харьцах/);
+  assert.match(dict.get('处'), /chù: газар, байр/);
   assert.match(byWord['别'].mn, /битгий/);
 });
 
