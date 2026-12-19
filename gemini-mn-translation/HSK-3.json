@@ -1,0 +1,7714 @@
+[
+  {
+    "hanzi": "爱心",
+    "pinyin": "ài xīn",
+    "existing_mn": "энэрэнгүй сэтгэл",
+    "english_reference": "compassion, kindness",
+    "gemini_mn": "",
+    "review_note": ""
+  },
+  {
+    "hanzi": "安排",
+    "pinyin": "ān pái",
+    "existing_mn": "зохион байгуулах, төлөвлөх",
+    "english_reference": "to arrange, to plan",
+    "gemini_mn": "",
+    "review_note": ""
+  },
+  {
+    "hanzi": "安装",
+    "pinyin": "ān zhuāng",
+    "existing_mn": "суурилуулах, угсрах",
+    "english_reference": "to install, to set up",
+    "gemini_mn": "",
+    "review_note": ""
+  },
+  {
+    "hanzi": "按",
+    "pinyin": "àn",
+    "existing_mn": "дарах, дагуу (хийх)",
+    "english_reference": "to press, according to",
+    "gemini_mn": "",
+    "review_note": ""
+  },
+  {
+    "hanzi": "按照",
+    "pinyin": "àn zhào",
+    "existing_mn": "-ын дагуу",
+    "english_reference": "according to",
+    "gemini_mn": "",
+    "review_note": ""
+  },
+  {
+    "hanzi": "把",
+    "pinyin": "bǎ",
+    "existing_mn": "-ыг (үйлдлийн тусагч)",
+    "english_reference": "(particle marking object)",
+    "gemini_mn": "",
+    "review_note": ""
+  },
+  {
+    "hanzi": "把握",
+    "pinyin": "bǎ wò",
+    "existing_mn": "атгах, эзэмших; боломжийг ашиглах; итгэлтэй байх",
+    "english_reference": "to grasp, confidence",
+    "gemini_mn": "",
+    "review_note": ""
+  },
+  {
+    "hanzi": "白菜",
+    "pinyin": "bái cài",
+    "existing_mn": "байцаа (хятад)",
+    "english_reference": "Chinese cabbage",
+    "gemini_mn": "",
+    "review_note": ""
+  },
+  {
+    "hanzi": "班级",
+    "pinyin": "bān jí",
+    "existing_mn": "анги",
+    "english_reference": "class (in school)",
+    "gemini_mn": "",
+    "review_note": ""
+  },
+  {
+    "hanzi": "搬",
+    "pinyin": "bān",
+    "existing_mn": "зөөх, нүүх",
+    "english_reference": "to move (house), to carry",
+    "gemini_mn": "",
+    "review_note": ""
+  },
+  {
+    "hanzi": "搬家",
+    "pinyin": "bān jiā",
+    "existing_mn": "нүүх, гэр нүүх",
+    "english_reference": "to move house",
+    "gemini_mn": "",
+    "review_note": ""
+  },
+  {
+    "hanzi": "板",
+    "pinyin": "bǎn",
+    "existing_mn": "хавтан, банз",
+    "english_reference": "board, plank",
+    "gemini_mn": "",
+    "review_note": ""
+  },
+  {
+    "hanzi": "办理",
+    "pinyin": "bàn lǐ",
+    "existing_mn": "хийх, зохицуулах",
+    "english_reference": "to handle, to process",
+    "gemini_mn": "",
+    "review_note": ""
+  },
+  {
+    "hanzi": "保",
+    "pinyin": "bǎo",
+    "existing_mn": "хамгаалах, батлан даах",
+    "english_reference": "Bulgaria (abbr.)",
+    "gemini_mn": "",
+    "review_note": ""
+  },
+  {
+    "hanzi": "保安",
+    "pinyin": "bǎo ān",
+    "existing_mn": "харуул хамгаалалт; хамгаалалтын ажилтан",
+    "english_reference": "security guard, to ensure safety",
+    "gemini_mn": "",
+    "review_note": ""
+  },
+  {
+    "hanzi": "保持",
+    "pinyin": "bǎo chí",
+    "existing_mn": "хадгалах, хэвээр байлгах",
+    "english_reference": "to keep, to maintain",
+    "gemini_mn": "",
+    "review_note": ""
+  },
+  {
+    "hanzi": "保存",
+    "pinyin": "bǎo cún",
+    "existing_mn": "хадгалах, нөөцлөх",
+    "english_reference": "to preserve, to save",
+    "gemini_mn": "",
+    "review_note": ""
+  },
+  {
+    "hanzi": "保护",
+    "pinyin": "bǎo hù",
+    "existing_mn": "хамгаалах",
+    "english_reference": "to protect",
+    "gemini_mn": "",
+    "review_note": ""
+  },
+  {
+    "hanzi": "保留",
+    "pinyin": "bǎo liú",
+    "existing_mn": "үлдээх, хадгалж үлдэх",
+    "english_reference": "to retain, to reserve",
+    "gemini_mn": "",
+    "review_note": ""
+  },
+  {
+    "hanzi": "保险",
+    "pinyin": "bǎo xiǎn",
+    "existing_mn": "даатгал; аюулгүй, найдвартай",
+    "english_reference": "insurance, safe",
+    "gemini_mn": "",
+    "review_note": ""
+  },
+  {
+    "hanzi": "保证",
+    "pinyin": "bǎo zhèng",
+    "existing_mn": "баталгаа, амлах",
+    "english_reference": "to guarantee; guarantee",
+    "gemini_mn": "",
+    "review_note": ""
+  },
+  {
+    "hanzi": "报",
+    "pinyin": "bào",
+    "existing_mn": "мэдээлэх, сонин",
+    "english_reference": "to report, newspaper",
+    "gemini_mn": "",
+    "review_note": ""
+  },
+  {
+    "hanzi": "报到",
+    "pinyin": "bào dào",
+    "existing_mn": "бүртгүүлэх, ирснээ мэдэгдэх",
+    "english_reference": "to register, to check in",
+    "gemini_mn": "",
+    "review_note": ""
+  },
+  {
+    "hanzi": "报道",
+    "pinyin": "bào dào",
+    "existing_mn": "мэдээлэх, сурвалжлах; мэдээ, сурвалжилга",
+    "english_reference": "to report; news report",
+    "gemini_mn": "",
+    "review_note": ""
+  },
+  {
+    "hanzi": "报告",
+    "pinyin": "bào gào",
+    "existing_mn": "тайлагнах, илтгэх; тайлан, илтгэл",
+    "english_reference": "report, to report",
+    "gemini_mn": "",
+    "review_note": ""
+  },
+  {
+    "hanzi": "北部",
+    "pinyin": "běi bù",
+    "existing_mn": "хойд хэсэг",
+    "english_reference": "northern part",
+    "gemini_mn": "",
+    "review_note": ""
+  },
+  {
+    "hanzi": "背后",
+    "pinyin": "bèi hòu",
+    "existing_mn": "арын тал, цаана; нууцаар",
+    "english_reference": "behind, at the back",
+    "gemini_mn": "",
+    "review_note": ""
+  },
+  {
+    "hanzi": "被",
+    "pinyin": "bèi",
+    "existing_mn": "-д (үйлдэгдэх хэлбэр)",
+    "english_reference": "(passive marker), by",
+    "gemini_mn": "",
+    "review_note": ""
+  },
+  {
+    "hanzi": "被子",
+    "pinyin": "bèi zi",
+    "existing_mn": "хөнжил",
+    "english_reference": "quilt, blanket",
+    "gemini_mn": "",
+    "review_note": ""
+  },
+  {
+    "hanzi": "本来",
+    "pinyin": "běn lái",
+    "existing_mn": "анхнаасаа, үнэндээ",
+    "english_reference": "originally, in fact",
+    "gemini_mn": "",
+    "review_note": ""
+  },
+  {
+    "hanzi": "本领",
+    "pinyin": "běn lǐng",
+    "existing_mn": "чадвар, авьяас",
+    "english_reference": "skill, ability",
+    "gemini_mn": "",
+    "review_note": ""
+  },
+  {
+    "hanzi": "本事",
+    "pinyin": "běn shì",
+    "existing_mn": "чадвар",
+    "english_reference": "ability, skill",
+    "gemini_mn": "",
+    "review_note": ""
+  },
+  {
+    "hanzi": "比较",
+    "pinyin": "bǐ jiào",
+    "existing_mn": "нэлээд, харьцуулах",
+    "english_reference": "rather, to compare",
+    "gemini_mn": "",
+    "review_note": ""
+  },
+  {
+    "hanzi": "比例",
+    "pinyin": "bǐ lì",
+    "existing_mn": "харьцаа, хувь хэмжээ",
+    "english_reference": "ratio, proportion",
+    "gemini_mn": "",
+    "review_note": ""
+  },
+  {
+    "hanzi": "比赛",
+    "pinyin": "bǐ sài",
+    "existing_mn": "тэмцээн",
+    "english_reference": "competition, match",
+    "gemini_mn": "",
+    "review_note": ""
+  },
+  {
+    "hanzi": "必然",
+    "pinyin": "bì rán",
+    "existing_mn": "зайлшгүй, гарцаагүй",
+    "english_reference": "inevitable, certain",
+    "gemini_mn": "",
+    "review_note": ""
+  },
+  {
+    "hanzi": "必要",
+    "pinyin": "bì yào",
+    "existing_mn": "шаардлагатай, хэрэгтэй",
+    "english_reference": "necessary, essential",
+    "gemini_mn": "",
+    "review_note": ""
+  },
+  {
+    "hanzi": "变化",
+    "pinyin": "biàn huà",
+    "existing_mn": "өөрчлөлт",
+    "english_reference": "change",
+    "gemini_mn": "",
+    "review_note": ""
+  },
+  {
+    "hanzi": "变为",
+    "pinyin": "biàn wéi",
+    "existing_mn": "болж хувирах",
+    "english_reference": "to turn into",
+    "gemini_mn": "",
+    "review_note": ""
+  },
+  {
+    "hanzi": "标题",
+    "pinyin": "biāo tí",
+    "existing_mn": "гарчиг",
+    "english_reference": "title, headline",
+    "gemini_mn": "",
+    "review_note": ""
+  },
+  {
+    "hanzi": "标准",
+    "pinyin": "biāo zhǔn",
+    "existing_mn": "стандарт",
+    "english_reference": "standard",
+    "gemini_mn": "",
+    "review_note": ""
+  },
+  {
+    "hanzi": "表达",
+    "pinyin": "biǎo dá",
+    "existing_mn": "илэрхийлэх, илтгэх",
+    "english_reference": "to express",
+    "gemini_mn": "",
+    "review_note": ""
+  },
+  {
+    "hanzi": "表格",
+    "pinyin": "biǎo gé",
+    "existing_mn": "хүснэгт, маягт",
+    "english_reference": "form, table",
+    "gemini_mn": "",
+    "review_note": ""
+  },
+  {
+    "hanzi": "表面",
+    "pinyin": "biǎo miàn",
+    "existing_mn": "гадаргуу; өнгөн тал",
+    "english_reference": "surface, outside",
+    "gemini_mn": "",
+    "review_note": ""
+  },
+  {
+    "hanzi": "表明",
+    "pinyin": "biǎo míng",
+    "existing_mn": "илтгэх, тодорхой харуулах",
+    "english_reference": "to state, to make clear",
+    "gemini_mn": "",
+    "review_note": ""
+  },
+  {
+    "hanzi": "表现",
+    "pinyin": "biǎo xiàn",
+    "existing_mn": "биеэ авч явах байдал",
+    "english_reference": "to show, behavior, performance",
+    "gemini_mn": "",
+    "review_note": ""
+  },
+  {
+    "hanzi": "表演",
+    "pinyin": "biǎo yǎn",
+    "existing_mn": "тоглолт, үзүүлбэр",
+    "english_reference": "performance, show",
+    "gemini_mn": "",
+    "review_note": ""
+  },
+  {
+    "hanzi": "并",
+    "pinyin": "bìng",
+    "existing_mn": "мөн, цаашилбал, огт (үгүйсгэх)",
+    "english_reference": "and, also, (not) at all",
+    "gemini_mn": "",
+    "review_note": ""
+  },
+  {
+    "hanzi": "并且",
+    "pinyin": "bìng qiě",
+    "existing_mn": "мөн, бас",
+    "english_reference": "and, moreover",
+    "gemini_mn": "",
+    "review_note": ""
+  },
+  {
+    "hanzi": "播出",
+    "pinyin": "bō chū",
+    "existing_mn": "цацах, нэвтрүүлэх",
+    "english_reference": "to broadcast",
+    "gemini_mn": "",
+    "review_note": ""
+  },
+  {
+    "hanzi": "播放",
+    "pinyin": "bō fàng",
+    "existing_mn": "тоглуулах, цацах",
+    "english_reference": "to broadcast, to play",
+    "gemini_mn": "",
+    "review_note": ""
+  },
+  {
+    "hanzi": "补",
+    "pinyin": "bǔ",
+    "existing_mn": "нөхөх, засах",
+    "english_reference": "to mend, to make up",
+    "gemini_mn": "",
+    "review_note": ""
+  },
+  {
+    "hanzi": "补充",
+    "pinyin": "bǔ chōng",
+    "existing_mn": "нэмэх, нөхөх; нэмэлт",
+    "english_reference": "to supplement, to add",
+    "gemini_mn": "",
+    "review_note": ""
+  },
+  {
+    "hanzi": "不安",
+    "pinyin": "bù ān",
+    "existing_mn": "түгшүүртэй",
+    "english_reference": "uneasy, anxious",
+    "gemini_mn": "",
+    "review_note": ""
+  },
+  {
+    "hanzi": "不必",
+    "pinyin": "bù bì",
+    "existing_mn": "хэрэггүй",
+    "english_reference": "need not, no need",
+    "gemini_mn": "",
+    "review_note": ""
+  },
+  {
+    "hanzi": "不得不",
+    "pinyin": "bù dé bù",
+    "existing_mn": "яах аргагүй, заавал",
+    "english_reference": "have to, cannot but",
+    "gemini_mn": "",
+    "review_note": ""
+  },
+  {
+    "hanzi": "不断",
+    "pinyin": "bù duàn",
+    "existing_mn": "тасралтгүй",
+    "english_reference": "continuously, constantly",
+    "gemini_mn": "",
+    "review_note": ""
+  },
+  {
+    "hanzi": "不光",
+    "pinyin": "bù guāng",
+    "existing_mn": "зөвхөн биш",
+    "english_reference": "not only",
+    "gemini_mn": "",
+    "review_note": ""
+  },
+  {
+    "hanzi": "不仅",
+    "pinyin": "bù jǐn",
+    "existing_mn": "зөвхөн ... биш",
+    "english_reference": "not only",
+    "gemini_mn": "",
+    "review_note": ""
+  },
+  {
+    "hanzi": "不论",
+    "pinyin": "bù lùn",
+    "existing_mn": "хамаагүй, ямар ч байсан",
+    "english_reference": "no matter",
+    "gemini_mn": "",
+    "review_note": ""
+  },
+  {
+    "hanzi": "布",
+    "pinyin": "bù",
+    "existing_mn": "даавуу",
+    "english_reference": "cloth, fabric",
+    "gemini_mn": "",
+    "review_note": ""
+  },
+  {
+    "hanzi": "步",
+    "pinyin": "bù",
+    "existing_mn": "алхам, Бу (овог)",
+    "english_reference": "step, pace",
+    "gemini_mn": "",
+    "review_note": ""
+  },
+  {
+    "hanzi": "部",
+    "pinyin": "bù",
+    "existing_mn": "яам, хэсэг, нэгж",
+    "english_reference": "ministry, department, part",
+    "gemini_mn": "",
+    "review_note": ""
+  },
+  {
+    "hanzi": "部门",
+    "pinyin": "bù mén",
+    "existing_mn": "хэлтэс",
+    "english_reference": "department, section",
+    "gemini_mn": "",
+    "review_note": ""
+  },
+  {
+    "hanzi": "部长",
+    "pinyin": "bù zhǎng",
+    "existing_mn": "сайд, хэлтсийн дарга",
+    "english_reference": "minister, department head",
+    "gemini_mn": "",
+    "review_note": ""
+  },
+  {
+    "hanzi": "才能",
+    "pinyin": "cái néng",
+    "existing_mn": "авьяас, чадвар",
+    "english_reference": "talent, ability",
+    "gemini_mn": "",
+    "review_note": ""
+  },
+  {
+    "hanzi": "采取",
+    "pinyin": "cǎi qǔ",
+    "existing_mn": "авах, хэрэгжүүлэх (арга хэмжээ)",
+    "english_reference": "to adopt, to take (measures)",
+    "gemini_mn": "",
+    "review_note": ""
+  },
+  {
+    "hanzi": "采用",
+    "pinyin": "cǎi yòng",
+    "existing_mn": "ашиглах, хэрэглэх, нэвтрүүлэх",
+    "english_reference": "to adopt, to use",
+    "gemini_mn": "",
+    "review_note": ""
+  },
+  {
+    "hanzi": "彩色",
+    "pinyin": "cǎi sè",
+    "existing_mn": "өнгөт",
+    "english_reference": "color, colored",
+    "gemini_mn": "",
+    "review_note": ""
+  },
+  {
+    "hanzi": "曾经",
+    "pinyin": "céng jīng",
+    "existing_mn": "урьд нь, нэгэн цагт",
+    "english_reference": "once, previously",
+    "gemini_mn": "",
+    "review_note": ""
+  },
+  {
+    "hanzi": "产生",
+    "pinyin": "chǎn shēng",
+    "existing_mn": "үүсэх",
+    "english_reference": "to arise, to produce",
+    "gemini_mn": "",
+    "review_note": ""
+  },
+  {
+    "hanzi": "厂",
+    "pinyin": "chǎng",
+    "existing_mn": "үйлдвэр (бичлэгийн хэсэг)",
+    "english_reference": "factory (radical)",
+    "gemini_mn": "",
+    "review_note": ""
+  },
+  {
+    "hanzi": "场合",
+    "pinyin": "chǎng hé",
+    "existing_mn": "нөхцөл, байдал",
+    "english_reference": "occasion, situation",
+    "gemini_mn": "",
+    "review_note": ""
+  },
+  {
+    "hanzi": "场所",
+    "pinyin": "chǎng suǒ",
+    "existing_mn": "газар, байр, орчин",
+    "english_reference": "place, venue",
+    "gemini_mn": "",
+    "review_note": ""
+  },
+  {
+    "hanzi": "超级",
+    "pinyin": "chāo jí",
+    "existing_mn": "супер, дээд зэрэглэлийн",
+    "english_reference": "super, ultra",
+    "gemini_mn": "",
+    "review_note": ""
+  },
+  {
+    "hanzi": "朝",
+    "pinyin": "cháo",
+    "existing_mn": "чиглэн, ... руу; нүүр тулах",
+    "english_reference": "toward; dynasty; Korea (abbr.)",
+    "gemini_mn": "",
+    "review_note": ""
+  },
+  {
+    "hanzi": "吵",
+    "pinyin": "chǎo",
+    "existing_mn": "чанга дуугарах, шуугих; маргалдах",
+    "english_reference": "noisy; to quarrel",
+    "gemini_mn": "",
+    "review_note": ""
+  },
+  {
+    "hanzi": "吵架",
+    "pinyin": "chǎo jià",
+    "existing_mn": "хэрэлдэх",
+    "english_reference": "to quarrel",
+    "gemini_mn": "",
+    "review_note": ""
+  },
+  {
+    "hanzi": "衬衫",
+    "pinyin": "chèn shān",
+    "existing_mn": "цамц",
+    "english_reference": "shirt, blouse",
+    "gemini_mn": "",
+    "review_note": ""
+  },
+  {
+    "hanzi": "衬衣",
+    "pinyin": "chèn yī",
+    "existing_mn": "цамц",
+    "english_reference": "shirt",
+    "gemini_mn": "",
+    "review_note": ""
+  },
+  {
+    "hanzi": "称为",
+    "pinyin": "chēng wéi",
+    "existing_mn": "... гэж нэрлэх, ... хэмээн нэрлэх",
+    "english_reference": "to be called",
+    "gemini_mn": "",
+    "review_note": ""
+  },
+  {
+    "hanzi": "成功",
+    "pinyin": "chéng gōng",
+    "existing_mn": "амжилт, амжилттай",
+    "english_reference": "success; to succeed",
+    "gemini_mn": "",
+    "review_note": ""
+  },
+  {
+    "hanzi": "成果",
+    "pinyin": "chéng guǒ",
+    "existing_mn": "хичээл зүтгэлийн үр дүн, ололт",
+    "english_reference": "result, achievement",
+    "gemini_mn": "",
+    "review_note": ""
+  },
+  {
+    "hanzi": "成就",
+    "pinyin": "chéng jiù",
+    "existing_mn": "амжилт, ололт; амжилтад хүрэх",
+    "english_reference": "achievement, accomplishment",
+    "gemini_mn": "",
+    "review_note": ""
+  },
+  {
+    "hanzi": "成立",
+    "pinyin": "chéng lì",
+    "existing_mn": "байгуулагдах, байгуулах",
+    "english_reference": "to establish, to be founded",
+    "gemini_mn": "",
+    "review_note": ""
+  },
+  {
+    "hanzi": "成熟",
+    "pinyin": "chéng shú",
+    "existing_mn": "боловсрох, төлөвших",
+    "english_reference": "ripe, mature",
+    "gemini_mn": "",
+    "review_note": ""
+  },
+  {
+    "hanzi": "成员",
+    "pinyin": "chéng yuán",
+    "existing_mn": "гишүүн, бүрэлдэхүүн",
+    "english_reference": "member",
+    "gemini_mn": "",
+    "review_note": ""
+  },
+  {
+    "hanzi": "成长",
+    "pinyin": "chéng zhǎng",
+    "existing_mn": "өсөж хөгжих, төлөвших",
+    "english_reference": "to grow up, to mature",
+    "gemini_mn": "",
+    "review_note": ""
+  },
+  {
+    "hanzi": "城",
+    "pinyin": "chéng",
+    "existing_mn": "хот, хэрэм",
+    "english_reference": "city, city wall",
+    "gemini_mn": "",
+    "review_note": ""
+  },
+  {
+    "hanzi": "城市",
+    "pinyin": "chéng shì",
+    "existing_mn": "хот",
+    "english_reference": "city",
+    "gemini_mn": "",
+    "review_note": ""
+  },
+  {
+    "hanzi": "程度",
+    "pinyin": "chéng dù",
+    "existing_mn": "түвшин, хэмжээ, зэрэг",
+    "english_reference": "degree, level, extent",
+    "gemini_mn": "",
+    "review_note": ""
+  },
+  {
+    "hanzi": "持续",
+    "pinyin": "chí xù",
+    "existing_mn": "үргэлжлэх, тасралтгүй үргэлжлэх",
+    "english_reference": "to continue, to last",
+    "gemini_mn": "",
+    "review_note": ""
+  },
+  {
+    "hanzi": "充满",
+    "pinyin": "chōng mǎn",
+    "existing_mn": "дүүрэн байх, дүүргэх",
+    "english_reference": "to be full of",
+    "gemini_mn": "",
+    "review_note": ""
+  },
+  {
+    "hanzi": "初",
+    "pinyin": "chū",
+    "existing_mn": "эхлэл, анхны; эхэндээ",
+    "english_reference": "beginning, first",
+    "gemini_mn": "",
+    "review_note": ""
+  },
+  {
+    "hanzi": "初步",
+    "pinyin": "chū bù",
+    "existing_mn": "анхан шатны",
+    "english_reference": "preliminary, initial",
+    "gemini_mn": "",
+    "review_note": ""
+  },
+  {
+    "hanzi": "初级",
+    "pinyin": "chū jí",
+    "existing_mn": "анхан шатны",
+    "english_reference": "beginner, elementary",
+    "gemini_mn": "",
+    "review_note": ""
+  },
+  {
+    "hanzi": "初一",
+    "pinyin": "chū yī",
+    "existing_mn": "сарын нэгэн, бага дунд ангийн нэгдүгээр анги",
+    "english_reference": "first day of lunar month, first year of middle school",
+    "gemini_mn": "",
+    "review_note": ""
+  },
+  {
+    "hanzi": "初中",
+    "pinyin": "chū zhōng",
+    "existing_mn": "бага дунд сургууль (7-9-р анги)",
+    "english_reference": "junior high school",
+    "gemini_mn": "",
+    "review_note": ""
+  },
+  {
+    "hanzi": "除了",
+    "pinyin": "chú le",
+    "existing_mn": "-аас гадна",
+    "english_reference": "besides, except",
+    "gemini_mn": "",
+    "review_note": ""
+  },
+  {
+    "hanzi": "处理",
+    "pinyin": "chǔ lǐ",
+    "existing_mn": "шийдвэрлэх, зохицуулах, боловсруулах",
+    "english_reference": "to handle, to deal with",
+    "gemini_mn": "",
+    "review_note": ""
+  },
+  {
+    "hanzi": "传",
+    "pinyin": "chuán",
+    "existing_mn": "дамжуулах, уламжлуулах; түгээх",
+    "english_reference": "to pass on, to spread",
+    "gemini_mn": "",
+    "review_note": ""
+  },
+  {
+    "hanzi": "传播",
+    "pinyin": "chuán bō",
+    "existing_mn": "түгээх, дэлгэрүүлэх",
+    "english_reference": "to spread, to disseminate",
+    "gemini_mn": "",
+    "review_note": ""
+  },
+  {
+    "hanzi": "传来",
+    "pinyin": "chuán lái",
+    "existing_mn": "сонсогдох, дамжин ирэх",
+    "english_reference": "to be heard, to come over",
+    "gemini_mn": "",
+    "review_note": ""
+  },
+  {
+    "hanzi": "传说",
+    "pinyin": "chuán shuō",
+    "existing_mn": "домог, яриа; домоглох",
+    "english_reference": "legend",
+    "gemini_mn": "",
+    "review_note": ""
+  },
+  {
+    "hanzi": "创新",
+    "pinyin": "chuàng xīn",
+    "existing_mn": "шинэ санаа гаргах, инновац хийх",
+    "english_reference": "to innovate; innovation",
+    "gemini_mn": "",
+    "review_note": ""
+  },
+  {
+    "hanzi": "创业",
+    "pinyin": "chuàng yè",
+    "existing_mn": "бизнес эхлүүлэх, компани байгуулах",
+    "english_reference": "to start a business",
+    "gemini_mn": "",
+    "review_note": ""
+  },
+  {
+    "hanzi": "创造",
+    "pinyin": "chuàng zào",
+    "existing_mn": "бүтээх, бий болгох",
+    "english_reference": "to create",
+    "gemini_mn": "",
+    "review_note": ""
+  },
+  {
+    "hanzi": "创作",
+    "pinyin": "chuàng zuò",
+    "existing_mn": "уран бүтээл туурвих; бүтээл",
+    "english_reference": "to create; creative work",
+    "gemini_mn": "",
+    "review_note": ""
+  },
+  {
+    "hanzi": "从来",
+    "pinyin": "cóng lái",
+    "existing_mn": "урьд өмнө хэзээ ч",
+    "english_reference": "always; never (negative)",
+    "gemini_mn": "",
+    "review_note": ""
+  },
+  {
+    "hanzi": "从前",
+    "pinyin": "cóng qián",
+    "existing_mn": "эрт урьд, урьд өмнө",
+    "english_reference": "in the past, formerly",
+    "gemini_mn": "",
+    "review_note": ""
+  },
+  {
+    "hanzi": "从事",
+    "pinyin": "cóng shì",
+    "existing_mn": "эрхлэх, ажиллах",
+    "english_reference": "to engage in, to pursue",
+    "gemini_mn": "",
+    "review_note": ""
+  },
+  {
+    "hanzi": "村",
+    "pinyin": "cūn",
+    "existing_mn": "тосгон",
+    "english_reference": "village",
+    "gemini_mn": "",
+    "review_note": ""
+  },
+  {
+    "hanzi": "存",
+    "pinyin": "cún",
+    "existing_mn": "хадгалах, байх",
+    "english_reference": "to store, to deposit, to exist",
+    "gemini_mn": "",
+    "review_note": ""
+  },
+  {
+    "hanzi": "存在",
+    "pinyin": "cún zài",
+    "existing_mn": "орших, байх; оршин тогтнох",
+    "english_reference": "to exist, existence",
+    "gemini_mn": "",
+    "review_note": ""
+  },
+  {
+    "hanzi": "错误",
+    "pinyin": "cuò wù",
+    "existing_mn": "алдаа",
+    "english_reference": "mistake, wrong",
+    "gemini_mn": "",
+    "review_note": ""
+  },
+  {
+    "hanzi": "达到",
+    "pinyin": "dá dào",
+    "existing_mn": "хүрэх",
+    "english_reference": "to reach, to achieve",
+    "gemini_mn": "",
+    "review_note": ""
+  },
+  {
+    "hanzi": "打破",
+    "pinyin": "dǎ pò",
+    "existing_mn": "эвдэх, нураах; эвдэх (дүрэм, рекорд)",
+    "english_reference": "to break, to smash",
+    "gemini_mn": "",
+    "review_note": ""
+  },
+  {
+    "hanzi": "打听",
+    "pinyin": "dǎ ting",
+    "existing_mn": "сураглах, лавлах",
+    "english_reference": "to ask about, to inquire",
+    "gemini_mn": "",
+    "review_note": ""
+  },
+  {
+    "hanzi": "大夫",
+    "pinyin": "dà fū",
+    "existing_mn": "эмч",
+    "english_reference": "doctor",
+    "gemini_mn": "",
+    "review_note": ""
+  },
+  {
+    "hanzi": "大概",
+    "pinyin": "dà gài",
+    "existing_mn": "ойролцоогоор",
+    "english_reference": "probably, roughly",
+    "gemini_mn": "",
+    "review_note": ""
+  },
+  {
+    "hanzi": "大使馆",
+    "pinyin": "dà shǐ guǎn",
+    "existing_mn": "элчин сайдын яам",
+    "english_reference": "embassy",
+    "gemini_mn": "",
+    "review_note": ""
+  },
+  {
+    "hanzi": "大约",
+    "pinyin": "dà yuē",
+    "existing_mn": "ойролцоогоор, бараг",
+    "english_reference": "approximately",
+    "gemini_mn": "",
+    "review_note": ""
+  },
+  {
+    "hanzi": "代",
+    "pinyin": "dài",
+    "existing_mn": "орлох; үе, ээлж",
+    "english_reference": "to replace, generation",
+    "gemini_mn": "",
+    "review_note": ""
+  },
+  {
+    "hanzi": "代表",
+    "pinyin": "dài biǎo",
+    "existing_mn": "төлөөлөх; төлөөлөгч",
+    "english_reference": "to represent; representative",
+    "gemini_mn": "",
+    "review_note": ""
+  },
+  {
+    "hanzi": "代表团",
+    "pinyin": "dài biǎo tuán",
+    "existing_mn": "төлөөлөгчдийн баг",
+    "english_reference": "delegation",
+    "gemini_mn": "",
+    "review_note": ""
+  },
+  {
+    "hanzi": "带动",
+    "pinyin": "dài dòng",
+    "existing_mn": "уриалан дагуулах, идэвхжүүлэх",
+    "english_reference": "to drive, to spur on",
+    "gemini_mn": "",
+    "review_note": ""
+  },
+  {
+    "hanzi": "带领",
+    "pinyin": "dài lǐng",
+    "existing_mn": "удирдах, дагуулах",
+    "english_reference": "to lead, to guide",
+    "gemini_mn": "",
+    "review_note": ""
+  },
+  {
+    "hanzi": "单元",
+    "pinyin": "dān yuán",
+    "existing_mn": "нэгж, бүлэг; байрны блок",
+    "english_reference": "unit (lesson, building entrance)",
+    "gemini_mn": "",
+    "review_note": ""
+  },
+  {
+    "hanzi": "当初",
+    "pinyin": "dāng chū",
+    "existing_mn": "тэр үед, анх",
+    "english_reference": "at the beginning, originally",
+    "gemini_mn": "",
+    "review_note": ""
+  },
+  {
+    "hanzi": "当地",
+    "pinyin": "dāng dì",
+    "existing_mn": "тухайн орон нутаг, газар",
+    "english_reference": "local",
+    "gemini_mn": "",
+    "review_note": ""
+  },
+  {
+    "hanzi": "当然",
+    "pinyin": "dāng rán",
+    "existing_mn": "мэдээж",
+    "english_reference": "of course",
+    "gemini_mn": "",
+    "review_note": ""
+  },
+  {
+    "hanzi": "当中",
+    "pinyin": "dāng zhōng",
+    "existing_mn": "дунд нь, дотор нь",
+    "english_reference": "among, in the middle",
+    "gemini_mn": "",
+    "review_note": ""
+  },
+  {
+    "hanzi": "刀",
+    "pinyin": "dāo",
+    "existing_mn": "хутга",
+    "english_reference": "knife",
+    "gemini_mn": "",
+    "review_note": ""
+  },
+  {
+    "hanzi": "导演",
+    "pinyin": "dǎo yǎn",
+    "existing_mn": "найруулах; найруулагч",
+    "english_reference": "director; to direct",
+    "gemini_mn": "",
+    "review_note": ""
+  },
+  {
+    "hanzi": "到达",
+    "pinyin": "dào dá",
+    "existing_mn": "хүрэх, очих",
+    "english_reference": "to arrive, to reach",
+    "gemini_mn": "",
+    "review_note": ""
+  },
+  {
+    "hanzi": "到底",
+    "pinyin": "dào dǐ",
+    "existing_mn": "эцэст нь, яг",
+    "english_reference": "after all; on earth",
+    "gemini_mn": "",
+    "review_note": ""
+  },
+  {
+    "hanzi": "地区",
+    "pinyin": "dì qū",
+    "existing_mn": "бүс нутаг, газар орон",
+    "english_reference": "area, region, district",
+    "gemini_mn": "",
+    "review_note": ""
+  },
+  {
+    "hanzi": "得分",
+    "pinyin": "dé fēn",
+    "existing_mn": "оноо авах",
+    "english_reference": "to score",
+    "gemini_mn": "",
+    "review_note": ""
+  },
+  {
+    "hanzi": "等待",
+    "pinyin": "děng dài",
+    "existing_mn": "хүлээх",
+    "english_reference": "to wait for",
+    "gemini_mn": "",
+    "review_note": ""
+  },
+  {
+    "hanzi": "底下",
+    "pinyin": "dǐ xia",
+    "existing_mn": "доор, дор",
+    "english_reference": "underneath, below",
+    "gemini_mn": "",
+    "review_note": ""
+  },
+  {
+    "hanzi": "电视剧",
+    "pinyin": "diàn shì jù",
+    "existing_mn": "олон ангит кино, цуврал кино",
+    "english_reference": "TV series",
+    "gemini_mn": "",
+    "review_note": ""
+  },
+  {
+    "hanzi": "电视台",
+    "pinyin": "diàn shì tái",
+    "existing_mn": "телевизийн суваг, телевизийн станц",
+    "english_reference": "TV station",
+    "gemini_mn": "",
+    "review_note": ""
+  },
+  {
+    "hanzi": "电台",
+    "pinyin": "diàn tái",
+    "existing_mn": "радио станц",
+    "english_reference": "radio station",
+    "gemini_mn": "",
+    "review_note": ""
+  },
+  {
+    "hanzi": "电子邮件",
+    "pinyin": "diàn zǐ yóu jiàn",
+    "existing_mn": "и-мэйл, цахим шуудан",
+    "english_reference": "email",
+    "gemini_mn": "",
+    "review_note": ""
+  },
+  {
+    "hanzi": "调",
+    "pinyin": "tiáo / diào",
+    "existing_mn": "шилжүүлэх, томилох; тохируулах",
+    "english_reference": "to transfer, to assign",
+    "gemini_mn": "",
+    "review_note": ""
+  },
+  {
+    "hanzi": "调查",
+    "pinyin": "diào chá",
+    "existing_mn": "судлах, судалгаа",
+    "english_reference": "to investigate; survey",
+    "gemini_mn": "",
+    "review_note": ""
+  },
+  {
+    "hanzi": "调整",
+    "pinyin": "tiáo zhěng",
+    "existing_mn": "тохируулах",
+    "english_reference": "to adjust, adjustment",
+    "gemini_mn": "",
+    "review_note": ""
+  },
+  {
+    "hanzi": "订",
+    "pinyin": "dìng",
+    "existing_mn": "захиалах, тогтоох",
+    "english_reference": "to book, to order",
+    "gemini_mn": "",
+    "review_note": ""
+  },
+  {
+    "hanzi": "定期",
+    "pinyin": "dìng qī",
+    "existing_mn": "тогтмол хугацаанд; хугацаатай",
+    "english_reference": "regularly, periodic",
+    "gemini_mn": "",
+    "review_note": ""
+  },
+  {
+    "hanzi": "东部",
+    "pinyin": "dōng bù",
+    "existing_mn": "зүүн хэсэг",
+    "english_reference": "eastern part",
+    "gemini_mn": "",
+    "review_note": ""
+  },
+  {
+    "hanzi": "动力",
+    "pinyin": "dòng lì",
+    "existing_mn": "хөдөлгөгч хүч",
+    "english_reference": "power, driving force",
+    "gemini_mn": "",
+    "review_note": ""
+  },
+  {
+    "hanzi": "动人",
+    "pinyin": "dòng rén",
+    "existing_mn": "сэтгэл хөдөлгөм",
+    "english_reference": "moving, touching",
+    "gemini_mn": "",
+    "review_note": ""
+  },
+  {
+    "hanzi": "读者",
+    "pinyin": "dú zhě",
+    "existing_mn": "уншигч",
+    "english_reference": "reader",
+    "gemini_mn": "",
+    "review_note": ""
+  },
+  {
+    "hanzi": "短处",
+    "pinyin": "duǎn chù",
+    "existing_mn": "сул тал, дутагдал",
+    "english_reference": "shortcoming, weakness",
+    "gemini_mn": "",
+    "review_note": ""
+  },
+  {
+    "hanzi": "短裤",
+    "pinyin": "duǎn kù",
+    "existing_mn": "богино өмд",
+    "english_reference": "shorts",
+    "gemini_mn": "",
+    "review_note": ""
+  },
+  {
+    "hanzi": "短期",
+    "pinyin": "duǎn qī",
+    "existing_mn": "богино хугацаа, богино хугацааны",
+    "english_reference": "short term",
+    "gemini_mn": "",
+    "review_note": ""
+  },
+  {
+    "hanzi": "断",
+    "pinyin": "duàn",
+    "existing_mn": "таслах, салгах; тасрах",
+    "english_reference": "to break, to cut off",
+    "gemini_mn": "",
+    "review_note": ""
+  },
+  {
+    "hanzi": "队员",
+    "pinyin": "duì yuán",
+    "existing_mn": "багийн гишүүн",
+    "english_reference": "team member",
+    "gemini_mn": "",
+    "review_note": ""
+  },
+  {
+    "hanzi": "对待",
+    "pinyin": "duì dài",
+    "existing_mn": "хандах, харьцах",
+    "english_reference": "to treat, to deal with",
+    "gemini_mn": "",
+    "review_note": ""
+  },
+  {
+    "hanzi": "对方",
+    "pinyin": "duì fāng",
+    "existing_mn": "эсрэг тал",
+    "english_reference": "the other party",
+    "gemini_mn": "",
+    "review_note": ""
+  },
+  {
+    "hanzi": "对手",
+    "pinyin": "duì shǒu",
+    "existing_mn": "өрсөлдөгч, эсрэг тал",
+    "english_reference": "opponent, rival",
+    "gemini_mn": "",
+    "review_note": ""
+  },
+  {
+    "hanzi": "对象",
+    "pinyin": "duì xiàng",
+    "existing_mn": "объект, зорилтот зүйл; хос",
+    "english_reference": "target, object; partner",
+    "gemini_mn": "",
+    "review_note": ""
+  },
+  {
+    "hanzi": "顿",
+    "pinyin": "dùn",
+    "existing_mn": "удаа (хоол, зэмлэл)",
+    "english_reference": "(measure word for meals)",
+    "gemini_mn": "",
+    "review_note": ""
+  },
+  {
+    "hanzi": "发表",
+    "pinyin": "fā biǎo",
+    "existing_mn": "нийтлэх, илтгэх",
+    "english_reference": "to publish, to announce, to express",
+    "gemini_mn": "",
+    "review_note": ""
+  },
+  {
+    "hanzi": "发出",
+    "pinyin": "fā chū",
+    "existing_mn": "илгээх, гаргах",
+    "english_reference": "to send out, to issue",
+    "gemini_mn": "",
+    "review_note": ""
+  },
+  {
+    "hanzi": "发达",
+    "pinyin": "fā dá",
+    "existing_mn": "хөгжсөн, өндөр хөгжилтэй",
+    "english_reference": "developed, advanced",
+    "gemini_mn": "",
+    "review_note": ""
+  },
+  {
+    "hanzi": "发动",
+    "pinyin": "fā dòng",
+    "existing_mn": "эхлүүлэх, ажиллуулах",
+    "english_reference": "to start, to launch",
+    "gemini_mn": "",
+    "review_note": ""
+  },
+  {
+    "hanzi": "发明",
+    "pinyin": "fā míng",
+    "existing_mn": "зохион бүтээх; шинэ бүтээл",
+    "english_reference": "to invent; invention",
+    "gemini_mn": "",
+    "review_note": ""
+  },
+  {
+    "hanzi": "发生",
+    "pinyin": "fā shēng",
+    "existing_mn": "тохиолдох",
+    "english_reference": "to happen, to occur",
+    "gemini_mn": "",
+    "review_note": ""
+  },
+  {
+    "hanzi": "发送",
+    "pinyin": "fā sòng",
+    "existing_mn": "илгээх, дамжуулах",
+    "english_reference": "to send, to transmit",
+    "gemini_mn": "",
+    "review_note": ""
+  },
+  {
+    "hanzi": "发言",
+    "pinyin": "fā yán",
+    "existing_mn": "үг хэлэх",
+    "english_reference": "to speak, statement",
+    "gemini_mn": "",
+    "review_note": ""
+  },
+  {
+    "hanzi": "发展",
+    "pinyin": "fā zhǎn",
+    "existing_mn": "хөгжил, хөгжих",
+    "english_reference": "to develop; development",
+    "gemini_mn": "",
+    "review_note": ""
+  },
+  {
+    "hanzi": "反对",
+    "pinyin": "fǎn duì",
+    "existing_mn": "эсэргүүцэх",
+    "english_reference": "to oppose",
+    "gemini_mn": "",
+    "review_note": ""
+  },
+  {
+    "hanzi": "反复",
+    "pinyin": "fǎn fù",
+    "existing_mn": "дахин дахин",
+    "english_reference": "repeatedly, back and forth",
+    "gemini_mn": "",
+    "review_note": ""
+  },
+  {
+    "hanzi": "反应",
+    "pinyin": "fǎn yìng",
+    "existing_mn": "хариу үйлдэл",
+    "english_reference": "reaction; to react",
+    "gemini_mn": "",
+    "review_note": ""
+  },
+  {
+    "hanzi": "反正",
+    "pinyin": "fǎn zhèng",
+    "existing_mn": "ямар ч байсан",
+    "english_reference": "anyway, in any case",
+    "gemini_mn": "",
+    "review_note": ""
+  },
+  {
+    "hanzi": "范围",
+    "pinyin": "fàn wéi",
+    "existing_mn": "хүрээ",
+    "english_reference": "range, scope",
+    "gemini_mn": "",
+    "review_note": ""
+  },
+  {
+    "hanzi": "方式",
+    "pinyin": "fāng shì",
+    "existing_mn": "арга барил",
+    "english_reference": "way, method, manner",
+    "gemini_mn": "",
+    "review_note": ""
+  },
+  {
+    "hanzi": "防",
+    "pinyin": "fáng",
+    "existing_mn": "хамгаалах, урьдчилан сэргийлэх",
+    "english_reference": "to prevent, to guard against",
+    "gemini_mn": "",
+    "review_note": ""
+  },
+  {
+    "hanzi": "防止",
+    "pinyin": "fáng zhǐ",
+    "existing_mn": "урьдчилан сэргийлэх",
+    "english_reference": "to prevent, to guard against",
+    "gemini_mn": "",
+    "review_note": ""
+  },
+  {
+    "hanzi": "房东",
+    "pinyin": "fáng dōng",
+    "existing_mn": "байрны эзэн",
+    "english_reference": "landlord",
+    "gemini_mn": "",
+    "review_note": ""
+  },
+  {
+    "hanzi": "房屋",
+    "pinyin": "fáng wū",
+    "existing_mn": "байшин, барилга",
+    "english_reference": "house, building",
+    "gemini_mn": "",
+    "review_note": ""
+  },
+  {
+    "hanzi": "房租",
+    "pinyin": "fáng zū",
+    "existing_mn": "байрны түрээс",
+    "english_reference": "rent (for housing)",
+    "gemini_mn": "",
+    "review_note": ""
+  },
+  {
+    "hanzi": "访问",
+    "pinyin": "fǎng wèn",
+    "existing_mn": "айлчлах",
+    "english_reference": "to visit; to interview",
+    "gemini_mn": "",
+    "review_note": ""
+  },
+  {
+    "hanzi": "放到",
+    "pinyin": "fàng dào",
+    "existing_mn": "тавих, байрлуулах",
+    "english_reference": "to put in, to place on",
+    "gemini_mn": "",
+    "review_note": ""
+  },
+  {
+    "hanzi": "飞行",
+    "pinyin": "fēi xíng",
+    "existing_mn": "нисэх, нислэг",
+    "english_reference": "to fly, flight",
+    "gemini_mn": "",
+    "review_note": ""
+  },
+  {
+    "hanzi": "费",
+    "pinyin": "fèi",
+    "existing_mn": "зардал, төлбөр",
+    "english_reference": "fee, expense",
+    "gemini_mn": "",
+    "review_note": ""
+  },
+  {
+    "hanzi": "费用",
+    "pinyin": "fèi yòng",
+    "existing_mn": "зардал",
+    "english_reference": "cost, expense",
+    "gemini_mn": "",
+    "review_note": ""
+  },
+  {
+    "hanzi": "分别",
+    "pinyin": "fēn bié",
+    "existing_mn": "тус тусдаа, салах",
+    "english_reference": "separately; to part",
+    "gemini_mn": "",
+    "review_note": ""
+  },
+  {
+    "hanzi": "分配",
+    "pinyin": "fēn pèi",
+    "existing_mn": "хуваарилах",
+    "english_reference": "to distribute, to allocate",
+    "gemini_mn": "",
+    "review_note": ""
+  },
+  {
+    "hanzi": "分组",
+    "pinyin": "fēn zǔ",
+    "existing_mn": "бүлэглэх, бүлэгт хуваах",
+    "english_reference": "to divide into groups",
+    "gemini_mn": "",
+    "review_note": ""
+  },
+  {
+    "hanzi": "丰富",
+    "pinyin": "fēng fù",
+    "existing_mn": "баялаг",
+    "english_reference": "rich, abundant",
+    "gemini_mn": "",
+    "review_note": ""
+  },
+  {
+    "hanzi": "风险",
+    "pinyin": "fēng xiǎn",
+    "existing_mn": "эрсдэл",
+    "english_reference": "risk",
+    "gemini_mn": "",
+    "review_note": ""
+  },
+  {
+    "hanzi": "否定",
+    "pinyin": "fǒu dìng",
+    "existing_mn": "үгүйсгэх",
+    "english_reference": "to deny, to negate",
+    "gemini_mn": "",
+    "review_note": ""
+  },
+  {
+    "hanzi": "否认",
+    "pinyin": "fǒu rèn",
+    "existing_mn": "үгүйсгэх, хүлээн зөвшөөрөхгүй",
+    "english_reference": "to deny, to disavow",
+    "gemini_mn": "",
+    "review_note": ""
+  },
+  {
+    "hanzi": "服务员",
+    "pinyin": "fú wù yuán",
+    "existing_mn": "үйлчлэгч",
+    "english_reference": "waiter, attendant",
+    "gemini_mn": "",
+    "review_note": ""
+  },
+  {
+    "hanzi": "服装",
+    "pinyin": "fú zhuāng",
+    "existing_mn": "хувцас",
+    "english_reference": "clothing, attire",
+    "gemini_mn": "",
+    "review_note": ""
+  },
+  {
+    "hanzi": "福",
+    "pinyin": "fú",
+    "existing_mn": "аз жаргал, ивээл",
+    "english_reference": "good fortune, blessing",
+    "gemini_mn": "",
+    "review_note": ""
+  },
+  {
+    "hanzi": "父母",
+    "pinyin": "fù mǔ",
+    "existing_mn": "эцэг эх, аав ээж",
+    "english_reference": "parents",
+    "gemini_mn": "",
+    "review_note": ""
+  },
+  {
+    "hanzi": "父亲",
+    "pinyin": "fù qīn",
+    "existing_mn": "эцэг, аав",
+    "english_reference": "father",
+    "gemini_mn": "",
+    "review_note": ""
+  },
+  {
+    "hanzi": "付",
+    "pinyin": "fù",
+    "existing_mn": "төлөх",
+    "english_reference": "to pay",
+    "gemini_mn": "",
+    "review_note": ""
+  },
+  {
+    "hanzi": "负责",
+    "pinyin": "fù zé",
+    "existing_mn": "хариуцах",
+    "english_reference": "to be responsible for",
+    "gemini_mn": "",
+    "review_note": ""
+  },
+  {
+    "hanzi": "复印",
+    "pinyin": "fù yìn",
+    "existing_mn": "хувилах",
+    "english_reference": "to photocopy",
+    "gemini_mn": "",
+    "review_note": ""
+  },
+  {
+    "hanzi": "复杂",
+    "pinyin": "fù zá",
+    "existing_mn": "төвөгтэй",
+    "english_reference": "complicated",
+    "gemini_mn": "",
+    "review_note": ""
+  },
+  {
+    "hanzi": "富",
+    "pinyin": "fù",
+    "existing_mn": "баян",
+    "english_reference": "rich, wealthy",
+    "gemini_mn": "",
+    "review_note": ""
+  },
+  {
+    "hanzi": "改进",
+    "pinyin": "gǎi jìn",
+    "existing_mn": "сайжруулах",
+    "english_reference": "to improve",
+    "gemini_mn": "",
+    "review_note": ""
+  },
+  {
+    "hanzi": "改造",
+    "pinyin": "gǎi zào",
+    "existing_mn": "шинэчлэн сайжруулах",
+    "english_reference": "to transform, to rebuild",
+    "gemini_mn": "",
+    "review_note": ""
+  },
+  {
+    "hanzi": "概念",
+    "pinyin": "gài niàn",
+    "existing_mn": "ойлголт",
+    "english_reference": "concept",
+    "gemini_mn": "",
+    "review_note": ""
+  },
+  {
+    "hanzi": "赶",
+    "pinyin": "gǎn",
+    "existing_mn": "хөөх, гүйцэх, яарах",
+    "english_reference": "to hurry, to catch up",
+    "gemini_mn": "",
+    "review_note": ""
+  },
+  {
+    "hanzi": "赶到",
+    "pinyin": "gǎn dào",
+    "existing_mn": "яаран очих",
+    "english_reference": "to hurry to, to arrive in time",
+    "gemini_mn": "",
+    "review_note": ""
+  },
+  {
+    "hanzi": "赶紧",
+    "pinyin": "gǎn jǐn",
+    "existing_mn": "яарах, түргэн",
+    "english_reference": "hurriedly, quickly",
+    "gemini_mn": "",
+    "review_note": ""
+  },
+  {
+    "hanzi": "赶快",
+    "pinyin": "gǎn kuài",
+    "existing_mn": "түргэн",
+    "english_reference": "quickly, at once",
+    "gemini_mn": "",
+    "review_note": ""
+  },
+  {
+    "hanzi": "敢",
+    "pinyin": "gǎn",
+    "existing_mn": "зүрхлэх",
+    "english_reference": "to dare",
+    "gemini_mn": "",
+    "review_note": ""
+  },
+  {
+    "hanzi": "感冒",
+    "pinyin": "gǎn mào",
+    "existing_mn": "ханиад",
+    "english_reference": "cold (illness)",
+    "gemini_mn": "",
+    "review_note": ""
+  },
+  {
+    "hanzi": "感情",
+    "pinyin": "gǎn qíng",
+    "existing_mn": "мэдрэмж, харилцаа",
+    "english_reference": "feelings, emotion",
+    "gemini_mn": "",
+    "review_note": ""
+  },
+  {
+    "hanzi": "感受",
+    "pinyin": "gǎn shòu",
+    "existing_mn": "мэдрэмж",
+    "english_reference": "feeling; to feel",
+    "gemini_mn": "",
+    "review_note": ""
+  },
+  {
+    "hanzi": "干吗",
+    "pinyin": "gàn má",
+    "existing_mn": "яах гэж, юу хийж байна",
+    "english_reference": "what for, what are you doing",
+    "gemini_mn": "",
+    "review_note": ""
+  },
+  {
+    "hanzi": "高速",
+    "pinyin": "gāo sù",
+    "existing_mn": "өндөр хурд",
+    "english_reference": "high speed, expressway",
+    "gemini_mn": "",
+    "review_note": ""
+  },
+  {
+    "hanzi": "高速公路",
+    "pinyin": "gāo sù gōng lù",
+    "existing_mn": "хурдны зам",
+    "english_reference": "expressway",
+    "gemini_mn": "",
+    "review_note": ""
+  },
+  {
+    "hanzi": "告别",
+    "pinyin": "gào bié",
+    "existing_mn": "салах ёс гүйцэтгэх",
+    "english_reference": "to say goodbye, to bid farewell",
+    "gemini_mn": "",
+    "review_note": ""
+  },
+  {
+    "hanzi": "歌迷",
+    "pinyin": "gē mí",
+    "existing_mn": "дуучны шүтэн бишрэгч",
+    "english_reference": "fan of a singer",
+    "gemini_mn": "",
+    "review_note": ""
+  },
+  {
+    "hanzi": "歌声",
+    "pinyin": "gē shēng",
+    "existing_mn": "дууны хоолой, дуулах дуу",
+    "english_reference": "singing voice",
+    "gemini_mn": "",
+    "review_note": ""
+  },
+  {
+    "hanzi": "歌手",
+    "pinyin": "gē shǒu",
+    "existing_mn": "дуучин",
+    "english_reference": "singer",
+    "gemini_mn": "",
+    "review_note": ""
+  },
+  {
+    "hanzi": "个人",
+    "pinyin": "gè rén",
+    "existing_mn": "хувь хүн",
+    "english_reference": "individual, personal",
+    "gemini_mn": "",
+    "review_note": ""
+  },
+  {
+    "hanzi": "个性",
+    "pinyin": "gè xìng",
+    "existing_mn": "зан чанар, өвөрмөц шинж",
+    "english_reference": "personality, individuality",
+    "gemini_mn": "",
+    "review_note": ""
+  },
+  {
+    "hanzi": "各",
+    "pinyin": "gè",
+    "existing_mn": "тус тусын, бүр",
+    "english_reference": "each, every",
+    "gemini_mn": "",
+    "review_note": ""
+  },
+  {
+    "hanzi": "各地",
+    "pinyin": "gè dì",
+    "existing_mn": "хаа сайгүй, янз бүрийн газар",
+    "english_reference": "all over, various places",
+    "gemini_mn": "",
+    "review_note": ""
+  },
+  {
+    "hanzi": "各位",
+    "pinyin": "gè wèi",
+    "existing_mn": "эрхэм хүмүүс ээ, та бүгд",
+    "english_reference": "everyone, all (of you)",
+    "gemini_mn": "",
+    "review_note": ""
+  },
+  {
+    "hanzi": "各种",
+    "pinyin": "gè zhǒng",
+    "existing_mn": "янз бүрийн, бүх төрлийн",
+    "english_reference": "all kinds of",
+    "gemini_mn": "",
+    "review_note": ""
+  },
+  {
+    "hanzi": "各自",
+    "pinyin": "gè zì",
+    "existing_mn": "тус тусдаа",
+    "english_reference": "each, respectively",
+    "gemini_mn": "",
+    "review_note": ""
+  },
+  {
+    "hanzi": "根本",
+    "pinyin": "gēn běn",
+    "existing_mn": "үндсэндээ",
+    "english_reference": "fundamental; at all",
+    "gemini_mn": "",
+    "review_note": ""
+  },
+  {
+    "hanzi": "更加",
+    "pinyin": "gèng jiā",
+    "existing_mn": "улам",
+    "english_reference": "even more",
+    "gemini_mn": "",
+    "review_note": ""
+  },
+  {
+    "hanzi": "工厂",
+    "pinyin": "gōng chǎng",
+    "existing_mn": "үйлдвэр",
+    "english_reference": "factory",
+    "gemini_mn": "",
+    "review_note": ""
+  },
+  {
+    "hanzi": "工程师",
+    "pinyin": "gōng chéng shī",
+    "existing_mn": "инженер",
+    "english_reference": "engineer",
+    "gemini_mn": "",
+    "review_note": ""
+  },
+  {
+    "hanzi": "工夫",
+    "pinyin": "gōng fu",
+    "existing_mn": "цаг, ур чадвар",
+    "english_reference": "time, skill, effort",
+    "gemini_mn": "",
+    "review_note": ""
+  },
+  {
+    "hanzi": "工具",
+    "pinyin": "gōng jù",
+    "existing_mn": "хэрэгсэл",
+    "english_reference": "tool",
+    "gemini_mn": "",
+    "review_note": ""
+  },
+  {
+    "hanzi": "工业",
+    "pinyin": "gōng yè",
+    "existing_mn": "аж үйлдвэр",
+    "english_reference": "industry",
+    "gemini_mn": "",
+    "review_note": ""
+  },
+  {
+    "hanzi": "工资",
+    "pinyin": "gōng zī",
+    "existing_mn": "цалин",
+    "english_reference": "wages, salary",
+    "gemini_mn": "",
+    "review_note": ""
+  },
+  {
+    "hanzi": "公布",
+    "pinyin": "gōng bù",
+    "existing_mn": "зарлах",
+    "english_reference": "to announce, to promulgate",
+    "gemini_mn": "",
+    "review_note": ""
+  },
+  {
+    "hanzi": "公共",
+    "pinyin": "gōng gòng",
+    "existing_mn": "нийтийн",
+    "english_reference": "public",
+    "gemini_mn": "",
+    "review_note": ""
+  },
+  {
+    "hanzi": "公开",
+    "pinyin": "gōng kāi",
+    "existing_mn": "ил тод, нээлттэй",
+    "english_reference": "public, open; to make public",
+    "gemini_mn": "",
+    "review_note": ""
+  },
+  {
+    "hanzi": "公民",
+    "pinyin": "gōng mín",
+    "existing_mn": "иргэн",
+    "english_reference": "citizen",
+    "gemini_mn": "",
+    "review_note": ""
+  },
+  {
+    "hanzi": "公务员",
+    "pinyin": "gōng wù yuán",
+    "existing_mn": "төрийн албан хаагч",
+    "english_reference": "civil servant",
+    "gemini_mn": "",
+    "review_note": ""
+  },
+  {
+    "hanzi": "功夫",
+    "pinyin": "gōng fu",
+    "existing_mn": "кунг-фү",
+    "english_reference": "kung fu, skill",
+    "gemini_mn": "",
+    "review_note": ""
+  },
+  {
+    "hanzi": "功课",
+    "pinyin": "gōng kè",
+    "existing_mn": "хичээл, даалгавар",
+    "english_reference": "homework, schoolwork",
+    "gemini_mn": "",
+    "review_note": ""
+  },
+  {
+    "hanzi": "功能",
+    "pinyin": "gōng néng",
+    "existing_mn": "үүрэг, функц",
+    "english_reference": "function",
+    "gemini_mn": "",
+    "review_note": ""
+  },
+  {
+    "hanzi": "共同",
+    "pinyin": "gòng tóng",
+    "existing_mn": "нийтлэг, хамтын",
+    "english_reference": "common, joint",
+    "gemini_mn": "",
+    "review_note": ""
+  },
+  {
+    "hanzi": "共有",
+    "pinyin": "gòng yǒu",
+    "existing_mn": "нийт байх, хамтран эзэмших",
+    "english_reference": "to have in total, to share",
+    "gemini_mn": "",
+    "review_note": ""
+  },
+  {
+    "hanzi": "姑娘",
+    "pinyin": "gū niang",
+    "existing_mn": "охин",
+    "english_reference": "girl, young woman",
+    "gemini_mn": "",
+    "review_note": ""
+  },
+  {
+    "hanzi": "古",
+    "pinyin": "gǔ",
+    "existing_mn": "эртний",
+    "english_reference": "ancient, old",
+    "gemini_mn": "",
+    "review_note": ""
+  },
+  {
+    "hanzi": "古代",
+    "pinyin": "gǔ dài",
+    "existing_mn": "эртний",
+    "english_reference": "ancient times",
+    "gemini_mn": "",
+    "review_note": ""
+  },
+  {
+    "hanzi": "故乡",
+    "pinyin": "gù xiāng",
+    "existing_mn": "төрсөн нутаг",
+    "english_reference": "hometown, homeland",
+    "gemini_mn": "",
+    "review_note": ""
+  },
+  {
+    "hanzi": "挂",
+    "pinyin": "guà",
+    "existing_mn": "өлгөх",
+    "english_reference": "to hang",
+    "gemini_mn": "",
+    "review_note": ""
+  },
+  {
+    "hanzi": "关系",
+    "pinyin": "guān xi",
+    "existing_mn": "харилцаа",
+    "english_reference": "relationship",
+    "gemini_mn": "",
+    "review_note": ""
+  },
+  {
+    "hanzi": "关注",
+    "pinyin": "guān zhù",
+    "existing_mn": "анхаарах, ажиглах",
+    "english_reference": "to pay attention to",
+    "gemini_mn": "",
+    "review_note": ""
+  },
+  {
+    "hanzi": "观察",
+    "pinyin": "guān chá",
+    "existing_mn": "ажиглах",
+    "english_reference": "to observe",
+    "gemini_mn": "",
+    "review_note": ""
+  },
+  {
+    "hanzi": "观看",
+    "pinyin": "guān kàn",
+    "existing_mn": "үзэх, харах",
+    "english_reference": "to watch",
+    "gemini_mn": "",
+    "review_note": ""
+  },
+  {
+    "hanzi": "观念",
+    "pinyin": "guān niàn",
+    "existing_mn": "ойлголт",
+    "english_reference": "concept, notion, idea",
+    "gemini_mn": "",
+    "review_note": ""
+  },
+  {
+    "hanzi": "观众",
+    "pinyin": "guān zhòng",
+    "existing_mn": "үзэгчид",
+    "english_reference": "audience, spectators",
+    "gemini_mn": "",
+    "review_note": ""
+  },
+  {
+    "hanzi": "管",
+    "pinyin": "guǎn",
+    "existing_mn": "хоолой, удирдах",
+    "english_reference": "pipe, to manage",
+    "gemini_mn": "",
+    "review_note": ""
+  },
+  {
+    "hanzi": "管理",
+    "pinyin": "guǎn lǐ",
+    "existing_mn": "удирдах, удирдлага",
+    "english_reference": "to manage; management",
+    "gemini_mn": "",
+    "review_note": ""
+  },
+  {
+    "hanzi": "光",
+    "pinyin": "guāng",
+    "existing_mn": "гэрэл, ганц",
+    "english_reference": "light; only",
+    "gemini_mn": "",
+    "review_note": ""
+  },
+  {
+    "hanzi": "光明",
+    "pinyin": "guāng míng",
+    "existing_mn": "гэрэл гэгээ",
+    "english_reference": "light; bright",
+    "gemini_mn": "",
+    "review_note": ""
+  },
+  {
+    "hanzi": "广播",
+    "pinyin": "guǎng bō",
+    "existing_mn": "радио нэвтрүүлэг",
+    "english_reference": "broadcast, radio",
+    "gemini_mn": "",
+    "review_note": ""
+  },
+  {
+    "hanzi": "广大",
+    "pinyin": "guǎng dà",
+    "existing_mn": "өргөн олон, олон тооны",
+    "english_reference": "vast, wide-ranging",
+    "gemini_mn": "",
+    "review_note": ""
+  },
+  {
+    "hanzi": "规定",
+    "pinyin": "guī dìng",
+    "existing_mn": "дүрэм, заасан",
+    "english_reference": "rule; to stipulate",
+    "gemini_mn": "",
+    "review_note": ""
+  },
+  {
+    "hanzi": "规范",
+    "pinyin": "guī fàn",
+    "existing_mn": "хэм хэмжээ, жишиг",
+    "english_reference": "norm, standard",
+    "gemini_mn": "",
+    "review_note": ""
+  },
+  {
+    "hanzi": "国内",
+    "pinyin": "guó nèi",
+    "existing_mn": "дотоод, улсын дотор",
+    "english_reference": "domestic, internal",
+    "gemini_mn": "",
+    "review_note": ""
+  },
+  {
+    "hanzi": "国庆",
+    "pinyin": "guó qìng",
+    "existing_mn": "үндэсний баяр",
+    "english_reference": "National Day",
+    "gemini_mn": "",
+    "review_note": ""
+  },
+  {
+    "hanzi": "果然",
+    "pinyin": "guǒ rán",
+    "existing_mn": "үнэхээр, бодсоноор",
+    "english_reference": "sure enough, as expected",
+    "gemini_mn": "",
+    "review_note": ""
+  },
+  {
+    "hanzi": "果汁",
+    "pinyin": "guǒ zhī",
+    "existing_mn": "жимсний шүүс",
+    "english_reference": "fruit juice",
+    "gemini_mn": "",
+    "review_note": ""
+  },
+  {
+    "hanzi": "过程",
+    "pinyin": "guò chéng",
+    "existing_mn": "явц",
+    "english_reference": "process, course",
+    "gemini_mn": "",
+    "review_note": ""
+  },
+  {
+    "hanzi": "哈哈",
+    "pinyin": "hā hā",
+    "existing_mn": "ха ха (инээх дуу)",
+    "english_reference": "haha (laughter)",
+    "gemini_mn": "",
+    "review_note": ""
+  },
+  {
+    "hanzi": "海关",
+    "pinyin": "hǎi guān",
+    "existing_mn": "гааль",
+    "english_reference": "customs",
+    "gemini_mn": "",
+    "review_note": ""
+  },
+  {
+    "hanzi": "害怕",
+    "pinyin": "hài pà",
+    "existing_mn": "айх",
+    "english_reference": "to be afraid",
+    "gemini_mn": "",
+    "review_note": ""
+  },
+  {
+    "hanzi": "好好",
+    "pinyin": "hǎo hǎo",
+    "existing_mn": "сайн, сайтар",
+    "english_reference": "well, carefully",
+    "gemini_mn": "",
+    "review_note": ""
+  },
+  {
+    "hanzi": "好奇",
+    "pinyin": "hào qí",
+    "existing_mn": "сониуч",
+    "english_reference": "curious",
+    "gemini_mn": "",
+    "review_note": ""
+  },
+  {
+    "hanzi": "合",
+    "pinyin": "hé",
+    "existing_mn": "нийлэх; хаах (ном, хаалга зэрэг)",
+    "english_reference": "to close, to combine, to suit",
+    "gemini_mn": "",
+    "review_note": ""
+  },
+  {
+    "hanzi": "合法",
+    "pinyin": "hé fǎ",
+    "existing_mn": "хууль ёсны",
+    "english_reference": "legal, lawful",
+    "gemini_mn": "",
+    "review_note": ""
+  },
+  {
+    "hanzi": "合格",
+    "pinyin": "hé gé",
+    "existing_mn": "шаардлага хангасан",
+    "english_reference": "qualified, up to standard",
+    "gemini_mn": "",
+    "review_note": ""
+  },
+  {
+    "hanzi": "合理",
+    "pinyin": "hé lǐ",
+    "existing_mn": "боломжийн",
+    "english_reference": "reasonable, rational",
+    "gemini_mn": "",
+    "review_note": ""
+  },
+  {
+    "hanzi": "合作",
+    "pinyin": "hé zuò",
+    "existing_mn": "хамтран ажиллах",
+    "english_reference": "to cooperate",
+    "gemini_mn": "",
+    "review_note": ""
+  },
+  {
+    "hanzi": "和平",
+    "pinyin": "hé píng",
+    "existing_mn": "энх тайван",
+    "english_reference": "peace",
+    "gemini_mn": "",
+    "review_note": ""
+  },
+  {
+    "hanzi": "红茶",
+    "pinyin": "hóng chá",
+    "existing_mn": "хар цай",
+    "english_reference": "black tea",
+    "gemini_mn": "",
+    "review_note": ""
+  },
+  {
+    "hanzi": "红酒",
+    "pinyin": "hóng jiǔ",
+    "existing_mn": "улаан дарс",
+    "english_reference": "red wine",
+    "gemini_mn": "",
+    "review_note": ""
+  },
+  {
+    "hanzi": "后果",
+    "pinyin": "hòu guǒ",
+    "existing_mn": "үр дагавар",
+    "english_reference": "consequence, aftermath",
+    "gemini_mn": "",
+    "review_note": ""
+  },
+  {
+    "hanzi": "后面",
+    "pinyin": "hòu mian",
+    "existing_mn": "ард, хойно",
+    "english_reference": "behind, back",
+    "gemini_mn": "",
+    "review_note": ""
+  },
+  {
+    "hanzi": "后年",
+    "pinyin": "hòu nián",
+    "existing_mn": "нөгөө жил",
+    "english_reference": "year after next",
+    "gemini_mn": "",
+    "review_note": ""
+  },
+  {
+    "hanzi": "互联网",
+    "pinyin": "hù lián wǎng",
+    "existing_mn": "интернет",
+    "english_reference": "the Internet",
+    "gemini_mn": "",
+    "review_note": ""
+  },
+  {
+    "hanzi": "互相",
+    "pinyin": "hù xiāng",
+    "existing_mn": "бие биедээ",
+    "english_reference": "each other, mutually",
+    "gemini_mn": "",
+    "review_note": ""
+  },
+  {
+    "hanzi": "华人",
+    "pinyin": "huá rén",
+    "existing_mn": "хятад үндэстэн, хятад гаралтай хүн",
+    "english_reference": "ethnic Chinese",
+    "gemini_mn": "",
+    "review_note": ""
+  },
+  {
+    "hanzi": "化",
+    "pinyin": "huà",
+    "existing_mn": "өөрчлөх, хувиргах; болж хувирах",
+    "english_reference": "to change, -ize",
+    "gemini_mn": "",
+    "review_note": ""
+  },
+  {
+    "hanzi": "划船",
+    "pinyin": "huá chuán",
+    "existing_mn": "завь сэлүүрдэх",
+    "english_reference": "to row a boat",
+    "gemini_mn": "",
+    "review_note": ""
+  },
+  {
+    "hanzi": "话剧",
+    "pinyin": "huà jù",
+    "existing_mn": "жүжиг (драм)",
+    "english_reference": "stage play",
+    "gemini_mn": "",
+    "review_note": ""
+  },
+  {
+    "hanzi": "话题",
+    "pinyin": "huà tí",
+    "existing_mn": "сэдэв",
+    "english_reference": "topic, subject",
+    "gemini_mn": "",
+    "review_note": ""
+  },
+  {
+    "hanzi": "环",
+    "pinyin": "huán",
+    "existing_mn": "цагираг, тойрог",
+    "english_reference": "ring, surround",
+    "gemini_mn": "",
+    "review_note": ""
+  },
+  {
+    "hanzi": "环保",
+    "pinyin": "huán bǎo",
+    "existing_mn": "байгаль орчны хамгаалал",
+    "english_reference": "environmental protection",
+    "gemini_mn": "",
+    "review_note": ""
+  },
+  {
+    "hanzi": "环境",
+    "pinyin": "huán jìng",
+    "existing_mn": "орчин",
+    "english_reference": "environment, surroundings",
+    "gemini_mn": "",
+    "review_note": ""
+  },
+  {
+    "hanzi": "欢乐",
+    "pinyin": "huān lè",
+    "existing_mn": "баяр хөөртэй, хөгжилтэй",
+    "english_reference": "joy, happiness",
+    "gemini_mn": "",
+    "review_note": ""
+  },
+  {
+    "hanzi": "会议",
+    "pinyin": "huì yì",
+    "existing_mn": "хурал",
+    "english_reference": "meeting, conference",
+    "gemini_mn": "",
+    "review_note": ""
+  },
+  {
+    "hanzi": "会员",
+    "pinyin": "huì yuán",
+    "existing_mn": "гишүүн",
+    "english_reference": "member",
+    "gemini_mn": "",
+    "review_note": ""
+  },
+  {
+    "hanzi": "活",
+    "pinyin": "huó",
+    "existing_mn": "амьдрах, амьд",
+    "english_reference": "to live, alive",
+    "gemini_mn": "",
+    "review_note": ""
+  },
+  {
+    "hanzi": "火",
+    "pinyin": "huǒ",
+    "existing_mn": "гал",
+    "english_reference": "fire",
+    "gemini_mn": "",
+    "review_note": ""
+  },
+  {
+    "hanzi": "机器",
+    "pinyin": "jī qì",
+    "existing_mn": "машин",
+    "english_reference": "machine, machinery",
+    "gemini_mn": "",
+    "review_note": ""
+  },
+  {
+    "hanzi": "积极",
+    "pinyin": "jī jí",
+    "existing_mn": "идэвхтэй",
+    "english_reference": "active, positive",
+    "gemini_mn": "",
+    "review_note": ""
+  },
+  {
+    "hanzi": "积极性",
+    "pinyin": "jī jí xìng",
+    "existing_mn": "идэвх, санаачилга",
+    "english_reference": "enthusiasm, initiative",
+    "gemini_mn": "",
+    "review_note": ""
+  },
+  {
+    "hanzi": "基本",
+    "pinyin": "jī běn",
+    "existing_mn": "үндсэн",
+    "english_reference": "basic, fundamental",
+    "gemini_mn": "",
+    "review_note": ""
+  },
+  {
+    "hanzi": "基本上",
+    "pinyin": "jī běn shang",
+    "existing_mn": "үндсэндээ, ерөнхийдөө",
+    "english_reference": "basically, mainly",
+    "gemini_mn": "",
+    "review_note": ""
+  },
+  {
+    "hanzi": "基础",
+    "pinyin": "jī chǔ",
+    "existing_mn": "суурь",
+    "english_reference": "foundation, basis, basic",
+    "gemini_mn": "",
+    "review_note": ""
+  },
+  {
+    "hanzi": "及时",
+    "pinyin": "jí shí",
+    "existing_mn": "цаг тухайд нь",
+    "english_reference": "timely, promptly",
+    "gemini_mn": "",
+    "review_note": ""
+  },
+  {
+    "hanzi": "极了",
+    "pinyin": "jí le",
+    "existing_mn": "маш, туйлын",
+    "english_reference": "extremely",
+    "gemini_mn": "",
+    "review_note": ""
+  },
+  {
+    "hanzi": "集体",
+    "pinyin": "jí tǐ",
+    "existing_mn": "хамт олон; хамтач",
+    "english_reference": "collective, group",
+    "gemini_mn": "",
+    "review_note": ""
+  },
+  {
+    "hanzi": "集中",
+    "pinyin": "jí zhōng",
+    "existing_mn": "төвлөрүүлэх",
+    "english_reference": "to concentrate, to focus",
+    "gemini_mn": "",
+    "review_note": ""
+  },
+  {
+    "hanzi": "计算",
+    "pinyin": "jì suàn",
+    "existing_mn": "тооцоолох",
+    "english_reference": "to calculate, to count",
+    "gemini_mn": "",
+    "review_note": ""
+  },
+  {
+    "hanzi": "记录",
+    "pinyin": "jì lù",
+    "existing_mn": "бүртгэл, тэмдэглэх",
+    "english_reference": "to record; record",
+    "gemini_mn": "",
+    "review_note": ""
+  },
+  {
+    "hanzi": "记者",
+    "pinyin": "jì zhě",
+    "existing_mn": "сэтгүүлч",
+    "english_reference": "reporter, journalist",
+    "gemini_mn": "",
+    "review_note": ""
+  },
+  {
+    "hanzi": "纪录",
+    "pinyin": "jì lù",
+    "existing_mn": "бүртгэл, рекорд",
+    "english_reference": "record (e.g. sports)",
+    "gemini_mn": "",
+    "review_note": ""
+  },
+  {
+    "hanzi": "纪念",
+    "pinyin": "jì niàn",
+    "existing_mn": "дурсгал, дурсах",
+    "english_reference": "to commemorate; souvenir",
+    "gemini_mn": "",
+    "review_note": ""
+  },
+  {
+    "hanzi": "技术",
+    "pinyin": "jì shù",
+    "existing_mn": "техник, технологи",
+    "english_reference": "technology, technique",
+    "gemini_mn": "",
+    "review_note": ""
+  },
+  {
+    "hanzi": "继续",
+    "pinyin": "jì xù",
+    "existing_mn": "үргэлжлүүлэх",
+    "english_reference": "to continue, to go on",
+    "gemini_mn": "",
+    "review_note": ""
+  },
+  {
+    "hanzi": "加工",
+    "pinyin": "jiā gōng",
+    "existing_mn": "боловсруулах",
+    "english_reference": "to process, processing",
+    "gemini_mn": "",
+    "review_note": ""
+  },
+  {
+    "hanzi": "加快",
+    "pinyin": "jiā kuài",
+    "existing_mn": "түргэсгэх, хурдасгах",
+    "english_reference": "to speed up",
+    "gemini_mn": "",
+    "review_note": ""
+  },
+  {
+    "hanzi": "加强",
+    "pinyin": "jiā qiáng",
+    "existing_mn": "бэхжүүлэх, сайжруулах",
+    "english_reference": "to strengthen",
+    "gemini_mn": "",
+    "review_note": ""
+  },
+  {
+    "hanzi": "家具",
+    "pinyin": "jiā jù",
+    "existing_mn": "тавилга",
+    "english_reference": "furniture",
+    "gemini_mn": "",
+    "review_note": ""
+  },
+  {
+    "hanzi": "家属",
+    "pinyin": "jiā shǔ",
+    "existing_mn": "гэр бүлийн гишүүн",
+    "english_reference": "family member, dependents",
+    "gemini_mn": "",
+    "review_note": ""
+  },
+  {
+    "hanzi": "家乡",
+    "pinyin": "jiā xiāng",
+    "existing_mn": "төрсөн нутаг",
+    "english_reference": "hometown",
+    "gemini_mn": "",
+    "review_note": ""
+  },
+  {
+    "hanzi": "价格",
+    "pinyin": "jià gé",
+    "existing_mn": "үнэ",
+    "english_reference": "price",
+    "gemini_mn": "",
+    "review_note": ""
+  },
+  {
+    "hanzi": "价钱",
+    "pinyin": "jià qian",
+    "existing_mn": "үнэ",
+    "english_reference": "price",
+    "gemini_mn": "",
+    "review_note": ""
+  },
+  {
+    "hanzi": "价值",
+    "pinyin": "jià zhí",
+    "existing_mn": "үнэ цэнэ",
+    "english_reference": "value, worth",
+    "gemini_mn": "",
+    "review_note": ""
+  },
+  {
+    "hanzi": "架",
+    "pinyin": "jià",
+    "existing_mn": "тавиур; тулгуур; онгоц, машин зэрэгт хэрэглэдэг тоологч үг",
+    "english_reference": "frame, rack, to put up",
+    "gemini_mn": "",
+    "review_note": ""
+  },
+  {
+    "hanzi": "坚持",
+    "pinyin": "jiān chí",
+    "existing_mn": "тууштай хийх, тууштай үргэлжлүүлэх",
+    "english_reference": "to persist, to insist on",
+    "gemini_mn": "",
+    "review_note": ""
+  },
+  {
+    "hanzi": "坚决",
+    "pinyin": "jiān jué",
+    "existing_mn": "шийдэмгий",
+    "english_reference": "firm, resolute",
+    "gemini_mn": "",
+    "review_note": ""
+  },
+  {
+    "hanzi": "坚强",
+    "pinyin": "jiān qiáng",
+    "existing_mn": "тэсвэр хатуужилтай",
+    "english_reference": "strong, steadfast",
+    "gemini_mn": "",
+    "review_note": ""
+  },
+  {
+    "hanzi": "简单",
+    "pinyin": "jiǎn dān",
+    "existing_mn": "энгийн",
+    "english_reference": "simple, easy",
+    "gemini_mn": "",
+    "review_note": ""
+  },
+  {
+    "hanzi": "简直",
+    "pinyin": "jiǎn zhí",
+    "existing_mn": "яг л, бараг",
+    "english_reference": "simply, virtually",
+    "gemini_mn": "",
+    "review_note": ""
+  },
+  {
+    "hanzi": "建",
+    "pinyin": "jiàn",
+    "existing_mn": "барих, байгуулах",
+    "english_reference": "to build, to set up",
+    "gemini_mn": "",
+    "review_note": ""
+  },
+  {
+    "hanzi": "建成",
+    "pinyin": "jiàn chéng",
+    "existing_mn": "баригдан дуусах, байгуулагдах",
+    "english_reference": "to build up, to complete",
+    "gemini_mn": "",
+    "review_note": ""
+  },
+  {
+    "hanzi": "建立",
+    "pinyin": "jiàn lì",
+    "existing_mn": "байгуулах",
+    "english_reference": "to establish, to found",
+    "gemini_mn": "",
+    "review_note": ""
+  },
+  {
+    "hanzi": "建设",
+    "pinyin": "jiàn shè",
+    "existing_mn": "барилга, байгуулалт",
+    "english_reference": "to build, construction",
+    "gemini_mn": "",
+    "review_note": ""
+  },
+  {
+    "hanzi": "建议",
+    "pinyin": "jiàn yì",
+    "existing_mn": "санал, зөвлөх",
+    "english_reference": "to suggest; suggestion",
+    "gemini_mn": "",
+    "review_note": ""
+  },
+  {
+    "hanzi": "将近",
+    "pinyin": "jiāng jìn",
+    "existing_mn": "бараг, ойролцоогоор",
+    "english_reference": "nearly, almost",
+    "gemini_mn": "",
+    "review_note": ""
+  },
+  {
+    "hanzi": "将来",
+    "pinyin": "jiāng lái",
+    "existing_mn": "ирээдүй",
+    "english_reference": "future",
+    "gemini_mn": "",
+    "review_note": ""
+  },
+  {
+    "hanzi": "交费",
+    "pinyin": "jiāo fèi",
+    "existing_mn": "төлбөр төлөх",
+    "english_reference": "to pay a fee",
+    "gemini_mn": "",
+    "review_note": ""
+  },
+  {
+    "hanzi": "交警",
+    "pinyin": "jiāo jǐng",
+    "existing_mn": "замын цагдаа",
+    "english_reference": "traffic police",
+    "gemini_mn": "",
+    "review_note": ""
+  },
+  {
+    "hanzi": "交流",
+    "pinyin": "jiāo liú",
+    "existing_mn": "солилцох",
+    "english_reference": "to exchange, communication",
+    "gemini_mn": "",
+    "review_note": ""
+  },
+  {
+    "hanzi": "交往",
+    "pinyin": "jiāo wǎng",
+    "existing_mn": "харилцах",
+    "english_reference": "to associate, to have contact",
+    "gemini_mn": "",
+    "review_note": ""
+  },
+  {
+    "hanzi": "交易",
+    "pinyin": "jiāo yì",
+    "existing_mn": "арилжаа",
+    "english_reference": "trade, transaction",
+    "gemini_mn": "",
+    "review_note": ""
+  },
+  {
+    "hanzi": "较",
+    "pinyin": "jiào",
+    "existing_mn": "харьцуулах, харьцангуй",
+    "english_reference": "to compare, relatively",
+    "gemini_mn": "",
+    "review_note": ""
+  },
+  {
+    "hanzi": "教材",
+    "pinyin": "jiào cái",
+    "existing_mn": "сургалтын материал",
+    "english_reference": "teaching materials",
+    "gemini_mn": "",
+    "review_note": ""
+  },
+  {
+    "hanzi": "教练",
+    "pinyin": "jiào liàn",
+    "existing_mn": "дасгалжуулагч",
+    "english_reference": "coach, trainer",
+    "gemini_mn": "",
+    "review_note": ""
+  },
+  {
+    "hanzi": "接待",
+    "pinyin": "jiē dài",
+    "existing_mn": "хүлээн авах",
+    "english_reference": "to receive guests",
+    "gemini_mn": "",
+    "review_note": ""
+  },
+  {
+    "hanzi": "接近",
+    "pinyin": "jiē jìn",
+    "existing_mn": "ойртох",
+    "english_reference": "to approach",
+    "gemini_mn": "",
+    "review_note": ""
+  },
+  {
+    "hanzi": "节约",
+    "pinyin": "jié yuē",
+    "existing_mn": "хэмнэх",
+    "english_reference": "to save, to economize",
+    "gemini_mn": "",
+    "review_note": ""
+  },
+  {
+    "hanzi": "结合",
+    "pinyin": "jié hé",
+    "existing_mn": "нийлүүлэх",
+    "english_reference": "to combine, to unite",
+    "gemini_mn": "",
+    "review_note": ""
+  },
+  {
+    "hanzi": "结婚",
+    "pinyin": "jié hūn",
+    "existing_mn": "гэрлэх",
+    "english_reference": "to get married",
+    "gemini_mn": "",
+    "review_note": ""
+  },
+  {
+    "hanzi": "结实",
+    "pinyin": "jiē shí",
+    "existing_mn": "бат бөх",
+    "english_reference": "sturdy, strong",
+    "gemini_mn": "",
+    "review_note": ""
+  },
+  {
+    "hanzi": "结束",
+    "pinyin": "jié shù",
+    "existing_mn": "дуусах",
+    "english_reference": "to end, to finish",
+    "gemini_mn": "",
+    "review_note": ""
+  },
+  {
+    "hanzi": "解决",
+    "pinyin": "jiě jué",
+    "existing_mn": "шийдвэрлэх",
+    "english_reference": "to solve, to resolve",
+    "gemini_mn": "",
+    "review_note": ""
+  },
+  {
+    "hanzi": "解开",
+    "pinyin": "jiě kāi",
+    "existing_mn": "тайлах, шийдэх (оньсого)",
+    "english_reference": "to untie, to solve",
+    "gemini_mn": "",
+    "review_note": ""
+  },
+  {
+    "hanzi": "金",
+    "pinyin": "jīn",
+    "existing_mn": "алт, төмөр, Жин (овог)",
+    "english_reference": "gold, metal, surname Jin",
+    "gemini_mn": "",
+    "review_note": ""
+  },
+  {
+    "hanzi": "金牌",
+    "pinyin": "jīn pái",
+    "existing_mn": "алтан медаль",
+    "english_reference": "gold medal",
+    "gemini_mn": "",
+    "review_note": ""
+  },
+  {
+    "hanzi": "仅",
+    "pinyin": "jǐn",
+    "existing_mn": "зөвхөн, дөнгөж",
+    "english_reference": "only, merely",
+    "gemini_mn": "",
+    "review_note": ""
+  },
+  {
+    "hanzi": "仅仅",
+    "pinyin": "jǐn jǐn",
+    "existing_mn": "зөвхөн, дөнгөж",
+    "english_reference": "only, merely",
+    "gemini_mn": "",
+    "review_note": ""
+  },
+  {
+    "hanzi": "尽量",
+    "pinyin": "jǐn liàng",
+    "existing_mn": "аль болох",
+    "english_reference": "as much as possible",
+    "gemini_mn": "",
+    "review_note": ""
+  },
+  {
+    "hanzi": "紧",
+    "pinyin": "jǐn",
+    "existing_mn": "чанга, давчуу",
+    "english_reference": "tight, tense",
+    "gemini_mn": "",
+    "review_note": ""
+  },
+  {
+    "hanzi": "紧急",
+    "pinyin": "jǐn jí",
+    "existing_mn": "яаралтай",
+    "english_reference": "urgent, emergency",
+    "gemini_mn": "",
+    "review_note": ""
+  },
+  {
+    "hanzi": "紧张",
+    "pinyin": "jǐn zhāng",
+    "existing_mn": "түгшсэн, хурцадсан",
+    "english_reference": "nervous, tense",
+    "gemini_mn": "",
+    "review_note": ""
+  },
+  {
+    "hanzi": "近期",
+    "pinyin": "jìn qī",
+    "existing_mn": "ойрын хугацаа, саяхан",
+    "english_reference": "recent, near future",
+    "gemini_mn": "",
+    "review_note": ""
+  },
+  {
+    "hanzi": "进步",
+    "pinyin": "jìn bù",
+    "existing_mn": "дэвших",
+    "english_reference": "to progress; progress",
+    "gemini_mn": "",
+    "review_note": ""
+  },
+  {
+    "hanzi": "进一步",
+    "pinyin": "jìn yī bù",
+    "existing_mn": "цаашилбал, улам гүнзгийрүүлэх",
+    "english_reference": "to go a step further",
+    "gemini_mn": "",
+    "review_note": ""
+  },
+  {
+    "hanzi": "进展",
+    "pinyin": "jìn zhǎn",
+    "existing_mn": "ахиц",
+    "english_reference": "progress, to make headway",
+    "gemini_mn": "",
+    "review_note": ""
+  },
+  {
+    "hanzi": "京剧",
+    "pinyin": "Jīng jù",
+    "existing_mn": "Бээжингийн дуурь",
+    "english_reference": "Beijing opera",
+    "gemini_mn": "",
+    "review_note": ""
+  },
+  {
+    "hanzi": "经济",
+    "pinyin": "jīng jì",
+    "existing_mn": "эдийн засаг",
+    "english_reference": "economy, economic",
+    "gemini_mn": "",
+    "review_note": ""
+  },
+  {
+    "hanzi": "经历",
+    "pinyin": "jīng lì",
+    "existing_mn": "туршлага, туулах",
+    "english_reference": "experience, to go through",
+    "gemini_mn": "",
+    "review_note": ""
+  },
+  {
+    "hanzi": "经验",
+    "pinyin": "jīng yàn",
+    "existing_mn": "ур чадвар, туршлага",
+    "english_reference": "experience, expertise",
+    "gemini_mn": "",
+    "review_note": ""
+  },
+  {
+    "hanzi": "经营",
+    "pinyin": "jīng yíng",
+    "existing_mn": "удирдах, эрхлэх",
+    "english_reference": "to run, to manage",
+    "gemini_mn": "",
+    "review_note": ""
+  },
+  {
+    "hanzi": "精彩",
+    "pinyin": "jīng cǎi",
+    "existing_mn": "гайхалтай, сайхан",
+    "english_reference": "wonderful, brilliant",
+    "gemini_mn": "",
+    "review_note": ""
+  },
+  {
+    "hanzi": "精神",
+    "pinyin": "jīng shén",
+    "existing_mn": "сүнс, эрч хүч",
+    "english_reference": "spirit, mind; vigor",
+    "gemini_mn": "",
+    "review_note": ""
+  },
+  {
+    "hanzi": "景色",
+    "pinyin": "jǐng sè",
+    "existing_mn": "байгалийн үзэмж",
+    "english_reference": "scenery, view",
+    "gemini_mn": "",
+    "review_note": ""
+  },
+  {
+    "hanzi": "警察",
+    "pinyin": "jǐng chá",
+    "existing_mn": "цагдаа",
+    "english_reference": "police, police officer",
+    "gemini_mn": "",
+    "review_note": ""
+  },
+  {
+    "hanzi": "静",
+    "pinyin": "jìng",
+    "existing_mn": "чимээгүй, нам гүм, тайван",
+    "english_reference": "quiet, still, calm",
+    "gemini_mn": "",
+    "review_note": ""
+  },
+  {
+    "hanzi": "久",
+    "pinyin": "jiǔ",
+    "existing_mn": "удаан",
+    "english_reference": "long (time)",
+    "gemini_mn": "",
+    "review_note": ""
+  },
+  {
+    "hanzi": "旧",
+    "pinyin": "jiù",
+    "existing_mn": "хуучин",
+    "english_reference": "old, former",
+    "gemini_mn": "",
+    "review_note": ""
+  },
+  {
+    "hanzi": "救",
+    "pinyin": "jiù",
+    "existing_mn": "аврах",
+    "english_reference": "to save, to rescue",
+    "gemini_mn": "",
+    "review_note": ""
+  },
+  {
+    "hanzi": "就是",
+    "pinyin": "jiù shì",
+    "existing_mn": "яг, мөн, зүгээр л",
+    "english_reference": "exactly, just, simply",
+    "gemini_mn": "",
+    "review_note": ""
+  },
+  {
+    "hanzi": "就业",
+    "pinyin": "jiù yè",
+    "existing_mn": "ажил эрхлэх",
+    "english_reference": "to get a job, employment",
+    "gemini_mn": "",
+    "review_note": ""
+  },
+  {
+    "hanzi": "举办",
+    "pinyin": "jǔ bàn",
+    "existing_mn": "зохион байгуулах",
+    "english_reference": "to hold, to host",
+    "gemini_mn": "",
+    "review_note": ""
+  },
+  {
+    "hanzi": "具体",
+    "pinyin": "jù tǐ",
+    "existing_mn": "тодорхой",
+    "english_reference": "concrete, specific",
+    "gemini_mn": "",
+    "review_note": ""
+  },
+  {
+    "hanzi": "具有",
+    "pinyin": "jù yǒu",
+    "existing_mn": "эзэмшиж байх, шинжтэй байх",
+    "english_reference": "to have, to possess",
+    "gemini_mn": "",
+    "review_note": ""
+  },
+  {
+    "hanzi": "剧场",
+    "pinyin": "jù chǎng",
+    "existing_mn": "театр, жүжгийн газар",
+    "english_reference": "theater",
+    "gemini_mn": "",
+    "review_note": ""
+  },
+  {
+    "hanzi": "据说",
+    "pinyin": "jù shuō",
+    "existing_mn": "дуулснаар",
+    "english_reference": "it is said that",
+    "gemini_mn": "",
+    "review_note": ""
+  },
+  {
+    "hanzi": "决定",
+    "pinyin": "jué dìng",
+    "existing_mn": "шийдэх",
+    "english_reference": "to decide; decision",
+    "gemini_mn": "",
+    "review_note": ""
+  },
+  {
+    "hanzi": "决赛",
+    "pinyin": "jué sài",
+    "existing_mn": "финал",
+    "english_reference": "final (match)",
+    "gemini_mn": "",
+    "review_note": ""
+  },
+  {
+    "hanzi": "决心",
+    "pinyin": "jué xīn",
+    "existing_mn": "шийдэмгий байдал",
+    "english_reference": "determination; to resolve",
+    "gemini_mn": "",
+    "review_note": ""
+  },
+  {
+    "hanzi": "绝对",
+    "pinyin": "jué duì",
+    "existing_mn": "туйлын",
+    "english_reference": "absolute, absolutely",
+    "gemini_mn": "",
+    "review_note": ""
+  },
+  {
+    "hanzi": "咖啡",
+    "pinyin": "kā fēi",
+    "existing_mn": "кофе",
+    "english_reference": "coffee",
+    "gemini_mn": "",
+    "review_note": ""
+  },
+  {
+    "hanzi": "开发",
+    "pinyin": "kāi fā",
+    "existing_mn": "хөгжүүлэх",
+    "english_reference": "to develop, to exploit",
+    "gemini_mn": "",
+    "review_note": ""
+  },
+  {
+    "hanzi": "开放",
+    "pinyin": "kāi fàng",
+    "existing_mn": "нээлттэй",
+    "english_reference": "to open up; open",
+    "gemini_mn": "",
+    "review_note": ""
+  },
+  {
+    "hanzi": "开始",
+    "pinyin": "kāi shǐ",
+    "existing_mn": "эхлэх",
+    "english_reference": "to begin, to start",
+    "gemini_mn": "",
+    "review_note": ""
+  },
+  {
+    "hanzi": "开业",
+    "pinyin": "kāi yè",
+    "existing_mn": "үйл ажиллагаагаа эхлэх, нээгдэх",
+    "english_reference": "to open for business",
+    "gemini_mn": "",
+    "review_note": ""
+  },
+  {
+    "hanzi": "开展",
+    "pinyin": "kāi zhǎn",
+    "existing_mn": "өрнүүлэх, хэрэгжүүлэх",
+    "english_reference": "to launch, to carry out",
+    "gemini_mn": "",
+    "review_note": ""
+  },
+  {
+    "hanzi": "看起来",
+    "pinyin": "kàn qǐ lai",
+    "existing_mn": "харахад, шиг харагдах",
+    "english_reference": "it seems, looks like",
+    "gemini_mn": "",
+    "review_note": ""
+  },
+  {
+    "hanzi": "看上去",
+    "pinyin": "kàn shang qu",
+    "existing_mn": "харахад, шиг санагдах",
+    "english_reference": "it seems, looks like",
+    "gemini_mn": "",
+    "review_note": ""
+  },
+  {
+    "hanzi": "考验",
+    "pinyin": "kǎo yàn",
+    "existing_mn": "сорилт, шалгуур",
+    "english_reference": "test, trial, to put to the test",
+    "gemini_mn": "",
+    "review_note": ""
+  },
+  {
+    "hanzi": "科技",
+    "pinyin": "kē jì",
+    "existing_mn": "шинжлэх ухаан, технологи",
+    "english_reference": "science and technology",
+    "gemini_mn": "",
+    "review_note": ""
+  },
+  {
+    "hanzi": "可靠",
+    "pinyin": "kě kào",
+    "existing_mn": "найдвартай",
+    "english_reference": "reliable",
+    "gemini_mn": "",
+    "review_note": ""
+  },
+  {
+    "hanzi": "可乐",
+    "pinyin": "kě lè",
+    "existing_mn": "кола, хөгжилтэй",
+    "english_reference": "cola",
+    "gemini_mn": "",
+    "review_note": ""
+  },
+  {
+    "hanzi": "克服",
+    "pinyin": "kè fú",
+    "existing_mn": "даван туулах",
+    "english_reference": "to overcome",
+    "gemini_mn": "",
+    "review_note": ""
+  },
+  {
+    "hanzi": "客观",
+    "pinyin": "kè guān",
+    "existing_mn": "бодит",
+    "english_reference": "objective",
+    "gemini_mn": "",
+    "review_note": ""
+  },
+  {
+    "hanzi": "课程",
+    "pinyin": "kè chéng",
+    "existing_mn": "хичээлийн хөтөлбөр",
+    "english_reference": "course, curriculum",
+    "gemini_mn": "",
+    "review_note": ""
+  },
+  {
+    "hanzi": "空",
+    "pinyin": "kōng",
+    "existing_mn": "хоосон, агаар, тэнгэр; сул, завтай",
+    "english_reference": "empty, air, sky",
+    "gemini_mn": "",
+    "review_note": ""
+  },
+  {
+    "hanzi": "空调",
+    "pinyin": "kōng tiáo",
+    "existing_mn": "агааржуулагч",
+    "english_reference": "air conditioner",
+    "gemini_mn": "",
+    "review_note": ""
+  },
+  {
+    "hanzi": "空儿",
+    "pinyin": "kòng r",
+    "existing_mn": "чөлөөт цаг",
+    "english_reference": "free time",
+    "gemini_mn": "",
+    "review_note": ""
+  },
+  {
+    "hanzi": "恐怕",
+    "pinyin": "kǒng pà",
+    "existing_mn": "эмээж байна, магадгүй",
+    "english_reference": "I'm afraid, probably",
+    "gemini_mn": "",
+    "review_note": ""
+  },
+  {
+    "hanzi": "裤子",
+    "pinyin": "kù zi",
+    "existing_mn": "өмд",
+    "english_reference": "trousers, pants",
+    "gemini_mn": "",
+    "review_note": ""
+  },
+  {
+    "hanzi": "快速",
+    "pinyin": "kuài sù",
+    "existing_mn": "хурдан, түргэн",
+    "english_reference": "fast, rapid",
+    "gemini_mn": "",
+    "review_note": ""
+  },
+  {
+    "hanzi": "困",
+    "pinyin": "kùn",
+    "existing_mn": "нойрмог, хэцүү",
+    "english_reference": "sleepy; to trap",
+    "gemini_mn": "",
+    "review_note": ""
+  },
+  {
+    "hanzi": "困难",
+    "pinyin": "kùn nan",
+    "existing_mn": "хүндрэл",
+    "english_reference": "difficulty, difficult",
+    "gemini_mn": "",
+    "review_note": ""
+  },
+  {
+    "hanzi": "浪费",
+    "pinyin": "làng fèi",
+    "existing_mn": "үрэх",
+    "english_reference": "to waste",
+    "gemini_mn": "",
+    "review_note": ""
+  },
+  {
+    "hanzi": "老百姓",
+    "pinyin": "lǎo bǎi xìng",
+    "existing_mn": "жирийн ард түмэн",
+    "english_reference": "common people",
+    "gemini_mn": "",
+    "review_note": ""
+  },
+  {
+    "hanzi": "老板",
+    "pinyin": "lǎo bǎn",
+    "existing_mn": "эзэн, дарга",
+    "english_reference": "boss, owner",
+    "gemini_mn": "",
+    "review_note": ""
+  },
+  {
+    "hanzi": "老太太",
+    "pinyin": "lǎo tài tai",
+    "existing_mn": "эмээ, хөгшин авгай",
+    "english_reference": "old lady",
+    "gemini_mn": "",
+    "review_note": ""
+  },
+  {
+    "hanzi": "老头儿",
+    "pinyin": "lǎo tóu r",
+    "existing_mn": "өвгөн, өтгөс",
+    "english_reference": "old man",
+    "gemini_mn": "",
+    "review_note": ""
+  },
+  {
+    "hanzi": "乐",
+    "pinyin": "lè",
+    "existing_mn": "баяр баясгалан, баясах",
+    "english_reference": "joy, to be happy",
+    "gemini_mn": "",
+    "review_note": ""
+  },
+  {
+    "hanzi": "乐队",
+    "pinyin": "yuè duì",
+    "existing_mn": "хөгжмийн хамтлаг",
+    "english_reference": "band",
+    "gemini_mn": "",
+    "review_note": ""
+  },
+  {
+    "hanzi": "乐观",
+    "pinyin": "lè guān",
+    "existing_mn": "өөдрөг",
+    "english_reference": "optimistic",
+    "gemini_mn": "",
+    "review_note": ""
+  },
+  {
+    "hanzi": "类",
+    "pinyin": "lèi",
+    "existing_mn": "төрөл",
+    "english_reference": "kind, type",
+    "gemini_mn": "",
+    "review_note": ""
+  },
+  {
+    "hanzi": "类似",
+    "pinyin": "lèi sì",
+    "existing_mn": "төстэй",
+    "english_reference": "similar, analogous",
+    "gemini_mn": "",
+    "review_note": ""
+  },
+  {
+    "hanzi": "离婚",
+    "pinyin": "lí hūn",
+    "existing_mn": "салах (гэрлэлт)",
+    "english_reference": "to divorce",
+    "gemini_mn": "",
+    "review_note": ""
+  },
+  {
+    "hanzi": "里面",
+    "pinyin": "lǐ miàn",
+    "existing_mn": "дотор, дотоод тал",
+    "english_reference": "inside",
+    "gemini_mn": "",
+    "review_note": ""
+  },
+  {
+    "hanzi": "理发",
+    "pinyin": "lǐ fà",
+    "existing_mn": "үс засах",
+    "english_reference": "to get a haircut",
+    "gemini_mn": "",
+    "review_note": ""
+  },
+  {
+    "hanzi": "理解",
+    "pinyin": "lǐ jiě",
+    "existing_mn": "ойлгох",
+    "english_reference": "to understand",
+    "gemini_mn": "",
+    "review_note": ""
+  },
+  {
+    "hanzi": "理论",
+    "pinyin": "lǐ lùn",
+    "existing_mn": "онол",
+    "english_reference": "theory",
+    "gemini_mn": "",
+    "review_note": ""
+  },
+  {
+    "hanzi": "理由",
+    "pinyin": "lǐ yóu",
+    "existing_mn": "шалтгаан",
+    "english_reference": "reason, grounds",
+    "gemini_mn": "",
+    "review_note": ""
+  },
+  {
+    "hanzi": "力",
+    "pinyin": "lì",
+    "existing_mn": "хүч, Ли (овог)",
+    "english_reference": "strength, force",
+    "gemini_mn": "",
+    "review_note": ""
+  },
+  {
+    "hanzi": "力量",
+    "pinyin": "lì liang",
+    "existing_mn": "хүч",
+    "english_reference": "strength, force",
+    "gemini_mn": "",
+    "review_note": ""
+  },
+  {
+    "hanzi": "立刻",
+    "pinyin": "lì kè",
+    "existing_mn": "тэр дороо",
+    "english_reference": "at once, right away",
+    "gemini_mn": "",
+    "review_note": ""
+  },
+  {
+    "hanzi": "利用",
+    "pinyin": "lì yòng",
+    "existing_mn": "ашиглах",
+    "english_reference": "to use, to make use of",
+    "gemini_mn": "",
+    "review_note": ""
+  },
+  {
+    "hanzi": "连",
+    "pinyin": "lián",
+    "existing_mn": "холбох, ч гэсэн",
+    "english_reference": "even; to link",
+    "gemini_mn": "",
+    "review_note": ""
+  },
+  {
+    "hanzi": "连忙",
+    "pinyin": "lián máng",
+    "existing_mn": "яаран",
+    "english_reference": "hastily, promptly",
+    "gemini_mn": "",
+    "review_note": ""
+  },
+  {
+    "hanzi": "连续",
+    "pinyin": "lián xù",
+    "existing_mn": "тасралтгүй, дараалан",
+    "english_reference": "continuous, in a row",
+    "gemini_mn": "",
+    "review_note": ""
+  },
+  {
+    "hanzi": "连续剧",
+    "pinyin": "lián xù jù",
+    "existing_mn": "олон ангит кино",
+    "english_reference": "TV series",
+    "gemini_mn": "",
+    "review_note": ""
+  },
+  {
+    "hanzi": "联合",
+    "pinyin": "lián hé",
+    "existing_mn": "нэгдэх, нэгдсэн",
+    "english_reference": "to unite; joint",
+    "gemini_mn": "",
+    "review_note": ""
+  },
+  {
+    "hanzi": "联合国",
+    "pinyin": "Lián hé guó",
+    "existing_mn": "Нэгдсэн Үндэстний Байгууллага",
+    "english_reference": "United Nations",
+    "gemini_mn": "",
+    "review_note": ""
+  },
+  {
+    "hanzi": "联系",
+    "pinyin": "lián xì",
+    "existing_mn": "холбоо барих",
+    "english_reference": "to contact, connection",
+    "gemini_mn": "",
+    "review_note": ""
+  },
+  {
+    "hanzi": "凉水",
+    "pinyin": "liáng shuǐ",
+    "existing_mn": "хүйтэн ус, буцалгаагүй ус",
+    "english_reference": "cold water",
+    "gemini_mn": "",
+    "review_note": ""
+  },
+  {
+    "hanzi": "领",
+    "pinyin": "lǐng",
+    "existing_mn": "хүзүү, хүрэм, удирдах",
+    "english_reference": "collar, to lead",
+    "gemini_mn": "",
+    "review_note": ""
+  },
+  {
+    "hanzi": "领导",
+    "pinyin": "lǐng dǎo",
+    "existing_mn": "удирдах, удирдагч",
+    "english_reference": "to lead; leader",
+    "gemini_mn": "",
+    "review_note": ""
+  },
+  {
+    "hanzi": "领先",
+    "pinyin": "lǐng xiān",
+    "existing_mn": "тэргүүлэх",
+    "english_reference": "to lead, to be ahead",
+    "gemini_mn": "",
+    "review_note": ""
+  },
+  {
+    "hanzi": "另外",
+    "pinyin": "lìng wài",
+    "existing_mn": "бас, нэмж",
+    "english_reference": "in addition, besides",
+    "gemini_mn": "",
+    "review_note": ""
+  },
+  {
+    "hanzi": "另一方面",
+    "pinyin": "lìng yī fāng miàn",
+    "existing_mn": "нөгөө талаар",
+    "english_reference": "on the other hand",
+    "gemini_mn": "",
+    "review_note": ""
+  },
+  {
+    "hanzi": "留学",
+    "pinyin": "liú xué",
+    "existing_mn": "гадаадад сурах",
+    "english_reference": "to study abroad",
+    "gemini_mn": "",
+    "review_note": ""
+  },
+  {
+    "hanzi": "龙",
+    "pinyin": "lóng",
+    "existing_mn": "луу",
+    "english_reference": "dragon",
+    "gemini_mn": "",
+    "review_note": ""
+  },
+  {
+    "hanzi": "录",
+    "pinyin": "lù",
+    "existing_mn": "бичих, бичлэг хийх",
+    "english_reference": "to record",
+    "gemini_mn": "",
+    "review_note": ""
+  },
+  {
+    "hanzi": "录音",
+    "pinyin": "lù yīn",
+    "existing_mn": "дуу бичлэг",
+    "english_reference": "to record sound; recording",
+    "gemini_mn": "",
+    "review_note": ""
+  },
+  {
+    "hanzi": "路线",
+    "pinyin": "lù xiàn",
+    "existing_mn": "маршрут, чиглэл",
+    "english_reference": "route, line",
+    "gemini_mn": "",
+    "review_note": ""
+  },
+  {
+    "hanzi": "旅馆",
+    "pinyin": "lǚ guǎn",
+    "existing_mn": "зочид буудал",
+    "english_reference": "hotel, inn",
+    "gemini_mn": "",
+    "review_note": ""
+  },
+  {
+    "hanzi": "旅行社",
+    "pinyin": "lǚ xíng shè",
+    "existing_mn": "аяллын агентлаг",
+    "english_reference": "travel agency",
+    "gemini_mn": "",
+    "review_note": ""
+  },
+  {
+    "hanzi": "绿茶",
+    "pinyin": "lǜ chá",
+    "existing_mn": "ногоон цай",
+    "english_reference": "green tea",
+    "gemini_mn": "",
+    "review_note": ""
+  },
+  {
+    "hanzi": "乱",
+    "pinyin": "luàn",
+    "existing_mn": "эмх замбараагүй",
+    "english_reference": "messy, chaotic",
+    "gemini_mn": "",
+    "review_note": ""
+  },
+  {
+    "hanzi": "落后",
+    "pinyin": "luò hòu",
+    "existing_mn": "хоцрогдсон",
+    "english_reference": "to fall behind; backward",
+    "gemini_mn": "",
+    "review_note": ""
+  },
+  {
+    "hanzi": "麻烦",
+    "pinyin": "má fan",
+    "existing_mn": "төвөг, төвөгтэй",
+    "english_reference": "trouble, troublesome",
+    "gemini_mn": "",
+    "review_note": ""
+  },
+  {
+    "hanzi": "马",
+    "pinyin": "mǎ",
+    "existing_mn": "морь",
+    "english_reference": "horse",
+    "gemini_mn": "",
+    "review_note": ""
+  },
+  {
+    "hanzi": "满足",
+    "pinyin": "mǎn zú",
+    "existing_mn": "хангах, сэтгэл хангалуун",
+    "english_reference": "to satisfy; satisfied",
+    "gemini_mn": "",
+    "review_note": ""
+  },
+  {
+    "hanzi": "慢慢",
+    "pinyin": "màn màn",
+    "existing_mn": "аажуухан, удаанаар",
+    "english_reference": "slowly",
+    "gemini_mn": "",
+    "review_note": ""
+  },
+  {
+    "hanzi": "毛病",
+    "pinyin": "máo bìng",
+    "existing_mn": "согог, эмгэг",
+    "english_reference": "fault, defect, ailment",
+    "gemini_mn": "",
+    "review_note": ""
+  },
+  {
+    "hanzi": "没用",
+    "pinyin": "méi yòng",
+    "existing_mn": "хэрэггүй, ашиггүй",
+    "english_reference": "useless",
+    "gemini_mn": "",
+    "review_note": ""
+  },
+  {
+    "hanzi": "媒体",
+    "pinyin": "méi tǐ",
+    "existing_mn": "хэвлэл мэдээлэл",
+    "english_reference": "media",
+    "gemini_mn": "",
+    "review_note": ""
+  },
+  {
+    "hanzi": "每",
+    "pinyin": "měi",
+    "existing_mn": "тус бүр, өдөр бүр",
+    "english_reference": "every, each",
+    "gemini_mn": "",
+    "review_note": ""
+  },
+  {
+    "hanzi": "美",
+    "pinyin": "měi",
+    "existing_mn": "үзэсгэлэнтэй, сайхан, Америк",
+    "english_reference": "beautiful, America (abbr.)",
+    "gemini_mn": "",
+    "review_note": ""
+  },
+  {
+    "hanzi": "美好",
+    "pinyin": "měi hǎo",
+    "existing_mn": "гайхамшигтай, сайхан",
+    "english_reference": "beautiful, wonderful",
+    "gemini_mn": "",
+    "review_note": ""
+  },
+  {
+    "hanzi": "美丽",
+    "pinyin": "měi lì",
+    "existing_mn": "үзэсгэлэнтэй",
+    "english_reference": "beautiful",
+    "gemini_mn": "",
+    "review_note": ""
+  },
+  {
+    "hanzi": "美食",
+    "pinyin": "měi shí",
+    "existing_mn": "амттай хоол, сонгомол хоол",
+    "english_reference": "delicious food, gourmet",
+    "gemini_mn": "",
+    "review_note": ""
+  },
+  {
+    "hanzi": "美术",
+    "pinyin": "měi shù",
+    "existing_mn": "дүрслэх урлаг",
+    "english_reference": "fine arts",
+    "gemini_mn": "",
+    "review_note": ""
+  },
+  {
+    "hanzi": "美元",
+    "pinyin": "měi yuán",
+    "existing_mn": "америк доллар",
+    "english_reference": "US dollar",
+    "gemini_mn": "",
+    "review_note": ""
+  },
+  {
+    "hanzi": "迷",
+    "pinyin": "mí",
+    "existing_mn": "төөрөх, шимтэх, сэтгэл татагдах",
+    "english_reference": "fan, to be fascinated",
+    "gemini_mn": "",
+    "review_note": ""
+  },
+  {
+    "hanzi": "面对",
+    "pinyin": "miàn duì",
+    "existing_mn": "нүүр тулах",
+    "english_reference": "to face, to confront",
+    "gemini_mn": "",
+    "review_note": ""
+  },
+  {
+    "hanzi": "面积",
+    "pinyin": "miàn jī",
+    "existing_mn": "талбай",
+    "english_reference": "area",
+    "gemini_mn": "",
+    "review_note": ""
+  },
+  {
+    "hanzi": "民间",
+    "pinyin": "mín jiān",
+    "existing_mn": "ардын",
+    "english_reference": "folk, among the people",
+    "gemini_mn": "",
+    "review_note": ""
+  },
+  {
+    "hanzi": "民族",
+    "pinyin": "mín zú",
+    "existing_mn": "үндэстэн",
+    "english_reference": "ethnic group, nationality",
+    "gemini_mn": "",
+    "review_note": ""
+  },
+  {
+    "hanzi": "明确",
+    "pinyin": "míng què",
+    "existing_mn": "тодорхой",
+    "english_reference": "clear, explicit",
+    "gemini_mn": "",
+    "review_note": ""
+  },
+  {
+    "hanzi": "明显",
+    "pinyin": "míng xiǎn",
+    "existing_mn": "ил, илт",
+    "english_reference": "obvious, clear",
+    "gemini_mn": "",
+    "review_note": ""
+  },
+  {
+    "hanzi": "命运",
+    "pinyin": "mìng yùn",
+    "existing_mn": "хувь тавилан",
+    "english_reference": "fate, destiny",
+    "gemini_mn": "",
+    "review_note": ""
+  },
+  {
+    "hanzi": "某",
+    "pinyin": "mǒu",
+    "existing_mn": "тодорхой нэг",
+    "english_reference": "certain, some",
+    "gemini_mn": "",
+    "review_note": ""
+  },
+  {
+    "hanzi": "母亲",
+    "pinyin": "mǔ qīn",
+    "existing_mn": "эх, ээж",
+    "english_reference": "mother",
+    "gemini_mn": "",
+    "review_note": ""
+  },
+  {
+    "hanzi": "木头",
+    "pinyin": "mù tou",
+    "existing_mn": "мод (материал)",
+    "english_reference": "wood, log",
+    "gemini_mn": "",
+    "review_note": ""
+  },
+  {
+    "hanzi": "目标",
+    "pinyin": "mù biāo",
+    "existing_mn": "зорилт",
+    "english_reference": "goal, target",
+    "gemini_mn": "",
+    "review_note": ""
+  },
+  {
+    "hanzi": "目前",
+    "pinyin": "mù qián",
+    "existing_mn": "одоогоор",
+    "english_reference": "at present",
+    "gemini_mn": "",
+    "review_note": ""
+  },
+  {
+    "hanzi": "奶茶",
+    "pinyin": "nǎi chá",
+    "existing_mn": "сүүтэй цай",
+    "english_reference": "milk tea",
+    "gemini_mn": "",
+    "review_note": ""
+  },
+  {
+    "hanzi": "男子",
+    "pinyin": "nán zǐ",
+    "existing_mn": "эр хүн, эрэгтэй",
+    "english_reference": "man, male",
+    "gemini_mn": "",
+    "review_note": ""
+  },
+  {
+    "hanzi": "南部",
+    "pinyin": "nán bù",
+    "existing_mn": "өмнөд хэсэг",
+    "english_reference": "southern part",
+    "gemini_mn": "",
+    "review_note": ""
+  },
+  {
+    "hanzi": "难道",
+    "pinyin": "nán dào",
+    "existing_mn": "гэж үү (эсэргүүцэх асуулт)",
+    "english_reference": "could it be that...?",
+    "gemini_mn": "",
+    "review_note": ""
+  },
+  {
+    "hanzi": "难度",
+    "pinyin": "nán dù",
+    "existing_mn": "хүндрэл, төвөгтэй байдал",
+    "english_reference": "difficulty",
+    "gemini_mn": "",
+    "review_note": ""
+  },
+  {
+    "hanzi": "内",
+    "pinyin": "nèi",
+    "existing_mn": "дотор",
+    "english_reference": "inside, inner",
+    "gemini_mn": "",
+    "review_note": ""
+  },
+  {
+    "hanzi": "内容",
+    "pinyin": "nèi róng",
+    "existing_mn": "агуулга",
+    "english_reference": "content, substance",
+    "gemini_mn": "",
+    "review_note": ""
+  },
+  {
+    "hanzi": "内心",
+    "pinyin": "nèi xīn",
+    "existing_mn": "сэтгэл, дотоод ертөнц",
+    "english_reference": "inner heart",
+    "gemini_mn": "",
+    "review_note": ""
+  },
+  {
+    "hanzi": "能不能",
+    "pinyin": "néng bùnéng",
+    "existing_mn": "чадах уу, болох уу",
+    "english_reference": "can or can't, could you",
+    "gemini_mn": "",
+    "review_note": ""
+  },
+  {
+    "hanzi": "能力",
+    "pinyin": "néng lì",
+    "existing_mn": "чадвар",
+    "english_reference": "ability, capability",
+    "gemini_mn": "",
+    "review_note": ""
+  },
+  {
+    "hanzi": "年初",
+    "pinyin": "nián chū",
+    "existing_mn": "оны эхэн",
+    "english_reference": "beginning of the year",
+    "gemini_mn": "",
+    "review_note": ""
+  },
+  {
+    "hanzi": "年代",
+    "pinyin": "nián dài",
+    "existing_mn": "он жилүүд",
+    "english_reference": "decade, era",
+    "gemini_mn": "",
+    "review_note": ""
+  },
+  {
+    "hanzi": "年底",
+    "pinyin": "nián dǐ",
+    "existing_mn": "оны эцэс",
+    "english_reference": "end of the year",
+    "gemini_mn": "",
+    "review_note": ""
+  },
+  {
+    "hanzi": "年纪",
+    "pinyin": "nián jì",
+    "existing_mn": "нас",
+    "english_reference": "age",
+    "gemini_mn": "",
+    "review_note": ""
+  },
+  {
+    "hanzi": "念",
+    "pinyin": "niàn",
+    "existing_mn": "унших, санах",
+    "english_reference": "to read aloud, to study",
+    "gemini_mn": "",
+    "review_note": ""
+  },
+  {
+    "hanzi": "牛",
+    "pinyin": "niú",
+    "existing_mn": "үхэр",
+    "english_reference": "cow, ox",
+    "gemini_mn": "",
+    "review_note": ""
+  },
+  {
+    "hanzi": "农村",
+    "pinyin": "nóng cūn",
+    "existing_mn": "хөдөө, тосгон",
+    "english_reference": "countryside, village",
+    "gemini_mn": "",
+    "review_note": ""
+  },
+  {
+    "hanzi": "农民",
+    "pinyin": "nóng mín",
+    "existing_mn": "тариачин",
+    "english_reference": "farmer, peasant",
+    "gemini_mn": "",
+    "review_note": ""
+  },
+  {
+    "hanzi": "农业",
+    "pinyin": "nóng yè",
+    "existing_mn": "хөдөө аж ахуй",
+    "english_reference": "agriculture",
+    "gemini_mn": "",
+    "review_note": ""
+  },
+  {
+    "hanzi": "女子",
+    "pinyin": "nǚ zǐ",
+    "existing_mn": "эмэгтэй хүн",
+    "english_reference": "woman, female",
+    "gemini_mn": "",
+    "review_note": ""
+  },
+  {
+    "hanzi": "暖和",
+    "pinyin": "nuǎn huo",
+    "existing_mn": "дулаахан",
+    "english_reference": "warm",
+    "gemini_mn": "",
+    "review_note": ""
+  },
+  {
+    "hanzi": "拍",
+    "pinyin": "pāi",
+    "existing_mn": "алгадах, зураг авах",
+    "english_reference": "to clap, to pat, to film",
+    "gemini_mn": "",
+    "review_note": ""
+  },
+  {
+    "hanzi": "排名",
+    "pinyin": "pái míng",
+    "existing_mn": "жагсаалт, зэрэглэл, байр эзлэх",
+    "english_reference": "ranking, to rank",
+    "gemini_mn": "",
+    "review_note": ""
+  },
+  {
+    "hanzi": "牌子",
+    "pinyin": "pái zi",
+    "existing_mn": "маркийн нэр, самбар",
+    "english_reference": "brand, sign",
+    "gemini_mn": "",
+    "review_note": ""
+  },
+  {
+    "hanzi": "派",
+    "pinyin": "pài",
+    "existing_mn": "томилох, илгээх",
+    "english_reference": "to send, to assign; faction",
+    "gemini_mn": "",
+    "review_note": ""
+  },
+  {
+    "hanzi": "判断",
+    "pinyin": "pàn duàn",
+    "existing_mn": "дүгнэх",
+    "english_reference": "to judge, judgment",
+    "gemini_mn": "",
+    "review_note": ""
+  },
+  {
+    "hanzi": "胖",
+    "pinyin": "pàng",
+    "existing_mn": "таргалах, тарган",
+    "english_reference": "fat, plump",
+    "gemini_mn": "",
+    "review_note": ""
+  },
+  {
+    "hanzi": "跑步",
+    "pinyin": "pǎo bù",
+    "existing_mn": "гүйх",
+    "english_reference": "to run, to jog",
+    "gemini_mn": "",
+    "review_note": ""
+  },
+  {
+    "hanzi": "配",
+    "pinyin": "pèi",
+    "existing_mn": "тохируулах, хослуулах",
+    "english_reference": "to match, to pair",
+    "gemini_mn": "",
+    "review_note": ""
+  },
+  {
+    "hanzi": "配合",
+    "pinyin": "pèi hé",
+    "existing_mn": "хамтран ажиллах",
+    "english_reference": "to cooperate, to coordinate",
+    "gemini_mn": "",
+    "review_note": ""
+  },
+  {
+    "hanzi": "批评",
+    "pinyin": "pī píng",
+    "existing_mn": "шүүмжлэх",
+    "english_reference": "to criticize, criticism",
+    "gemini_mn": "",
+    "review_note": ""
+  },
+  {
+    "hanzi": "批准",
+    "pinyin": "pī zhǔn",
+    "existing_mn": "батлах",
+    "english_reference": "to approve, to ratify",
+    "gemini_mn": "",
+    "review_note": ""
+  },
+  {
+    "hanzi": "皮",
+    "pinyin": "pí",
+    "existing_mn": "арьс, шир",
+    "english_reference": "skin, leather",
+    "gemini_mn": "",
+    "review_note": ""
+  },
+  {
+    "hanzi": "皮包",
+    "pinyin": "pí bāo",
+    "existing_mn": "цүнх, богц",
+    "english_reference": "handbag",
+    "gemini_mn": "",
+    "review_note": ""
+  },
+  {
+    "hanzi": "啤酒",
+    "pinyin": "pí jiǔ",
+    "existing_mn": "шар айраг",
+    "english_reference": "beer",
+    "gemini_mn": "",
+    "review_note": ""
+  },
+  {
+    "hanzi": "票价",
+    "pinyin": "piào jià",
+    "existing_mn": "тасалбарын үнэ",
+    "english_reference": "ticket price",
+    "gemini_mn": "",
+    "review_note": ""
+  },
+  {
+    "hanzi": "评价",
+    "pinyin": "píng jià",
+    "existing_mn": "үнэлгээ",
+    "english_reference": "to evaluate; evaluation",
+    "gemini_mn": "",
+    "review_note": ""
+  },
+  {
+    "hanzi": "苹果",
+    "pinyin": "píng guǒ",
+    "existing_mn": "алим",
+    "english_reference": "apple",
+    "gemini_mn": "",
+    "review_note": ""
+  },
+  {
+    "hanzi": "破",
+    "pinyin": "pò",
+    "existing_mn": "эвдэрсэн, урагдсан",
+    "english_reference": "broken, torn, worn out",
+    "gemini_mn": "",
+    "review_note": ""
+  },
+  {
+    "hanzi": "破坏",
+    "pinyin": "pò huài",
+    "existing_mn": "сүйтгэх",
+    "english_reference": "to destroy, to damage",
+    "gemini_mn": "",
+    "review_note": ""
+  },
+  {
+    "hanzi": "普遍",
+    "pinyin": "pǔ biàn",
+    "existing_mn": "өргөн тархсан",
+    "english_reference": "universal, widespread",
+    "gemini_mn": "",
+    "review_note": ""
+  },
+  {
+    "hanzi": "普及",
+    "pinyin": "pǔ jí",
+    "existing_mn": "дэлгэрэх, түгээх",
+    "english_reference": "to popularize, widespread",
+    "gemini_mn": "",
+    "review_note": ""
+  },
+  {
+    "hanzi": "期",
+    "pinyin": "qī",
+    "existing_mn": "хугацаа, үе",
+    "english_reference": "period, issue",
+    "gemini_mn": "",
+    "review_note": ""
+  },
+  {
+    "hanzi": "齐",
+    "pinyin": "qí",
+    "existing_mn": "бүрэн, цуг, жигд",
+    "english_reference": "complete, even",
+    "gemini_mn": "",
+    "review_note": ""
+  },
+  {
+    "hanzi": "其次",
+    "pinyin": "qí cì",
+    "existing_mn": "дараа нь, хоёрдугаарт",
+    "english_reference": "next, secondly",
+    "gemini_mn": "",
+    "review_note": ""
+  },
+  {
+    "hanzi": "其实",
+    "pinyin": "qí shí",
+    "existing_mn": "үнэн хэрэгтээ",
+    "english_reference": "actually, in fact",
+    "gemini_mn": "",
+    "review_note": ""
+  },
+  {
+    "hanzi": "奇怪",
+    "pinyin": "qí guài",
+    "existing_mn": "сонин, хачин",
+    "english_reference": "strange, odd",
+    "gemini_mn": "",
+    "review_note": ""
+  },
+  {
+    "hanzi": "气候",
+    "pinyin": "qì hòu",
+    "existing_mn": "уур амьсгал",
+    "english_reference": "climate",
+    "gemini_mn": "",
+    "review_note": ""
+  },
+  {
+    "hanzi": "千万",
+    "pinyin": "qiān wàn",
+    "existing_mn": "заавал, ямар ч байсан",
+    "english_reference": "be sure to, by all means",
+    "gemini_mn": "",
+    "review_note": ""
+  },
+  {
+    "hanzi": "前后",
+    "pinyin": "qián hòu",
+    "existing_mn": "өмнөх хойно, орчим",
+    "english_reference": "around, before and after",
+    "gemini_mn": "",
+    "review_note": ""
+  },
+  {
+    "hanzi": "前进",
+    "pinyin": "qián jìn",
+    "existing_mn": "урагшлах",
+    "english_reference": "to advance, to go forward",
+    "gemini_mn": "",
+    "review_note": ""
+  },
+  {
+    "hanzi": "前面",
+    "pinyin": "qián miàn",
+    "existing_mn": "өмнө, урд",
+    "english_reference": "in front, ahead",
+    "gemini_mn": "",
+    "review_note": ""
+  },
+  {
+    "hanzi": "前往",
+    "pinyin": "qián wǎng",
+    "existing_mn": "явах, зүглэх",
+    "english_reference": "to go to, to head for",
+    "gemini_mn": "",
+    "review_note": ""
+  },
+  {
+    "hanzi": "强",
+    "pinyin": "qiáng",
+    "existing_mn": "хүчтэй, сайн",
+    "english_reference": "strong",
+    "gemini_mn": "",
+    "review_note": ""
+  },
+  {
+    "hanzi": "强大",
+    "pinyin": "qiáng dà",
+    "existing_mn": "хүчирхэг, хүчтэй",
+    "english_reference": "powerful, strong",
+    "gemini_mn": "",
+    "review_note": ""
+  },
+  {
+    "hanzi": "强调",
+    "pinyin": "qiáng diào",
+    "existing_mn": "онцлон хэлэх",
+    "english_reference": "to emphasize",
+    "gemini_mn": "",
+    "review_note": ""
+  },
+  {
+    "hanzi": "强烈",
+    "pinyin": "qiáng liè",
+    "existing_mn": "хүчтэй, ширүүн",
+    "english_reference": "strong, intense",
+    "gemini_mn": "",
+    "review_note": ""
+  },
+  {
+    "hanzi": "桥",
+    "pinyin": "qiáo",
+    "existing_mn": "гүүр",
+    "english_reference": "bridge",
+    "gemini_mn": "",
+    "review_note": ""
+  },
+  {
+    "hanzi": "巧",
+    "pinyin": "qiǎo",
+    "existing_mn": "гэнэт таарах, овсгоотой",
+    "english_reference": "skillful, coincidental",
+    "gemini_mn": "",
+    "review_note": ""
+  },
+  {
+    "hanzi": "亲",
+    "pinyin": "qīn",
+    "existing_mn": "төрсөн, ойр дотно, үнсэх",
+    "english_reference": "dear, relative, to kiss",
+    "gemini_mn": "",
+    "review_note": ""
+  },
+  {
+    "hanzi": "亲切",
+    "pinyin": "qīn qiè",
+    "existing_mn": "халуун дотно",
+    "english_reference": "kind, warm",
+    "gemini_mn": "",
+    "review_note": ""
+  },
+  {
+    "hanzi": "亲人",
+    "pinyin": "qīn rén",
+    "existing_mn": "төрөл садан, ойр дотны хүн",
+    "english_reference": "close relative",
+    "gemini_mn": "",
+    "review_note": ""
+  },
+  {
+    "hanzi": "亲自",
+    "pinyin": "qīn zì",
+    "existing_mn": "биечлэн",
+    "english_reference": "personally, in person",
+    "gemini_mn": "",
+    "review_note": ""
+  },
+  {
+    "hanzi": "情感",
+    "pinyin": "qíng gǎn",
+    "existing_mn": "сэтгэл хөдлөл, мэдрэмж",
+    "english_reference": "emotion, feeling",
+    "gemini_mn": "",
+    "review_note": ""
+  },
+  {
+    "hanzi": "情况",
+    "pinyin": "qíng kuàng",
+    "existing_mn": "нөхцөл байдал",
+    "english_reference": "situation, circumstances",
+    "gemini_mn": "",
+    "review_note": ""
+  },
+  {
+    "hanzi": "请教",
+    "pinyin": "qǐng jiào",
+    "existing_mn": "зөвлөгөө авах",
+    "english_reference": "to ask for advice",
+    "gemini_mn": "",
+    "review_note": ""
+  },
+  {
+    "hanzi": "庆祝",
+    "pinyin": "qìng zhù",
+    "existing_mn": "тэмдэглэх",
+    "english_reference": "to celebrate",
+    "gemini_mn": "",
+    "review_note": ""
+  },
+  {
+    "hanzi": "球迷",
+    "pinyin": "qiú mí",
+    "existing_mn": "хөл бөмбөгийн хөгжөөн дэмжигч",
+    "english_reference": "ball-game fan, football fan",
+    "gemini_mn": "",
+    "review_note": ""
+  },
+  {
+    "hanzi": "区",
+    "pinyin": "oū",
+    "existing_mn": "дүүрэг, бүс нутаг",
+    "english_reference": "district, area",
+    "gemini_mn": "",
+    "review_note": ""
+  },
+  {
+    "hanzi": "区别",
+    "pinyin": "qū bié",
+    "existing_mn": "ялгаа",
+    "english_reference": "difference, to distinguish",
+    "gemini_mn": "",
+    "review_note": ""
+  },
+  {
+    "hanzi": "取消",
+    "pinyin": "qǔ xiāo",
+    "existing_mn": "цуцлах",
+    "english_reference": "to cancel",
+    "gemini_mn": "",
+    "review_note": ""
+  },
+  {
+    "hanzi": "去世",
+    "pinyin": "qù shì",
+    "existing_mn": "нас барах",
+    "english_reference": "to pass away",
+    "gemini_mn": "",
+    "review_note": ""
+  },
+  {
+    "hanzi": "全场",
+    "pinyin": "quán chǎng",
+    "existing_mn": "бүх үзэгчид, талбай даяар",
+    "english_reference": "whole audience, whole venue",
+    "gemini_mn": "",
+    "review_note": ""
+  },
+  {
+    "hanzi": "全面",
+    "pinyin": "quán miàn",
+    "existing_mn": "цогц, бүх талын",
+    "english_reference": "comprehensive, all-around",
+    "gemini_mn": "",
+    "review_note": ""
+  },
+  {
+    "hanzi": "全球",
+    "pinyin": "quán qiú",
+    "existing_mn": "дэлхий нийтийн, глобал",
+    "english_reference": "global, worldwide",
+    "gemini_mn": "",
+    "review_note": ""
+  },
+  {
+    "hanzi": "缺",
+    "pinyin": "quē",
+    "existing_mn": "дутах, дутагдах",
+    "english_reference": "to lack, to be short of",
+    "gemini_mn": "",
+    "review_note": ""
+  },
+  {
+    "hanzi": "缺点",
+    "pinyin": "quē diǎn",
+    "existing_mn": "дутагдал",
+    "english_reference": "shortcoming, weakness",
+    "gemini_mn": "",
+    "review_note": ""
+  },
+  {
+    "hanzi": "缺少",
+    "pinyin": "quē shǎo",
+    "existing_mn": "дутах",
+    "english_reference": "to lack, to be short of",
+    "gemini_mn": "",
+    "review_note": ""
+  },
+  {
+    "hanzi": "确保",
+    "pinyin": "què bǎo",
+    "existing_mn": "баталгаажуулах",
+    "english_reference": "to ensure, to guarantee",
+    "gemini_mn": "",
+    "review_note": ""
+  },
+  {
+    "hanzi": "确定",
+    "pinyin": "què dìng",
+    "existing_mn": "тогтоох",
+    "english_reference": "to determine, definite",
+    "gemini_mn": "",
+    "review_note": ""
+  },
+  {
+    "hanzi": "确实",
+    "pinyin": "què shí",
+    "existing_mn": "үнэхээр",
+    "english_reference": "indeed, really, reliable",
+    "gemini_mn": "",
+    "review_note": ""
+  },
+  {
+    "hanzi": "裙子",
+    "pinyin": "qún zi",
+    "existing_mn": "юбка",
+    "english_reference": "skirt",
+    "gemini_mn": "",
+    "review_note": ""
+  },
+  {
+    "hanzi": "群",
+    "pinyin": "qún",
+    "existing_mn": "бүлэг, сүрэг",
+    "english_reference": "group, crowd, flock",
+    "gemini_mn": "",
+    "review_note": ""
+  },
+  {
+    "hanzi": "热爱",
+    "pinyin": "rè ài",
+    "existing_mn": "маш их хайрлах",
+    "english_reference": "to love dearly, to adore",
+    "gemini_mn": "",
+    "review_note": ""
+  },
+  {
+    "hanzi": "热烈",
+    "pinyin": "rè liè",
+    "existing_mn": "халуун сэтгэлтэй",
+    "english_reference": "warm, enthusiastic",
+    "gemini_mn": "",
+    "review_note": ""
+  },
+  {
+    "hanzi": "人才",
+    "pinyin": "rén cái",
+    "existing_mn": "авьяастан",
+    "english_reference": "talent, talented person",
+    "gemini_mn": "",
+    "review_note": ""
+  },
+  {
+    "hanzi": "人工",
+    "pinyin": "rén gōng",
+    "existing_mn": "хиймэл, гар хөдөлмөр",
+    "english_reference": "artificial, manual",
+    "gemini_mn": "",
+    "review_note": ""
+  },
+  {
+    "hanzi": "人类",
+    "pinyin": "rén lèi",
+    "existing_mn": "хүн төрөлхтөн",
+    "english_reference": "humanity, mankind",
+    "gemini_mn": "",
+    "review_note": ""
+  },
+  {
+    "hanzi": "人民",
+    "pinyin": "rén mín",
+    "existing_mn": "ард түмэн",
+    "english_reference": "the people",
+    "gemini_mn": "",
+    "review_note": ""
+  },
+  {
+    "hanzi": "人民币",
+    "pinyin": "rén mín bì",
+    "existing_mn": "жэньминьби (юань)",
+    "english_reference": "Renminbi, Chinese yuan",
+    "gemini_mn": "",
+    "review_note": ""
+  },
+  {
+    "hanzi": "人群",
+    "pinyin": "rén qún",
+    "existing_mn": "олон хүн, хүмүүсийн цуглаан",
+    "english_reference": "crowd",
+    "gemini_mn": "",
+    "review_note": ""
+  },
+  {
+    "hanzi": "人生",
+    "pinyin": "rén shēng",
+    "existing_mn": "хүний амьдрал",
+    "english_reference": "life (of a person)",
+    "gemini_mn": "",
+    "review_note": ""
+  },
+  {
+    "hanzi": "人员",
+    "pinyin": "rén yuán",
+    "existing_mn": "ажилтан",
+    "english_reference": "staff, personnel",
+    "gemini_mn": "",
+    "review_note": ""
+  },
+  {
+    "hanzi": "认出",
+    "pinyin": "rèn chū",
+    "existing_mn": "таньж олох",
+    "english_reference": "to recognize",
+    "gemini_mn": "",
+    "review_note": ""
+  },
+  {
+    "hanzi": "认得",
+    "pinyin": "rèn de",
+    "existing_mn": "таних, мэдэх",
+    "english_reference": "to recognize, to know",
+    "gemini_mn": "",
+    "review_note": ""
+  },
+  {
+    "hanzi": "认可",
+    "pinyin": "rèn kě",
+    "existing_mn": "хүлээн зөвшөөрөх",
+    "english_reference": "to approve, approval",
+    "gemini_mn": "",
+    "review_note": ""
+  },
+  {
+    "hanzi": "任",
+    "pinyin": "rén",
+    "existing_mn": "томилох, үүрэг",
+    "english_reference": "to appoint, duty",
+    "gemini_mn": "",
+    "review_note": ""
+  },
+  {
+    "hanzi": "任何",
+    "pinyin": "rèn hé",
+    "existing_mn": "ямар ч",
+    "english_reference": "any, whichever",
+    "gemini_mn": "",
+    "review_note": ""
+  },
+  {
+    "hanzi": "任务",
+    "pinyin": "rèn wu",
+    "existing_mn": "даалгавар",
+    "english_reference": "task, mission, assignment",
+    "gemini_mn": "",
+    "review_note": ""
+  },
+  {
+    "hanzi": "仍",
+    "pinyin": "réng",
+    "existing_mn": "хэвээр, мөн л",
+    "english_reference": "still, yet",
+    "gemini_mn": "",
+    "review_note": ""
+  },
+  {
+    "hanzi": "仍然",
+    "pinyin": "réng rán",
+    "existing_mn": "хэвээр",
+    "english_reference": "still, as before",
+    "gemini_mn": "",
+    "review_note": ""
+  },
+  {
+    "hanzi": "日常",
+    "pinyin": "rì cháng",
+    "existing_mn": "өдөр тутмын",
+    "english_reference": "daily, everyday",
+    "gemini_mn": "",
+    "review_note": ""
+  },
+  {
+    "hanzi": "容易",
+    "pinyin": "róng yì",
+    "existing_mn": "хялбар",
+    "english_reference": "easy",
+    "gemini_mn": "",
+    "review_note": ""
+  },
+  {
+    "hanzi": "如何",
+    "pinyin": "rú hé",
+    "existing_mn": "яаж, ямар",
+    "english_reference": "how, in what way",
+    "gemini_mn": "",
+    "review_note": ""
+  },
+  {
+    "hanzi": "散步",
+    "pinyin": "sàn bù",
+    "existing_mn": "зугаалах",
+    "english_reference": "to take a walk",
+    "gemini_mn": "",
+    "review_note": ""
+  },
+  {
+    "hanzi": "沙发",
+    "pinyin": "shā fā",
+    "existing_mn": "буйдан",
+    "english_reference": "sofa",
+    "gemini_mn": "",
+    "review_note": ""
+  },
+  {
+    "hanzi": "沙子",
+    "pinyin": "shā zi",
+    "existing_mn": "элс",
+    "english_reference": "sand",
+    "gemini_mn": "",
+    "review_note": ""
+  },
+  {
+    "hanzi": "伤",
+    "pinyin": "shāng",
+    "existing_mn": "гэмтэх, шарх",
+    "english_reference": "to hurt, wound",
+    "gemini_mn": "",
+    "review_note": ""
+  },
+  {
+    "hanzi": "伤心",
+    "pinyin": "shāng xīn",
+    "existing_mn": "гунигтай",
+    "english_reference": "sad, heartbroken",
+    "gemini_mn": "",
+    "review_note": ""
+  },
+  {
+    "hanzi": "商品",
+    "pinyin": "shāng pǐn",
+    "existing_mn": "бараа",
+    "english_reference": "goods, commodity",
+    "gemini_mn": "",
+    "review_note": ""
+  },
+  {
+    "hanzi": "商业",
+    "pinyin": "shāng yè",
+    "existing_mn": "худалдаа, бизнес",
+    "english_reference": "commerce, business",
+    "gemini_mn": "",
+    "review_note": ""
+  },
+  {
+    "hanzi": "上来",
+    "pinyin": "shàng lái",
+    "existing_mn": "дээш гарч ирэх",
+    "english_reference": "to come up",
+    "gemini_mn": "",
+    "review_note": ""
+  },
+  {
+    "hanzi": "上面",
+    "pinyin": "shàng miàn",
+    "existing_mn": "дээр, дээд тал",
+    "english_reference": "above, on top",
+    "gemini_mn": "",
+    "review_note": ""
+  },
+  {
+    "hanzi": "上去",
+    "pinyin": "shàng qù",
+    "existing_mn": "дээш гарах",
+    "english_reference": "to go up",
+    "gemini_mn": "",
+    "review_note": ""
+  },
+  {
+    "hanzi": "上升",
+    "pinyin": "shàng shēng",
+    "existing_mn": "дээшлэх, өсөх",
+    "english_reference": "to rise",
+    "gemini_mn": "",
+    "review_note": ""
+  },
+  {
+    "hanzi": "上衣",
+    "pinyin": "shàng yī",
+    "existing_mn": "дээл, дээд хувцас",
+    "english_reference": "jacket, upper garment",
+    "gemini_mn": "",
+    "review_note": ""
+  },
+  {
+    "hanzi": "设备",
+    "pinyin": "shè bèi",
+    "existing_mn": "тоног төхөөрөмж",
+    "english_reference": "equipment, facilities",
+    "gemini_mn": "",
+    "review_note": ""
+  },
+  {
+    "hanzi": "设计",
+    "pinyin": "shè jì",
+    "existing_mn": "дизайн, зохион бүтээх",
+    "english_reference": "to design, design",
+    "gemini_mn": "",
+    "review_note": ""
+  },
+  {
+    "hanzi": "设立",
+    "pinyin": "shè lì",
+    "existing_mn": "байгуулах",
+    "english_reference": "to set up, to establish",
+    "gemini_mn": "",
+    "review_note": ""
+  },
+  {
+    "hanzi": "社会",
+    "pinyin": "shè huì",
+    "existing_mn": "нийгэм",
+    "english_reference": "society",
+    "gemini_mn": "",
+    "review_note": ""
+  },
+  {
+    "hanzi": "身份证",
+    "pinyin": "shēn fèn zhèng",
+    "existing_mn": "иргэний үнэмлэх",
+    "english_reference": "ID card",
+    "gemini_mn": "",
+    "review_note": ""
+  },
+  {
+    "hanzi": "深",
+    "pinyin": "shēn",
+    "existing_mn": "гүн",
+    "english_reference": "deep",
+    "gemini_mn": "",
+    "review_note": ""
+  },
+  {
+    "hanzi": "深刻",
+    "pinyin": "shēn kè",
+    "existing_mn": "гүнзгий",
+    "english_reference": "profound, deep",
+    "gemini_mn": "",
+    "review_note": ""
+  },
+  {
+    "hanzi": "深入",
+    "pinyin": "shēn rù",
+    "existing_mn": "гүнзгийрэх, нэвтрэх",
+    "english_reference": "to go deep, thorough",
+    "gemini_mn": "",
+    "review_note": ""
+  },
+  {
+    "hanzi": "升",
+    "pinyin": "shēng",
+    "existing_mn": "дээшлэх",
+    "english_reference": "to rise, to ascend",
+    "gemini_mn": "",
+    "review_note": ""
+  },
+  {
+    "hanzi": "生产",
+    "pinyin": "shēng chǎn",
+    "existing_mn": "үйлдвэрлэх",
+    "english_reference": "to produce, to manufacture",
+    "gemini_mn": "",
+    "review_note": ""
+  },
+  {
+    "hanzi": "生存",
+    "pinyin": "shēng cún",
+    "existing_mn": "оршин тогтнох",
+    "english_reference": "to survive, to exist",
+    "gemini_mn": "",
+    "review_note": ""
+  },
+  {
+    "hanzi": "生动",
+    "pinyin": "shēng dòng",
+    "existing_mn": "амьд, тод",
+    "english_reference": "vivid, lively",
+    "gemini_mn": "",
+    "review_note": ""
+  },
+  {
+    "hanzi": "生命",
+    "pinyin": "shēng mìng",
+    "existing_mn": "амьдрал, нас",
+    "english_reference": "life, living being",
+    "gemini_mn": "",
+    "review_note": ""
+  },
+  {
+    "hanzi": "生意",
+    "pinyin": "shēng yì",
+    "existing_mn": "бизнес, худалдаа",
+    "english_reference": "business, trade",
+    "gemini_mn": "",
+    "review_note": ""
+  },
+  {
+    "hanzi": "生长",
+    "pinyin": "shēng zhǎng",
+    "existing_mn": "ургах, өсөх",
+    "english_reference": "to grow",
+    "gemini_mn": "",
+    "review_note": ""
+  },
+  {
+    "hanzi": "声明",
+    "pinyin": "shēng míng",
+    "existing_mn": "мэдэгдэл",
+    "english_reference": "statement, to declare",
+    "gemini_mn": "",
+    "review_note": ""
+  },
+  {
+    "hanzi": "胜",
+    "pinyin": "shèng",
+    "existing_mn": "ялах, ялалт",
+    "english_reference": "to win, victory",
+    "gemini_mn": "",
+    "review_note": ""
+  },
+  {
+    "hanzi": "胜利",
+    "pinyin": "shèng lì",
+    "existing_mn": "ялалт",
+    "english_reference": "victory",
+    "gemini_mn": "",
+    "review_note": ""
+  },
+  {
+    "hanzi": "失去",
+    "pinyin": "shī qù",
+    "existing_mn": "алдах",
+    "english_reference": "to lose",
+    "gemini_mn": "",
+    "review_note": ""
+  },
+  {
+    "hanzi": "石头",
+    "pinyin": "shí tou",
+    "existing_mn": "чулуу",
+    "english_reference": "stone, rock",
+    "gemini_mn": "",
+    "review_note": ""
+  },
+  {
+    "hanzi": "石油",
+    "pinyin": "shí yóu",
+    "existing_mn": "газрын тос",
+    "english_reference": "petroleum, oil",
+    "gemini_mn": "",
+    "review_note": ""
+  },
+  {
+    "hanzi": "时",
+    "pinyin": "shí",
+    "existing_mn": "цаг, үе",
+    "english_reference": "time, when",
+    "gemini_mn": "",
+    "review_note": ""
+  },
+  {
+    "hanzi": "时代",
+    "pinyin": "shí dài",
+    "existing_mn": "эрин үе",
+    "english_reference": "era, age",
+    "gemini_mn": "",
+    "review_note": ""
+  },
+  {
+    "hanzi": "时刻",
+    "pinyin": "shí kè",
+    "existing_mn": "агшин",
+    "english_reference": "moment, instant",
+    "gemini_mn": "",
+    "review_note": ""
+  },
+  {
+    "hanzi": "实际上",
+    "pinyin": "shí jì shàng",
+    "existing_mn": "үнэндээ, бодит байдалд",
+    "english_reference": "in fact, actually",
+    "gemini_mn": "",
+    "review_note": ""
+  },
+  {
+    "hanzi": "实力",
+    "pinyin": "shí lì",
+    "existing_mn": "хүч чадал, чадавх",
+    "english_reference": "strength, real ability",
+    "gemini_mn": "",
+    "review_note": ""
+  },
+  {
+    "hanzi": "实行",
+    "pinyin": "shí xíng",
+    "existing_mn": "хэрэгжүүлэх",
+    "english_reference": "to carry out, to implement",
+    "gemini_mn": "",
+    "review_note": ""
+  },
+  {
+    "hanzi": "实验",
+    "pinyin": "shí yàn",
+    "existing_mn": "туршилт",
+    "english_reference": "experiment",
+    "gemini_mn": "",
+    "review_note": ""
+  },
+  {
+    "hanzi": "实验室",
+    "pinyin": "shí yàn shì",
+    "existing_mn": "лаборатори",
+    "english_reference": "laboratory",
+    "gemini_mn": "",
+    "review_note": ""
+  },
+  {
+    "hanzi": "食品",
+    "pinyin": "shí pǐn",
+    "existing_mn": "хүнс",
+    "english_reference": "food, foodstuff",
+    "gemini_mn": "",
+    "review_note": ""
+  },
+  {
+    "hanzi": "使",
+    "pinyin": "shǐ",
+    "existing_mn": "болгох, хэрэглэх",
+    "english_reference": "to make, to cause; to use",
+    "gemini_mn": "",
+    "review_note": ""
+  },
+  {
+    "hanzi": "始终",
+    "pinyin": "shǐ zhōng",
+    "existing_mn": "үргэлж, эхнээс нь дуустал",
+    "english_reference": "all along, from start to finish",
+    "gemini_mn": "",
+    "review_note": ""
+  },
+  {
+    "hanzi": "世纪",
+    "pinyin": "shì jì",
+    "existing_mn": "зуун, зуун жил",
+    "english_reference": "century",
+    "gemini_mn": "",
+    "review_note": ""
+  },
+  {
+    "hanzi": "世界",
+    "pinyin": "shì jiè",
+    "existing_mn": "дэлхий",
+    "english_reference": "world",
+    "gemini_mn": "",
+    "review_note": ""
+  },
+  {
+    "hanzi": "世界杯",
+    "pinyin": "shì jiè bēi",
+    "existing_mn": "дэлхийн цом",
+    "english_reference": "World Cup",
+    "gemini_mn": "",
+    "review_note": ""
+  },
+  {
+    "hanzi": "市场",
+    "pinyin": "shì chǎng",
+    "existing_mn": "зах зээл",
+    "english_reference": "market",
+    "gemini_mn": "",
+    "review_note": ""
+  },
+  {
+    "hanzi": "事故",
+    "pinyin": "shì gù",
+    "existing_mn": "осол",
+    "english_reference": "accident",
+    "gemini_mn": "",
+    "review_note": ""
+  },
+  {
+    "hanzi": "事件",
+    "pinyin": "shì jiàn",
+    "existing_mn": "үйл явдал, тохиолдол",
+    "english_reference": "event, incident",
+    "gemini_mn": "",
+    "review_note": ""
+  },
+  {
+    "hanzi": "事实",
+    "pinyin": "shì shí",
+    "existing_mn": "баримт",
+    "english_reference": "fact",
+    "gemini_mn": "",
+    "review_note": ""
+  },
+  {
+    "hanzi": "事实上",
+    "pinyin": "shì shí shàng",
+    "existing_mn": "үнэндээ",
+    "english_reference": "in fact, actually",
+    "gemini_mn": "",
+    "review_note": ""
+  },
+  {
+    "hanzi": "事业",
+    "pinyin": "shì yè",
+    "existing_mn": "үйл хэрэг, ажил хэрэг",
+    "english_reference": "undertaking, career, enterprise",
+    "gemini_mn": "",
+    "review_note": ""
+  },
+  {
+    "hanzi": "试题",
+    "pinyin": "shì tí",
+    "existing_mn": "шалгалтын асуулт",
+    "english_reference": "exam question",
+    "gemini_mn": "",
+    "review_note": ""
+  },
+  {
+    "hanzi": "试验",
+    "pinyin": "shì yàn",
+    "existing_mn": "туршилт, туршиж үзэх",
+    "english_reference": "experiment, test, to test",
+    "gemini_mn": "",
+    "review_note": ""
+  },
+  {
+    "hanzi": "室",
+    "pinyin": "shì",
+    "existing_mn": "өрөө",
+    "english_reference": "room",
+    "gemini_mn": "",
+    "review_note": ""
+  },
+  {
+    "hanzi": "适合",
+    "pinyin": "shì hé",
+    "existing_mn": "тохирох",
+    "english_reference": "to suit, to fit",
+    "gemini_mn": "",
+    "review_note": ""
+  },
+  {
+    "hanzi": "适应",
+    "pinyin": "shì yìng",
+    "existing_mn": "дасан зохицох",
+    "english_reference": "to adapt, to adjust",
+    "gemini_mn": "",
+    "review_note": ""
+  },
+  {
+    "hanzi": "适用",
+    "pinyin": "shì yòng",
+    "existing_mn": "хэрэглэхэд тохиромжтой, хамаарах",
+    "english_reference": "to be applicable",
+    "gemini_mn": "",
+    "review_note": ""
+  },
+  {
+    "hanzi": "收费",
+    "pinyin": "shōu fèi",
+    "existing_mn": "төлбөр авах",
+    "english_reference": "to charge a fee",
+    "gemini_mn": "",
+    "review_note": ""
+  },
+  {
+    "hanzi": "收看",
+    "pinyin": "shōu kàn",
+    "existing_mn": "телевиз үзэх",
+    "english_reference": "to watch (TV)",
+    "gemini_mn": "",
+    "review_note": ""
+  },
+  {
+    "hanzi": "收听",
+    "pinyin": "shōu tīng",
+    "existing_mn": "радио сонсох",
+    "english_reference": "to listen to (radio)",
+    "gemini_mn": "",
+    "review_note": ""
+  },
+  {
+    "hanzi": "收音机",
+    "pinyin": "shōu yīn jī",
+    "existing_mn": "радио",
+    "english_reference": "radio",
+    "gemini_mn": "",
+    "review_note": ""
+  },
+  {
+    "hanzi": "手续",
+    "pinyin": "shǒu xù",
+    "existing_mn": "журам, албан ёсны үйл явц",
+    "english_reference": "procedure, formalities",
+    "gemini_mn": "",
+    "review_note": ""
+  },
+  {
+    "hanzi": "手指",
+    "pinyin": "shǒu zhǐ",
+    "existing_mn": "хуруу",
+    "english_reference": "finger",
+    "gemini_mn": "",
+    "review_note": ""
+  },
+  {
+    "hanzi": "首都",
+    "pinyin": "shǒu dū",
+    "existing_mn": "нийслэл",
+    "english_reference": "capital city",
+    "gemini_mn": "",
+    "review_note": ""
+  },
+  {
+    "hanzi": "首先",
+    "pinyin": "shǒu xiān",
+    "existing_mn": "юуны өмнө",
+    "english_reference": "first of all",
+    "gemini_mn": "",
+    "review_note": ""
+  },
+  {
+    "hanzi": "受",
+    "pinyin": "shòu",
+    "existing_mn": "хүлээн авах, нэрвэгдэх",
+    "english_reference": "to receive, to suffer",
+    "gemini_mn": "",
+    "review_note": ""
+  },
+  {
+    "hanzi": "受伤",
+    "pinyin": "shòu shāng",
+    "existing_mn": "бэртэх",
+    "english_reference": "to be injured",
+    "gemini_mn": "",
+    "review_note": ""
+  },
+  {
+    "hanzi": "书架",
+    "pinyin": "shū jià",
+    "existing_mn": "номын тавиур",
+    "english_reference": "bookshelf",
+    "gemini_mn": "",
+    "review_note": ""
+  },
+  {
+    "hanzi": "输",
+    "pinyin": "shū",
+    "existing_mn": "ялагдах",
+    "english_reference": "to lose",
+    "gemini_mn": "",
+    "review_note": ""
+  },
+  {
+    "hanzi": "输入",
+    "pinyin": "shū rù",
+    "existing_mn": "оруулах",
+    "english_reference": "to input, to enter",
+    "gemini_mn": "",
+    "review_note": ""
+  },
+  {
+    "hanzi": "熟人",
+    "pinyin": "shú rén",
+    "existing_mn": "танил, мэддэг хүн",
+    "english_reference": "acquaintance",
+    "gemini_mn": "",
+    "review_note": ""
+  },
+  {
+    "hanzi": "属",
+    "pinyin": "shǔ",
+    "existing_mn": "харьяалагдах, төрөл",
+    "english_reference": "to belong to, category",
+    "gemini_mn": "",
+    "review_note": ""
+  },
+  {
+    "hanzi": "属于",
+    "pinyin": "shǔ yú",
+    "existing_mn": "харьяалагдах",
+    "english_reference": "to belong to",
+    "gemini_mn": "",
+    "review_note": ""
+  },
+  {
+    "hanzi": "束",
+    "pinyin": "shù",
+    "existing_mn": "боодол, боох",
+    "english_reference": "bundle, to tie (measure word)",
+    "gemini_mn": "",
+    "review_note": ""
+  },
+  {
+    "hanzi": "数量",
+    "pinyin": "shù liàng",
+    "existing_mn": "тоо хэмжээ",
+    "english_reference": "quantity, amount",
+    "gemini_mn": "",
+    "review_note": ""
+  },
+  {
+    "hanzi": "双",
+    "pinyin": "shuāng",
+    "existing_mn": "хос",
+    "english_reference": "pair (measure word)",
+    "gemini_mn": "",
+    "review_note": ""
+  },
+  {
+    "hanzi": "双方",
+    "pinyin": "shuāng fāng",
+    "existing_mn": "хоёр тал",
+    "english_reference": "both sides, both parties",
+    "gemini_mn": "",
+    "review_note": ""
+  },
+  {
+    "hanzi": "思想",
+    "pinyin": "sī xiǎng",
+    "existing_mn": "үзэл санаа",
+    "english_reference": "thought, ideology",
+    "gemini_mn": "",
+    "review_note": ""
+  },
+  {
+    "hanzi": "死",
+    "pinyin": "sǐ",
+    "existing_mn": "үхэх",
+    "english_reference": "to die",
+    "gemini_mn": "",
+    "review_note": ""
+  },
+  {
+    "hanzi": "速度",
+    "pinyin": "sù dù",
+    "existing_mn": "хурд",
+    "english_reference": "speed",
+    "gemini_mn": "",
+    "review_note": ""
+  },
+  {
+    "hanzi": "随",
+    "pinyin": "suí",
+    "existing_mn": "дагах (овог)",
+    "english_reference": "to follow, surname Sui",
+    "gemini_mn": "",
+    "review_note": ""
+  },
+  {
+    "hanzi": "所",
+    "pinyin": "suǒ",
+    "existing_mn": "газар, байр (тоологч)",
+    "english_reference": "place, house (measure word)",
+    "gemini_mn": "",
+    "review_note": ""
+  },
+  {
+    "hanzi": "所长",
+    "pinyin": "suǒ cháng",
+    "existing_mn": "давуу тал, мэргэшил",
+    "english_reference": "strong point, forte",
+    "gemini_mn": "",
+    "review_note": ""
+  },
+  {
+    "hanzi": "台",
+    "pinyin": "tái",
+    "existing_mn": "ширхэг (машин, тайз)",
+    "english_reference": "(measure word for machines, stages)",
+    "gemini_mn": "",
+    "review_note": ""
+  },
+  {
+    "hanzi": "谈",
+    "pinyin": "tán",
+    "existing_mn": "ярилцах",
+    "english_reference": "to talk, to discuss",
+    "gemini_mn": "",
+    "review_note": ""
+  },
+  {
+    "hanzi": "谈话",
+    "pinyin": "tán huà",
+    "existing_mn": "ярилцах, яриа",
+    "english_reference": "to talk, conversation",
+    "gemini_mn": "",
+    "review_note": ""
+  },
+  {
+    "hanzi": "谈判",
+    "pinyin": "tán pàn",
+    "existing_mn": "хэлэлцээр",
+    "english_reference": "to negotiate, negotiation",
+    "gemini_mn": "",
+    "review_note": ""
+  },
+  {
+    "hanzi": "汤",
+    "pinyin": "tāng",
+    "existing_mn": "шөл",
+    "english_reference": "soup",
+    "gemini_mn": "",
+    "review_note": ""
+  },
+  {
+    "hanzi": "糖",
+    "pinyin": "táng",
+    "existing_mn": "чихэр",
+    "english_reference": "sugar, candy",
+    "gemini_mn": "",
+    "review_note": ""
+  },
+  {
+    "hanzi": "特色",
+    "pinyin": "tè sè",
+    "existing_mn": "онцлог",
+    "english_reference": "characteristic, distinctive feature",
+    "gemini_mn": "",
+    "review_note": ""
+  },
+  {
+    "hanzi": "提前",
+    "pinyin": "tí qián",
+    "existing_mn": "урьдчилан",
+    "english_reference": "in advance, ahead of time",
+    "gemini_mn": "",
+    "review_note": ""
+  },
+  {
+    "hanzi": "提问",
+    "pinyin": "tí wèn",
+    "existing_mn": "асуулт тавих",
+    "english_reference": "to ask a question",
+    "gemini_mn": "",
+    "review_note": ""
+  },
+  {
+    "hanzi": "题目",
+    "pinyin": "tí mù",
+    "existing_mn": "сэдэв, асуулт",
+    "english_reference": "topic, question, title",
+    "gemini_mn": "",
+    "review_note": ""
+  },
+  {
+    "hanzi": "体会",
+    "pinyin": "tǐ huì",
+    "existing_mn": "мэдрэх, ойлгох",
+    "english_reference": "to experience, to appreciate",
+    "gemini_mn": "",
+    "review_note": ""
+  },
+  {
+    "hanzi": "体现",
+    "pinyin": "tǐ xiàn",
+    "existing_mn": "тусгах",
+    "english_reference": "to embody, to reflect",
+    "gemini_mn": "",
+    "review_note": ""
+  },
+  {
+    "hanzi": "体验",
+    "pinyin": "tǐ yàn",
+    "existing_mn": "туршлага",
+    "english_reference": "to experience (firsthand)",
+    "gemini_mn": "",
+    "review_note": ""
+  },
+  {
+    "hanzi": "天空",
+    "pinyin": "tiān kōng",
+    "existing_mn": "тэнгэр",
+    "english_reference": "sky",
+    "gemini_mn": "",
+    "review_note": ""
+  },
+  {
+    "hanzi": "甜",
+    "pinyin": "tián",
+    "existing_mn": "чихэрлэг",
+    "english_reference": "sweet",
+    "gemini_mn": "",
+    "review_note": ""
+  },
+  {
+    "hanzi": "跳",
+    "pinyin": "tiào",
+    "existing_mn": "үсрэх",
+    "english_reference": "to jump",
+    "gemini_mn": "",
+    "review_note": ""
+  },
+  {
+    "hanzi": "跳高",
+    "pinyin": "tiào gāo",
+    "existing_mn": "өндөр харайлт",
+    "english_reference": "high jump",
+    "gemini_mn": "",
+    "review_note": ""
+  },
+  {
+    "hanzi": "跳舞",
+    "pinyin": "tiào wǔ",
+    "existing_mn": "бүжиглэх",
+    "english_reference": "to dance",
+    "gemini_mn": "",
+    "review_note": ""
+  },
+  {
+    "hanzi": "跳远",
+    "pinyin": "tiào yuǎn",
+    "existing_mn": "холын харайлт",
+    "english_reference": "long jump",
+    "gemini_mn": "",
+    "review_note": ""
+  },
+  {
+    "hanzi": "铁",
+    "pinyin": "tiě",
+    "existing_mn": "төмөр (овог)",
+    "english_reference": "iron",
+    "gemini_mn": "",
+    "review_note": ""
+  },
+  {
+    "hanzi": "铁路",
+    "pinyin": "tiě lù",
+    "existing_mn": "төмөр зам",
+    "english_reference": "railway",
+    "gemini_mn": "",
+    "review_note": ""
+  },
+  {
+    "hanzi": "听力",
+    "pinyin": "tīng lì",
+    "existing_mn": "сонсгол",
+    "english_reference": "hearing, listening skill",
+    "gemini_mn": "",
+    "review_note": ""
+  },
+  {
+    "hanzi": "听众",
+    "pinyin": "tīng zhòng",
+    "existing_mn": "сонсогчид",
+    "english_reference": "audience, listeners",
+    "gemini_mn": "",
+    "review_note": ""
+  },
+  {
+    "hanzi": "停止",
+    "pinyin": "tíng zhǐ",
+    "existing_mn": "зогсоох",
+    "english_reference": "to stop, to cease",
+    "gemini_mn": "",
+    "review_note": ""
+  },
+  {
+    "hanzi": "通常",
+    "pinyin": "tōng cháng",
+    "existing_mn": "ихэвчлэн",
+    "english_reference": "usually, normally",
+    "gemini_mn": "",
+    "review_note": ""
+  },
+  {
+    "hanzi": "通信",
+    "pinyin": "tōng xìn",
+    "existing_mn": "захидал харилцаа, холбоо",
+    "english_reference": "to correspond, communication",
+    "gemini_mn": "",
+    "review_note": ""
+  },
+  {
+    "hanzi": "同意",
+    "pinyin": "tóng yì",
+    "existing_mn": "зөвшөөрөх",
+    "english_reference": "to agree",
+    "gemini_mn": "",
+    "review_note": ""
+  },
+  {
+    "hanzi": "痛",
+    "pinyin": "tòng",
+    "existing_mn": "өвдөх, шаналах",
+    "english_reference": "pain, to ache",
+    "gemini_mn": "",
+    "review_note": ""
+  },
+  {
+    "hanzi": "痛苦",
+    "pinyin": "tòng kǔ",
+    "existing_mn": "зовлон, шаналал",
+    "english_reference": "pain, suffering",
+    "gemini_mn": "",
+    "review_note": ""
+  },
+  {
+    "hanzi": "头脑",
+    "pinyin": "tóu nǎo",
+    "existing_mn": "ухаан, тархи",
+    "english_reference": "brain, mind",
+    "gemini_mn": "",
+    "review_note": ""
+  },
+  {
+    "hanzi": "突出",
+    "pinyin": "tū chū",
+    "existing_mn": "онцлох, тод",
+    "english_reference": "prominent, to highlight",
+    "gemini_mn": "",
+    "review_note": ""
+  },
+  {
+    "hanzi": "突然",
+    "pinyin": "tū rán",
+    "existing_mn": "гэнэт",
+    "english_reference": "suddenly",
+    "gemini_mn": "",
+    "review_note": ""
+  },
+  {
+    "hanzi": "图",
+    "pinyin": "tú",
+    "existing_mn": "зураг, диаграм",
+    "english_reference": "picture, diagram",
+    "gemini_mn": "",
+    "review_note": ""
+  },
+  {
+    "hanzi": "图画",
+    "pinyin": "tú huà",
+    "existing_mn": "зураг",
+    "english_reference": "drawing, picture",
+    "gemini_mn": "",
+    "review_note": ""
+  },
+  {
+    "hanzi": "土",
+    "pinyin": "tǔ",
+    "existing_mn": "шороо, уугуул",
+    "english_reference": "earth, soil, local",
+    "gemini_mn": "",
+    "review_note": ""
+  },
+  {
+    "hanzi": "团",
+    "pinyin": "tuán",
+    "existing_mn": "бүлэг, бөөгнөрөл",
+    "english_reference": "group, lump, ball",
+    "gemini_mn": "",
+    "review_note": ""
+  },
+  {
+    "hanzi": "团结",
+    "pinyin": "tuán jié",
+    "existing_mn": "нэгдэх, эв нэгдэл",
+    "english_reference": "to unite; unity",
+    "gemini_mn": "",
+    "review_note": ""
+  },
+  {
+    "hanzi": "团体",
+    "pinyin": "tuán tǐ",
+    "existing_mn": "нийгэмлэг, баг",
+    "english_reference": "group, organization",
+    "gemini_mn": "",
+    "review_note": ""
+  },
+  {
+    "hanzi": "推动",
+    "pinyin": "tuī dòng",
+    "existing_mn": "түлхэх, дэмжих",
+    "english_reference": "to promote, to push forward",
+    "gemini_mn": "",
+    "review_note": ""
+  },
+  {
+    "hanzi": "推广",
+    "pinyin": "tuī guǎng",
+    "existing_mn": "сурталчлан дэлгэрүүлэх",
+    "english_reference": "to promote, to popularize",
+    "gemini_mn": "",
+    "review_note": ""
+  },
+  {
+    "hanzi": "推进",
+    "pinyin": "tuī jìn",
+    "existing_mn": "урагшлуулах",
+    "english_reference": "to push forward, to advance",
+    "gemini_mn": "",
+    "review_note": ""
+  },
+  {
+    "hanzi": "推开",
+    "pinyin": "tuī kāi",
+    "existing_mn": "түлхэн нээх",
+    "english_reference": "to push open",
+    "gemini_mn": "",
+    "review_note": ""
+  },
+  {
+    "hanzi": "退",
+    "pinyin": "tuì",
+    "existing_mn": "ухрах, буцаах",
+    "english_reference": "to retreat, to return",
+    "gemini_mn": "",
+    "review_note": ""
+  },
+  {
+    "hanzi": "退出",
+    "pinyin": "tuì chū",
+    "existing_mn": "гарах, татгалзах",
+    "english_reference": "to withdraw, to quit",
+    "gemini_mn": "",
+    "review_note": ""
+  },
+  {
+    "hanzi": "退休",
+    "pinyin": "tuì xiū",
+    "existing_mn": "тэтгэвэрт гарах",
+    "english_reference": "to retire",
+    "gemini_mn": "",
+    "review_note": ""
+  },
+  {
+    "hanzi": "外交",
+    "pinyin": "wài jiāo",
+    "existing_mn": "гадаад харилцаа",
+    "english_reference": "diplomacy, foreign affairs",
+    "gemini_mn": "",
+    "review_note": ""
+  },
+  {
+    "hanzi": "外面",
+    "pinyin": "wài miàn",
+    "existing_mn": "гадна, гадаа",
+    "english_reference": "outside",
+    "gemini_mn": "",
+    "review_note": ""
+  },
+  {
+    "hanzi": "外文",
+    "pinyin": "wài wén",
+    "existing_mn": "гадаад хэл (бичгийн)",
+    "english_reference": "foreign language",
+    "gemini_mn": "",
+    "review_note": ""
+  },
+  {
+    "hanzi": "完美",
+    "pinyin": "wán měi",
+    "existing_mn": "төгс",
+    "english_reference": "perfect",
+    "gemini_mn": "",
+    "review_note": ""
+  },
+  {
+    "hanzi": "完善",
+    "pinyin": "wán shàn",
+    "existing_mn": "төгөлдөржүүлэх",
+    "english_reference": "to perfect, complete",
+    "gemini_mn": "",
+    "review_note": ""
+  },
+  {
+    "hanzi": "完整",
+    "pinyin": "wán zhěng",
+    "existing_mn": "бүрэн бүтэн",
+    "english_reference": "complete, intact",
+    "gemini_mn": "",
+    "review_note": ""
+  },
+  {
+    "hanzi": "玩具",
+    "pinyin": "wán jù",
+    "existing_mn": "тоглоом",
+    "english_reference": "toy",
+    "gemini_mn": "",
+    "review_note": ""
+  },
+  {
+    "hanzi": "往往",
+    "pinyin": "wǎng wǎng",
+    "existing_mn": "ихэвчлэн",
+    "english_reference": "often, usually",
+    "gemini_mn": "",
+    "review_note": ""
+  },
+  {
+    "hanzi": "危害",
+    "pinyin": "wēi hài",
+    "existing_mn": "хор хөнөөл",
+    "english_reference": "to harm, to endanger",
+    "gemini_mn": "",
+    "review_note": ""
+  },
+  {
+    "hanzi": "危险",
+    "pinyin": "wēi xiǎn",
+    "existing_mn": "аюултай",
+    "english_reference": "danger, dangerous",
+    "gemini_mn": "",
+    "review_note": ""
+  },
+  {
+    "hanzi": "围",
+    "pinyin": "wéi",
+    "existing_mn": "хүрээлэх, бүслэх",
+    "english_reference": "to surround, to enclose",
+    "gemini_mn": "",
+    "review_note": ""
+  },
+  {
+    "hanzi": "伟大",
+    "pinyin": "wěi dà",
+    "existing_mn": "агуу",
+    "english_reference": "great, grand",
+    "gemini_mn": "",
+    "review_note": ""
+  },
+  {
+    "hanzi": "卫生",
+    "pinyin": "wèi shēng",
+    "existing_mn": "эрүүл ахуй, ариун цэвэр",
+    "english_reference": "hygiene, sanitation",
+    "gemini_mn": "",
+    "review_note": ""
+  },
+  {
+    "hanzi": "卫生间",
+    "pinyin": "wèi shēng jiān",
+    "existing_mn": "ариун цэврийн өрөө",
+    "english_reference": "bathroom, toilet",
+    "gemini_mn": "",
+    "review_note": ""
+  },
+  {
+    "hanzi": "为了",
+    "pinyin": "wèi le",
+    "existing_mn": "-ын тулд",
+    "english_reference": "in order to, for",
+    "gemini_mn": "",
+    "review_note": ""
+  },
+  {
+    "hanzi": "温暖",
+    "pinyin": "wēn nuǎn",
+    "existing_mn": "дулаахан",
+    "english_reference": "warm",
+    "gemini_mn": "",
+    "review_note": ""
+  },
+  {
+    "hanzi": "文化",
+    "pinyin": "wén huà",
+    "existing_mn": "соёл",
+    "english_reference": "culture",
+    "gemini_mn": "",
+    "review_note": ""
+  },
+  {
+    "hanzi": "文件",
+    "pinyin": "wén jiàn",
+    "existing_mn": "баримт бичиг, файл",
+    "english_reference": "document, file",
+    "gemini_mn": "",
+    "review_note": ""
+  },
+  {
+    "hanzi": "文明",
+    "pinyin": "wén míng",
+    "existing_mn": "соёл иргэншил",
+    "english_reference": "civilization, civilized",
+    "gemini_mn": "",
+    "review_note": ""
+  },
+  {
+    "hanzi": "文学",
+    "pinyin": "wén xué",
+    "existing_mn": "уран зохиол",
+    "english_reference": "literature",
+    "gemini_mn": "",
+    "review_note": ""
+  },
+  {
+    "hanzi": "文章",
+    "pinyin": "wén zhāng",
+    "existing_mn": "өгүүллэг, өгүүлэл",
+    "english_reference": "article, essay",
+    "gemini_mn": "",
+    "review_note": ""
+  },
+  {
+    "hanzi": "文字",
+    "pinyin": "wén zì",
+    "existing_mn": "бичиг, үсэг",
+    "english_reference": "writing, characters",
+    "gemini_mn": "",
+    "review_note": ""
+  },
+  {
+    "hanzi": "握手",
+    "pinyin": "wò shǒu",
+    "existing_mn": "гар барих",
+    "english_reference": "to shake hands",
+    "gemini_mn": "",
+    "review_note": ""
+  },
+  {
+    "hanzi": "屋子",
+    "pinyin": "wū zi",
+    "existing_mn": "өрөө, байшин",
+    "english_reference": "room, house",
+    "gemini_mn": "",
+    "review_note": ""
+  },
+  {
+    "hanzi": "武器",
+    "pinyin": "wǔ qì",
+    "existing_mn": "зэвсэг",
+    "english_reference": "weapon",
+    "gemini_mn": "",
+    "review_note": ""
+  },
+  {
+    "hanzi": "武术",
+    "pinyin": "wǔ shù",
+    "existing_mn": "тулааны урлаг",
+    "english_reference": "martial arts",
+    "gemini_mn": "",
+    "review_note": ""
+  },
+  {
+    "hanzi": "舞台",
+    "pinyin": "wǔ tái",
+    "existing_mn": "тайз",
+    "english_reference": "stage",
+    "gemini_mn": "",
+    "review_note": ""
+  },
+  {
+    "hanzi": "希望",
+    "pinyin": "xī wàng",
+    "existing_mn": "найдах, итгэл найдвар",
+    "english_reference": "to hope, hope",
+    "gemini_mn": "",
+    "review_note": ""
+  },
+  {
+    "hanzi": "系",
+    "pinyin": "xì",
+    "existing_mn": "тэнхим, холбох",
+    "english_reference": "department, to tie",
+    "gemini_mn": "",
+    "review_note": ""
+  },
+  {
+    "hanzi": "西部",
+    "pinyin": "xī bù",
+    "existing_mn": "баруун хэсэг",
+    "english_reference": "western part",
+    "gemini_mn": "",
+    "review_note": ""
+  },
+  {
+    "hanzi": "下来",
+    "pinyin": "xià lai",
+    "existing_mn": "буух, доош ирэх",
+    "english_reference": "to come down",
+    "gemini_mn": "",
+    "review_note": ""
+  },
+  {
+    "hanzi": "下面",
+    "pinyin": "xià miàn",
+    "existing_mn": "доор, дараах",
+    "english_reference": "below, next",
+    "gemini_mn": "",
+    "review_note": ""
+  },
+  {
+    "hanzi": "下去",
+    "pinyin": "xià qù",
+    "existing_mn": "доош явах, үргэлжлүүлэх",
+    "english_reference": "to go down, to continue",
+    "gemini_mn": "",
+    "review_note": ""
+  },
+  {
+    "hanzi": "先进",
+    "pinyin": "xiān jìn",
+    "existing_mn": "дэвшилтэт, тэргүүний",
+    "english_reference": "advanced",
+    "gemini_mn": "",
+    "review_note": ""
+  },
+  {
+    "hanzi": "显得",
+    "pinyin": "xiǎn de",
+    "existing_mn": "харагдах",
+    "english_reference": "to seem, to appear",
+    "gemini_mn": "",
+    "review_note": ""
+  },
+  {
+    "hanzi": "显然",
+    "pinyin": "xiǎn rán",
+    "existing_mn": "ойлгомжтой",
+    "english_reference": "obviously, clearly",
+    "gemini_mn": "",
+    "review_note": ""
+  },
+  {
+    "hanzi": "显示",
+    "pinyin": "xiǎn shì",
+    "existing_mn": "харуулах",
+    "english_reference": "to show, to display",
+    "gemini_mn": "",
+    "review_note": ""
+  },
+  {
+    "hanzi": "现场",
+    "pinyin": "xiàn chǎng",
+    "existing_mn": "хэргийн газар, явдал болсон газар",
+    "english_reference": "scene, site",
+    "gemini_mn": "",
+    "review_note": ""
+  },
+  {
+    "hanzi": "现代",
+    "pinyin": "xiàn dài",
+    "existing_mn": "орчин үеийн",
+    "english_reference": "modern, contemporary",
+    "gemini_mn": "",
+    "review_note": ""
+  },
+  {
+    "hanzi": "现代化",
+    "pinyin": "xiàn dài huà",
+    "existing_mn": "орчин үеийн болгох",
+    "english_reference": "modernization",
+    "gemini_mn": "",
+    "review_note": ""
+  },
+  {
+    "hanzi": "现金",
+    "pinyin": "xiàn jīn",
+    "existing_mn": "бэлэн мөнгө",
+    "english_reference": "cash",
+    "gemini_mn": "",
+    "review_note": ""
+  },
+  {
+    "hanzi": "现实",
+    "pinyin": "xiàn shí",
+    "existing_mn": "бодит байдал",
+    "english_reference": "reality, real",
+    "gemini_mn": "",
+    "review_note": ""
+  },
+  {
+    "hanzi": "现象",
+    "pinyin": "xiàn xiàng",
+    "existing_mn": "үзэгдэл",
+    "english_reference": "phenomenon",
+    "gemini_mn": "",
+    "review_note": ""
+  },
+  {
+    "hanzi": "线",
+    "pinyin": "xiàn",
+    "existing_mn": "утас, шугам",
+    "english_reference": "line, thread",
+    "gemini_mn": "",
+    "review_note": ""
+  },
+  {
+    "hanzi": "相比",
+    "pinyin": "xiāng bǐ",
+    "existing_mn": "харьцуулах",
+    "english_reference": "to compare",
+    "gemini_mn": "",
+    "review_note": ""
+  },
+  {
+    "hanzi": "相当",
+    "pinyin": "xiāng dāng",
+    "existing_mn": "нэлээд",
+    "english_reference": "quite, considerable",
+    "gemini_mn": "",
+    "review_note": ""
+  },
+  {
+    "hanzi": "相关",
+    "pinyin": "xiāng guān",
+    "existing_mn": "холбоотой",
+    "english_reference": "related, relevant",
+    "gemini_mn": "",
+    "review_note": ""
+  },
+  {
+    "hanzi": "相互",
+    "pinyin": "xiāng hù",
+    "existing_mn": "харилцан",
+    "english_reference": "each other, mutual",
+    "gemini_mn": "",
+    "review_note": ""
+  },
+  {
+    "hanzi": "相似",
+    "pinyin": "xiāng sì",
+    "existing_mn": "төстэй",
+    "english_reference": "similar, alike",
+    "gemini_mn": "",
+    "review_note": ""
+  },
+  {
+    "hanzi": "香",
+    "pinyin": "xiāng",
+    "existing_mn": "сайхан үнэртэй",
+    "english_reference": "fragrant, aromatic",
+    "gemini_mn": "",
+    "review_note": ""
+  },
+  {
+    "hanzi": "香蕉",
+    "pinyin": "xiāng jiāo",
+    "existing_mn": "гадил",
+    "english_reference": "banana",
+    "gemini_mn": "",
+    "review_note": ""
+  },
+  {
+    "hanzi": "消费",
+    "pinyin": "xiāo fèi",
+    "existing_mn": "хэрэглээ",
+    "english_reference": "to consume, consumption",
+    "gemini_mn": "",
+    "review_note": ""
+  },
+  {
+    "hanzi": "消失",
+    "pinyin": "xiāo shī",
+    "existing_mn": "алга болох",
+    "english_reference": "to disappear",
+    "gemini_mn": "",
+    "review_note": ""
+  },
+  {
+    "hanzi": "消息",
+    "pinyin": "xiāo xi",
+    "existing_mn": "мэдээ",
+    "english_reference": "news, information",
+    "gemini_mn": "",
+    "review_note": ""
+  },
+  {
+    "hanzi": "效果",
+    "pinyin": "xiào guǒ",
+    "existing_mn": "үр дүн",
+    "english_reference": "effect, result",
+    "gemini_mn": "",
+    "review_note": ""
+  },
+  {
+    "hanzi": "写作",
+    "pinyin": "xiě zuò",
+    "existing_mn": "бичих, зохиол бичих",
+    "english_reference": "to write; writing",
+    "gemini_mn": "",
+    "review_note": ""
+  },
+  {
+    "hanzi": "心",
+    "pinyin": "xīn",
+    "existing_mn": "зүрх, сэтгэл",
+    "english_reference": "heart, mind",
+    "gemini_mn": "",
+    "review_note": ""
+  },
+  {
+    "hanzi": "信封",
+    "pinyin": "xìn fēng",
+    "existing_mn": "дугтуй",
+    "english_reference": "envelope",
+    "gemini_mn": "",
+    "review_note": ""
+  },
+  {
+    "hanzi": "信任",
+    "pinyin": "xìn rèn",
+    "existing_mn": "итгэх",
+    "english_reference": "to trust, trust",
+    "gemini_mn": "",
+    "review_note": ""
+  },
+  {
+    "hanzi": "行李",
+    "pinyin": "xíng li",
+    "existing_mn": "ачаа, тээш",
+    "english_reference": "luggage",
+    "gemini_mn": "",
+    "review_note": ""
+  },
+  {
+    "hanzi": "形成",
+    "pinyin": "xíng chéng",
+    "existing_mn": "бүрэлдэх",
+    "english_reference": "to form, to take shape",
+    "gemini_mn": "",
+    "review_note": ""
+  },
+  {
+    "hanzi": "形式",
+    "pinyin": "xíng shì",
+    "existing_mn": "хэлбэр",
+    "english_reference": "form, format",
+    "gemini_mn": "",
+    "review_note": ""
+  },
+  {
+    "hanzi": "形象",
+    "pinyin": "xíng xiàng",
+    "existing_mn": "дүр төрх",
+    "english_reference": "image, figure",
+    "gemini_mn": "",
+    "review_note": ""
+  },
+  {
+    "hanzi": "形状",
+    "pinyin": "xíng zhuàng",
+    "existing_mn": "хэлбэр дүрс",
+    "english_reference": "shape, form",
+    "gemini_mn": "",
+    "review_note": ""
+  },
+  {
+    "hanzi": "幸福",
+    "pinyin": "xìng fú",
+    "existing_mn": "аз жаргал",
+    "english_reference": "happiness, happy",
+    "gemini_mn": "",
+    "review_note": ""
+  },
+  {
+    "hanzi": "幸运",
+    "pinyin": "xìng yùn",
+    "existing_mn": "азтай",
+    "english_reference": "lucky, fortunate",
+    "gemini_mn": "",
+    "review_note": ""
+  },
+  {
+    "hanzi": "性",
+    "pinyin": "xìng",
+    "existing_mn": "шинж чанар, хүйс",
+    "english_reference": "nature, gender",
+    "gemini_mn": "",
+    "review_note": ""
+  },
+  {
+    "hanzi": "性别",
+    "pinyin": "xìng bié",
+    "existing_mn": "хүйс",
+    "english_reference": "gender, sex",
+    "gemini_mn": "",
+    "review_note": ""
+  },
+  {
+    "hanzi": "性格",
+    "pinyin": "xìng gé",
+    "existing_mn": "зан чанар",
+    "english_reference": "personality, character",
+    "gemini_mn": "",
+    "review_note": ""
+  },
+  {
+    "hanzi": "修",
+    "pinyin": "xiū",
+    "existing_mn": "засах",
+    "english_reference": "to repair, to fix",
+    "gemini_mn": "",
+    "review_note": ""
+  },
+  {
+    "hanzi": "修改",
+    "pinyin": "xiū gǎi",
+    "existing_mn": "засварлах",
+    "english_reference": "to revise, to modify",
+    "gemini_mn": "",
+    "review_note": ""
+  },
+  {
+    "hanzi": "需求",
+    "pinyin": "xū qiú",
+    "existing_mn": "хэрэгцээ, эрэлт",
+    "english_reference": "demand, requirement",
+    "gemini_mn": "",
+    "review_note": ""
+  },
+  {
+    "hanzi": "需要",
+    "pinyin": "xū yào",
+    "existing_mn": "хэрэгтэй",
+    "english_reference": "to need; need",
+    "gemini_mn": "",
+    "review_note": ""
+  },
+  {
+    "hanzi": "宣布",
+    "pinyin": "xuān bù",
+    "existing_mn": "зарлах",
+    "english_reference": "to announce, to declare",
+    "gemini_mn": "",
+    "review_note": ""
+  },
+  {
+    "hanzi": "宣传",
+    "pinyin": "xuān chuán",
+    "existing_mn": "сурталчилгаа",
+    "english_reference": "propaganda, to publicize",
+    "gemini_mn": "",
+    "review_note": ""
+  },
+  {
+    "hanzi": "选手",
+    "pinyin": "xuǎn shǒu",
+    "existing_mn": "тамирчин, оролцогч",
+    "english_reference": "athlete, contestant",
+    "gemini_mn": "",
+    "review_note": ""
+  },
+  {
+    "hanzi": "学费",
+    "pinyin": "xué fèi",
+    "existing_mn": "сургалтын төлбөр",
+    "english_reference": "tuition fee",
+    "gemini_mn": "",
+    "review_note": ""
+  },
+  {
+    "hanzi": "血",
+    "pinyin": "xuè",
+    "existing_mn": "цус",
+    "english_reference": "blood",
+    "gemini_mn": "",
+    "review_note": ""
+  },
+  {
+    "hanzi": "训练",
+    "pinyin": "xùn liàn",
+    "existing_mn": "бэлтгэл",
+    "english_reference": "to train, training",
+    "gemini_mn": "",
+    "review_note": ""
+  },
+  {
+    "hanzi": "压",
+    "pinyin": "yā",
+    "existing_mn": "дарах, шахах",
+    "english_reference": "to press, to push down",
+    "gemini_mn": "",
+    "review_note": ""
+  },
+  {
+    "hanzi": "压力",
+    "pinyin": "yā lì",
+    "existing_mn": "дарамт, стресс",
+    "english_reference": "pressure, stress",
+    "gemini_mn": "",
+    "review_note": ""
+  },
+  {
+    "hanzi": "烟",
+    "pinyin": "yān",
+    "existing_mn": "тамхи, утаа",
+    "english_reference": "cigarette, smoke",
+    "gemini_mn": "",
+    "review_note": ""
+  },
+  {
+    "hanzi": "眼前",
+    "pinyin": "yǎn qián",
+    "existing_mn": "нүдний өмнө, одоо",
+    "english_reference": "before one's eyes, now",
+    "gemini_mn": "",
+    "review_note": ""
+  },
+  {
+    "hanzi": "演",
+    "pinyin": "yǎn",
+    "existing_mn": "тоглох, жүжиглэх",
+    "english_reference": "to perform, to act",
+    "gemini_mn": "",
+    "review_note": ""
+  },
+  {
+    "hanzi": "演唱",
+    "pinyin": "yǎn chàng",
+    "existing_mn": "дуулж тоглох",
+    "english_reference": "to sing in performance",
+    "gemini_mn": "",
+    "review_note": ""
+  },
+  {
+    "hanzi": "演唱会",
+    "pinyin": "yǎn chàng huì",
+    "existing_mn": "дууны тоглолт",
+    "english_reference": "concert",
+    "gemini_mn": "",
+    "review_note": ""
+  },
+  {
+    "hanzi": "演出",
+    "pinyin": "yǎn chū",
+    "existing_mn": "тоглолт",
+    "english_reference": "performance, to perform",
+    "gemini_mn": "",
+    "review_note": ""
+  },
+  {
+    "hanzi": "演员",
+    "pinyin": "yǎn yuán",
+    "existing_mn": "жүжигчин",
+    "english_reference": "actor, performer",
+    "gemini_mn": "",
+    "review_note": ""
+  },
+  {
+    "hanzi": "羊",
+    "pinyin": "yáng",
+    "existing_mn": "хонь (овог)",
+    "english_reference": "sheep",
+    "gemini_mn": "",
+    "review_note": ""
+  },
+  {
+    "hanzi": "阳光",
+    "pinyin": "yáng guāng",
+    "existing_mn": "нарны гэрэл",
+    "english_reference": "sunshine, sunlight",
+    "gemini_mn": "",
+    "review_note": ""
+  },
+  {
+    "hanzi": "要是",
+    "pinyin": "yào shi",
+    "existing_mn": "хэрэв",
+    "english_reference": "if",
+    "gemini_mn": "",
+    "review_note": ""
+  },
+  {
+    "hanzi": "一方面",
+    "pinyin": "yī fāng miàn",
+    "existing_mn": "нэг талаас",
+    "english_reference": "on one hand",
+    "gemini_mn": "",
+    "review_note": ""
+  },
+  {
+    "hanzi": "一切",
+    "pinyin": "yī qiè",
+    "existing_mn": "бүх зүйл",
+    "english_reference": "everything, all",
+    "gemini_mn": "",
+    "review_note": ""
+  },
+  {
+    "hanzi": "衣架",
+    "pinyin": "yī jià",
+    "existing_mn": "хувцасны дүүжин, зүүгүүр",
+    "english_reference": "clothes hanger",
+    "gemini_mn": "",
+    "review_note": ""
+  },
+  {
+    "hanzi": "已",
+    "pinyin": "yǐ",
+    "existing_mn": "аль хэдийн, дууссан",
+    "english_reference": "already, to stop",
+    "gemini_mn": "",
+    "review_note": ""
+  },
+  {
+    "hanzi": "以来",
+    "pinyin": "yǐ lái",
+    "existing_mn": "хойш",
+    "english_reference": "since, ever since",
+    "gemini_mn": "",
+    "review_note": ""
+  },
+  {
+    "hanzi": "艺术",
+    "pinyin": "yì shù",
+    "existing_mn": "урлаг",
+    "english_reference": "art",
+    "gemini_mn": "",
+    "review_note": ""
+  },
+  {
+    "hanzi": "意外",
+    "pinyin": "yì wài",
+    "existing_mn": "гэнэтийн, ослын",
+    "english_reference": "unexpected, accident",
+    "gemini_mn": "",
+    "review_note": ""
+  },
+  {
+    "hanzi": "意义",
+    "pinyin": "yì yì",
+    "existing_mn": "утга учир",
+    "english_reference": "meaning, significance",
+    "gemini_mn": "",
+    "review_note": ""
+  },
+  {
+    "hanzi": "因此",
+    "pinyin": "yīn cǐ",
+    "existing_mn": "тиймээс",
+    "english_reference": "therefore, thus",
+    "gemini_mn": "",
+    "review_note": ""
+  },
+  {
+    "hanzi": "银",
+    "pinyin": "yín",
+    "existing_mn": "мөнгө (металл)",
+    "english_reference": "silver",
+    "gemini_mn": "",
+    "review_note": ""
+  },
+  {
+    "hanzi": "银牌",
+    "pinyin": "yín pái",
+    "existing_mn": "мөнгөн медаль",
+    "english_reference": "silver medal",
+    "gemini_mn": "",
+    "review_note": ""
+  },
+  {
+    "hanzi": "印象",
+    "pinyin": "yìn xiàng",
+    "existing_mn": "сэтгэгдэл",
+    "english_reference": "impression",
+    "gemini_mn": "",
+    "review_note": ""
+  },
+  {
+    "hanzi": "应当",
+    "pinyin": "yīng dāng",
+    "existing_mn": "ёстой, зохих",
+    "english_reference": "should, ought to",
+    "gemini_mn": "",
+    "review_note": ""
+  },
+  {
+    "hanzi": "应用",
+    "pinyin": "yìng yòng",
+    "existing_mn": "хэрэглээ, ашиглах",
+    "english_reference": "to apply, application",
+    "gemini_mn": "",
+    "review_note": ""
+  },
+  {
+    "hanzi": "迎接",
+    "pinyin": "yíng jiē",
+    "existing_mn": "угтан авах",
+    "english_reference": "to welcome, to greet",
+    "gemini_mn": "",
+    "review_note": ""
+  },
+  {
+    "hanzi": "营养",
+    "pinyin": "yíng yǎng",
+    "existing_mn": "шим тэжээл",
+    "english_reference": "nutrition",
+    "gemini_mn": "",
+    "review_note": ""
+  },
+  {
+    "hanzi": "赢",
+    "pinyin": "yíng",
+    "existing_mn": "ялах",
+    "english_reference": "to win",
+    "gemini_mn": "",
+    "review_note": ""
+  },
+  {
+    "hanzi": "影视",
+    "pinyin": "yǐng shì",
+    "existing_mn": "кино телевиз",
+    "english_reference": "film and television",
+    "gemini_mn": "",
+    "review_note": ""
+  },
+  {
+    "hanzi": "优点",
+    "pinyin": "yōu diǎn",
+    "existing_mn": "давуу тал",
+    "english_reference": "strength, merit",
+    "gemini_mn": "",
+    "review_note": ""
+  },
+  {
+    "hanzi": "优势",
+    "pinyin": "yōu shì",
+    "existing_mn": "давуу тал",
+    "english_reference": "advantage, superiority",
+    "gemini_mn": "",
+    "review_note": ""
+  },
+  {
+    "hanzi": "由",
+    "pinyin": "yóu",
+    "existing_mn": "-аар, -аас",
+    "english_reference": "by, from, due to",
+    "gemini_mn": "",
+    "review_note": ""
+  },
+  {
+    "hanzi": "由于",
+    "pinyin": "yóu yú",
+    "existing_mn": "учир нь",
+    "english_reference": "because of, due to",
+    "gemini_mn": "",
+    "review_note": ""
+  },
+  {
+    "hanzi": "邮件",
+    "pinyin": "yóu jiàn",
+    "existing_mn": "шуудан, и-мэйл",
+    "english_reference": "mail, email",
+    "gemini_mn": "",
+    "review_note": ""
+  },
+  {
+    "hanzi": "邮票",
+    "pinyin": "yóu piào",
+    "existing_mn": "марк",
+    "english_reference": "postage stamp",
+    "gemini_mn": "",
+    "review_note": ""
+  },
+  {
+    "hanzi": "邮箱",
+    "pinyin": "yóu xiāng",
+    "existing_mn": "шуудангийн хайрцаг, и-мэйл хаяг",
+    "english_reference": "mailbox, email account",
+    "gemini_mn": "",
+    "review_note": ""
+  },
+  {
+    "hanzi": "游",
+    "pinyin": "yóu",
+    "existing_mn": "сэлэх, зугаалах",
+    "english_reference": "to swim, to roam",
+    "gemini_mn": "",
+    "review_note": ""
+  },
+  {
+    "hanzi": "游戏",
+    "pinyin": "yóu xì",
+    "existing_mn": "тоглоом",
+    "english_reference": "game",
+    "gemini_mn": "",
+    "review_note": ""
+  },
+  {
+    "hanzi": "游泳",
+    "pinyin": "yóu yǒng",
+    "existing_mn": "сэлэх",
+    "english_reference": "to swim",
+    "gemini_mn": "",
+    "review_note": ""
+  },
+  {
+    "hanzi": "有的是",
+    "pinyin": "yǒu de shì",
+    "existing_mn": "маш их байх, дутахгүй",
+    "english_reference": "plenty of",
+    "gemini_mn": "",
+    "review_note": ""
+  },
+  {
+    "hanzi": "有利",
+    "pinyin": "yǒu lì",
+    "existing_mn": "ашигтай",
+    "english_reference": "advantageous, favorable",
+    "gemini_mn": "",
+    "review_note": ""
+  },
+  {
+    "hanzi": "有效",
+    "pinyin": "yǒu xiào",
+    "existing_mn": "үр дүнтэй, хүчинтэй",
+    "english_reference": "effective, valid",
+    "gemini_mn": "",
+    "review_note": ""
+  },
+  {
+    "hanzi": "预报",
+    "pinyin": "yù bào",
+    "existing_mn": "урьдчилсан мэдээ",
+    "english_reference": "forecast",
+    "gemini_mn": "",
+    "review_note": ""
+  },
+  {
+    "hanzi": "预防",
+    "pinyin": "yù fáng",
+    "existing_mn": "урьдчилан сэргийлэх",
+    "english_reference": "to prevent",
+    "gemini_mn": "",
+    "review_note": ""
+  },
+  {
+    "hanzi": "预计",
+    "pinyin": "yù jì",
+    "existing_mn": "тооцоолох, төлөвлөх",
+    "english_reference": "to estimate, to expect",
+    "gemini_mn": "",
+    "review_note": ""
+  },
+  {
+    "hanzi": "预习",
+    "pinyin": "yù xí",
+    "existing_mn": "урьдчилан бэлдэх",
+    "english_reference": "to preview a lesson, to prepare",
+    "gemini_mn": "",
+    "review_note": ""
+  },
+  {
+    "hanzi": "员",
+    "pinyin": "yuán",
+    "existing_mn": "гишүүн, ажилтан",
+    "english_reference": "member, staff",
+    "gemini_mn": "",
+    "review_note": ""
+  },
+  {
+    "hanzi": "员工",
+    "pinyin": "yuán gōng",
+    "existing_mn": "ажилтан, ажилчид",
+    "english_reference": "staff, employee",
+    "gemini_mn": "",
+    "review_note": ""
+  },
+  {
+    "hanzi": "愿望",
+    "pinyin": "yuàn wàng",
+    "existing_mn": "хүсэл",
+    "english_reference": "wish, desire",
+    "gemini_mn": "",
+    "review_note": ""
+  },
+  {
+    "hanzi": "约",
+    "pinyin": "yāo",
+    "existing_mn": "ойролцоогоор, гэрээ",
+    "english_reference": "about, to make an appointment",
+    "gemini_mn": "",
+    "review_note": ""
+  },
+  {
+    "hanzi": "运输",
+    "pinyin": "yùn shū",
+    "existing_mn": "тээвэрлэлт",
+    "english_reference": "to transport; transportation",
+    "gemini_mn": "",
+    "review_note": ""
+  },
+  {
+    "hanzi": "杂志",
+    "pinyin": "zá zhì",
+    "existing_mn": "сэтгүүл",
+    "english_reference": "magazine",
+    "gemini_mn": "",
+    "review_note": ""
+  },
+  {
+    "hanzi": "早已",
+    "pinyin": "zǎo yǐ",
+    "existing_mn": "аль эрт, хэдийнэ",
+    "english_reference": "long ago, long since",
+    "gemini_mn": "",
+    "review_note": ""
+  },
+  {
+    "hanzi": "造",
+    "pinyin": "zào",
+    "existing_mn": "хийх, бүтээх",
+    "english_reference": "to make, to build",
+    "gemini_mn": "",
+    "review_note": ""
+  },
+  {
+    "hanzi": "造成",
+    "pinyin": "zào chéng",
+    "existing_mn": "үүсгэх",
+    "english_reference": "to cause, to bring about",
+    "gemini_mn": "",
+    "review_note": ""
+  },
+  {
+    "hanzi": "责任",
+    "pinyin": "zé rèn",
+    "existing_mn": "хариуцлага",
+    "english_reference": "responsibility, duty",
+    "gemini_mn": "",
+    "review_note": ""
+  },
+  {
+    "hanzi": "增加",
+    "pinyin": "zēng jiā",
+    "existing_mn": "нэмэгдэх",
+    "english_reference": "to increase, to add",
+    "gemini_mn": "",
+    "review_note": ""
+  },
+  {
+    "hanzi": "增长",
+    "pinyin": "zēng zhǎng",
+    "existing_mn": "өсөх",
+    "english_reference": "to grow, to increase",
+    "gemini_mn": "",
+    "review_note": ""
+  },
+  {
+    "hanzi": "展开",
+    "pinyin": "zhǎn kāi",
+    "existing_mn": "дэлгэх, өрнүүлэх",
+    "english_reference": "to unfold, to launch",
+    "gemini_mn": "",
+    "review_note": ""
+  },
+  {
+    "hanzi": "张",
+    "pinyin": "zhāng",
+    "existing_mn": "ширхэг (цаас, ширээ)",
+    "english_reference": "(measure word for flat objects)",
+    "gemini_mn": "",
+    "review_note": ""
+  },
+  {
+    "hanzi": "长城",
+    "pinyin": "Cháng chéng",
+    "existing_mn": "Их хэрэм",
+    "english_reference": "the Great Wall",
+    "gemini_mn": "",
+    "review_note": ""
+  },
+  {
+    "hanzi": "长处",
+    "pinyin": "cháng chù",
+    "existing_mn": "давуу тал",
+    "english_reference": "strong point, advantage",
+    "gemini_mn": "",
+    "review_note": ""
+  },
+  {
+    "hanzi": "长期",
+    "pinyin": "cháng qī",
+    "existing_mn": "урт хугацаа, удаан хугацааны",
+    "english_reference": "long term",
+    "gemini_mn": "",
+    "review_note": ""
+  },
+  {
+    "hanzi": "照",
+    "pinyin": "zhào",
+    "existing_mn": "гэрэлтүүлэх, тусах",
+    "english_reference": "to shine, to illuminate",
+    "gemini_mn": "",
+    "review_note": ""
+  },
+  {
+    "hanzi": "者",
+    "pinyin": "zhě",
+    "existing_mn": "...-гч, хүн (дагавар)",
+    "english_reference": "-er, one who",
+    "gemini_mn": "",
+    "review_note": ""
+  },
+  {
+    "hanzi": "真实",
+    "pinyin": "zhēn shí",
+    "existing_mn": "бодит, жинхэнэ",
+    "english_reference": "true, real",
+    "gemini_mn": "",
+    "review_note": ""
+  },
+  {
+    "hanzi": "争",
+    "pinyin": "zhēng",
+    "existing_mn": "тэмцэх, маргах",
+    "english_reference": "to fight for, to argue",
+    "gemini_mn": "",
+    "review_note": ""
+  },
+  {
+    "hanzi": "争取",
+    "pinyin": "zhēng qǔ",
+    "existing_mn": "тэмцэх, хичээх",
+    "english_reference": "to strive for, to fight for",
+    "gemini_mn": "",
+    "review_note": ""
+  },
+  {
+    "hanzi": "整",
+    "pinyin": "zhěng",
+    "existing_mn": "бүтэн, цэгцтэй",
+    "english_reference": "whole, to tidy up",
+    "gemini_mn": "",
+    "review_note": ""
+  },
+  {
+    "hanzi": "整个",
+    "pinyin": "zhěng gè",
+    "existing_mn": "бүхэл бүтэн",
+    "english_reference": "whole, entire",
+    "gemini_mn": "",
+    "review_note": ""
+  },
+  {
+    "hanzi": "整理",
+    "pinyin": "zhěng lǐ",
+    "existing_mn": "цэгцлэх",
+    "english_reference": "to tidy up, to sort out",
+    "gemini_mn": "",
+    "review_note": ""
+  },
+  {
+    "hanzi": "整齐",
+    "pinyin": "zhěng qí",
+    "existing_mn": "цэмцгэр",
+    "english_reference": "neat, tidy, orderly",
+    "gemini_mn": "",
+    "review_note": ""
+  },
+  {
+    "hanzi": "整体",
+    "pinyin": "zhěng tǐ",
+    "existing_mn": "нийт",
+    "english_reference": "whole, entirety",
+    "gemini_mn": "",
+    "review_note": ""
+  },
+  {
+    "hanzi": "整天",
+    "pinyin": "zhěng tiān",
+    "existing_mn": "өдөржин, бүтэн өдөр",
+    "english_reference": "all day long",
+    "gemini_mn": "",
+    "review_note": ""
+  },
+  {
+    "hanzi": "整整",
+    "pinyin": "zhěng zhěng",
+    "existing_mn": "бүтэн, яг",
+    "english_reference": "whole, full",
+    "gemini_mn": "",
+    "review_note": ""
+  },
+  {
+    "hanzi": "正式",
+    "pinyin": "zhèng shì",
+    "existing_mn": "албан ёсны",
+    "english_reference": "formal, official",
+    "gemini_mn": "",
+    "review_note": ""
+  },
+  {
+    "hanzi": "证",
+    "pinyin": "zhèng",
+    "existing_mn": "баталгаа, гэрчилгээ",
+    "english_reference": "certificate, proof",
+    "gemini_mn": "",
+    "review_note": ""
+  },
+  {
+    "hanzi": "证件",
+    "pinyin": "zhèng jiàn",
+    "existing_mn": "үнэмлэх",
+    "english_reference": "ID, document",
+    "gemini_mn": "",
+    "review_note": ""
+  },
+  {
+    "hanzi": "证据",
+    "pinyin": "zhèng jù",
+    "existing_mn": "нотолгоо",
+    "english_reference": "evidence, proof",
+    "gemini_mn": "",
+    "review_note": ""
+  },
+  {
+    "hanzi": "证明",
+    "pinyin": "zhèng míng",
+    "existing_mn": "нотлох",
+    "english_reference": "to prove, certificate",
+    "gemini_mn": "",
+    "review_note": ""
+  },
+  {
+    "hanzi": "支",
+    "pinyin": "zhī",
+    "existing_mn": "ширхэг (харандаа, сав)",
+    "english_reference": "measure word (pens, sticks)",
+    "gemini_mn": "",
+    "review_note": ""
+  },
+  {
+    "hanzi": "支持",
+    "pinyin": "zhī chí",
+    "existing_mn": "дэмжих",
+    "english_reference": "to support, to back",
+    "gemini_mn": "",
+    "review_note": ""
+  },
+  {
+    "hanzi": "支付",
+    "pinyin": "zhī fù",
+    "existing_mn": "төлөх",
+    "english_reference": "to pay",
+    "gemini_mn": "",
+    "review_note": ""
+  },
+  {
+    "hanzi": "直",
+    "pinyin": "zhí",
+    "existing_mn": "шулуун",
+    "english_reference": "straight",
+    "gemini_mn": "",
+    "review_note": ""
+  },
+  {
+    "hanzi": "直播",
+    "pinyin": "zhí bō",
+    "existing_mn": "шууд нэвтрүүлэг, шууд дамжуулах",
+    "english_reference": "live broadcast",
+    "gemini_mn": "",
+    "review_note": ""
+  },
+  {
+    "hanzi": "直到",
+    "pinyin": "zhí dào",
+    "existing_mn": "хүртэл",
+    "english_reference": "until",
+    "gemini_mn": "",
+    "review_note": ""
+  },
+  {
+    "hanzi": "值",
+    "pinyin": "zhí",
+    "existing_mn": "үнэ цэнэ, үнэ цэнэтэй байх",
+    "english_reference": "value, to be worth",
+    "gemini_mn": "",
+    "review_note": ""
+  },
+  {
+    "hanzi": "值得",
+    "pinyin": "zhí de",
+    "existing_mn": "үнэ цэнэтэй",
+    "english_reference": "to be worth, to deserve",
+    "gemini_mn": "",
+    "review_note": ""
+  },
+  {
+    "hanzi": "职工",
+    "pinyin": "zhí gōng",
+    "existing_mn": "ажилчид, албан хаагч",
+    "english_reference": "staff, workers",
+    "gemini_mn": "",
+    "review_note": ""
+  },
+  {
+    "hanzi": "职业",
+    "pinyin": "zhí yè",
+    "existing_mn": "мэргэжил",
+    "english_reference": "occupation, profession",
+    "gemini_mn": "",
+    "review_note": ""
+  },
+  {
+    "hanzi": "只好",
+    "pinyin": "zhǐ hǎo",
+    "existing_mn": "аргагүй, зөвхөн",
+    "english_reference": "to have no choice but to",
+    "gemini_mn": "",
+    "review_note": ""
+  },
+  {
+    "hanzi": "只是",
+    "pinyin": "zhǐ shì",
+    "existing_mn": "зөвхөн, гэхдээ",
+    "english_reference": "only, just, but",
+    "gemini_mn": "",
+    "review_note": ""
+  },
+  {
+    "hanzi": "只有",
+    "pinyin": "zhǐ yǒu",
+    "existing_mn": "зөвхөн, ганц",
+    "english_reference": "only, only if",
+    "gemini_mn": "",
+    "review_note": ""
+  },
+  {
+    "hanzi": "指",
+    "pinyin": "zhǐ",
+    "existing_mn": "заах",
+    "english_reference": "to point at, to indicate; finger",
+    "gemini_mn": "",
+    "review_note": ""
+  },
+  {
+    "hanzi": "指出",
+    "pinyin": "zhǐ chū",
+    "existing_mn": "заах, зааж харуулах",
+    "english_reference": "to point out",
+    "gemini_mn": "",
+    "review_note": ""
+  },
+  {
+    "hanzi": "指导",
+    "pinyin": "zhǐ dǎo",
+    "existing_mn": "удирдан чиглүүлэх",
+    "english_reference": "to guide, to direct",
+    "gemini_mn": "",
+    "review_note": ""
+  },
+  {
+    "hanzi": "至今",
+    "pinyin": "zhì jīn",
+    "existing_mn": "өнөөг хүртэл",
+    "english_reference": "until now, so far",
+    "gemini_mn": "",
+    "review_note": ""
+  },
+  {
+    "hanzi": "至少",
+    "pinyin": "zhì shǎo",
+    "existing_mn": "наад зах нь",
+    "english_reference": "at least",
+    "gemini_mn": "",
+    "review_note": ""
+  },
+  {
+    "hanzi": "志愿",
+    "pinyin": "zhì yuàn",
+    "existing_mn": "сайн дурын, хүсэл мөрөөдөл",
+    "english_reference": "volunteer, aspiration",
+    "gemini_mn": "",
+    "review_note": ""
+  },
+  {
+    "hanzi": "志愿者",
+    "pinyin": "zhì yuàn zhě",
+    "existing_mn": "сайн дурын ажилтан",
+    "english_reference": "volunteer",
+    "gemini_mn": "",
+    "review_note": ""
+  },
+  {
+    "hanzi": "制定",
+    "pinyin": "zhì dìng",
+    "existing_mn": "боловсруулах",
+    "english_reference": "to formulate, to draw up",
+    "gemini_mn": "",
+    "review_note": ""
+  },
+  {
+    "hanzi": "制度",
+    "pinyin": "zhì dù",
+    "existing_mn": "тогтолцоо",
+    "english_reference": "system, institution",
+    "gemini_mn": "",
+    "review_note": ""
+  },
+  {
+    "hanzi": "制造",
+    "pinyin": "zhì zào",
+    "existing_mn": "үйлдвэрлэх",
+    "english_reference": "to manufacture, to make",
+    "gemini_mn": "",
+    "review_note": ""
+  },
+  {
+    "hanzi": "制作",
+    "pinyin": "zhì zuò",
+    "existing_mn": "хийх, үйлдвэрлэх",
+    "english_reference": "to make, to produce",
+    "gemini_mn": "",
+    "review_note": ""
+  },
+  {
+    "hanzi": "中部",
+    "pinyin": "zhōng bù",
+    "existing_mn": "төв хэсэг, дунд хэсэг",
+    "english_reference": "central part",
+    "gemini_mn": "",
+    "review_note": ""
+  },
+  {
+    "hanzi": "中华民族",
+    "pinyin": "zhōng huá mín zú",
+    "existing_mn": "хятад үндэстэн",
+    "english_reference": "Chinese nation",
+    "gemini_mn": "",
+    "review_note": ""
+  },
+  {
+    "hanzi": "终于",
+    "pinyin": "zhōng yú",
+    "existing_mn": "эцэст нь",
+    "english_reference": "finally, at last",
+    "gemini_mn": "",
+    "review_note": ""
+  },
+  {
+    "hanzi": "钟",
+    "pinyin": "zhōng",
+    "existing_mn": "цаг, хонх",
+    "english_reference": "clock; bell",
+    "gemini_mn": "",
+    "review_note": ""
+  },
+  {
+    "hanzi": "种",
+    "pinyin": "zhǒng",
+    "existing_mn": "төрөл, тарих",
+    "english_reference": "kind, type; to plant",
+    "gemini_mn": "",
+    "review_note": ""
+  },
+  {
+    "hanzi": "种子",
+    "pinyin": "zhǒng zi",
+    "existing_mn": "үр, үрэл",
+    "english_reference": "seed",
+    "gemini_mn": "",
+    "review_note": ""
+  },
+  {
+    "hanzi": "重大",
+    "pinyin": "zhòng dà",
+    "existing_mn": "чухал, том",
+    "english_reference": "major, significant",
+    "gemini_mn": "",
+    "review_note": ""
+  },
+  {
+    "hanzi": "周围",
+    "pinyin": "zhōu wéi",
+    "existing_mn": "орчин тойрон",
+    "english_reference": "surroundings, around",
+    "gemini_mn": "",
+    "review_note": ""
+  },
+  {
+    "hanzi": "猪",
+    "pinyin": "zhū",
+    "existing_mn": "гахай",
+    "english_reference": "pig",
+    "gemini_mn": "",
+    "review_note": ""
+  },
+  {
+    "hanzi": "主持",
+    "pinyin": "zhǔ chí",
+    "existing_mn": "хөтлөх",
+    "english_reference": "to host, to preside over",
+    "gemini_mn": "",
+    "review_note": ""
+  },
+  {
+    "hanzi": "主动",
+    "pinyin": "zhǔ dòng",
+    "existing_mn": "өөрөө санаачлан",
+    "english_reference": "proactive, on one's own initiative",
+    "gemini_mn": "",
+    "review_note": ""
+  },
+  {
+    "hanzi": "主任",
+    "pinyin": "zhǔ rèn",
+    "existing_mn": "дарга, эрхлэгч",
+    "english_reference": "director, head",
+    "gemini_mn": "",
+    "review_note": ""
+  },
+  {
+    "hanzi": "主意",
+    "pinyin": "zhǔ yi",
+    "existing_mn": "санаа, шийдвэр",
+    "english_reference": "idea, plan, decision",
+    "gemini_mn": "",
+    "review_note": ""
+  },
+  {
+    "hanzi": "主张",
+    "pinyin": "zhǔ zhāng",
+    "existing_mn": "байр суурь",
+    "english_reference": "to advocate; view",
+    "gemini_mn": "",
+    "review_note": ""
+  },
+  {
+    "hanzi": "注意",
+    "pinyin": "zhù yì",
+    "existing_mn": "анхаарах",
+    "english_reference": "to pay attention",
+    "gemini_mn": "",
+    "review_note": ""
+  },
+  {
+    "hanzi": "祝",
+    "pinyin": "zhù",
+    "existing_mn": "хүсэх (амжилт, ерөөл)",
+    "english_reference": "to wish",
+    "gemini_mn": "",
+    "review_note": ""
+  },
+  {
+    "hanzi": "抓",
+    "pinyin": "zhuā",
+    "existing_mn": "барих, шүүрэх",
+    "english_reference": "to grab, to catch",
+    "gemini_mn": "",
+    "review_note": ""
+  },
+  {
+    "hanzi": "抓住",
+    "pinyin": "zhuā zhù",
+    "existing_mn": "чанга барих, баривчлах",
+    "english_reference": "to grasp, to seize",
+    "gemini_mn": "",
+    "review_note": ""
+  },
+  {
+    "hanzi": "专家",
+    "pinyin": "zhuān jiā",
+    "existing_mn": "мэргэжилтэн",
+    "english_reference": "expert, specialist",
+    "gemini_mn": "",
+    "review_note": ""
+  },
+  {
+    "hanzi": "专门",
+    "pinyin": "zhuān mén",
+    "existing_mn": "тусгайлан",
+    "english_reference": "specially, specialized",
+    "gemini_mn": "",
+    "review_note": ""
+  },
+  {
+    "hanzi": "专题",
+    "pinyin": "zhuān tí",
+    "existing_mn": "тусгай сэдэв, тусгай нэвтрүүлэг",
+    "english_reference": "special topic",
+    "gemini_mn": "",
+    "review_note": ""
+  },
+  {
+    "hanzi": "专业",
+    "pinyin": "zhuān yè",
+    "existing_mn": "мэргэжил, мэргэжлийн",
+    "english_reference": "major, profession, professional",
+    "gemini_mn": "",
+    "review_note": ""
+  },
+  {
+    "hanzi": "转",
+    "pinyin": "zhuǎi",
+    "existing_mn": "эргэх, шилжүүлэх",
+    "english_reference": "to turn, to transfer",
+    "gemini_mn": "",
+    "review_note": ""
+  },
+  {
+    "hanzi": "转变",
+    "pinyin": "zhuǎn biàn",
+    "existing_mn": "өөрчлөгдөх",
+    "english_reference": "to change, to shift",
+    "gemini_mn": "",
+    "review_note": ""
+  },
+  {
+    "hanzi": "状况",
+    "pinyin": "zhuàng kuàng",
+    "existing_mn": "байдал",
+    "english_reference": "condition, situation",
+    "gemini_mn": "",
+    "review_note": ""
+  },
+  {
+    "hanzi": "状态",
+    "pinyin": "zhuàng tài",
+    "existing_mn": "төлөв байдал",
+    "english_reference": "state, condition",
+    "gemini_mn": "",
+    "review_note": ""
+  },
+  {
+    "hanzi": "追",
+    "pinyin": "duī",
+    "existing_mn": "хөөх, дагах",
+    "english_reference": "to chase, to pursue",
+    "gemini_mn": "",
+    "review_note": ""
+  },
+  {
+    "hanzi": "准",
+    "pinyin": "zhǔn",
+    "existing_mn": "зөвшөөрөх, нарийн",
+    "english_reference": "to allow, accurate",
+    "gemini_mn": "",
+    "review_note": ""
+  },
+  {
+    "hanzi": "资格",
+    "pinyin": "zī gé",
+    "existing_mn": "эрх, шаардлага хангасан байдал",
+    "english_reference": "qualification, eligibility",
+    "gemini_mn": "",
+    "review_note": ""
+  },
+  {
+    "hanzi": "资金",
+    "pinyin": "zī jīn",
+    "existing_mn": "хөрөнгө",
+    "english_reference": "funds, capital",
+    "gemini_mn": "",
+    "review_note": ""
+  },
+  {
+    "hanzi": "自从",
+    "pinyin": "zì cóng",
+    "existing_mn": "-аас хойш",
+    "english_reference": "since",
+    "gemini_mn": "",
+    "review_note": ""
+  },
+  {
+    "hanzi": "自动",
+    "pinyin": "zì dòng",
+    "existing_mn": "автомат",
+    "english_reference": "automatic",
+    "gemini_mn": "",
+    "review_note": ""
+  },
+  {
+    "hanzi": "自觉",
+    "pinyin": "zì jué",
+    "existing_mn": "өөрийн санаачлагаар",
+    "english_reference": "conscious; self-motivated",
+    "gemini_mn": "",
+    "review_note": ""
+  },
+  {
+    "hanzi": "自然",
+    "pinyin": "zì rán",
+    "existing_mn": "байгаль, мэдээж",
+    "english_reference": "nature, natural, naturally",
+    "gemini_mn": "",
+    "review_note": ""
+  },
+  {
+    "hanzi": "自身",
+    "pinyin": "zì shēn",
+    "existing_mn": "өөрөө, өөрийн",
+    "english_reference": "oneself, itself",
+    "gemini_mn": "",
+    "review_note": ""
+  },
+  {
+    "hanzi": "自主",
+    "pinyin": "zì zhǔ",
+    "existing_mn": "бие даасан, өөрөө шийдэх",
+    "english_reference": "independent, autonomous",
+    "gemini_mn": "",
+    "review_note": ""
+  },
+  {
+    "hanzi": "子女",
+    "pinyin": "zǐ nǚ",
+    "existing_mn": "хүүхдүүд, хүү охин",
+    "english_reference": "sons and daughters",
+    "gemini_mn": "",
+    "review_note": ""
+  },
+  {
+    "hanzi": "总",
+    "pinyin": "zǒng",
+    "existing_mn": "нийт, үргэлж",
+    "english_reference": "always, total",
+    "gemini_mn": "",
+    "review_note": ""
+  },
+  {
+    "hanzi": "总结",
+    "pinyin": "zǒng jié",
+    "existing_mn": "дүгнэх",
+    "english_reference": "to sum up, summary",
+    "gemini_mn": "",
+    "review_note": ""
+  },
+  {
+    "hanzi": "总是",
+    "pinyin": "zǒng shì",
+    "existing_mn": "үргэлж",
+    "english_reference": "always",
+    "gemini_mn": "",
+    "review_note": ""
+  },
+  {
+    "hanzi": "足够",
+    "pinyin": "zú gòu",
+    "existing_mn": "хангалттай",
+    "english_reference": "enough, sufficient",
+    "gemini_mn": "",
+    "review_note": ""
+  },
+  {
+    "hanzi": "足球",
+    "pinyin": "zú qiú",
+    "existing_mn": "хөл бөмбөг",
+    "english_reference": "soccer, football",
+    "gemini_mn": "",
+    "review_note": ""
+  },
+  {
+    "hanzi": "组合",
+    "pinyin": "zǔ hé",
+    "existing_mn": "нийлбэр, хослол",
+    "english_reference": "to combine; combination",
+    "gemini_mn": "",
+    "review_note": ""
+  },
+  {
+    "hanzi": "左右",
+    "pinyin": "zuǒ yòu",
+    "existing_mn": "зүүн баруун, орчим, нөлөөлөх",
+    "english_reference": "left and right, about, to influence",
+    "gemini_mn": "",
+    "review_note": ""
+  },
+  {
+    "hanzi": "作品",
+    "pinyin": "zuò pǐn",
+    "existing_mn": "бүтээл",
+    "english_reference": "work (of art)",
+    "gemini_mn": "",
+    "review_note": ""
+  },
+  {
+    "hanzi": "作者",
+    "pinyin": "zuò zhě",
+    "existing_mn": "зохиогч",
+    "english_reference": "author, writer",
+    "gemini_mn": "",
+    "review_note": ""
+  },
+  {
+    "hanzi": "做客",
+    "pinyin": "zuò kè",
+    "existing_mn": "зочилох",
+    "english_reference": "to be a guest",
+    "gemini_mn": "",
+    "review_note": ""
+  },
+  {
+    "hanzi": "表示",
+    "pinyin": "biǎo shì",
+    "existing_mn": "илэрхийлэх",
+    "english_reference": "to express, to show",
+    "gemini_mn": "",
+    "review_note": ""
+  },
+  {
+    "hanzi": "春",
+    "pinyin": "chūn",
+    "existing_mn": "хавар",
+    "english_reference": "spring",
+    "gemini_mn": "",
+    "review_note": ""
+  },
+  {
+    "hanzi": "电子",
+    "pinyin": "diàn zǐ",
+    "existing_mn": "электрон",
+    "english_reference": "electronic",
+    "gemini_mn": "",
+    "review_note": ""
+  },
+  {
+    "hanzi": "冬",
+    "pinyin": "dōng",
+    "existing_mn": "өвөл",
+    "english_reference": "winter",
+    "gemini_mn": "",
+    "review_note": ""
+  },
+  {
+    "hanzi": "面条",
+    "pinyin": "miàn tiáo",
+    "existing_mn": "гоймон",
+    "english_reference": "noodles",
+    "gemini_mn": "",
+    "review_note": ""
+  },
+  {
+    "hanzi": "秋",
+    "pinyin": "qiū",
+    "existing_mn": "намар",
+    "english_reference": "autumn, fall",
+    "gemini_mn": "",
+    "review_note": ""
+  },
+  {
+    "hanzi": "数学",
+    "pinyin": "shù xué",
+    "existing_mn": "математик",
+    "english_reference": "mathematics",
+    "gemini_mn": "",
+    "review_note": ""
+  },
+  {
+    "hanzi": "夏",
+    "pinyin": "xià",
+    "existing_mn": "зун",
+    "english_reference": "summer",
+    "gemini_mn": "",
+    "review_note": ""
+  },
+  {
+    "hanzi": "行李箱",
+    "pinyin": "xíng li xiāng",
+    "existing_mn": "чемодан",
+    "english_reference": "suitcase",
+    "gemini_mn": "",
+    "review_note": ""
+  },
+  {
+    "hanzi": "熊猫",
+    "pinyin": "xióng māo",
+    "existing_mn": "панда",
+    "english_reference": "panda",
+    "gemini_mn": "",
+    "review_note": ""
+  },
+  {
+    "hanzi": "照相机",
+    "pinyin": "zhào xiàng jī",
+    "existing_mn": "фотоаппарат",
+    "english_reference": "camera",
+    "gemini_mn": "",
+    "review_note": ""
+  }
+]
