@@ -119,7 +119,7 @@ test('HSK5 study pool contains only level-five words plus official level-five ba
   assert.equal(combined.size, 1567, 'combined HSK5 pool must deduplicate official/core overlaps');
   for (const entry of official) assert.ok(combined.has(entry.word), 'missing official HSK5 word: ' + entry.word);
   const page = read('js/hsk5.js');
-  assert.doesNotMatch(page, /hsk5-words30\\.json/, 'legacy mixed-level list must not feed HSK5 study');
+  assert.doesNotMatch(page, /hsk5-words30\.json/, 'legacy mixed-level list must not feed HSK5 study');
   assert.match(page, /d\[1\]\s*&&\s*d\[1\]\['5'\]/, 'HSK5 page must use the level-five core list');
 });
 
@@ -127,7 +127,7 @@ test('adaptive HSK5 shuffle completes the current cycle before repeating words',
   const source = read('src/app/04-words-srs-community-admin.js');
   const start = source.indexOf('function h5qNextBatch(pool,seen,limit){');
   assert.notEqual(start, -1, 'shuffle-cycle helper must exist');
-  const end = source.indexOf('\\n  }', start);
+  const end = source.indexOf('\n  }', start);
   assert.notEqual(end, -1, 'shuffle-cycle helper must close');
   const helper = source.slice(start, end + 4);
   const pick = new Function('h5qPick', helper + '; return h5qNextBatch;');
