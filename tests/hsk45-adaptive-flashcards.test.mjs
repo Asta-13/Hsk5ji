@@ -27,11 +27,12 @@ test('adaptive quiz supports meaning, pinyin, context, and an end-of-session ret
   const app = read('js/app.js');
   const sw = read('sw.js');
   assert.match(loader, /H45CARDS:'data\/hsk45-flashcards\.json'/);
+  assert.match(loader, /HSK5OFFICIAL:'data\\/hsk5-official-vocab-batch1\\.json'/);
   assert.match(sw, /\.\/data\/hsk45-flashcards\.json/);
   assert.match(source, /type==='pinyin'/);
   assert.match(source, /type==='context'/);
   assert.match(source, /H5Q\.items\.push\(w\)/);
-  assert.match(source, /H5Q\.retry\[w\.h\]/);
+  assert.ok(source.includes('H5Q.retry[key]'));
   assert.match(source, /Давтан зөв болгосон/);
   assert.match(source, /ctx\.translation/);
   const quizBlock = source.slice(source.indexOf('/* ---------- Adaptive HSK4/HSK5 flashcard quiz ---------- */'), source.indexOf('// Mounted from 05-hsk-dict-books.js after HSKED and HSKMN are initialized.'));
