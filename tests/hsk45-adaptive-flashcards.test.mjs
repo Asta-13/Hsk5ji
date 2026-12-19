@@ -38,3 +38,13 @@ test('adaptive quiz supports meaning, pinyin, context, and an end-of-session ret
   const quizBlock = source.slice(source.indexOf('/* ---------- Adaptive HSK4/HSK5 flashcard quiz ---------- */'), source.indexOf('// Mounted from 05-hsk-dict-books.js after HSKED and HSKMN are initialized.'));
   assert.ok(app.includes(quizBlock));
 });
+
+test('HSK flashcards offer stable groups of 50 words', async () => {
+  const { readFileSync } = await import('node:fs');
+  const src = readFileSync(new URL('../src/app/04-words-srs-community-admin.js', import.meta.url), 'utf8');
+  assert.match(src, /var H5G=50/);
+  assert.match(src, /id="h5qGroup"/);
+  assert.match(src, /grp\[gi-1\]/);
+  const built = readFileSync(new URL('../js/app.js', import.meta.url), 'utf8');
+  assert.match(built, /h5qGroups/);
+});
