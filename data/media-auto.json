@@ -1,6 +1,70 @@
 {
   "items": [
     {
+      "id": "workflow-2026-12-21-words5-0085",
+      "kind": "video",
+      "level": 4,
+      "title": "📚 Өнөөдрийн хэрэгтэй үгс · HSK 4 · 85/200",
+      "titleZh": "汉字老师 · HSK 视频课",
+      "srcType": "file",
+      "src": "https://raw.githubusercontent.com/Asta-13/Hsk5ji/reels/days/2026-12-21/words5-0085.mp4",
+      "lines": [
+        {
+          "zh": "怀念",
+          "mn": "санагалзах, дурсан санах",
+          "pinyin": "huái niàn"
+        },
+        {
+          "zh": "汇报",
+          "mn": "мэдээлэх, тайлагнах",
+          "pinyin": "huì bào"
+        },
+        {
+          "zh": "检测",
+          "mn": "шалгах, илрүүлэх",
+          "pinyin": "jiǎn cè"
+        },
+        {
+          "zh": "健身",
+          "mn": "биеийн тамирын дасгал хийх",
+          "pinyin": "jiàn shēn"
+        },
+        {
+          "zh": "降价",
+          "mn": "үнэ бууруулах",
+          "pinyin": "jiàng jià"
+        },
+        {
+          "zh": "降温",
+          "mn": "хүйтрэх, температур буурах",
+          "pinyin": "jiàng wēn"
+        },
+        {
+          "zh": "姐妹",
+          "mn": "эгч дүү нар, дүү эмэгтэй",
+          "pinyin": "jiě mèi"
+        },
+        {
+          "zh": "可见",
+          "mn": "үүнээс харахад",
+          "pinyin": "kě jiàn"
+        },
+        {
+          "zh": "没错",
+          "mn": "зөв, мэдээж",
+          "pinyin": "méi cuò"
+        },
+        {
+          "zh": "闹",
+          "mn": "шуугих, самуурах",
+          "pinyin": "nào"
+        }
+      ],
+      "auto": false,
+      "workflow": true,
+      "createdAt": "2026-12-21"
+    },
+    {
       "id": "workflow-2026-12-21-words5-0084",
       "kind": "video",
       "level": 4,
@@ -744,5 +808,5 @@
       "createdAt": "2026-12-19"
     }
   ],
-  "updated_at": "2026-12-20T16:12:16.050826+00:00"
+  "updated_at": "2026-12-20T19:30:31.107404+00:00"
 }
