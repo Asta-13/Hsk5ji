@@ -1,6 +1,70 @@
 {
   "items": [
     {
+      "id": "workflow-2026-12-21-words5-0086",
+      "kind": "video",
+      "level": 4,
+      "title": "📚 Өнөөдрийн хэрэгтэй үгс · HSK 4 · 86/200",
+      "titleZh": "汉字老师 · HSK 视频课",
+      "srcType": "file",
+      "src": "https://raw.githubusercontent.com/Asta-13/Hsk5ji/reels/days/2026-12-21/words5-0086.mp4",
+      "lines": [
+        {
+          "zh": "内科",
+          "mn": "дотоод эмчилгээний тасаг",
+          "pinyin": "nèi kē"
+        },
+        {
+          "zh": "拍照",
+          "mn": "зураг авах",
+          "pinyin": "pāi zhào"
+        },
+        {
+          "zh": "推销",
+          "mn": "борлуулах, сурталчлан зарах",
+          "pinyin": "tuī xiāo"
+        },
+        {
+          "zh": "维持",
+          "mn": "хадгалах, тогтоон барих",
+          "pinyin": "wéi chí"
+        },
+        {
+          "zh": "误会",
+          "mn": "буруу ойлголт",
+          "pinyin": "wù huì"
+        },
+        {
+          "zh": "喜爱",
+          "mn": "дуртай, хайрлах",
+          "pinyin": "xǐ ài"
+        },
+        {
+          "zh": "鲜",
+          "mn": "шинэхэн, сайхан",
+          "pinyin": "xiǎn"
+        },
+        {
+          "zh": "鲜花",
+          "mn": "шинэхэн цэцэг",
+          "pinyin": "xiān huā"
+        },
+        {
+          "zh": "相处",
+          "mn": "хамт байх, харилцах",
+          "pinyin": "xiāng chǔ"
+        },
+        {
+          "zh": "小型",
+          "mn": "жижиг, жижиг хэмжээний",
+          "pinyin": "xiǎo xíng"
+        }
+      ],
+      "auto": false,
+      "workflow": true,
+      "createdAt": "2026-12-21"
+    },
+    {
       "id": "workflow-2026-12-21-words5-0085",
       "kind": "video",
       "level": 4,
@@ -808,5 +872,5 @@
       "createdAt": "2026-12-19"
     }
   ],
-  "updated_at": "2026-12-20T19:30:31.107404+00:00"
+  "updated_at": "2026-12-20T22:54:56.898132+00:00"
 }
