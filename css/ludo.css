@@ -97,3 +97,6 @@ body{background:radial-gradient(ellipse at 0 0,rgba(224,72,58,.10),transparent 3
 .review-foot{font-size:.75rem;color:var(--muted)}.review-empty{margin:0;color:var(--muted);text-align:center}
 @media(max-width:380px){.review-card{padding:13px}.review-controls{align-items:flex-start}.review-choices{gap:6px}.review-choices button{font-size:.78rem;padding:9px 6px}}
 @media(prefers-reduced-motion:reduce){.piece,.chip,.skills button,.bar>button,.pick button{transition:none!important}.die.tumble,.piece.can .ring{animation:none!important}}
+.review-lv{display:flex;gap:5px;flex-wrap:wrap}.wq-lv{margin:6px 0 4px}.review-lv button{font-size:12px;padding:6px 9px;min-height:32px;border-radius:999px;background:transparent;border:1px solid var(--line,#ccc);color:var(--muted,#667)}
+.review-lv button.active{background:var(--accent,#c0392b);border-color:var(--accent,#c0392b);color:#fff;font-weight:800}
+.review-lv button{min-height:40px}.back{display:inline-flex;align-items:center;min-height:40px}

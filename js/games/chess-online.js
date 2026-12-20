@@ -101,17 +101,33 @@ function phrasesHtml(){
  '<div class="say-tabs">'+GROUPS.map(function(g,i){return '<button type="button" data-tab="'+i+'" class="'+(i===tabIx?'active':'')+'">'+g[0]+'</button>'}).join('')+'</div>'+
  '<div class="say-grid">'+PHRASES.slice(GROUPS[tabIx][1],GROUPS[tabIx][2]).map(function(p,i){return '<button type="button" data-say="'+(GROUPS[tabIx][1]+i)+'"><b lang="zh">'+p[0]+'</b><i>'+esc(p[1])+'</i><small>'+esc(p[2])+'</small></button>'}).join('')+'</div></details>'
 }
+var animCount=-1,pendingMv=null,pendingTimer=null;
+function slideOne(f,t,flash){var fe=root.querySelector('[data-at="'+f+'"]'),te=root.querySelector('[data-at="'+t+'"]'),pc=te&&te.querySelector('span');if(!fe||!te||!pc)return;
+ var a=fe.getBoundingClientRect(),b=te.getBoundingClientRect();pc.style.transition='none';pc.style.position='relative';pc.style.zIndex='6';pc.style.transform='translate('+(a.left-b.left)+'px,'+(a.top-b.top)+'px)';pc.getBoundingClientRect();
+ pc.style.transition='transform .26s cubic-bezier(.2,.8,.2,1)';pc.style.transform='translate(0,0)';if(flash)te.classList.add('flash');
+ setTimeout(function(){pc.style.transition='';pc.style.transform='';pc.style.zIndex='';te.classList.remove('flash')},420)}
+function slideMove(u){if(!u||u.length<4)return;var f=C.index(u.slice(0,2)),t=C.index(u.slice(2,4));slideOne(f,t,true);
+ var te=root.querySelector('[data-at="'+t+'"] span');var rank=t>>4;
+ if(te&&Math.abs((f&15)-(t&15))===2&&(f&15)===4&&/♔|♚/.test(te.textContent)){if((t&15)===6)slideOne(rank*16+7,rank*16+5);else slideOne(rank*16+0,rank*16+3)}}
+function animateAfterRender(){
+ var n=moves.length,u=null;
+ if(animCount<0||n<animCount){animCount=n;pendingMv=null;return}
+ if(n>animCount){if(n-animCount===1){u=moves[n-1];if(pendingMv&&pendingMv.done&&pendingMv.u===u)u=null}animCount=n;pendingMv=null}
+ else if(pendingMv&&!pendingMv.done&&pendingMv.len===n){u=pendingMv.u;pendingMv.done=true}
+ if(u)slideMove(u)}
+function setPending(u){var f=C.index(u.slice(0,2)),t=C.index(u.slice(2,4));pendingMv={u:u,from:f,to:t,len:moves.length,done:false};clearTimeout(pendingTimer);pendingTimer=setTimeout(function(){if(pendingMv){pendingMv=null;render()}},3000)}
 function render(){
  if(!R){renderMenu();return}
  var me=mySide(),ready=!!(seats.w&&seats.b),side=sideKey(),targets=C.legal(state).filter(function(m){return m[0]===selected}).map(function(m){return m[1]});
- var board='';for(var i=0;i<64;i++){var r=i>>3,c=i&7,sqIndex=r*16+c,p=state.b[sqIndex],legal=targets.indexOf(sqIndex)!==-1,lastFrom=-1,lastTo=-1;if(moves.length){lastFrom=C.index(moves[moves.length-1].slice(0,2));lastTo=C.index(moves[moves.length-1].slice(2,4))}
+ var board='';for(var i=0;i<64;i++){var r=i>>3,c=i&7,sqIndex=r*16+c,p=state.b[sqIndex],pv=pendingMv&&pendingMv.len===moves.length?pendingMv:null,legal=targets.indexOf(sqIndex)!==-1,lastFrom=-1,lastTo=-1;if(moves.length){lastFrom=C.index(moves[moves.length-1].slice(0,2));lastTo=C.index(moves[moves.length-1].slice(2,4))}
+  if(pv){if(sqIndex===pv.from)p='.';else if(sqIndex===pv.to)p=state.b[pv.from]}
   board+='<button type="button" class="chess-square '+((r+c)%2?'dark':'light')+(sqIndex===selected?' selected':'')+(legal?' legal':'')+(sqIndex===lastFrom||sqIndex===lastTo?' last':'')+'" data-at="'+sqIndex+'" aria-label="'+C.square(sqIndex)+'">'+(p==='.'?'':'<span class="'+(C.color(p)===1?'white-piece':'black-piece')+'">'+PIECE[p]+'</span>')+(c===0?'<small class="rank">'+(8-r)+'</small>':'')+(r===7?'<small class="file">'+String.fromCharCode(97+c)+'</small>':'')+'</button>'
  }
  var clocks=clockAt(Date.now()),movesHtml=sanList().map(function(m){return '<span class="chess-move"><small>'+m.n+(m.side==='w'?'.':'…')+'</small> '+esc(m.san)+'</span>'}).join('')||'<span class="chess-muted">Нүүдэл хараахан хийгдээгүй байна.</span>';
  var status=result||(!ready?'Найз нэгдэхийг хүлээж байна…':me===0?'Та үзэгчээр холбогдсон байна.':(state.t===me?'Таны нүүдэл':'Өрсөлдөгчийн нүүдэл')+(C.check(state)?' · Шах!':''));
  var promotionHtml=promotion?'<div class="chess-promotion"><b>Хүүг ямар бод болгох вэ?</b>'+['q','r','b','n'].map(function(p){return '<button data-promote="'+p+'">'+PIECE[p.toUpperCase()]+' '+({q:'Бэрс',r:'Тэрэг',b:'Тэмээ',n:'Морь'})[p]+'</button>'}).join('')+'<button data-cancel-promo class="chess-secondary">Болих</button></div>':'';
  root.innerHTML='<section class="chess-card"><div class="chess-topline"><span class="chess-kicker">HSK5JI · CHESS</span><span class="chess-room">Өрөө '+esc(code)+' · '+minutes+' мин</span></div><div class="chess-players"><div class="chess-player '+(side==='b'?'turn':'')+'"><span>⚫ '+esc(names.b||'Хар · хүлээж байна')+'</span><strong data-clock="b">'+formatTime(clocks.b)+'</strong></div><div class="chess-player '+(side==='w'?'turn':'')+'"><span>⚪ '+esc(names.w||'Цагаан · хүлээж байна')+'</span><strong data-clock="w">'+formatTime(clocks.w)+'</strong></div></div><div class="chess-board" role="group" aria-label="Шатрын самбар">'+board+'</div><p class="chess-status" aria-live="polite">'+esc(status)+'</p>'+coachCard(coachAdvice().t,coachAdvice().m)+promotionHtml+'<div class="chess-controls">'+(!result&&me&&ready?'<button data-resign class="chess-secondary">Бууж өгөх</button>':'')+(!result&&me&&ready&&claimReason()?'<button data-claim class="chess-secondary">Тэнцээ зарлах · '+esc(claimReason())+'</button>':'')+(result&&me?'<button data-rematch class="chess-primary">Дахин тоглох · Өнгө солих</button>':'')+'<button data-copy class="chess-secondary">Холбоос хуулах</button><button data-leave class="chess-secondary">Гарах</button></div>'+(me&&ready?phrasesHtml():'')+'<details class="chess-moves"><summary>Нүүдлийн тэмдэглэл · '+moves.length+'</summary><div>'+movesHtml+'</div></details><p class="chess-message">'+esc(msg)+'</p></section>';
- updateClockDisplay();
+ updateClockDisplay();animateAfterRender();
 }
 function clickSquare(i){
  if(result||promotion||!R||!mySide()||!seats.w||!seats.b||state.t!==(mySide()===1?1:-1))return;
@@ -119,7 +135,7 @@ function clickSquare(i){
  if(options.length){if(options.length>1){promotion=options;render();return}submitMove(options[0]);return}
  selected=C.color(state.b[i])===(mySide()===1?1:-1)?i:-1;render();
 }
-function submitMove(m){var u=C.moveKey(m);selected=-1;promotion=null;if(isHost)hostMove(R.id,u);else R.emit('act',{k:'move',uci:u});}
+function submitMove(m){var u=C.moveKey(m);selected=-1;promotion=null;if(isHost)hostMove(R.id,u);else{R.emit('act',{k:'move',uci:u});setPending(u);render()}}
 root.addEventListener('click',function(e){
  var b=e.target.closest('button');if(!b)return;
  if(b.dataset.minutes){minutes=+b.dataset.minutes;try{localStorage.setItem('hsk-chess-minutes',String(minutes))}catch(x){}renderMenu();return}

@@ -13,7 +13,7 @@ function canMerge(){var c={};return s.board.some(function(v){if(!v||v>=CHAIN.len
 function spawn(){var free=empty();if(!free.length||s.energy<1)return false;s.board[free[Math.floor(Math.random()*free.length)]]=1;s.energy--;return true}
 function render(){
   var over=!canMerge()&&(!empty().length||s.energy<1);
-  root.innerHTML='<div class="g-row"><b>Оноо '+s.score+'</b><span>⚡ '+s.energy+'</span><span>🏆 '+s.best+'</span></div><div class="mg">'+s.board.map(function(v,i){var c=CHAIN[v-1];return '<button type="button" data-c="'+i+'" class="'+(i===selected?'sel':'')+'">'+(c?'<i>'+c[3]+'</i><b lang="zh">'+c[0]+'</b><small>'+c[1]+'</small>':'')+'</button>'}).join('')+'</div>'+
+  root.innerHTML='<div class="g-row"><b>Оноо '+s.score+'</b><span>⚡ '+s.energy+'</span><span>🏆 '+s.best+'</span></div><div class="mg">'+s.board.map(function(v,i){var c=CHAIN[v-1];return '<button type="button" data-c="'+i+'" class="'+(i===selected?'sel':'')+'" aria-pressed="'+(i===selected)+'" aria-label="'+(c?c[0]+' '+c[1]+' · түвшин '+v:'Хоосон нүд '+(i+1))+'">'+(c?'<i>'+c[3]+'</i><b lang="zh">'+c[0]+'</b><small>'+c[1]+'</small>':'')+'</button>'}).join('')+'</div>'+
     '<p class="g-status" aria-live="polite">'+esc(msg||(over?'Тоглоом дууслаа.':'Ижил хоёр амьтныг дараад нийлүүл.'))+'</p>'+
     (q?'<div class="wq"><div class="wq-h" lang="zh">'+esc(q.word.h)+'</div><div class="wq-p">'+esc(q.word.p)+'</div><div class="wq-o">'+q.choices.map(function(c,i){return '<button type="button" data-a="'+i+'">'+esc(c.m)+'</button>'}).join('')+'</div></div>':'')+
     '<div class="g-row"><button data-add '+(!empty().length||s.energy<1?'disabled':'')+'>＋ Өндөг нэмэх (⚡1)</button><button data-new>Шинээр</button></div>'+

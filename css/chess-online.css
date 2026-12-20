@@ -67,3 +67,15 @@ button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid var(-
 .say-grid button{display:flex;flex-direction:column;align-items:flex-start;gap:1px;padding:8px 10px;border-radius:12px;background:var(--surface);border:1px solid var(--line);color:var(--ink);text-align:left;min-height:56px}
 .say-grid button b{font-size:1.05rem}.say-grid button i{font-size:.7rem;color:var(--muted);font-style:normal}.say-grid button small{font-size:.76rem}
 .say-grid button:hover{border-color:var(--accent)}
+.say-tabs button{min-height:40px}
+/* Жигд хөдөлгөөн */
+.chess-square span{display:block;will-change:transform;transition:transform .16s ease}
+.chess-square.selected span{animation:pieceLift .18s ease-out forwards}
+@keyframes pieceLift{to{transform:translateY(-3px) scale(1.1)}}
+.chess-square.legal:after{animation:dotIn .16s ease-out}
+@keyframes dotIn{from{transform:scale(.3);opacity:0}}
+.chess-square.flash:before{content:"";position:absolute;inset:0;background:#fff;opacity:0;animation:sqFlash .45s ease-out;pointer-events:none}
+@keyframes sqFlash{0%{opacity:.55}100%{opacity:0}}
+.chess-square.last{transition:background-color .3s ease}
+.chess-player{transition:background-color .25s ease,box-shadow .25s ease,opacity .25s ease}
+.chess-status{transition:opacity .2s ease}
