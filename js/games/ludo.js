@@ -70,7 +70,7 @@ function doSkill(seat,a){
   const k=S.sk[seat].indexOf(a.s);if(k<0)return false;const nm=S.seats[seat].n||CN[seat];
   if(a.s==='c'){const v=a.v|0;if(v<1||v>6)return false;
     if(!(S.ph==='roll'||(S.ph==='move'&&S.dd[1]===0&&S.dv[0]>0&&S.dv[0]===S.dd[0])))return false;
-    S.dd=[v,0];S.dv=[v,0];S.rid++;S.bn=v===6;S.ex=false;S.msg=nm+': '+v+' нүүдлийг сонголоо';S.ph=combos(seat).length?'move':'wait'}
+    S.dd=[v,0];S.dv=[v,0];S.rid++;S.bn=v===6||!!S.ex;S.ex=false;S.msg=nm+': '+v+' нүүдлийг сонголоо';S.ph=combos(seat).length?'move':'wait'}
   else if(a.s==='b'){if(S.bs[seat])return false;S.bs[seat]=true;S.msg=nm+': бүх хөлөө бамбайлаж, нэг тойрог хамгаалагдлаа'}
   else if(a.s==='r'){if(S.ph!=='move'||S.dd[1]!==0||!S.dv[0])return false;
     const y=1+rnd(6);S.dd[1]=y;S.dv[1]=y;S.rid++;S.bn=S.bn||y===6;S.msg=nm+': нэмэлт шоо '+y+' буулаа'}
@@ -107,7 +107,7 @@ function plan(){
   else if(S.ph==='roll'&&seat.t==='human')TM=setTimeout(()=>doRoll(t),Math.max(0,S.dl-Date.now()));
   else if(S.ph==='roll'&&seat.t==='bot')TM=setTimeout(()=>{if(!botSkill(t))doRoll(t)},900);
   else if(S.ph==='move'){
-    if(seat.t==='bot')TM=setTimeout(()=>{const c=botPick(t);if(c)doMove(t,c.pid,c.di)},850);
+    if(seat.t==='bot')TM=setTimeout(()=>{if(!botSkill(t)){const c=botPick(t);if(c)doMove(t,c.pid,c.di)}},850);
     else{const c=combos(t);TM=setTimeout(()=>{const b=botPick(t);if(b)doMove(t,b.pid,b.di)},c.length===1?750:Math.max(0,S.dl-Date.now()))}
   }
 }
