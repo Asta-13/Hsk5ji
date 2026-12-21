@@ -78,7 +78,8 @@ function doSkill(seat,a){
   S.sk[seat].splice(k,1);pub();return true;
 }
 function doQuiz(seat){
-  if(!S||S.st!=='play'||S.turn!==seat||S.ph==='wait'||S.qz[seat]||S.sk[seat].length>=ITEM_CAP)return;
+  if(!S||S.st!=='play'||S.turn!==seat||S.ph==='wait'||S.qz[seat])return;
+  if(S.sk[seat].length>=ITEM_CAP){S.msg='Арсенал дүүрэн (24/24). Item ашиглаад зай гаргаарай.';pub();return}
   S.qz[seat]=true;const k=['c','b','r'][rnd(3)];S.sk[seat].push(k);
   S.msg=(S.seats[seat].n||CN[seat])+' үг зөв таалаа: '+SKN[k]+' авлаа';pub();
 }
@@ -253,7 +254,7 @@ function renderGame(){
   else if(myTurn&&S.ph==='move'){legalV(m,S.dv[selDie]).forEach(x=>canNow.add(x))}
   const tgt=myTurn&&pend==='f';
   $('#pl').innerHTML=S.seats.map((x,i)=>{const ok=false;
-    return `<div class="chip ${S.turn===i&&playing?'on':''} ${active(x.t)?'':'off'} ${ok?'tgt':''}" data-t="${ok?i:''}" style="--col:${COL[i]}"><div class="dot" style="background:${COL[i]}"></div><b>${esc(x.t==='bot'?(x.n||'Бот'):x.n||CN[i])}</b><small>${i===m?'Та · ':''}${S.tm?'Баг '+(i%2?'B':'A')+' · ':''}${S.pc[i].filter(p=>p===56).length}/4${S.bs[i]?' · бамбайтай':''}</small></div>`}).join('');
+    return `<div class="chip ${S.turn===i&&playing?'on':''} ${active(x.t)?'':'off'} ${ok?'tgt':''}" data-t="${ok?i:''}" style="--col:${COL[i]}"><div class="dot" style="background:${COL[i]}"></div><b>${esc(x.t==='bot'?(x.n||'Бот'):x.n||CN[i])}</b><small>${i===m?'Та · ':''}${S.tm?'Баг '+(i%2?'B':'A')+' · ':''}${S.pc[i].filter(p=>p===56).length}/4 · ${S.sk[i].length} item${S.bs[i]?' · бамбайтай':''}</small></div>`}).join('');
   document.querySelectorAll('.chip.tgt').forEach(c=>c.onclick=()=>{act({k:'skill',s:'f',t:+c.dataset.t});pend=null});
   // pieces
   const groups={};
