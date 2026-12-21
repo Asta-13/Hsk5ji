@@ -1,6 +1,70 @@
 {
   "items": [
     {
+      "id": "workflow-2026-12-22-words5-0090",
+      "kind": "video",
+      "level": 4,
+      "title": "📚 Өнөөдрийн хэрэгтэй үгс · HSK 4 · 90/200",
+      "titleZh": "汉字老师 · HSK 视频课",
+      "srcType": "file",
+      "src": "https://raw.githubusercontent.com/Asta-13/Hsk5ji/reels/days/2026-12-22/words5-0090.mp4",
+      "lines": [
+        {
+          "zh": "童话",
+          "mn": "үлгэр",
+          "pinyin": "tóng huà"
+        },
+        {
+          "zh": "网络",
+          "mn": "сүлжээ, интернет",
+          "pinyin": "wǎng luò"
+        },
+        {
+          "zh": "吸管",
+          "mn": "сорох хоолой",
+          "pinyin": "xī guǎn"
+        },
+        {
+          "zh": "箱",
+          "mn": "хайрцаг, авдар",
+          "pinyin": "xiāng"
+        },
+        {
+          "zh": "心理",
+          "mn": "сэтгэл зүй",
+          "pinyin": "xīn lǐ"
+        },
+        {
+          "zh": "业余",
+          "mn": "сонирхлын, чөлөөт цагийн",
+          "pinyin": "yè yú"
+        },
+        {
+          "zh": "准时",
+          "mn": "цагтаа",
+          "pinyin": "zhǔn shí"
+        },
+        {
+          "zh": "字母",
+          "mn": "үсэг, цагаан толгойн үсэг",
+          "pinyin": "zì mǔ"
+        },
+        {
+          "zh": "矮小",
+          "mn": "намхан, жижигхэн",
+          "pinyin": "ǎi xiǎo"
+        },
+        {
+          "zh": "巴士",
+          "mn": "автобус",
+          "pinyin": "bā shì"
+        }
+      ],
+      "auto": false,
+      "workflow": true,
+      "createdAt": "2026-12-22"
+    },
+    {
       "id": "workflow-2026-12-22-words5-0089",
       "kind": "video",
       "level": 4,
@@ -731,5 +795,5 @@
       "createdAt": "2026-12-20"
     }
   ],
-  "updated_at": "2026-12-21T16:31:10.017341+00:00"
+  "updated_at": "2026-12-21T19:56:23.547880+00:00"
 }
