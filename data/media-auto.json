@@ -1,6 +1,70 @@
 {
   "items": [
     {
+      "id": "workflow-2026-12-22-words5-0091",
+      "kind": "video",
+      "level": 4,
+      "title": "📚 Өнөөдрийн хэрэгтэй үгс · HSK 4 · 91/200",
+      "titleZh": "汉字老师 · HSK 视频课",
+      "srcType": "file",
+      "src": "https://raw.githubusercontent.com/Asta-13/Hsk5ji/reels/days/2026-12-22/words5-0091.mp4",
+      "lines": [
+        {
+          "zh": "百货",
+          "mn": "бараа таваар, ерөнхий бараа",
+          "pinyin": "bǎi huò"
+        },
+        {
+          "zh": "摆脱",
+          "mn": "салан гарах",
+          "pinyin": "bǎi tuō"
+        },
+        {
+          "zh": "包裹",
+          "mn": "илгээмж, боодол; боох",
+          "pinyin": "bāo guǒ"
+        },
+        {
+          "zh": "宝宝",
+          "mn": "нялх хүүхэд; өхөөрдсөн дуудлага",
+          "pinyin": "bǎo bao"
+        },
+        {
+          "zh": "辩论",
+          "mn": "маргалдах, мэтгэлцэх",
+          "pinyin": "biàn lùn"
+        },
+        {
+          "zh": "步行",
+          "mn": "явган явах",
+          "pinyin": "bù xíng"
+        },
+        {
+          "zh": "采访",
+          "mn": "сурвалжлага хийх, ярилцлага авах",
+          "pinyin": "cǎi fǎng"
+        },
+        {
+          "zh": "测量",
+          "mn": "хэмжих",
+          "pinyin": "cè liáng"
+        },
+        {
+          "zh": "产品",
+          "mn": "бүтээгдэхүүн",
+          "pinyin": "chǎn pǐn"
+        },
+        {
+          "zh": "常识",
+          "mn": "ерөнхий мэдлэг, нийтлэг ойлголт",
+          "pinyin": "cháng shí"
+        }
+      ],
+      "auto": false,
+      "workflow": true,
+      "createdAt": "2026-12-22"
+    },
+    {
       "id": "workflow-2026-12-22-words5-0090",
       "kind": "video",
       "level": 4,
@@ -795,5 +859,5 @@
       "createdAt": "2026-12-20"
     }
   ],
-  "updated_at": "2026-12-21T19:56:23.547880+00:00"
+  "updated_at": "2026-12-21T23:31:09.331213+00:00"
 }
