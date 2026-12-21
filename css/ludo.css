@@ -100,3 +100,13 @@ body{background:radial-gradient(ellipse at 0 0,rgba(224,72,58,.10),transparent 3
 .review-lv{display:flex;gap:5px;flex-wrap:wrap}.wq-lv{margin:6px 0 4px}.review-lv button{font-size:12px;padding:6px 9px;min-height:32px;border-radius:999px;background:transparent;border:1px solid var(--line,#ccc);color:var(--muted,#667)}
 .review-lv button.active{background:var(--accent,#c0392b);border-color:var(--accent,#c0392b);color:#fff;font-weight:800}
 .review-lv button{min-height:40px}.back{display:inline-flex;align-items:center;min-height:40px}
+
+/* Arcade inventory: compact, readable stacks that remain stable at high item counts. */
+.inventory-head{flex:1 0 100%;display:flex;align-items:center;justify-content:space-between;gap:10px;padding:2px 2px 0;color:var(--ink)}
+.inventory-head b{font-size:12px;letter-spacing:.1em;text-transform:uppercase}
+.inventory-head small{font-size:11px;color:var(--muted);font-variant-numeric:tabular-nums}
+.skills button{min-height:48px;display:flex;align-items:center;justify-content:space-between;gap:8px;white-space:normal}
+.skills button b{display:inline-grid;place-items:center;min-width:25px;height:25px;padding:0 6px;margin:0;border-radius:999px;background:color-mix(in srgb,var(--turn,var(--c3)) 20%,var(--surface));color:var(--ink);font-size:12px;font-variant-numeric:tabular-nums}
+.skills button:not(:disabled):active{transform:translateY(1px) scale(.98)}
+@media(max-width:380px){.skills{gap:6px}.skills button{flex:1 1 86px;padding:9px 7px;font-size:12px}}
+@media(prefers-reduced-motion:reduce){.skills button{transition:none!important}}
