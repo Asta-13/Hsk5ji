@@ -1,6 +1,70 @@
 {
   "items": [
     {
+      "id": "workflow-2026-12-21-words5-0088",
+      "kind": "video",
+      "level": 4,
+      "title": "📚 Өнөөдрийн хэрэгтэй үгс · HSK 4 · 88/200",
+      "titleZh": "汉字老师 · HSK 视频课",
+      "srcType": "file",
+      "src": "https://raw.githubusercontent.com/Asta-13/Hsk5ji/reels/days/2026-12-21/words5-0088.mp4",
+      "lines": [
+        {
+          "zh": "转告",
+          "mn": "дамжуулан хэлэх",
+          "pinyin": "zhuǎn gào"
+        },
+        {
+          "zh": "转身",
+          "mn": "эргэх, эргэж харах",
+          "pinyin": "zhuǎn shēn"
+        },
+        {
+          "zh": "装置",
+          "mn": "төхөөрөмж, суурилуулах",
+          "pinyin": "zhuāng zhì"
+        },
+        {
+          "zh": "大规模",
+          "mn": "том хэмжээний",
+          "pinyin": "dà guī mó"
+        },
+        {
+          "zh": "加油站",
+          "mn": "шатахуун түгээх станц",
+          "pinyin": "jiā yóu zhàn"
+        },
+        {
+          "zh": "上个月",
+          "mn": "өнгөрсөн сар",
+          "pinyin": "shàng gè yuè"
+        },
+        {
+          "zh": "下个月",
+          "mn": "ирэх сар",
+          "pinyin": "xià gè yuè"
+        },
+        {
+          "zh": "按时",
+          "mn": "цагтаа",
+          "pinyin": "àn shí"
+        },
+        {
+          "zh": "得意",
+          "mn": "сэтгэл хангалуун, бардам",
+          "pinyin": "dé yì"
+        },
+        {
+          "zh": "灯光",
+          "mn": "гэрэлтүүлэг, гэрлийн тусгал",
+          "pinyin": "dēng guāng"
+        }
+      ],
+      "auto": false,
+      "workflow": true,
+      "createdAt": "2026-12-21"
+    },
+    {
       "id": "workflow-2026-12-21-words5-0087",
       "kind": "video",
       "level": 4,
@@ -936,5 +1000,5 @@
       "createdAt": "2026-12-19"
     }
   ],
-  "updated_at": "2026-12-21T02:29:43.311757+00:00"
+  "updated_at": "2026-12-21T05:32:59.043554+00:00"
 }
