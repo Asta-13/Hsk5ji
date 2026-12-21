@@ -13,7 +13,7 @@ test('Ludo item pickup handles every landing-cell item and supports a large stac
   assert.match(game, /S\.bn=true;S\.ex=true/);
   assert.match(game, /ITEM_KINDS=\['c','b','r','e'\]/);
   assert.match(game, /attempts\+\+<160/);
-  assert.match(game, /hand\.length\+'\/'+ITEM_CAP/);
+  assert.match(game, /hand\.length\+'\/'\+ITEM_CAP/);
   assert.ok(game.indexOf('class="piece"') < game.indexOf('id="items"'), 'uncollected items render above pieces');
 });
 
