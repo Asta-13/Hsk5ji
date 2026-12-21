@@ -1,6 +1,70 @@
 {
   "items": [
     {
+      "id": "workflow-2026-12-21-words5-0087",
+      "kind": "video",
+      "level": 4,
+      "title": "📚 Өнөөдрийн хэрэгтэй үгс · HSK 4 · 87/200",
+      "titleZh": "汉字老师 · HSK 视频课",
+      "srcType": "file",
+      "src": "https://raw.githubusercontent.com/Asta-13/Hsk5ji/reels/days/2026-12-21/words5-0087.mp4",
+      "lines": [
+        {
+          "zh": "修理",
+          "mn": "засах, засвар хийх",
+          "pinyin": "xiū lǐ"
+        },
+        {
+          "zh": "延续",
+          "mn": "үргэлжлэх, залгамжлах",
+          "pinyin": "yán xù"
+        },
+        {
+          "zh": "药物",
+          "mn": "эм, эмчилгээний бодис",
+          "pinyin": "yào wù"
+        },
+        {
+          "zh": "医疗",
+          "mn": "эмнэлгийн, эмчилгээ",
+          "pinyin": "yī liáo"
+        },
+        {
+          "zh": "依靠",
+          "mn": "тулгуурлах, найдах",
+          "pinyin": "yī kào"
+        },
+        {
+          "zh": "预订",
+          "mn": "урьдчилан захиалах",
+          "pinyin": "yù dìng"
+        },
+        {
+          "zh": "赞成",
+          "mn": "дэмжих",
+          "pinyin": "zàn chéng"
+        },
+        {
+          "zh": "赞赏",
+          "mn": "сайшаах, үнэлэх",
+          "pinyin": "zàn shǎng"
+        },
+        {
+          "zh": "治",
+          "mn": "эмчлэх, засаглах",
+          "pinyin": "zhì"
+        },
+        {
+          "zh": "治疗",
+          "mn": "эмчлэх",
+          "pinyin": "zhì liáo"
+        }
+      ],
+      "auto": false,
+      "workflow": true,
+      "createdAt": "2026-12-21"
+    },
+    {
       "id": "workflow-2026-12-21-words5-0086",
       "kind": "video",
       "level": 4,
@@ -872,5 +936,5 @@
       "createdAt": "2026-12-19"
     }
   ],
-  "updated_at": "2026-12-20T22:54:56.898132+00:00"
+  "updated_at": "2026-12-21T02:29:43.311757+00:00"
 }
