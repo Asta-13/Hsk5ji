@@ -1,6 +1,70 @@
 {
   "items": [
     {
+      "id": "workflow-2026-12-23-words5-0096",
+      "kind": "video",
+      "level": 4,
+      "title": "📚 Өнөөдрийн хэрэгтэй үгс · HSK 4 · 96/200",
+      "titleZh": "汉字老师 · HSK 视频课",
+      "srcType": "file",
+      "src": "https://raw.githubusercontent.com/Asta-13/Hsk5ji/reels/days/2026-12-23/words5-0096.mp4",
+      "lines": [
+        {
+          "zh": "构成",
+          "mn": "бүрдүүлэх",
+          "pinyin": "gòu chéng"
+        },
+        {
+          "zh": "购物",
+          "mn": "дэлгүүр хэсэх",
+          "pinyin": "gòu wù"
+        },
+        {
+          "zh": "怪",
+          "mn": "хачин, сонин, буруутгах",
+          "pinyin": "guài"
+        },
+        {
+          "zh": "规模",
+          "mn": "цар хэмжээ",
+          "pinyin": "guī mó"
+        },
+        {
+          "zh": "寒冷",
+          "mn": "хүйтэн, жихүүн",
+          "pinyin": "hán lěng"
+        },
+        {
+          "zh": "缓解",
+          "mn": "намжаах",
+          "pinyin": "huǎn jiě"
+        },
+        {
+          "zh": "回复",
+          "mn": "хариу өгөх, сэргэх",
+          "pinyin": "huí fù"
+        },
+        {
+          "zh": "获得",
+          "mn": "олж авах",
+          "pinyin": "huò dé"
+        },
+        {
+          "zh": "获奖",
+          "mn": "шагнал авах",
+          "pinyin": "huò jiǎng"
+        },
+        {
+          "zh": "获取",
+          "mn": "олж авах",
+          "pinyin": "huò qǔ"
+        }
+      ],
+      "auto": false,
+      "workflow": true,
+      "createdAt": "2026-12-23"
+    },
+    {
       "id": "workflow-2026-12-23-words5-0095",
       "kind": "video",
       "level": 4,
@@ -795,5 +859,5 @@
       "createdAt": "2026-12-21"
     }
   ],
-  "updated_at": "2026-12-22T19:56:41.016691+00:00"
+  "updated_at": "2026-12-22T23:30:57.279630+00:00"
 }
