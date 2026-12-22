@@ -271,7 +271,7 @@
     res.addEventListener('click',function(e){var b=e.target.closest('[data-rdsp]');if(b)try{speak(b.dataset.rdsp)}catch(x){}});
   }
   function pdfClose(){var o=document.getElementById('pdfView');if(o)o.remove();document.body.style.overflow=''}
-  function pdfOpen(url,title){
+  function pdfOpen(url,title,auth){
     pdfClose();
     var o=document.createElement('div');o.id='pdfView';o.className='pdfview';
     o.innerHTML='<div class="pdfbar"><b class="pdft">'+esc(title||'PDF')+'</b>'+(auth?'':'<a class="btn small ghost" href="'+esc(url)+'" target="_blank" rel="noopener" aria-label="open in new tab">↗</a>')+'<button class="btn small" type="button" id="pdfX" aria-label="close">✕</button></div>'+
@@ -323,7 +323,7 @@
     document.getElementById('pdfX').addEventListener('click',pdfClose);rdAttach(o);
     if(bn){var bo=BK.lib&&BK.lib.books&&BK.lib.books.filter(function(k){return k.n===bn})[0];ocrAttach(o,(bo&&bo.ocr)||'data/books/ocr/'+bn+'.json',firstPg?firstPg-1:0)}
     var gone=false;
-    function fallback(){if(gone||!document.getElementById('pdfView'))return;gone=true;if(auth){var l=document.getElementById('pgLoad');if(l)l.textContent=T('prLockD');return}pdfOpen(url,title)}
+    function fallback(){if(gone||!document.getElementById('pdfView'))return;gone=true;if(auth){var l=document.getElementById('pgLoad');if(l)l.textContent=T('prLockD');return}pdfOpen(url,title,false)}
     pdfjsLoad(function(){
       var opt={url:url,withCredentials:false};if(auth&&tok)opt.httpHeaders={Authorization:'Bearer '+tok};var task=pdfjsLib.getDocument(opt);
       task.onProgress=function(p){var l=document.getElementById('pgLoad');if(l&&p.total)l.textContent=T('libLoading')+' '+Math.round(p.loaded*100/p.total)+'%'};

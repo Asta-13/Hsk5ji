@@ -1,4 +1,6 @@
 name: Dataset structural QA
+permissions:
+  contents: read
 on:
   push:
     branches: [main]

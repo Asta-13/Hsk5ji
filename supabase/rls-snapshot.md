@@ -58,3 +58,17 @@ Applied and verified against the live Supabase project:
 - Supabase performance lint no longer reports multiple permissive SELECT policies. No rows, grants or table schemas were changed.
 
 Remaining low-severity findings: `push_subs_uid_idx` has no recorded scans; `tasks_class_id_idx` is new and has not yet been used because the tasks table is currently empty. Both are retained intentionally.
+
+## Security audit follow-up (2026-12-22, pending DB apply)
+
+Migration `20261222180000_audit_security_fixes.sql` prepares fixes for:
+
+- `hsk_game_room_players` & `realtime.messages`: replaced self-referencing RLS lookup (PostgreSQL `42P17` infinite recursion) with `public.is_game_room_member(text)` (`SECURITY DEFINER`, `SET search_path = ''`, `authenticated` only).
+- `hsk_game_room_players_insert_self`: checks that the target room exists, is not expired, and is in `'waiting'` status (or the caller is the host).
+- `hsk_game_stats_read`: enforces `hidden = false or user_id = (select auth.uid())`.
+- `public.is_premium_enabled()`: boolean-only `SECURITY DEFINER` RPC callable by `anon` and `authenticated`, allowing the Cloudflare Worker (`worker/lib-worker.js`) to check the Premium gate without exposing payment details inside `public.site.notice` (fails closed on malformed JSON).
+- `push_subs_endpoint_https_chk`: enforces `https://` Web Push endpoints (`NOT VALID` for safe rollout).
+
+Rollout order: apply `20261222180000_audit_security_fixes.sql` to Supabase **before** deploying the updated `worker/lib-worker.js` (or set `PREMIUM_REQUIRED = "true"` / `"false"` in `worker/wrangler.toml`).
+
+Note: `hsk_game_stats` XP/games/best remain client-submitted until replaced by server-side RPC scoring, and `hsk_game_rooms_read` remains readable for unexpired rooms so `joinRoom()` can look up rooms by code prior to joining.

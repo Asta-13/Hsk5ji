@@ -2264,7 +2264,7 @@ var DATA=window.DATA;
   $('aNoticeSave').addEventListener('click',function(){CFG.notice=$('aNotice').value.trim();saveNotice();renderToday();toast(T('tNoticeSaved'),'cheer')});
   $('aList').addEventListener('click',function(e){
     var b=e.target.closest('button');if(!b||!sb)return;
-    if(b.dataset.rn){var id=b.dataset.rn,inp=document.querySelector('[data-nick="'+id+'"]'),nm=inp.value.trim();if(!nm)return;
+    if(b.dataset.rn){var id=b.dataset.rn,card=b.closest('.adm'),inp=card&&card.querySelector('input[data-nick]'),nm=inp?inp.value.trim():'';if(!nm)return;
       if(P[id])P[id].nick=nm;var d=Object.assign({},P[id]);
       q(async function(){var x=await sb.from('profiles').update({nick:nm,data:d}).eq('id',id);if(x.error)throw x.error});toast(T('tRenamed'),'cheer');renderAdmin()}
     else if(b.dataset.hd){var id2=b.dataset.hd,h=!CFG.hidden[id2];if(h)CFG.hidden[id2]=1;else delete CFG.hidden[id2];
@@ -2278,7 +2278,7 @@ var DATA=window.DATA;
       else{sureDel=id3;renderAdmin();setTimeout(function(){if(sureDel===id3){sureDel=null;renderAdmin()}},3500)}
     }
   });
-  function csv(rows){return '﻿'+rows.map(function(r){return r.map(function(c){c=String(c==null?'':c);return /[",\n]/.test(c)?'"'+c.replace(/"/g,'""')+'"':c}).join(',')}).join('\n')}
+  function csv(rows){return '﻿'+rows.map(function(r){return r.map(function(c){c=String(c==null?'':c);if(/^[=+\-@\t\r]/.test(c))c="'"+c;return /[",\n\r]/.test(c)?'"'+c.replace(/"/g,'""')+'"':c}).join(',')}).join('\n')}
   function save(name,data){
     try{var bl=new Blob([data],{type:'text/csv;charset=utf-8'}),a=document.createElement('a');a.href=URL.createObjectURL(bl);a.download=name;document.body.appendChild(a);a.click();
       setTimeout(function(){URL.revokeObjectURL(a.href);a.remove()},800);toast(T('tFileSaved'),'cheer')}catch(e){toast(T('tFileErr'),'oops')}
@@ -2574,7 +2574,7 @@ var DATA=window.DATA;
     res.addEventListener('click',function(e){var b=e.target.closest('[data-rdsp]');if(b)try{speak(b.dataset.rdsp)}catch(x){}});
   }
   function pdfClose(){var o=document.getElementById('pdfView');if(o)o.remove();document.body.style.overflow=''}
-  function pdfOpen(url,title){
+  function pdfOpen(url,title,auth){
     pdfClose();
     var o=document.createElement('div');o.id='pdfView';o.className='pdfview';
     o.innerHTML='<div class="pdfbar"><b class="pdft">'+esc(title||'PDF')+'</b>'+(auth?'':'<a class="btn small ghost" href="'+esc(url)+'" target="_blank" rel="noopener" aria-label="open in new tab">↗</a>')+'<button class="btn small" type="button" id="pdfX" aria-label="close">✕</button></div>'+
@@ -2626,7 +2626,7 @@ var DATA=window.DATA;
     document.getElementById('pdfX').addEventListener('click',pdfClose);rdAttach(o);
     if(bn){var bo=BK.lib&&BK.lib.books&&BK.lib.books.filter(function(k){return k.n===bn})[0];ocrAttach(o,(bo&&bo.ocr)||'data/books/ocr/'+bn+'.json',firstPg?firstPg-1:0)}
     var gone=false;
-    function fallback(){if(gone||!document.getElementById('pdfView'))return;gone=true;if(auth){var l=document.getElementById('pgLoad');if(l)l.textContent=T('prLockD');return}pdfOpen(url,title)}
+    function fallback(){if(gone||!document.getElementById('pdfView'))return;gone=true;if(auth){var l=document.getElementById('pgLoad');if(l)l.textContent=T('prLockD');return}pdfOpen(url,title,false)}
     pdfjsLoad(function(){
       var opt={url:url,withCredentials:false};if(auth&&tok)opt.httpHeaders={Authorization:'Bearer '+tok};var task=pdfjsLib.getDocument(opt);
       task.onProgress=function(p){var l=document.getElementById('pgLoad');if(l&&p.total)l.textContent=T('libLoading')+' '+Math.round(p.loaded*100/p.total)+'%'};
@@ -3604,10 +3604,10 @@ var DATA=window.DATA;
     var rows=r[0],he=r[1],ge=r[2],c1=r[3],c2=r[4],c3=r[5],c4=r[6],s=r[7];
     if(!he.error){HSKED={};(he.data||[]).forEach(function(x){HSKED[x.h]={p:x.p,m:x.m}})}
     if(!ge.error){GRAMED={};(ge.data||[]).forEach(function(x){GRAMED[x.k]={l:x.l,m:x.m,z:x.z,t:x.t,deleted:!!x.deleted}})}
-    if(!c1.error&&!c3.error)CL={classes:c1.data||[],members:c2.data||[],tasks:c3.data||[],done:c4.data||[]};
+    if(!c1.error&&!c2.error&&!c3.error&&!c4.error)CL={classes:c1.data||[],members:c2.data||[],tasks:c3.data||[],done:c4.data||[]};
     P={};CFG.hidden={};
     rows.forEach(function(x){P[x.id]=Object.assign({},x.data||{},{nick:x.nick});if(x.hidden)CFG.hidden[x.id]=1});
-    CFG.notice=(s.data&&s.data.notice)||'';
+    if(!s.error)CFG.notice=(s.data&&s.data.notice)||'';
   }
   async function refresh(){
     var r=await refreshLoad();if(!r)return;

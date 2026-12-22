@@ -27,13 +27,15 @@ for (const n of readdirSync(root).sort()) {
 }
 files.push('manifest.json');
 
+const TEXT_EXT = /\.(js|mjs|cjs|css|html|json|txt|md|svg|xml|yml|yaml|toml|csv|sql)$/i;
 const h = createHash('sha256');
-for (const f of files.sort()) {
-  // Normalize Windows CRLF and legacy CR line endings so hashes match Linux CI and Git's canonical text blobs.
-  const text = readFileSync(join(root, f), 'utf8').replace(/\r\n?/g, '\n');
-  const bytes = Buffer.from(text, 'utf8');
+for (const f of files.sort((a, b) => a.replace(/\\/g, '/').localeCompare(b.replace(/\\/g, '/')))) {
+  const rel = f.replace(/\\/g, '/');
+  const raw = readFileSync(join(root, f));
+  // Normalize CRLF/CR only on text files so binary assets (e.g. .wasm) hash identically without UTF-8 corruption.
+  const bytes = TEXT_EXT.test(rel) ? Buffer.from(raw.toString('utf8').replace(/\r\n?/g, '\n'), 'utf8') : raw;
   const blob = createHash('sha1').update('blob ' + bytes.length + '\0').update(bytes).digest('hex');
-  h.update(f + '\0').update(blob).update('\0');
+  h.update(rel + '\0').update(blob).update('\0');
 }
 const ver = 'hsk-' + h.digest('hex').slice(0, 8);
 

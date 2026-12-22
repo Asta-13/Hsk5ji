@@ -1,4 +1,6 @@
 name: HSK quality checks
+permissions:
+  contents: read
 on:
   pull_request:
   push:

@@ -12,3 +12,5 @@ SUPABASE_KEY = "sb_publishable_nQd1gT78flu0FR9QmVLEAA_0Nb83DKP"   # publishable 
 ALLOWED_ORIGIN = "https://asta-13.github.io"
 # Нэвтрэлтгүй нээгдэх үнэгүй файл(ууд), '|'-ээр тусгаарла (R2 дахь яг нэр):
 FREE_KEYS = "1. 初级综合 1_part1_21-132.pdf"
+# Сонголтоор: Supabase is_premium_enabled() RPC-ээс гадна шууд override хийх бол ("true" эсвэл "false").
+# PREMIUM_REQUIRED = "true"

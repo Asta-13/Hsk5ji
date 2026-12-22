@@ -79,13 +79,34 @@ if (!res.ok || !Array.isArray(subs)) {
 console.log(`${subs.length} бүртгэл`);
 if (!subs.length) process.exit(0);
 
+function validPushEndpoint(ep) {
+  try {
+    const u = new URL(String(ep || ''));
+    if (u.protocol !== 'https:' || u.username || u.password) return false;
+    const h = u.hostname.toLowerCase();
+    if (h === 'localhost' || /^(\d+\.){3}\d+$/.test(h) || h.includes(':')) return false;
+    return true;
+  } catch {
+    return false;
+  }
+}
+
 const uids = [...new Set(subs.map((s) => s.uid))];
-const profs = await (await rest(`profiles?select=id,data&id=in.(${uids.join(',')})`)).json();
-const act = Object.fromEntries((Array.isArray(profs) ? profs : []).map((p) => [p.id, (p.data && p.data.act) || {}]));
+const act = {};
+for (let i = 0; i < uids.length; i += 100) {
+  const chunk = uids.slice(i, i + 100).map(encodeURIComponent).join(',');
+  const r = await rest(`profiles?select=id,data&id=in.(${chunk})`);
+  const profs = r.ok ? await r.json().catch(() => []) : [];
+  for (const p of Array.isArray(profs) ? profs : []) act[p.id] = (p.data && p.data.act) || {};
+}
 
 const base = (SITE_URL || '').replace(/\/?$/, '/');
 let sent = 0, gone = 0;
 for (const s of subs) {
+  if (!validPushEndpoint(s.endpoint)) {
+    console.error('Хүчингүй push endpoint алгаслаа');
+    continue;
+  }
   const local = new Date(Date.now() + s.tzo * 60000);
   const day = iso(local);
   const nowM = local.getUTCHours() * 60 + local.getUTCMinutes();

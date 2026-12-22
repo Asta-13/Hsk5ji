@@ -21,10 +21,10 @@
     var rows=r[0],he=r[1],ge=r[2],c1=r[3],c2=r[4],c3=r[5],c4=r[6],s=r[7];
     if(!he.error){HSKED={};(he.data||[]).forEach(function(x){HSKED[x.h]={p:x.p,m:x.m}})}
     if(!ge.error){GRAMED={};(ge.data||[]).forEach(function(x){GRAMED[x.k]={l:x.l,m:x.m,z:x.z,t:x.t,deleted:!!x.deleted}})}
-    if(!c1.error&&!c3.error)CL={classes:c1.data||[],members:c2.data||[],tasks:c3.data||[],done:c4.data||[]};
+    if(!c1.error&&!c2.error&&!c3.error&&!c4.error)CL={classes:c1.data||[],members:c2.data||[],tasks:c3.data||[],done:c4.data||[]};
     P={};CFG.hidden={};
     rows.forEach(function(x){P[x.id]=Object.assign({},x.data||{},{nick:x.nick});if(x.hidden)CFG.hidden[x.id]=1});
-    CFG.notice=(s.data&&s.data.notice)||'';
+    if(!s.error)CFG.notice=(s.data&&s.data.notice)||'';
   }
   async function refresh(){
     var r=await refreshLoad();if(!r)return;

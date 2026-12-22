@@ -50,6 +50,15 @@ public class HskWidgetProvider extends AppWidgetProvider {
         render(context, manager, appWidgetId);
     }
 
+    @Override public void onDisabled(Context context) {
+        super.onDisabled(context);
+        AlarmManager alarm = (AlarmManager) context.getSystemService(Context.ALARM_SERVICE);
+        if (alarm != null) {
+            Intent i = new Intent(context, HskWidgetProvider.class).setAction(ACTION_AUTO_REFRESH);
+            alarm.cancel(PendingIntent.getBroadcast(context, 92015, i, flags()));
+        }
+    }
+
     @Override public void onReceive(Context context, Intent intent) {
         super.onReceive(context, intent);
         if (intent == null || intent.getAction() == null) return;
@@ -101,8 +110,13 @@ public class HskWidgetProvider extends AppWidgetProvider {
                 StringBuilder body = new StringBuilder();
                 try (InputStream in = connection.getInputStream();
                      BufferedReader reader = new BufferedReader(new InputStreamReader(in, StandardCharsets.UTF_8))) {
-                    String line;
-                    while ((line = reader.readLine()) != null) body.append(line);
+                    char[] buf = new char[4096];
+                    int read, total = 0;
+                    while ((read = reader.read(buf)) != -1) {
+                        total += read;
+                        if (total > 512 * 1024) throw new IllegalStateException("Feed too large");
+                        body.append(buf, 0, read);
+                    }
                 }
                 JSONObject root = new JSONObject(body.toString());
                 JSONArray words = root.optJSONArray("words");
@@ -169,10 +183,6 @@ public class HskWidgetProvider extends AppWidgetProvider {
             views.setTextViewText(R.id.widget_example_mn, p.getString("example_mn", "Тогтмол давтах нь үр дүнтэй."));
         }
         views.setOnClickPendingIntent(R.id.widget_root, activityPending(context, "index.html#today", 1));
-        String currentWord = p.getString("word", "学习");
-        // Open the installed TWA with a one-shot grade payload. The web app applies
-        // the grade to its canonical SRS profile and removes the query immediately.
-        String encodedWord = Uri.encode(currentWord);
         views.setOnClickPendingIntent(R.id.widget_known,
                 broadcastPending(context, ACTION_KNOWN, id, 2));
         views.setOnClickPendingIntent(R.id.widget_review,
@@ -194,7 +204,7 @@ public class HskWidgetProvider extends AppWidgetProvider {
         Intent i = new Intent(c, HskWidgetProvider.class);
         i.setAction(action);
         i.putExtra(AppWidgetManager.EXTRA_APPWIDGET_ID, id);
-        return PendingIntent.getBroadcast(c, request + id, i, flags());
+        return PendingIntent.getBroadcast(c, id * 10 + request, i, flags());
     }
 
     private static int flags() {

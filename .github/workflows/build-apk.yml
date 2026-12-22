@@ -32,11 +32,8 @@ jobs:
   apk:
     runs-on: ubuntu-latest
     timeout-minutes: 40
-    env:
-      KS_B64: ${{ secrets.ANDROID_KEYSTORE_B64 }}
-      KS_PASS: ${{ secrets.KEYSTORE_PASSWORD }}
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
 
       - name: Native widget source and feed checks
         run: |
@@ -51,6 +48,9 @@ jobs:
           PY
 
       - name: Secrets шалгах
+        env:
+          KS_B64: ${{ secrets.ANDROID_KEYSTORE_B64 }}
+          KS_PASS: ${{ secrets.KEYSTORE_PASSWORD }}
         run: |
           [ -n "$KS_B64" ] || { echo "::error::ANDROID_KEYSTORE_B64 secret алга"; exit 1; }
           [ -n "$KS_PASS" ] || { echo "::error::KEYSTORE_PASSWORD secret алга"; exit 1; }
@@ -124,6 +124,9 @@ jobs:
 
       - name: Keystore бэлтгэх
         working-directory: android
+        env:
+          KS_B64: ${{ secrets.ANDROID_KEYSTORE_B64 }}
+          KS_PASS: ${{ secrets.KEYSTORE_PASSWORD }}
         run: |
           echo "$KS_B64" | tr -d '\r\n ' | base64 -d > hsk5ji.keystore
           keytool -list -v -keystore hsk5ji.keystore -alias hsk5ji -storepass:env KS_PASS | grep -E "SHA256|Alias name|Valid"

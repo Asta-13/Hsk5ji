@@ -6,7 +6,10 @@ concurrency:
 
 on:
   schedule:
-    - cron: '0 1,5,9,13 * * *'
+    - cron: '0 1 * * *'    # 09:00 Asia/Ulaanbaatar (slot 1)
+    - cron: '0 5 * * *'    # 13:00 Asia/Ulaanbaatar (slot 2)
+    - cron: '0 9 * * *'    # 17:00 Asia/Ulaanbaatar (slot 3)
+    - cron: '0 13 * * *'   # 21:00 Asia/Ulaanbaatar (slot 4)
   workflow_dispatch:
     inputs:
       slot:
@@ -36,20 +39,24 @@ jobs:
         with:
           python-version: '3.12'
       - name: Select local date and daily slot
+        env:
+          EVENT_NAME: ${{ github.event_name }}
+          INPUT_SLOT: ${{ inputs.slot }}
+          CRON_SCHEDULE: ${{ github.event.schedule }}
         run: |
           set -euo pipefail
           DATE="$(date +%F)"
-          if [ "${{ github.event_name }}" = "workflow_dispatch" ]; then
-            SLOT="${{ inputs.slot }}"
+          if [ "$EVENT_NAME" = "workflow_dispatch" ]; then
+            SLOT="$INPUT_SLOT"
           else
             # GitHub may delay scheduled runs. Map the scheduled cron itself,
             # not the runner's actual start hour, to avoid false failures.
-            case "${{ github.event.schedule }}" in
+            case "$CRON_SCHEDULE" in
               '0 1 * * *') SLOT=1 ;;   # 09:00 Asia/Ulaanbaatar
               '0 5 * * *') SLOT=2 ;;   # 13:00 Asia/Ulaanbaatar
               '0 9 * * *') SLOT=3 ;;   # 17:00 Asia/Ulaanbaatar
               '0 13 * * *') SLOT=4 ;;  # 21:00 Asia/Ulaanbaatar
-              *) echo "Unknown schedule: ${{ github.event.schedule }}"; exit 1 ;;
+              *) echo "Unknown schedule: $CRON_SCHEDULE"; exit 1 ;;
             esac
           fi
           echo "POST_DATE=$DATE" >> "$GITHUB_ENV"
