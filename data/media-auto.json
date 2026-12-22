@@ -1,6 +1,70 @@
 {
   "items": [
     {
+      "id": "workflow-2026-12-22-words5-0093",
+      "kind": "video",
+      "level": 4,
+      "title": "📚 Өнөөдрийн хэрэгтэй үгс · HSK 4 · 93/200",
+      "titleZh": "汉字老师 · HSK 视频课",
+      "srcType": "file",
+      "src": "https://raw.githubusercontent.com/Asta-13/Hsk5ji/reels/days/2026-12-22/words5-0093.mp4",
+      "lines": [
+        {
+          "zh": "措施",
+          "mn": "арга хэмжээ",
+          "pinyin": "cuò shī"
+        },
+        {
+          "zh": "打败",
+          "mn": "ялах, дийлэх",
+          "pinyin": "dǎ bài"
+        },
+        {
+          "zh": "打折",
+          "mn": "хямдрал хийх",
+          "pinyin": "dǎ zhé"
+        },
+        {
+          "zh": "大哥",
+          "mn": "том ах, ахаа",
+          "pinyin": "dà gē"
+        },
+        {
+          "zh": "大姐",
+          "mn": "эгч, том эгч",
+          "pinyin": "dà jiě"
+        },
+        {
+          "zh": "大楼",
+          "mn": "барилга, өндөр байшин",
+          "pinyin": "dà lóu"
+        },
+        {
+          "zh": "大众",
+          "mn": "олон нийт, ард олон",
+          "pinyin": "dà zhòng"
+        },
+        {
+          "zh": "倒闭",
+          "mn": "дампуурах",
+          "pinyin": "dǎo bì"
+        },
+        {
+          "zh": "的确",
+          "mn": "үнэхээр, гарцаагүй",
+          "pinyin": "dí què"
+        },
+        {
+          "zh": "登录",
+          "mn": "нэвтрэх",
+          "pinyin": "dēng lù"
+        }
+      ],
+      "auto": false,
+      "workflow": true,
+      "createdAt": "2026-12-22"
+    },
+    {
       "id": "workflow-2026-12-22-words5-0092",
       "kind": "video",
       "level": 4,
@@ -252,6 +316,19 @@
           "pinyin": "tào cān"
         }
       ],
+      "auto": false,
+      "workflow": true,
+      "createdAt": "2026-12-22"
+    },
+    {
+      "id": "workflow-2026-12-22-scene-0022",
+      "kind": "video",
+      "level": 3,
+      "title": "Ярианы дасгал · 🎬 在银行 — Банкинд",
+      "titleZh": "汉字老师 · HSK 视频课",
+      "srcType": "file",
+      "src": "https://raw.githubusercontent.com/Asta-13/Hsk5ji/reels/days/2026-12-22/scene-0022.mp4",
+      "lines": [],
       "auto": false,
       "workflow": true,
       "createdAt": "2026-12-22"
@@ -923,5 +1000,5 @@
       "createdAt": "2026-12-20"
     }
   ],
-  "updated_at": "2026-12-22T02:55:34.747560+00:00"
+  "updated_at": "2026-12-22T06:31:15.294971+00:00"
 }
