@@ -12,6 +12,7 @@ const ORG=[[0,0],[9,0],[9,9],[0,9]];
 const DIR=[[-1,0],[0,-1],[1,0],[0,1]];
 const isSafe=a=>a%13===0||a%13===8;
 const ITEM_KINDS=['c','b','r','e'];
+const ITEM_CAP=24,BOARD_ITEM_TARGET=3,BOARD_ITEM_CAP=12;
 function pos(s,p,i){
   if(p<0)return[ORG[s][0]+(i%2?4:2),ORG[s][1]+(i>1?4:2)];
   if(p<=50){const c=T[(13*s+p)%52];return[c[0]+.5,c[1]+.5]}
@@ -33,14 +34,14 @@ const own=seat=>S.tm?[seat,(seat+2)%4]:[seat];
 const mate=(a,b)=>S.tm&&a%2===b%2;
 function legalV(seat,v){const out=[];if(!v)return out;own(seat).forEach(o=>S.pc[o].forEach((p,i)=>{if(p<0?v===6:(p<56&&p+v<=56))out.push(o*4+i)}));return out}
 function combos(seat){const set=new Set(),out=[];S.dv.forEach((v,di)=>legalV(seat,v).forEach(pid=>{const k=v+':'+pid;if(!set.has(k)){set.add(k);out.push({pid,di,v})}}));return out}
-function spawnItems(){let n=0;for(const k of ITEM_KINDS){let attempts=0;while(S.it.filter(x=>x.k===k).length<2&&attempts++<160&&n++<ITEM_KINDS.length*160){const c=rnd(52);if(isSafe(c)||S.it.some(x=>x.c===c))continue;if(S.pc.some((r,q)=>r.some(p=>p>=0&&p<=50&&(13*q+p)%52===c)))continue;S.it.push({c,k});}}}
+function spawnItems(){let totalAttempts=0;for(const k of ITEM_KINDS){let attempts=0;while(S.it.filter(x=>x.k===k).length<BOARD_ITEM_TARGET&&S.it.length<BOARD_ITEM_CAP&&attempts++<160&&totalAttempts++<ITEM_KINDS.length*160){const c=rnd(52);if(isSafe(c)||S.it.some(x=>x.c===c))continue;if(S.pc.some((r,q)=>r.some(p=>p>=0&&p<=50&&(13*q+p)%52===c)))continue;S.it.push({c,k});}}}
 function nextTurn(note){S.bn=false;S.ex=false;S.dv=[];let t=S.turn;
   for(let k=0;k<4;k++){t=(t+1)%4;if(active(S.seats[t].t))break}
   S.turn=t;S.bs[t]=false;S.qz[t]=false;S.ph='roll';spawnItems();S.msg=note||''}
 function doRoll(seat){
   if(!S||S.st!=='play'||S.ph!=='roll'||S.turn!==seat)return;
   const a=1+rnd(6),nm=S.seats[seat].n||CN[seat];
-  S.dd=[a,0];S.dv=[a,0];S.rid++;S.bn=a===6;let m=nm+': '+a+' буулаа';
+  S.dd=[a,0];S.dv=[a,0];S.rid++;S.bn=a===6;S.ex=false;let m=nm+': '+a+' буулаа';
   if(!combos(seat).length){S.ph='wait';m+=', нүүх хөл алга'}else S.ph='move';
   S.msg=m;pub();
 }
@@ -52,7 +53,7 @@ function doMove(seat,pid,di){
   const o=pid>>2,i=pid&3,p=S.pc[o][i],np=p<0?0:p+v,nm=S.seats[seat].n||CN[seat];S.dv[di]=0;let cap=false,blk=false;
   if(np<=50){const a=(13*o+np)%52;if(!isSafe(a))for(let q=0;q<4;q++){if(q===o||!active(S.seats[q].t)||mate(q,o))continue;
     S.pc[q].forEach((x,j)=>{if(x>=0&&x<=50&&(13*q+x)%52===a){if(S.bs[q]||(S.tm&&S.bs[(q+2)%4])){blk=true}else if(S.sh[q][j]){S.sh[q][j]=false;blk=true}else{S.pc[q][j]=-1;cap=true}}})}}
-  S.pc[o][i]=np;let got='',fullItem=false;if(np<=50){const cell=(13*o+np)%52;for(let k=S.it.length-1;k>=0;k--){const item=S.it[k];if(item.c!==cell)continue;if(item.k==='e'){S.it.splice(k,1);S.bn=true;S.ex=true;got=got||'e';continue}if(['c','b','r'].includes(item.k)){if(S.sk[seat].length<3){S.sk[seat].push(item.k);S.it.splice(k,1);got=got||item.k}else fullItem=true}}}
+  S.pc[o][i]=np;let got='',fullItem=false;if(np<=50){const cell=(13*o+np)%52;for(let k=S.it.length-1;k>=0;k--){const item=S.it[k];if(item.c!==cell)continue;if(item.k==='e'){S.it.splice(k,1);S.bn=true;S.ex=true;got=got||'e';continue}if(['c','b','r'].includes(item.k)){if(S.sk[seat].length<ITEM_CAP){S.sk[seat].push(item.k);S.it.splice(k,1);got=got||item.k}else fullItem=true}}}
   if(own(seat).every(q=>S.pc[q].every(x=>x===56))){S.st='over';S.win=seat;S.msg=S.tm?'Баг ялалаа!':nm+' ялалаа!';pub();return}
   let m=nm+': '+v+' нүүлээ';
   if(cap){S.bn=true;m=nm+' хөл идлээ! Дахин шидэнэ'}
@@ -69,7 +70,7 @@ function doSkill(seat,a){
   const k=S.sk[seat].indexOf(a.s);if(k<0)return false;const nm=S.seats[seat].n||CN[seat];
   if(a.s==='c'){const v=a.v|0;if(v<1||v>6)return false;
     if(!(S.ph==='roll'||(S.ph==='move'&&S.dd[1]===0&&S.dv[0]>0&&S.dv[0]===S.dd[0])))return false;
-    S.dd=[v,0];S.dv=[v,0];S.rid++;S.bn=v===6||!!S.ex;S.msg=nm+': '+v+' нүүдлийг сонголоо';S.ph=combos(seat).length?'move':'wait'}
+    S.dd=[v,0];S.dv=[v,0];S.rid++;S.bn=v===6||!!S.ex;S.ex=false;S.msg=nm+': '+v+' нүүдлийг сонголоо';S.ph=combos(seat).length?'move':'wait'}
   else if(a.s==='b'){if(S.bs[seat])return false;S.bs[seat]=true;S.msg=nm+': бүх хөлөө бамбайлаж, нэг тойрог хамгаалагдлаа'}
   else if(a.s==='r'){if(S.ph!=='move'||S.dd[1]!==0||!S.dv[0])return false;
     const y=1+rnd(6);S.dd[1]=y;S.dv[1]=y;S.rid++;S.bn=S.bn||y===6;S.msg=nm+': нэмэлт шоо '+y+' буулаа'}
@@ -77,22 +78,27 @@ function doSkill(seat,a){
   S.sk[seat].splice(k,1);pub();return true;
 }
 function doQuiz(seat){
-  if(!S||S.st!=='play'||S.qz[seat]||S.sk[seat].length>=3)return;
+  if(!S||S.st!=='play'||S.turn!==seat||S.ph==='wait'||S.qz[seat])return;
+  if(S.sk[seat].length>=ITEM_CAP){S.msg='Арсенал дүүрэн (24/24). Item ашиглаад зай гаргаарай.';pub();return}
   S.qz[seat]=true;const k=['c','b','r'][rnd(3)];S.sk[seat].push(k);
   S.msg=(S.seats[seat].n||CN[seat])+' үг зөв таалаа: '+SKN[k]+' авлаа';pub();
 }
+function wouldBeThreatened(seat,np){if(np<0||np>50)return false;const cell=(13*seat+np)%52;if(isSafe(cell))return false;for(let q=0;q<4;q++){if(q===seat||!active(S.seats[q].t)||mate(q,seat))continue;for(let j=0;j<4;j++){const p=S.pc[q][j];if(p<0||p>50||prot(q,j))continue;const distance=(cell-(13*q+p)+52)%52;if(distance>=1&&distance<=6)return true}}return false}
 function botPick(seat){
   let best=null,bs=-1e9;
-  for(const c of combos(seat)){const o=c.pid>>2,p=S.pc[o][c.pid&3],np=p<0?0:p+c.v;let sc=np*.5+Math.random();
-    if(wouldCapture(o,np))sc+=100;if(np===56)sc+=90;if(p<0)sc+=50;if(np>50&&p<=50)sc+=30;
-    if(np<=50&&isSafe((13*o+np)%52))sc+=20;if(sc>bs){bs=sc;best=c}}
+  for(const c of combos(seat)){const o=c.pid>>2,p=S.pc[o][c.pid&3],np=p<0?0:p+c.v;let sc=np*.28+Math.random()*2;
+    if(wouldCapture(o,np))sc+=125;if(np===56)sc+=155;if(p<0)sc+=45;if(np>50&&p<=50)sc+=28;
+    if(np<=50&&isSafe((13*o+np)%52))sc+=24;
+    if(wouldBeThreatened(o,np))sc-=42;
+    if(np<=50&&S.it.some(x=>x.c===(13*o+np)%52)&&S.sk[seat].length<ITEM_CAP)sc+=22;
+    if(sc>bs){bs=sc;best=c}}
   return best;
 }
 function botSkill(t){
   const h=S.sk[t];
   if(h.includes('c')&&S.ph==='roll'){for(const v of [6,5,4,3,2,1]){for(const pid of legalV(t,v)){const o=pid>>2,p=S.pc[o][pid&3],np=p<0?0:p+v;if(np===56||wouldCapture(o,np))return doSkill(t,{s:'c',v})}}}
-  if(Math.random()<.5)return false;
-  if(h.includes('b')&&!S.bs[t]&&own(t).some(o=>S.pc[o].some(p=>p>=1&&p<56)))return doSkill(t,{s:'b'});
+  if(h.includes('b')&&!S.bs[t]&&own(t).some(o=>S.pc[o].some(p=>p>=0&&p<56&&wouldBeThreatened(o,p))))return doSkill(t,{s:'b'});
+  if(h.includes('r')&&S.ph==='move'&&S.dd[1]===0&&S.dv[0]>0&&combos(t).length)return doSkill(t,{s:'r'});
   return false;
 }
 function plan(){
@@ -102,7 +108,7 @@ function plan(){
   else if(S.ph==='roll'&&seat.t==='human')TM=setTimeout(()=>doRoll(t),Math.max(0,S.dl-Date.now()));
   else if(S.ph==='roll'&&seat.t==='bot')TM=setTimeout(()=>{if(!botSkill(t))doRoll(t)},900);
   else if(S.ph==='move'){
-    if(seat.t==='bot')TM=setTimeout(()=>{const c=botPick(t);if(c)doMove(t,c.pid,c.di)},850);
+    if(seat.t==='bot')TM=setTimeout(()=>{if(!botSkill(t)){const c=botPick(t);if(c)doMove(t,c.pid,c.di)}},850);
     else{const c=combos(t);TM=setTimeout(()=>{const b=botPick(t);if(b)doMove(t,b.pid,b.di)},c.length===1?750:Math.max(0,S.dl-Date.now()))}
   }
 }
@@ -248,7 +254,7 @@ function renderGame(){
   else if(myTurn&&S.ph==='move'){legalV(m,S.dv[selDie]).forEach(x=>canNow.add(x))}
   const tgt=myTurn&&pend==='f';
   $('#pl').innerHTML=S.seats.map((x,i)=>{const ok=false;
-    return `<div class="chip ${S.turn===i&&playing?'on':''} ${active(x.t)?'':'off'} ${ok?'tgt':''}" data-t="${ok?i:''}" style="--col:${COL[i]}"><div class="dot" style="background:${COL[i]}"></div><b>${esc(x.t==='bot'?(x.n||'Бот'):x.n||CN[i])}</b><small>${i===m?'Та · ':''}${S.tm?'Баг '+(i%2?'B':'A')+' · ':''}${S.pc[i].filter(p=>p===56).length}/4${S.bs[i]?' · бамбайтай':''}</small></div>`}).join('');
+    return `<div class="chip ${S.turn===i&&playing?'on':''} ${active(x.t)?'':'off'} ${ok?'tgt':''}" data-t="${ok?i:''}" style="--col:${COL[i]}"><div class="dot" style="background:${COL[i]}"></div><b>${esc(x.t==='bot'?(x.n||'Бот'):x.n||CN[i])}</b><small>${i===m?'Та · ':''}${S.tm?'Баг '+(i%2?'B':'A')+' · ':''}${S.pc[i].filter(p=>p===56).length}/4 · ${S.sk[i].length} item${S.bs[i]?' · бамбайтай':''}</small></div>`}).join('');
   document.querySelectorAll('.chip.tgt').forEach(c=>c.onclick=()=>{act({k:'skill',s:'f',t:+c.dataset.t});pend=null});
   // pieces
   const groups={};
@@ -281,13 +287,13 @@ function renderGame(){
   document.querySelectorAll('.dieb').forEach(b=>b.onclick=()=>{const d=+b.dataset.di;if(S.dv[d]&&legalV(m,S.dv[d]).length){selDie=d;renderGame()}});
   // skills
   const hand=m>=0&&S.sk[m]?S.sk[m]:[];
-  $('#sk').innerHTML=playing&&m>=0?['c','b','r'].map(k=>{const n=hand.filter(x=>x===k).length;
+  $('#sk').innerHTML=playing&&m>=0?'<div class="inventory-head"><b>Арсенал</b><small>'+hand.length+'/'+ITEM_CAP+' item</small></div>'+['c','b','r'].map(k=>{const n=hand.filter(x=>x===k).length;
     const usable=myTurn&&n>0&&(S.ph==='roll'||S.ph==='move')&&(k!=='b'||!S.bs[m])&&(k!=='c'||S.ph==='roll'||(S.ph==='move'&&S.dd[1]===0&&S.dv[0]>0&&S.dv[0]===S.dd[0]))&&(k!=='r'||(S.ph==='move'&&S.dd[1]===0&&S.dv[0]>0));
     return `<button data-k="${k}" class="${pend===k?'on':''}" ${usable?'':'disabled'}>${SKN[k]}<b>${n}</b></button>`}).join(''):'';
   if(playing&&m>=0&&pend==='c'&&myTurn)$('#sk').insertAdjacentHTML('beforeend','<div class="pick">'+[1,2,3,4,5,6].map(v=>`<button data-v="${v}">${v}</button>`).join('')+'</div>');
   document.querySelectorAll('.pick button').forEach(b=>b.onclick=()=>{act({k:'skill',s:'c',v:+b.dataset.v});pend=null});
   document.querySelectorAll('#sk>button').forEach(b=>b.onclick=()=>{const k=b.dataset.k;if(k==='r'||k==='b'){act({k:'skill',s:k})}else{pend=pend===k?null:k;renderGame()}});
-  $('#end').innerHTML=playing?`<p class="note">Самбар дээр төрөл бүр 2-2 тэмдэг гарна. Хөлөөрөө тэр нүдэнд буувал авна (3 хүртэл хадгална). Нүүдэл сонгох: 1-6 дотроос хүссэн нүүдлээ сонгоно. Бүрэн бамбай: бүх хөлийг нэг тойрог хамгаална. Нэмэлт шоо: хоёр дахь шоо нэмнэ. Ногоон +1 нүдэнд зогсвол шууд дахин шидэнэ. Нэг ээлжид 10 секунд, хугацаа хэтэрвэл автоматаар нүүнэ. 6 буусан, хөл идсэн, гэртээ орсон бол дахин шидэнэ.</p>`:S.st==='over'?(isHost?'<div class="row"><button id="again">Дахин тоглох</button><button class="alt" id="quit">Гарах</button></div>':'<p>Хост дахин эхлүүлэхийг хүлээж байна…</p>'):'';
+  $('#end').innerHTML=playing?`<p class="note">Самбар дээр item-ууд үе үе шинээр гарна. Нэг тоглогч 24 хүртэл item хадгалж, ижил төрлийн item-ууд давхарлан тоологдоно; цүнх дүүрвэл item самбар дээр үлдэнэ. Нүүдэл сонгох: 1-6 дотроос хүссэн нүүдлээ сонгоно. Бүрэн бамбай: бүх хөлийг нэг тойрог хамгаална. Нэмэлт шоо: хоёр дахь шоо нэмнэ. Ногоон +1 нүдэнд зогсвол нэг удаа дахин шиднэ. Нэг ээлжид 10 секунд, хугацаа хэтэрвэл автоматаар нүүнэ. 6 буусан, хөл идсэн, гэртээ орсон бол дахин шидэнэ.</p>`:S.st==='over'?(isHost?'<div class="row"><button id="again">Дахин тоглох</button><button class="alt" id="quit">Гарах</button></div>':'<p>Хост дахин эхлүүлэхийг хүлээж байна…</p>'):'';
   if(S.st==='over'){if($('#again'))$('#again').onclick=()=>{S.seats.forEach(x=>{if(x.t==='off')x.t='empty'});startGame()};if($('#quit'))$('#quit').onclick=()=>location.reload()}
 }
 setInterval(()=>{const b=$('#tb');if(!b)return;if(!localDl||!S||S.st!=='play'){b.style.width='0';return}
