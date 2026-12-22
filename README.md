@@ -10,7 +10,7 @@ GitHub Pages + Supabase дээр ажилладаг PWA (vanilla JS).
 - [Бүх хувилбар / Release history](https://github.com/Asta-13/Hsk5ji/releases)
 
 <!-- APK-LATEST-RELEASE:START -->
-**Сүүлд нийтэлсэн build:** [apk-74](https://github.com/Asta-13/Hsk5ji/releases/tag/apk-74) (GitHub Actions build #74). Автоматаар шинэчлэгдсэн.
+**Сүүлд нийтэлсэн build:** [apk-77](https://github.com/Asta-13/Hsk5ji/releases/tag/apk-77) (GitHub Actions build #77). Автоматаар шинэчлэгдсэн.
 <!-- APK-LATEST-RELEASE:END -->
 
 APK-г Android утсандаа суулгасны дараа Home Screen дээр удаан дарах → **Widgets** → **HSK5ji** хэсгээс widget-ээ сонгоно.
