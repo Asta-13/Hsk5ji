@@ -1,6 +1,70 @@
 {
   "items": [
     {
+      "id": "workflow-2026-12-23-words5-0095",
+      "kind": "video",
+      "level": 4,
+      "title": "📚 Өнөөдрийн хэрэгтэй үгс · HSK 4 · 95/200",
+      "titleZh": "汉字老师 · HSK 视频课",
+      "srcType": "file",
+      "src": "https://raw.githubusercontent.com/Asta-13/Hsk5ji/reels/days/2026-12-23/words5-0095.mp4",
+      "lines": [
+        {
+          "zh": "封闭",
+          "mn": "хаах, битүүмжлэх",
+          "pinyin": "fēng bì"
+        },
+        {
+          "zh": "改善",
+          "mn": "сайжруулах",
+          "pinyin": "gǎi shàn"
+        },
+        {
+          "zh": "改正",
+          "mn": "засах",
+          "pinyin": "gǎi zhèng"
+        },
+        {
+          "zh": "概括",
+          "mn": "нэгтгэн дүгнэх",
+          "pinyin": "gài kuò"
+        },
+        {
+          "zh": "高价",
+          "mn": "өндөр үнэ",
+          "pinyin": "gāo jià"
+        },
+        {
+          "zh": "高尚",
+          "mn": "эрхэм, өндөр ёс суртахуунтай",
+          "pinyin": "gāo shàng"
+        },
+        {
+          "zh": "高铁",
+          "mn": "өндөр хурдны галт тэрэг",
+          "pinyin": "gāo tiě"
+        },
+        {
+          "zh": "隔",
+          "mn": "тусгаарлах, хоорондоо зай байх",
+          "pinyin": "gé"
+        },
+        {
+          "zh": "隔开",
+          "mn": "тусгаарлах, салгах",
+          "pinyin": "gé kāi"
+        },
+        {
+          "zh": "供应",
+          "mn": "хангах, нийлүүлэх",
+          "pinyin": "gōng yìng"
+        }
+      ],
+      "auto": false,
+      "workflow": true,
+      "createdAt": "2026-12-23"
+    },
+    {
       "id": "workflow-2026-12-23-words5-0094",
       "kind": "video",
       "level": 4,
@@ -731,5 +795,5 @@
       "createdAt": "2026-12-21"
     }
   ],
-  "updated_at": "2026-12-22T16:31:22.436764+00:00"
+  "updated_at": "2026-12-22T19:56:41.016691+00:00"
 }
