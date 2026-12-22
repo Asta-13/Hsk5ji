@@ -1,6 +1,6 @@
 -- Өдрийн сануулга (Web Push) бүртгэл. Хэрэглэгч бүр зөвхөн өөрийн мөрийг харна/өөрчилнө.
 create table if not exists public.push_subs (
-  endpoint   text primary key,
+  endpoint   text primary key check (endpoint ~ '^https://'),
   uid        uuid not null references auth.users(id) on delete cascade,
   p256dh     text not null,
   auth       text not null,

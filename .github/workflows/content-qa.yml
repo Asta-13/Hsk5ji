@@ -1,4 +1,6 @@
 name: PWA and Content QA
+permissions:
+  contents: read
 on:
   pull_request:
     paths:
