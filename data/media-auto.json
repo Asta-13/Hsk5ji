@@ -1,6 +1,70 @@
 {
   "items": [
     {
+      "id": "workflow-2026-12-23-words5-0097",
+      "kind": "video",
+      "level": 4,
+      "title": "📚 Өнөөдрийн хэрэгтэй үгс · HSK 4 · 97/200",
+      "titleZh": "汉字老师 · HSK 视频课",
+      "srcType": "file",
+      "src": "https://raw.githubusercontent.com/Asta-13/Hsk5ji/reels/days/2026-12-23/words5-0097.mp4",
+      "lines": [
+        {
+          "zh": "即将",
+          "mn": "удахгүй",
+          "pinyin": "jí jiāng"
+        },
+        {
+          "zh": "纪律",
+          "mn": "сахилга бат",
+          "pinyin": "jì lǜ"
+        },
+        {
+          "zh": "减少",
+          "mn": "багасгах",
+          "pinyin": "jiǎn shǎo"
+        },
+        {
+          "zh": "简历",
+          "mn": "анкет, намтар",
+          "pinyin": "jiǎn lì"
+        },
+        {
+          "zh": "降低",
+          "mn": "бууруулах",
+          "pinyin": "jiàng dī"
+        },
+        {
+          "zh": "节省",
+          "mn": "хэмнэх",
+          "pinyin": "jié shěng"
+        },
+        {
+          "zh": "结",
+          "mn": "үр жимс боловсрох, зангидах, холбох",
+          "pinyin": "jiē"
+        },
+        {
+          "zh": "居住",
+          "mn": "оршин суух",
+          "pinyin": "jū zhù"
+        },
+        {
+          "zh": "巨大",
+          "mn": "асар том",
+          "pinyin": "jù dà"
+        },
+        {
+          "zh": "开花",
+          "mn": "цэцэглэх",
+          "pinyin": "kāi huā"
+        }
+      ],
+      "auto": false,
+      "workflow": true,
+      "createdAt": "2026-12-23"
+    },
+    {
       "id": "workflow-2026-12-23-words5-0096",
       "kind": "video",
       "level": 4,
@@ -188,6 +252,19 @@
           "pinyin": "fèn dòu"
         }
       ],
+      "auto": false,
+      "workflow": true,
+      "createdAt": "2026-12-23"
+    },
+    {
+      "id": "workflow-2026-12-23-scene-0023",
+      "kind": "video",
+      "level": 3,
+      "title": "Ярианы дасгал · 🎬 租房子 — Байр түрээслэх",
+      "titleZh": "汉字老师 · HSK 视频课",
+      "srcType": "file",
+      "src": "https://raw.githubusercontent.com/Asta-13/Hsk5ji/reels/days/2026-12-23/scene-0023.mp4",
+      "lines": [],
       "auto": false,
       "workflow": true,
       "createdAt": "2026-12-23"
@@ -859,5 +936,5 @@
       "createdAt": "2026-12-21"
     }
   ],
-  "updated_at": "2026-12-22T23:30:57.279630+00:00"
+  "updated_at": "2026-12-23T02:54:52.357124+00:00"
 }
