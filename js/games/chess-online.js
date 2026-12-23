@@ -138,6 +138,7 @@ function clickSquare(i){
 function submitMove(m){var u=C.moveKey(m);selected=-1;promotion=null;if(isHost)hostMove(R.id,u);else{R.emit('act',{k:'move',uci:u});setPending(u);render()}}
 root.addEventListener('click',function(e){
  var b=e.target.closest('button');if(!b)return;
+ if(b.hasAttribute('data-sound-toggle')){if(FX)FX.setSound(!FX.soundEnabled);render();return}
  if(b.dataset.minutes){minutes=+b.dataset.minutes;try{localStorage.setItem('hsk-chess-minutes',String(minutes))}catch(x){}renderMenu();return}
  if(b.dataset.botLevel){botLevel=+b.dataset.botLevel;renderMenu();return}
  if(b.hasAttribute('data-bot')){var nmBot=root.querySelector('#nm');myName=(nmBot&&nmBot.value.trim()||myName||'Тоглогч').slice(0,14);try{localStorage.setItem('ludoName',myName)}catch(x){}startBotGame();return}
