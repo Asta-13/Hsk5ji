@@ -25,6 +25,9 @@ const ranks=[...by.keys()].filter(r=>r>=3&&r<=14).sort((a,b)=>a-b);
 for(let i=0;i<ranks.length;i++){for(let len=5;len<=Math.min(12,ranks.length-i);len++){const q=ranks.slice(i,i+len);if(q.every((r,j)=>!j||r===q[j-1]+1)){add(q.map(r=>by.get(r)[0]));if(len===5)add(q.map(r=>by.get(r)[0]))}}}
 const pairRanks=ranks.filter(r=>by.get(r).length>=2);for(let i=0;i<pairRanks.length-2;i++){const q=pairRanks.slice(i,i+3);if(q.every((r,j)=>!j||r===q[j-1]+1))add(q.flatMap(r=>by.get(r).slice(0,2)))}
 const tripleRanks=ranks.filter(r=>by.get(r).length>=3);for(let i=0;i<tripleRanks.length-2;i++){const q=tripleRanks.slice(i,i+3);if(q.every((r,j)=>!j||r===q[j-1]+1))add(q.flatMap(r=>by.get(r).slice(0,3)))}
+for(const [tr,g3] of by){if(g3.length<3)continue;for(const [pr,g2] of by){if(pr!==tr&&g2.length>=2)add(g3.slice(0,3).concat(g2.slice(0,2)))}}
+for(const [qr,g4] of by){if(g4.length<4)continue;const ps=[...by.entries()].filter(([r,g])=>r!==qr&&g.length>=2);for(let i=0;i<ps.length;i++)for(let j=i+1;j<ps.length;j++)add(g4.slice(0,4).concat(ps[i][1].slice(0,2),ps[j][1].slice(0,2)))}
+for(let suit=0;suit<4;suit++){const sr=ranks.filter(r=>by.get(r).some(c=>c.suit===suit));for(let i=0;i<=sr.length-5;i++){const q=sr.slice(i,i+5);if(q.every((r,j)=>!j||r===q[j-1]+1))add(q.map(r=>by.get(r).find(c=>c.suit===suit))) }}
 return out}
 function chooseMove(hand,target,opts={}){const level=opts.level||2,partner=opts.partnerCards||0,partnerWinning=!!opts.partnerWinning;const all=combinations(hand,level).filter(x=>beats(x.combo,target));if(!all.length)return null;if(partnerWinning&&partner<=3)return null;
 const bomb=x=>['bomb','straightFlush','rocket'].includes(x.combo.type);
