@@ -23,8 +23,10 @@ test('Mini Arcade uses the shared HSK1–6 Mongolian vocabulary loader and voice
 
 test('Idiom-chain entries connect by the previous final Hanzi',()=>{
  const js=read('js/games/mini-games.js');
- const match=js.match(/idiomBank=(\[[\s\S]*?\]);/);
- assert.ok(match,'idiom bank exists');
+ const data=read('js/games/idioms-chain-data.js');
+ const match=data.match(/window\.HSKIdiomChainData=(\[[\s\S]*\]);/);
+ assert.ok(match,'dedicated idiom bank exists');
+ assert.match(js,/idiomBank=window\.HSKIdiomChainData/);
  const entries=vm.runInNewContext(match[1]);
  const map=new Map(entries.map(x=>[x[0],x]));
  for(const [a,b] of [['一心一意','意气风发'],['意气风发','发扬光大'],['发扬光大','大开眼界']]){
