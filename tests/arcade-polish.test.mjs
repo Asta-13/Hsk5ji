@@ -40,3 +40,11 @@ test('New idiom data is precached and cache version refreshed',()=>{
  assert.match(sw,/idioms-chain-data\.js/);
  assert.match(sw,/var VER='hsk-[a-f0-9]{8}'/);
 });
+
+test('Mahjong hand organizer supports custom drag order, selection, pair, sequence, triplet, sort and undo',()=>{
+ const js=read('js/games/mahjong-guobiao.js'),css=read('css/chinese-board-games.css');
+ for(const token of ['renderHand(visualHand)','data-hand-group="pair"','data-hand-group="sequence"','data-hand-group="triplet"','data-hand-sort','data-hand-undo','data-discard-selected','reorderHandTile','pointerdown','pointermove','pointerup','createHandGroup'])assert.ok(js.includes(token),token);
+ assert.match(js,/chosen\.every\(t=>t\.key===chosen\[0\]\.key\)/);
+ assert.match(js,/ordered\[1\]\.rank===ordered\[0\]\.rank\+1/);
+ assert.match(css,/\.mj-hand-group/);assert.match(css,/\.mj-tile\.mj-selected/);assert.match(css,/touch-action:none/);
+});
