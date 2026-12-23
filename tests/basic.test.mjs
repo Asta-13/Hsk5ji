@@ -514,12 +514,14 @@ test('weather, question particles and restaurant lessons use context-accurate vo
 test('Service Worker checks runtime asset edits on branch pushes and dataset edits sync generated assets on main pushes', () => {
   const versionWorkflow = read('.github/workflows/sw-version-check.yml');
   const syncWorkflow = read('.github/workflows/sync-generated-assets.yml');
-  assert.match(versionWorkflow, /push:[\\s\\S]*paths:/);
-  assert.doesNotMatch(versionWorkflow, /pull_request:/);
-  assert.doesNotMatch(versionWorkflow, /data\\/\\*\\.json/);
-  assert.match(syncWorkflow, /push:[\\s\\S]*data\\/\\*\\.json/);
-  assert.doesNotMatch(syncWorkflow, /pull_request:/);
-  assert.equal((syncWorkflow.match(/data\\/\\*\\.json/g) || []).length, 1);
+  assert.ok(versionWorkflow.includes('  push:'));
+  assert.ok(versionWorkflow.includes('paths:'));
+  assert.ok(!versionWorkflow.includes('data/*.json'));
+  assert.ok(!versionWorkflow.includes('pull_request:'));
+  assert.ok(syncWorkflow.includes('  push:'));
+  assert.ok(syncWorkflow.includes("'data/*.json'"));
+  assert.ok(!syncWorkflow.includes('pull_request:'));
+  assert.equal(syncWorkflow.split("'data/*.json'").length - 1, 1);
 });
 
 
