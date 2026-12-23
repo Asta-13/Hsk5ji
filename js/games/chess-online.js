@@ -1,7 +1,7 @@
 /* Online two-player chess with FIDE move rules and a synchronized game clock. */
 (function(){
 'use strict';
-var root=document.getElementById('chessOnline'),C=window.HSKChessCore;
+var root=document.getElementById('chessOnline'),C=window.HSKChessCore,FX=window.HSKArcadeFX;
 if(!root||!C)return;
 var START='rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1';
 var PIECE={K:'♔',Q:'♕',R:'♖',B:'♗',N:'♘',P:'♙',k:'♚',q:'♛',r:'♜',b:'♝',n:'♞',p:'♟︎'};
@@ -52,9 +52,9 @@ function mySide(){return botMode?1:!R?0:seats.w===R.id?1:seats.b===R.id?-1:0}
 function hostMove(peer,uci){
  var side=sideKey();if(result||!seats.w||!seats.b||seats[side]!==peer)return;
  var c=clockAt(Date.now());if(c[side]<=0){clock=c;clockTimeout(side);sync();return}
- var m=find(state,uci);if(!m)return;
+ var m=find(state,uci);if(!m)return;var captured=state.b[C.index(uci.slice(2,4))];
  clock=c;clock.active=null;clock.startedAt=null;
- state=C.apply(state,m);moves.push(uci);result=outcome();selected=-1;promotion=null;
+ state=C.apply(state,m);moves.push(uci);result=outcome();selected=-1;promotion=null;if(FX)FX.sound(captured!=='.'||m[3]==='ep'?'win':'tile');if(result&&FX)FX.sound('win');
  if(!result){clock.active=sideKey();clock.startedAt=Date.now()}
  sync();
  if(botMode&&state.t===-1&&!result)requestBotMove();
