@@ -1,7 +1,7 @@
 /* Online two-player chess with FIDE move rules and a synchronized game clock. */
 (function(){
 'use strict';
-var root=document.getElementById('chessOnline'),C=window.HSKChessCore;
+var root=document.getElementById('chessOnline'),C=window.HSKChessCore,FX=window.HSKArcadeFX;
 if(!root||!C)return;
 var START='rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1';
 var PIECE={K:'♔',Q:'♕',R:'♖',B:'♗',N:'♘',P:'♙',k:'♚',q:'♛',r:'♜',b:'♝',n:'♞',p:'♟︎'};
@@ -52,9 +52,9 @@ function mySide(){return botMode?1:!R?0:seats.w===R.id?1:seats.b===R.id?-1:0}
 function hostMove(peer,uci){
  var side=sideKey();if(result||!seats.w||!seats.b||seats[side]!==peer)return;
  var c=clockAt(Date.now());if(c[side]<=0){clock=c;clockTimeout(side);sync();return}
- var m=find(state,uci);if(!m)return;
+ var m=find(state,uci);if(!m)return;var captured=state.b[C.index(uci.slice(2,4))];
  clock=c;clock.active=null;clock.startedAt=null;
- state=C.apply(state,m);moves.push(uci);result=outcome();selected=-1;promotion=null;
+ state=C.apply(state,m);moves.push(uci);result=outcome();selected=-1;promotion=null;if(FX)FX.sound((captured&&captured!=='.')||m[3]==='ep'?'win':'tile');if(result&&FX)FX.sound('win');
  if(!result){clock.active=sideKey();clock.startedAt=Date.now()}
  sync();
  if(botMode&&state.t===-1&&!result)requestBotMove();
@@ -94,7 +94,7 @@ function renderMenu(){
 }
 var PHRASES=[['你好','nǐ hǎo','Сайн уу'],['很高兴认识你','hěn gāoxìng rènshi nǐ','Танилцсандаа баяртай'],['我们开始吧','wǒmen kāishǐ ba','Эхэлцгээе'],['加油','jiāyóu','Амжилт'],['谢谢','xièxie','Баярлалаа'],['再见','zàijiàn','Баяртай'],['该你了','gāi nǐ le','Чиний ээлж'],['快一点','kuài yìdiǎn','Хурдал'],['等一下','děng yíxià','Түр хүлээ'],['让我想想','ràng wǒ xiǎngxiang','Бодоод үзье'],['将军','jiāngjūn','Шах'],['我吃了','wǒ chī le','Идлээ шүү'],['小心','xiǎoxīn','Болгоомжил'],['你确定吗','nǐ quèdìng ma','Итгэлтэй байна уу'],['好棋','hǎo qí','Сайхан нүүдэл'],['太厉害了','tài lìhai le','Мундаг юм'],['你很聪明','nǐ hěn cōngming','Чи ухаантай юм'],['没关系','méi guānxi','Зүгээр ээ'],['别灰心','bié huīxīn','Бүү шантар'],['下得好','xià de hǎo','Сайн тоглолоо'],['哎呀','āiyā','Пөөх'],['不会吧','bú huì ba','Арай үгүй байлгүй'],['我错了','wǒ cuò le','Алдчихлаа'],['你等着','nǐ děngzhe','Хүлээж бай'],['哈哈','hāhā','Ха ха'],['再来一局','zài lái yì jú','Дахиад нэг']],
  GROUPS=[['Мэнд',0,6],['Тоглолт',6,14],['Урам',14,20],['Хөгжилтэй',20,26]],tabIx=1,bubble='',bubbleTimer=null;
-function speak(t){try{var u=new SpeechSynthesisUtterance(t);u.lang='zh-CN';u.rate=.85;speechSynthesis.cancel();speechSynthesis.speak(u)}catch(e){}}
+function speak(t){if(FX&&!FX.soundEnabled)return;try{var u=new SpeechSynthesisUtterance(t);u.lang='zh-CN';u.rate=.85;speechSynthesis.cancel();speechSynthesis.speak(u)}catch(e){}}
 function showSay(i,who){var p=PHRASES[i];if(!p)return;bubble=who+': '+p[0]+' '+p[1]+' — '+p[2];speak(p[0]);clearTimeout(bubbleTimer);bubbleTimer=setTimeout(function(){bubble='';render()},6000);render()}
 function phrasesHtml(){
  return '<details class="chess-say" open><summary>💬 Тоглох үеийн хэллэг</summary>'+(bubble?'<p class="chess-bubble" aria-live="polite">'+esc(bubble)+'</p>':'')+
@@ -126,7 +126,7 @@ function render(){
  var clocks=clockAt(Date.now()),movesHtml=sanList().map(function(m){return '<span class="chess-move"><small>'+m.n+(m.side==='w'?'.':'…')+'</small> '+esc(m.san)+'</span>'}).join('')||'<span class="chess-muted">Нүүдэл хараахан хийгдээгүй байна.</span>';
  var status=result||(!ready?'Найз нэгдэхийг хүлээж байна…':me===0?'Та үзэгчээр холбогдсон байна.':(state.t===me?'Таны нүүдэл':'Өрсөлдөгчийн нүүдэл')+(C.check(state)?' · Шах!':''));
  var promotionHtml=promotion?'<div class="chess-promotion"><b>Хүүг ямар бод болгох вэ?</b>'+['q','r','b','n'].map(function(p){return '<button data-promote="'+p+'">'+PIECE[p.toUpperCase()]+' '+({q:'Бэрс',r:'Тэрэг',b:'Тэмээ',n:'Морь'})[p]+'</button>'}).join('')+'<button data-cancel-promo class="chess-secondary">Болих</button></div>':'';
- root.innerHTML='<section class="chess-card"><div class="chess-topline"><span class="chess-kicker">HSK5JI · CHESS</span><span class="chess-room">Өрөө '+esc(code)+' · '+minutes+' мин</span></div><div class="chess-players"><div class="chess-player '+(side==='b'?'turn':'')+'"><span>⚫ '+esc(names.b||'Хар · хүлээж байна')+'</span><strong data-clock="b">'+formatTime(clocks.b)+'</strong></div><div class="chess-player '+(side==='w'?'turn':'')+'"><span>⚪ '+esc(names.w||'Цагаан · хүлээж байна')+'</span><strong data-clock="w">'+formatTime(clocks.w)+'</strong></div></div><div class="chess-board" role="group" aria-label="Шатрын самбар">'+board+'</div><p class="chess-status" aria-live="polite">'+esc(status)+'</p>'+coachCard(coachAdvice().t,coachAdvice().m)+promotionHtml+'<div class="chess-controls">'+(!result&&me&&ready?'<button data-resign class="chess-secondary">Бууж өгөх</button>':'')+(!result&&me&&ready&&claimReason()?'<button data-claim class="chess-secondary">Тэнцээ зарлах · '+esc(claimReason())+'</button>':'')+(result&&me?'<button data-rematch class="chess-primary">Дахин тоглох · Өнгө солих</button>':'')+'<button data-copy class="chess-secondary">Холбоос хуулах</button><button data-leave class="chess-secondary">Гарах</button></div>'+(me&&ready?phrasesHtml():'')+'<details class="chess-moves"><summary>Нүүдлийн тэмдэглэл · '+moves.length+'</summary><div>'+movesHtml+'</div></details><p class="chess-message">'+esc(msg)+'</p></section>';
+ root.innerHTML='<section class="chess-card"><div class="chess-topline"><span class="chess-kicker">HSK5JI · CHESS</span><span class="chess-room">Өрөө '+esc(code)+' · '+minutes+' мин</span><button data-sound-toggle class="chess-secondary" aria-label="Дуу асаах эсвэл унтраах">'+(FX&&FX.soundEnabled?'🔊':'🔇')+'</button></div><div class="chess-players"><div class="chess-player '+(side==='b'?'turn':'')+'"><span>⚫ '+esc(names.b||'Хар · хүлээж байна')+'</span><strong data-clock="b">'+formatTime(clocks.b)+'</strong></div><div class="chess-player '+(side==='w'?'turn':'')+'"><span>⚪ '+esc(names.w||'Цагаан · хүлээж байна')+'</span><strong data-clock="w">'+formatTime(clocks.w)+'</strong></div></div><div class="chess-board" role="group" aria-label="Шатрын самбар">'+board+'</div><p class="chess-status" aria-live="polite">'+esc(status)+'</p>'+coachCard(coachAdvice().t,coachAdvice().m)+promotionHtml+'<div class="chess-controls">'+(!result&&me&&ready?'<button data-resign class="chess-secondary">Бууж өгөх</button>':'')+(!result&&me&&ready&&claimReason()?'<button data-claim class="chess-secondary">Тэнцээ зарлах · '+esc(claimReason())+'</button>':'')+(result&&me?'<button data-rematch class="chess-primary">Дахин тоглох · Өнгө солих</button>':'')+'<button data-copy class="chess-secondary">Холбоос хуулах</button><button data-leave class="chess-secondary">Гарах</button></div>'+(me&&ready?phrasesHtml():'')+'<details class="chess-moves"><summary>Нүүдлийн тэмдэглэл · '+moves.length+'</summary><div>'+movesHtml+'</div></details><p class="chess-message">'+esc(msg)+'</p></section>';
  updateClockDisplay();animateAfterRender();
 }
 function clickSquare(i){

@@ -106,3 +106,52 @@ button:focus-visible,a:focus-visible{outline:3px solid var(--accent);outline-off
 /* Хүрэх хэмжээ: утсан дээр хуруугаар дарахад хангалттай (≥40px) */
 .review-lv button,.say-tabs button{min-height:40px}
 .pagebar a,a[href="games.html"],.chess-nav a{display:inline-flex;align-items:center;min-height:40px}
+
+.g-card-chinese:before{background:linear-gradient(#fbbf24,#b45309)}
+.g-card-guandan:before{background:linear-gradient(#fb7185,#7c3aed)}
+
+/* Game Center 2.0 navigation and game discovery */
+.games-home{max-width:980px;gap:16px}
+.games-nav{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+.games-nav>span{font-size:.68rem;letter-spacing:.13em;color:var(--muted);font-weight:900}.games-nav>span b{color:var(--accent)}
+.games-nav>a:last-child{font-size:.8rem;color:var(--accent);font-weight:800;text-decoration:none}
+.games-hero{padding:clamp(22px,5vw,36px);border:1px solid #ffffff18;background:radial-gradient(circle at 90% 0%,#54e6ff55 0,transparent 38%),radial-gradient(circle at 5% 100%,#818cf844 0,transparent 38%),linear-gradient(135deg,#081321,#142b43 65%,#101a2b)}
+.games-hero h1{font-size:clamp(2.2rem,7vw,3.8rem);margin:10px 0;letter-spacing:-.06em}.games-hero p{max-width:650px;line-height:1.6}
+.games-live-strip{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-top:18px;padding:9px 12px;border:1px solid #ffffff25;border-radius:12px;background:#ffffff0b;font-size:.75rem;font-weight:800;color:#dbeafe}
+.live-dot{width:8px;height:8px;border-radius:50%;background:#34d399;box-shadow:0 0 0 4px #34d39922;animation:livePulse 1.8s infinite}
+.games-live-note{margin-left:auto;color:#a7f3d0;font-size:.68rem}
+@keyframes livePulse{50%{box-shadow:0 0 0 7px #34d39908;opacity:.65}}
+.games-toolbar{display:flex;justify-content:space-between;align-items:end;gap:12px}.games-section-kicker{font-size:.65rem;letter-spacing:.15em;font-weight:900;color:var(--accent)}.games-toolbar h2{margin:4px 0 0;font-size:1.25rem}.games-count{font-size:.72rem;color:var(--muted);padding:6px 9px;border:1px solid var(--line);border-radius:99px}
+.games-filters{display:flex;gap:7px;overflow-x:auto;padding:2px 1px 5px;scrollbar-width:thin}
+.games-filters button{flex:none;min-height:40px;padding:8px 13px;border:1px solid var(--line);border-radius:99px;background:var(--surface);color:var(--muted);font-size:.78rem;font-weight:800;white-space:nowrap}
+.games-filters button.active{background:var(--accent);border-color:var(--accent);color:var(--on-accent);box-shadow:0 6px 18px var(--game-glow)}
+.games-filters button span{margin-left:4px;opacity:.75}
+.games-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:13px}
+.games-grid .g-card{min-height:210px;padding:17px 18px;border-radius:18px;gap:9px}
+.g-card-top{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.g-card-icon{font-size:2.2rem;line-height:1}.g-card-tag{font-size:.59rem;letter-spacing:.08em;font-weight:900;padding:5px 8px;border-radius:99px;background:#ffffff0b;border:1px solid var(--line);color:var(--muted)}
+.g-card b{font-size:1.03rem}.g-card small{line-height:1.55}.g-card-cta{padding-top:10px}
+.g-card-chinese:before{background:linear-gradient(#34d399,#059669)}.g-card-guandan:before{background:linear-gradient(#f9a8d4,#9333ea)}
+.games-grid .g-card[hidden]{display:none}
+.games-feature-row{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px}
+.games-feature{display:flex;align-items:flex-start;gap:9px;padding:12px;border:1px solid var(--line);border-radius:14px;background:var(--surface)}
+.games-feature>span{font-size:1.35rem}.games-feature b,.games-feature small{display:block}.games-feature b{font-size:.76rem}.games-feature small{font-size:.68rem;line-height:1.45;color:var(--muted);margin-top:4px}
+.games-hanzi-coach{margin-top:2px}
+@media(max-width:620px){.games-grid{grid-template-columns:1fr}.games-grid .g-card{min-height:165px}.games-feature-row{grid-template-columns:1fr}.games-feature{padding:10px 12px}.games-live-note{width:100%;margin-left:16px}.games-nav>span{display:none}.games-hero{padding:22px 18px}}
+
+.merge-layout{width:min(100%,1220px);max-width:1220px;margin:0 auto;display:grid;grid-template-columns:minmax(0,1fr) 310px;align-items:start;gap:18px}
+.merge-main{min-width:0;display:flex;flex-direction:column;gap:12px}
+.merge-main h1{margin:8px 0 0}.merge-intro{color:var(--muted);font-size:.86rem}
+.merge-nav{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.merge-nav a{color:var(--accent);font-size:.82rem;font-weight:800;text-decoration:none}
+.merge-study{position:sticky;top:14px;min-width:0;padding:14px;border:1px solid var(--line);border-radius:20px;background:linear-gradient(160deg,var(--surface),color-mix(in srgb,var(--surface) 88%,#818cf8));box-shadow:0 12px 30px #02061735}
+.merge-study .study-head{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:12px}
+.merge-study .study-head span{font-weight:900}.merge-study .study-head small{color:var(--muted);font-size:.72rem}
+.merge-study #gameReview{max-width:none;margin:0;padding:0}
+.merge-study .review-card{padding:12px;border-radius:14px;gap:10px}
+.merge-study .review-lv{gap:3px}.merge-study .review-lv button{min-height:32px;padding:4px 7px;font-size:.68rem}
+.merge-study .review-question{padding:7px 4px 2px}.merge-study .review-hanzi{font-size:2.5rem}
+.merge-study .review-choices{grid-template-columns:1fr}.merge-study .review-choices button{min-height:40px;font-size:.8rem}
+.merge-study .study-phrases{margin-top:12px;padding:12px;border:1px solid var(--line);border-radius:14px;background:#ffffff08}
+.merge-study .study-phrases b{font-size:.82rem}.merge-study .study-phrases p{font-size:1.15rem;font-weight:900;color:var(--ink);margin:7px 0 2px}.merge-study .study-phrases small{color:var(--muted);font-size:.72rem}
+@media(max-width:850px){.merge-layout{grid-template-columns:minmax(0,1fr);max-width:720px}.merge-study{position:static}.merge-study .review-choices{grid-template-columns:repeat(2,minmax(0,1fr))}}

@@ -79,3 +79,19 @@ button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid var(-
 .chess-square.last{transition:background-color .3s ease}
 .chess-player{transition:background-color .25s ease,box-shadow .25s ease,opacity .25s ease}
 .chess-status{transition:opacity .2s ease}
+
+/* Chess + HSK review side rail */
+.chess-layout{width:min(100%,1220px);max-width:1220px;margin:0 auto;display:grid;grid-template-columns:minmax(0,1fr) 310px;align-items:start;gap:18px}
+.chess-main{min-width:0;display:flex;flex-direction:column;gap:14px}
+.chess-main #chessOnline{min-width:0}
+.chess-study{position:sticky;top:14px;min-width:0;padding:14px;border:1px solid var(--line);border-radius:20px;background:linear-gradient(160deg,var(--surface),color-mix(in srgb,var(--surface) 88%,#818cf8));box-shadow:0 12px 30px #02061735}
+.chess-study .study-head{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:12px}
+.chess-study .study-head span{font-weight:900}.chess-study .study-head small{color:var(--muted);font-size:.72rem}
+.chess-study #gameReview{max-width:none;margin:0;padding:0}
+.chess-study .review-card{padding:12px;border-radius:14px;gap:10px}
+.chess-study .review-lv{gap:3px}.chess-study .review-lv button{min-height:32px;padding:4px 7px;font-size:.68rem}
+.chess-study .review-question{padding:7px 4px 2px}.chess-study .review-hanzi{font-size:2.5rem}
+.chess-study .review-choices{grid-template-columns:1fr}.chess-study .review-choices button{min-height:40px;font-size:.8rem}
+.chess-study .study-phrases{margin-top:12px;padding:12px;border:1px solid var(--line);border-radius:14px;background:#ffffff08}
+.chess-study .study-phrases b{font-size:.82rem}.chess-study .study-phrases p{font-size:1.15rem;font-weight:900;color:var(--ink);margin:7px 0 2px}.chess-study .study-phrases small{color:var(--muted);font-size:.72rem}
+@media(max-width:850px){.chess-layout{grid-template-columns:minmax(0,1fr);max-width:780px}.chess-study{position:static}.chess-study .review-choices{grid-template-columns:repeat(2,minmax(0,1fr))}}
