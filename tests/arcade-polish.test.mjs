@@ -38,5 +38,5 @@ test('2048 cells animate smoothly and desktop layouts use larger balanced grids'
 test('New idiom data is precached and cache version refreshed',()=>{
  const sw=read('sw.js');
  assert.match(sw,/idioms-chain-data\.js/);
- assert.match(sw,/hsk-arcade-polish-01/);
+ assert.match(sw,/hsk-286b2a60/);
 });
