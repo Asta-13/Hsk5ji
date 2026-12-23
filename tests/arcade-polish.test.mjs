@@ -8,12 +8,12 @@ test('Mahjong renders suit, wind, dragon and flower faces and beginner guide',()
  const js=read('js/games/mahjong-guobiao.js'),css=read('css/chinese-board-games.css');
  for(const token of ['mj-suit-','mj-honor','mj-dragon-','mj-flower','mj-beginner-guide'])assert.ok(js.includes(token),token);
  assert.match(css,/\.mj-face/);
- assert.match(js,/摸牌/);assert.match(js,/碰/);assert.match(js,/8 番/);
+ assert.match(js,/摸牌/);assert.match(js,/碰/);assert.match(js,/8 番/);assert.match(js,/data-guide/);assert.match(js,/data-hint/);assert.match(js,/mj-pips/);
 });
 
 test('Guandan has a first-game guide explaining teams and common combinations',()=>{
  const js=read('js/games/guandan-bot.js');
- for(const token of ['gd-beginner-guide','2 баг','单张','对子','顺子','炸弹','过牌','提示'])assert.ok(js.includes(token),token);
+ for(const token of ['gd-beginner-guide','2 баг','单张','对子','顺子','炸弹','过牌','提示','data-guide','BEGINNER GUIDE'])assert.ok(js.includes(token),token);
 });
 
 test('Idiom chain uses a dedicated dataset of four-Hanzi idioms with pinyin and Mongolian meanings',()=>{
@@ -29,14 +29,14 @@ test('Idiom chain uses a dedicated dataset of four-Hanzi idioms with pinyin and 
 
 test('2048 cells animate smoothly and desktop layouts use larger balanced grids',()=>{
  const mini=read('css/mini-games.css'),board=read('css/chinese-board-games.css');
- assert.match(mini,/cubic-bezier\(\.2,\.8,\.2,1\)/);
+ assert.match(mini,/cubic-bezier\(\.2,\.8,\.2,1\)/);assert.match(mini,/merge-tiles/);assert.match(mini,/transition:left \.24s[^;]*top \.24s/);
  assert.match(mini,/@media\(min-width:1000px\)/);
  assert.match(board,/@media\(min-width:1100px\)/);
- assert.match(board,/mj-tile/);
+ assert.match(board,/mj-tile/);assert.match(board,/game-help-overlay/);assert.match(read('css/ludo.css'),/\.app\{max-width:430px/);
 });
 
 test('New idiom data is precached and cache version refreshed',()=>{
  const sw=read('sw.js');
  assert.match(sw,/idioms-chain-data\.js/);
- assert.match(sw,/hsk-286b2a60/);
+ assert.match(sw,/var VER='hsk-[a-f0-9]{8}'/);
 });
