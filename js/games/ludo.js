@@ -29,18 +29,26 @@ const active=t=>t==='human'||t==='bot';
 function me(){if(!S)return -1;if(isHost)return 0;return S.seats.findIndex(x=>x.peer&&x.peer===myPeer)}
 // ---- engine (runs on host only) ----
 const SKN={c:'Нүүдэл сонгох',b:'Бүрэн бамбай',r:'Нэмэлт шоо'};
-const prot=(q,j)=>S.sh[q][j]||S.bs[q]||(S.tm&&S.bs[(q+2)%4]);
+function stacked(q,j){
+  const p=S.pc[q][j];if(p<0||p>50)return false;
+  const cell=(13*q+p)%52;
+  return S.pc[q].filter(x=>x>=0&&x<=50&&(13*q+x)%52===cell).length>=2;
+}
+const prot=(q,j)=>S.sh[q][j]||S.bs[q]||(S.tm&&S.bs[(q+2)%4])||stacked(q,j);
 const own=seat=>S.tm?[seat,(seat+2)%4]:[seat];
 const mate=(a,b)=>S.tm&&a%2===b%2;
 function legalV(seat,v){const out=[];if(!v)return out;own(seat).forEach(o=>S.pc[o].forEach((p,i)=>{if(p<0?v===6:(p<56&&p+v<=56))out.push(o*4+i)}));return out}
 function combos(seat){const set=new Set(),out=[];S.dv.forEach((v,di)=>legalV(seat,v).forEach(pid=>{const k=v+':'+pid;if(!set.has(k)){set.add(k);out.push({pid,di,v})}}));return out}
 function spawnItems(){let totalAttempts=0;for(const k of ITEM_KINDS){let attempts=0;while(S.it.filter(x=>x.k===k).length<BOARD_ITEM_TARGET&&S.it.length<BOARD_ITEM_CAP&&attempts++<160&&totalAttempts++<ITEM_KINDS.length*160){const c=rnd(52);if(isSafe(c)||S.it.some(x=>x.c===c))continue;if(S.pc.some((r,q)=>r.some(p=>p>=0&&p<=50&&(13*q+p)%52===c)))continue;S.it.push({c,k});}}}
-function nextTurn(note){S.bn=false;S.ex=false;S.dv=[];let t=S.turn;
+function nextTurn(note){S.bn=false;S.ex=false;S.dv=[];if(S.sixRun)S.sixRun[S.turn]=0;let t=S.turn;
   for(let k=0;k<4;k++){t=(t+1)%4;if(active(S.seats[t].t))break}
   S.turn=t;S.bs[t]=false;S.qz[t]=false;S.ph='roll';spawnItems();S.msg=note||''}
 function doRoll(seat){
   if(!S||S.st!=='play'||S.ph!=='roll'||S.turn!==seat)return;
   const a=1+rnd(6),nm=S.seats[seat].n||CN[seat];
+  if(a===6){S.sixRun=S.sixRun||[0,0,0,0];S.sixRun[seat]=(S.sixRun[seat]||0)+1;
+    if(S.sixRun[seat]>=3){S.sixRun[seat]=0;S.bn=false;S.ex=false;S.dv=[];S.dd=[0,0];S.rid++;nextTurn(nm+': Гурван удаа дараалан 6 буулгасан тул ээлж хүчингүй боллоо! 三个六，回合结束');pub();return}
+  }else{S.sixRun=S.sixRun||[0,0,0,0];S.sixRun[seat]=0}
   S.dd=[a,0];S.dv=[a,0];S.rid++;S.bn=a===6;S.ex=false;let m=nm+': '+a+' буулаа';
   if(!combos(seat).length){S.ph='wait';m+=', нүүх хөл алга'}else S.ph='move';
   S.msg=m;pub();
@@ -70,10 +78,17 @@ function doSkill(seat,a){
   const k=S.sk[seat].indexOf(a.s);if(k<0)return false;const nm=S.seats[seat].n||CN[seat];
   if(a.s==='c'){const v=a.v|0;if(v<1||v>6)return false;
     if(!(S.ph==='roll'||(S.ph==='move'&&S.dd[1]===0&&S.dv[0]>0&&S.dv[0]===S.dd[0])))return false;
+    if(v===6){S.sixRun=S.sixRun||[0,0,0,0];S.sixRun[seat]=(S.sixRun[seat]||0)+1;
+      if(S.sixRun[seat]>=3){S.sixRun[seat]=0;S.bn=false;S.ex=false;S.dv=[];S.dd=[0,0];S.rid++;nextTurn(nm+': Гурван удаа дараалан 6 буулгасан тул ээлж хүчингүй боллоо! 三个六，回合结束');pub();return true}
+    }else{S.sixRun=S.sixRun||[0,0,0,0];S.sixRun[seat]=0}
     S.dd=[v,0];S.dv=[v,0];S.rid++;S.bn=v===6||!!S.ex;S.ex=false;S.msg=nm+': '+v+' нүүдлийг сонголоо';S.ph=combos(seat).length?'move':'wait'}
   else if(a.s==='b'){if(S.bs[seat])return false;S.bs[seat]=true;S.msg=nm+': бүх хөлөө бамбайлаж, нэг тойрог хамгаалагдлаа'}
   else if(a.s==='r'){if(S.ph!=='move'||S.dd[1]!==0||!S.dv[0])return false;
-    const y=1+rnd(6);S.dd[1]=y;S.dv[1]=y;S.rid++;S.bn=S.bn||y===6;S.msg=nm+': нэмэлт шоо '+y+' буулаа'}
+    const y=1+rnd(6);
+    if(y===6){S.sixRun=S.sixRun||[0,0,0,0];S.sixRun[seat]=(S.sixRun[seat]||0)+1;
+      if(S.sixRun[seat]>=3){S.sixRun[seat]=0;S.bn=false;S.ex=false;S.dv=[];S.dd=[0,0];S.rid++;nextTurn(nm+': Гурван удаа дараалан 6 буулгасан тул ээлж хүчингүй боллоо! 三个六，回合结束');pub();return true}
+    }else{S.sixRun=S.sixRun||[0,0,0,0];S.sixRun[seat]=0}
+    S.dd[1]=y;S.dv[1]=y;S.rid++;S.bn=S.bn||y===6;S.msg=nm+': нэмэлт шоо '+y+' буулаа'}
   else return false;
   S.sk[seat].splice(k,1);pub();return true;
 }
@@ -83,13 +98,21 @@ function doQuiz(seat){
   S.qz[seat]=true;const k=['c','b','r'][rnd(3)];S.sk[seat].push(k);
   S.msg=(S.seats[seat].n||CN[seat])+' үг зөв таалаа: '+SKN[k]+' авлаа';pub();
 }
-function wouldBeThreatened(seat,np){if(np<0||np>50)return false;const cell=(13*seat+np)%52;if(isSafe(cell))return false;for(let q=0;q<4;q++){if(q===seat||!active(S.seats[q].t)||mate(q,seat))continue;for(let j=0;j<4;j++){const p=S.pc[q][j];if(p<0||p>50||prot(q,j))continue;const distance=(cell-(13*q+p)+52)%52;if(distance>=1&&distance<=6)return true}}return false}
+function wouldBeThreatened(seat,np){
+  if(np<0||np>50)return false;if(np<0||np>50)return false;const cell=(13*seat+np)%52;if(isSafe(cell))return false;for(let q=0;q<4;q++){if(q===seat||!active(S.seats[q].t)||mate(q,seat))continue;for(let j=0;j<4;j++){const p=S.pc[q][j];if(p<0||p>50||prot(q,j))continue;const distance=(cell-(13*q+p)+52)%52;if(distance>=1&&distance<=6)return true}}return false}
 function botPick(seat){
   let best=null,bs=-1e9;
-  for(const c of combos(seat)){const o=c.pid>>2,p=S.pc[o][c.pid&3],np=p<0?0:p+c.v;let sc=np*.28+Math.random()*2;
-    if(wouldCapture(o,np))sc+=125;if(np===56)sc+=155;if(p<0)sc+=45;if(np>50&&p<=50)sc+=28;
+  for(const c of combos(seat)){const o=c.pid>>2,p=S.pc[o][c.pid&3],np=p<0?0:p+c.v;let sc=np*.16;
+    if(wouldCapture(o,np))sc+=180;
+    if(np===56)sc+=240;
+    if(p<0)sc+=58;
+    if(np>50&&p<=50)sc+=34;
+    if(p>=0&&p<=50&&np<=50&&np>p){const progress=np-p;sc+=progress*1.1}
+    if(np<=50){const cell=(13*o+np)%52;const friendly=S.pc[o].filter((x,j)=>j!==(c.pid&3)&&x>=0&&x<=50&&(13*o+x)%52===cell).length;if(friendly)sc+=10;}
+    if(np<=50&&S.pc[o].some((x,j)=>j!==(c.pid&3)&&x>=0&&x<=50&&(13*o+x)%52===(13*o+np)%52))sc+=12;
     if(np<=50&&isSafe((13*o+np)%52))sc+=24;
-    if(wouldBeThreatened(o,np))sc-=42;
+    if(wouldBeThreatened(o,np))sc-=95;
+    if(np<=50){const cell=(13*o+np)%52;let enemyThreats=0;for(let q=0;q<4;q++){if(q===o||!active(S.seats[q].t)||mate(q,o))continue;for(let j=0;j<4;j++){const ep=S.pc[q][j];if(ep>=0&&ep<=50&&!prot(q,j)&&((cell-(13*q+ep)+52)%52)<=6&&((cell-(13*q+ep)+52)%52)>0)enemyThreats++}}sc-=enemyThreats*11;}
     if(np<=50&&S.it.some(x=>x.c===(13*o+np)%52)&&S.sk[seat].length<ITEM_CAP)sc+=22;
     if(sc>bs){bs=sc;best=c}}
   return best;
@@ -113,8 +136,8 @@ function plan(){
   }
 }
 function startGame(){
-  S.st='play';S.pc=[0,1,2,3].map(()=>[-1,-1,-1,-1]);S.sh=[0,1,2,3].map(()=>[false,false,false,false]);S.sk=[[],[],[],[]];S.bs=[false,false,false,false];
-  S.qz=[false,false,false,false];S.dv=[];S.dd=[0,0];S.bn=false;S.win=-1;S.it=[];spawnItems();S.msg='';S.ph='roll';
+  S.st='play';S.sixRun=[0,0,0,0];S.pc=[0,1,2,3].map(()=>[-1,-1,-1,-1]);S.sh=[0,1,2,3].map(()=>[false,false,false,false]);S.sk=[[],[],[],[]];S.bs=[false,false,false,false];
+  S.qz=[false,false,false,false];S.dv=[];S.dd=[0,0];S.bn=false;S.sixRun=[0,0,0,0];S.win=-1;S.it=[];spawnItems();S.msg='';S.ph='roll';
   S.seats.forEach(x=>{if(x.t==='empty')x.t='off'});
   let t=0;while(!active(S.seats[t].t))t++;S.turn=t;pub();
 }
@@ -154,7 +177,7 @@ function newGame(mode){const solo=mode!=='online';
   const name=($('#nm').value.trim()||'Тоглогч').slice(0,12);saveName(name);
   const code=String(1000+rnd(9000));isHost=true;
   S={code,seats:[{t:'human',n:name,peer:''},{t:solo?'bot':'empty',n:'',peer:''},{t:solo?'bot':'empty',n:'',peer:''},{t:solo?'bot':'empty',n:'',peer:''}],
-     st:'lobby',tm:mode==='team',turn:0,ph:'roll',dd:[0,0],dv:[],pc:[],sh:[],sk:[],it:[],bs:[false,false,false,false],dl:0,hn:0,bn:false,msg:'',win:-1,seq:0,rid:0};
+     st:'lobby',tm:mode==='team',turn:0,ph:'roll',dd:[0,0],dv:[],pc:[],sh:[],sk:[],it:[],bs:[false,false,false,false],dl:0,hn:0,bn:false,msg:'',win:-1,sixRun:[0,0,0,0],seq:0,rid:0};
   render();
   connect(code).then(ok=>{if(!ok){err='Онлайн холболт алга: зөвхөн ботуудтай тоглох боломжтой.';render()}else{setInterval(()=>{if(S&&R)bc()},2500)}});
   if(solo)startGame();
