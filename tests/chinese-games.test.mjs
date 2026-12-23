@@ -51,7 +51,8 @@ test('Mahjong supports concealed Kong and replacement draws',()=>{
  const options=M.selfKongOptions(g,0);assert.ok(options.some(x=>x.key===0&&x.kind==='concealed'));
  const before=g.wall.length;assert.ok(M.selfKong(g,0,0));assert.equal(g.melds[0][0].type,'kong');assert.equal(g.melds[0][0].open,false);assert.equal(g.hands[0].length,11);assert.ok(g.wall.length<before);
 });
-\ntest('Guandan deals 108 cards as four 27-card hands',()=>{
+
+test('Guandan deals 108 cards as four 27-card hands',()=>{
  const deck=D.createDeck();assert.equal(deck.length,108);
  const hands=D.deal(()=>0.42);assert.equal(hands.length,4);assert.ok(hands.every(h=>h.length===27));
  assert.equal(new Set(hands.flat().map(c=>c.id)).size,108);
