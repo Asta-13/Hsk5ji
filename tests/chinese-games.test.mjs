@@ -86,9 +86,9 @@ test('Online Chinese game pages use encrypted private hands and Supabase Realtim
   if(page==='mahjong.html'||page==='guandan.html'){for(const src of ['js/vendor/supabase.min.js','js/games/net.js','js/games/secure-room.js','js/games/arcade-fx.js','js/games/review.js'])assert.ok(html.includes(src),page+' '+src)}else{assert.ok(html.includes('js/games/review.js'),page+' review');assert.ok(html.includes('js/games/arcade-fx.js'),page+' fx')}
   assert.match(html,/cbg-study|gameReview/);
  }
- const secure=read('js/games/secure-room.js');
+ const secure=read('js/games/secure-room.js'),mj=read('js/games/mahjong-guobiao.js'),gd=read('js/games/guandan-bot.js');
  assert.match(secure,/RSA-OAEP/);assert.match(secure,/AES-GCM/);
- assert.doesNotMatch(secure,/service_role|secret[_-]?key/i);
+ assert.doesNotMatch(secure,/service_role|secret[_-]?key/i);assert.match(mj,/delete p\.hands/);assert.match(gd,/delete p\.hands/);assert.match(mj,/encryptFor/);assert.match(gd,/encryptFor/);
 });
 test('Ludo enforces the three-consecutive-sixes penalty and adds Chinese reactions',()=>{
  const js=read('js/games/ludo.js');
