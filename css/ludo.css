@@ -121,3 +121,24 @@ body{background:radial-gradient(ellipse at 0 0,rgba(224,72,58,.10),transparent 3
 @keyframes ludo-item-float{0%,100%{opacity:.88}50%{opacity:1;filter:drop-shadow(0 0 8px #fbbf24dd)}}
 @keyframes ludo-turn-glow{0%,100%{transform:scale(1);opacity:.22}50%{transform:scale(1.025);opacity:.62}}
 @media(prefers-reduced-motion:reduce){.boardwrap #items g,.chip.on:after{animation:none!important}}
+
+
+/* Ludo 2.0: desktop board + live side panel; mobile remains a readable stack. */
+.ludo-play-layout{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(280px,.85fr);gap:18px;align-items:start}
+.ludo-board-column,.ludo-control-column{min-width:0}
+.ludo-control-column{display:flex;flex-direction:column;gap:12px;position:sticky;top:14px}
+.ludo-control-column .bar{align-items:center}
+.ludo-control-column #end{font-size:.82rem;line-height:1.55}
+.ludo-control-column #end .note{padding:12px;border:1px solid var(--line);border-radius:14px;background:var(--card)}
+.ludo-play-layout .boardwrap{padding:12px}
+.ludo-play-layout .status{padding:12px;border:1px solid var(--line);border-radius:14px;background:var(--card)}
+.ludo-play-layout .piece{transition:transform .48s cubic-bezier(.2,.82,.22,1)}
+@media(max-width:820px){
+  .ludo-play-layout{grid-template-columns:minmax(0,1fr);gap:12px}
+  .ludo-control-column{position:static}
+}
+@media(min-width:821px){
+  .app{max-width:min(1180px,calc(100vw - 40px))}
+  .players{max-width:100%}
+}
+@media(prefers-reduced-motion:reduce){.ludo-play-layout .piece{transition:none}}
