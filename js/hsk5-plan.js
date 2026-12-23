@@ -14,7 +14,7 @@ function btn(x,f,c){var b=el('button',c||'opt',x);b.type='button';b.addEventList
 function go(tab){var b=document.querySelector('nav [data-tab="'+tab+'"]');if(b){b.click();b.scrollIntoView({behavior:'smooth'})}}
 function mock(){var b=document.getElementById('exam-open');if(b&&!b.hidden){b.click();document.getElementById('exam-box').scrollIntoView({behavior:'smooth'})}}
 var WORD=['word','Үг: дээд мөрөнд заасан өнөөдрийн тоог гүйцээ'],L=['listen','Сонсгол: 4 яриа + 2 урт эх, дуу нь дуусахаас өмнө сонголтоо уншина'],R=['read','Уншлага: 2 эх + 2 үг нөхөх, цагтай'],G=['gram','Дүрэм: өнөөдрийн хэсэг'],W=['write','Бичих: 1 даалгавар, цагтай'],S=['speak','Ярианы дадлага: 1 удаа бичиж сонсох'],ERR=['err','Алдааны дэвтэр: дор хаяж 20 асуулт давт'];
-var M1=['mock','Mock 1: оношлох бүтэн сорил (цагтай, завсарлагагүй)'],M2=['mock','Mock 2: бүтэн сорил'],M3=['mock','Mock 1 дахин: бүтэн сорил'],OFF=['off','chinesetest.cn-ийн албан ёсны HSK5 (3.0) жишиг материалыг жинхэнэ аудиотой нь хийх'];
+var M1=['mock','Mock 3: оношлох бүтэн сорил (цагтай, завсарлагагүй)'],M2=['mock','Mock 2: бүтэн сорил'],M3=['mock','Mock 3 дахин: бүтэн сорил'],OFF=['off','chinesetest.cn-ийн албан ёсны HSK5 (3.0) жишиг материалыг жинхэнэ аудиотой нь хийх'];
 var PLAN={'2026-12-23':[M1,ERR,WORD],'2026-12-24':[ERR,WORD,L,G],'2026-12-25':[ERR,WORD,R,W],'2026-12-26':[ERR,WORD,L,G,S],'2026-12-27':[ERR,WORD,R,W],'2026-12-28':[ERR,WORD,L,R,G],'2026-12-29':[ERR,WORD,L,W,S],'2026-12-30':[M2,ERR,WORD],'2026-12-31':[ERR,WORD,R,G],'2027-01-01':[ERR,WORD,L,W,S],'2027-01-02':[ERR,WORD,R,L],'2027-01-03':[OFF,ERR,WORD],'2027-01-04':[ERR,WORD,L,W,S],'2027-01-05':[M3,ERR],'2027-01-06':[ERR,WORD,L,R],'2027-01-07':[ERR,WORD,W,S],'2027-01-08':[ERR,['listen','Зөвхөн 2 хөнгөн сонсгол'],['rest','Бичиг баримтаа бэлдээд эрт унт']]};
 function weakest(s){var m=s.mocks[s.mocks.length-1];if(!m)return null;var k=['l','r','w'].filter(function(k){return m[k]!=null}).sort(function(a,b){return (m[a]-GOAL[a])-(m[b]-GOAL[b])})[0];return k&&m[k]<GOAL[k]?k:null}
 function due(s){var t=ymd(new Date());return Object.keys(s.err).map(function(k){return s.err[k]}).filter(function(q){return q.due<=t})}
@@ -26,7 +26,7 @@ if(q.text){var t=el('p','exam-chinese',q.text);t.lang='zh-CN';c.append(t)}
 c.append(el('p','exam-q',q.q));var done=false,bs=q.opts.map(function(o,i){return btn(o,function(){if(done)return;done=true;var cur=load(),it=cur.err[q.key],ok=i===q.right;bs[q.right].classList.add('ok');if(!ok)bs[i].classList.add('no');
 if(it){if(ok){it.level++;if(it.level>=3)delete cur.err[q.key];else it.due=addDays([1,3,7][it.level])}else{it.level=0;it.due=addDays(1)}save(cur)}
 if(q.audio){var z=el('p','exam-chinese',q.audio);z.style.whiteSpace='pre-line';c.append(z)}c.append(btn('Дараагийнх →',function(){a.replaceWith(review())},'exam-next'))})});
-bs.forEach(function(b){c.append(b)});a.append(c);return a}
+bs.slice().sort(function(){return Math.random()-.5}).forEach(function(b){c.append(b)});a.append(c);return a}
 function scores(s){var a=el('div');if(!s.mocks.length){a.append(el('p','exam-muted','Mock өгөөгүй байна.'));return a}
 var i=s.mocks.length-1,m=s.mocks[i];
 ['l','r','w'].forEach(function(k){a.append(el('p','',NAMES[k]+': '+(m[k]==null?'—':m[k])+' / зорилт '+GOAL[k]+(m[k]!=null&&m[k]<GOAL[k]?' · дутуу '+(GOAL[k]-m[k]):'')))});
@@ -39,7 +39,7 @@ var tasks=(PLAN[t]||[ERR,WORD,L,R]).slice(),wk=weakest(s);if(wk&&t<'2027-01-08')
 var done=s.done[t]||{};
 tasks.forEach(function(k,i){var row=el('div','plan-row'),cb=el('input');cb.type='checkbox';cb.checked=!!done[i];cb.setAttribute('aria-label',k[1]);cb.addEventListener('change',function(){var cur=load();(cur.done[t]=cur.done[t]||{})[i]=cb.checked;save(cur)});
 var label=k[1]+(k[0]==='err'?' ('+due(s).length+')':'');row.append(cb);
-if(k[0]==='off'){var a=el('a','opt',label);a.href='https://www.chinesetest.cn/';a.target='_blank';a.rel='noopener';row.append(a)}
+if(k[0]==='off'){var a=el('a','opt',label);a.href='https://hsk3demo-intl.chinesetest.cn/?p=9999903';a.target='_blank';a.rel='noopener';row.append(a)}
 else row.append(btn(label,function(){if(k[0]==='mock')mock();else if(k[0]==='err'){var d=box.querySelector('[data-err]');d.open=true;d.scrollIntoView({behavior:'smooth'})}else if(k[0]==='speak'){var b=document.getElementById('h5-speaking-open');if(b){b.click();b.scrollIntoView({behavior:'smooth'})}}else if(k[0]!=='rest')go(k[0])}));
 box.append(row)});
 var e=el('details','more-box');e.setAttribute('data-err','');e.append(el('summary','','📕 Алдааны дэвтэр ('+Object.keys(s.err).length+')'),review());
