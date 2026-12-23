@@ -34,7 +34,7 @@ if(all.every(t=>t.kind==='suit'&&(t.rank===1||t.rank===9||t.kind!=='suit')))put(
 if(all.every(t=>t.kind==='suit'&&t.rank>=2&&t.rank<=8))put('断幺九',2);
 const groups=decompositions(hand,melds.length);
 const pungKeys=groups.length?groups[0].sets.filter(s=>s.type==='pung').map(s=>s.key):[];
-const dragonPungs=[31,32,33].filter(k=>c[k]>=3||melds.some(m=>m.type==='pung'&&m.key===k));
+const dragonPungs=[31,32,33].filter(k=>c[k]>=3||melds.some(m=>(m.type==='pung'||m.type==='kong')&&m.key===k));
 dragonPungs.forEach(()=>put('箭刻',2));
 const windPungs=[27,28,29,30].filter(k=>c[k]>=3||melds.some(m=>m.type==='pung'&&m.key===k));
 if(windPungs.length>=3)put('三风刻',12);
