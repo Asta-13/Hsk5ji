@@ -8,7 +8,10 @@ test('Mahjong renders suit, wind, dragon and flower faces and beginner guide',()
  const js=read('js/games/mahjong-guobiao.js'),css=read('css/chinese-board-games.css');
  for(const token of ['mj-suit-','mj-honor','mj-dragon-','mj-flower','mj-beginner-guide'])assert.ok(js.includes(token),token);
  assert.match(css,/\.mj-face/);
- assert.match(js,/摸牌/);assert.match(js,/碰/);assert.match(js,/8 番/);assert.match(js,/data-guide/);assert.match(js,/data-hint/);assert.match(js,/mj-pips/);
+ assert.match(js,/摸牌/);assert.match(js,/碰/);assert.match(js,/8 番/);assert.match(js,/data-guide/);assert.match(js,/data-hint/);
+ assert.match(js,/mj-classic-suit/);assert.match(js,/mj-classic-honor/);assert.match(js,/mj-classic-flower/);
+ for(const glyph of ['万','筒','条','东','南','西','北','中','发','白'])assert.ok(js.includes(glyph),glyph);
+ assert.match(css,/\.mj-classic-suit/);assert.match(css,/\.mj-classic-honor/);assert.match(css,/\.mj-classic-flower/);
 });
 
 test('Guandan has a first-game guide explaining teams and common combinations',()=>{
