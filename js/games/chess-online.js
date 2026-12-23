@@ -54,7 +54,7 @@ function hostMove(peer,uci){
  var c=clockAt(Date.now());if(c[side]<=0){clock=c;clockTimeout(side);sync();return}
  var m=find(state,uci);if(!m)return;var captured=state.b[C.index(uci.slice(2,4))];
  clock=c;clock.active=null;clock.startedAt=null;
- state=C.apply(state,m);moves.push(uci);result=outcome();selected=-1;promotion=null;if(FX)FX.sound(captured!=='.'||m[3]==='ep'?'win':'tile');if(result&&FX)FX.sound('win');
+ state=C.apply(state,m);moves.push(uci);result=outcome();selected=-1;promotion=null;if(FX)FX.sound((captured&&captured!=='.')||m[3]==='ep'?'win':'tile');if(result&&FX)FX.sound('win');
  if(!result){clock.active=sideKey();clock.startedAt=Date.now()}
  sync();
  if(botMode&&state.t===-1&&!result)requestBotMove();
