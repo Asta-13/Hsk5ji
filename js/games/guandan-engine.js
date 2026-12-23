@@ -11,7 +11,7 @@ if(n===2&&a.every(c=>c.joker)&&new Set(rs).size===2)return{type:'rocket',size:2,
 if(ss.length===1){if(n===2)return{type:'pair',size:n,power:sorted[0],ranks:uniq};if(n===3)return{type:'triple',size:n,power:sorted[0],ranks:uniq};if(n>=4)return{type:'bomb',size:n,power:sorted[0],ranks:uniq}}
 if(n===5&&counts[0]===3&&counts[1]===2)return{type:'fullHouse',size:n,power:strength(ss.find(r=>rs.filter(x=>x===r).length===3),level),ranks:uniq};
 const seq=(arr)=>arr.every((v,i)=>!i||v===arr[i-1]+1);
-if(n>=5&&flush&&seq(sorted)&&sorted.every(v=>v<15))return{type:'straightFlush',size:n,power:sorted[n-1],ranks:uniq};
+if(n===5&&flush&&seq(sorted)&&sorted.every(v=>v<15))return{type:'straightFlush',size:n,power:sorted[n-1],ranks:uniq};
 if(n===5&&uniq.length===5&&seq(sorted)&&sorted.every(v=>v<15))return{type:'straight',size:n,power:sorted[4],ranks:uniq};
 if(n===6&&ss.length===3&&counts.every(x=>x===2)&&seq(uniq.map(r=>strength(r,level))))return{type:'consecutivePairs',size:n,power:Math.max(...uniq.map(r=>strength(r,level))),ranks:uniq};
 if(n===9&&ss.length===3&&counts.every(x=>x===3)&&seq(uniq.map(r=>strength(r,level))))return{type:'consecutiveTriples',size:n,power:Math.max(...uniq.map(r=>strength(r,level))),ranks:uniq};
@@ -20,7 +20,7 @@ return null}
 function beats(a,b){if(!a)return false;if(!b)return true;const bombs=['bomb','straightFlush','rocket'];const ab=bombs.includes(a.type),bb=bombs.includes(b.type);if(ab||bb){if(!ab)return false;if(!bb)return true;if(a.type!==b.type)return bombs.indexOf(a.type)>bombs.indexOf(b.type);if(a.type==='bomb')return a.size!==b.size?a.size>b.size:a.power>b.power;return a.power>b.power}return a.type===b.type&&a.size===b.size&&a.power>b.power}
 function combinations(hand,level=2){const out=[],seen=new Set(),by=new Map();hand.forEach(c=>{if(!by.has(c.rank))by.set(c.rank,[]);by.get(c.rank).push(c)});
 const add=a=>{const z=classify(a,level);if(!z)return;const key=a.map(c=>c.id).sort((x,y)=>x-y).join(',');if(!seen.has(key)){seen.add(key);out.push({cards:a,combo:z})}};
-by.forEach(g=>{[1,2,3,4,5,6].forEach(n=>{if(g.length>=n)add(g.slice(0,n))})});
+by.forEach(g=>{Array.from({length:Math.min(g.length,8)},(_,i)=>i+1).forEach(n=>{if(g.length>=n)add(g.slice(0,n))})});
 const ranks=[...by.keys()].filter(r=>r>=3&&r<=14).sort((a,b)=>a-b);
 for(let i=0;i<ranks.length;i++){for(let len=5;len<=Math.min(12,ranks.length-i);len++){const q=ranks.slice(i,i+len);if(q.every((r,j)=>!j||r===q[j-1]+1)){add(q.map(r=>by.get(r)[0]));if(len===5)add(q.map(r=>by.get(r)[0]))}}}
 const pairRanks=ranks.filter(r=>by.get(r).length>=2);for(let i=0;i<pairRanks.length-2;i++){const q=pairRanks.slice(i,i+3);if(q.every((r,j)=>!j||r===q[j-1]+1))add(q.flatMap(r=>by.get(r).slice(0,2)))}
