@@ -145,3 +145,7 @@ body{background:radial-gradient(ellipse at 0 0,rgba(224,72,58,.10),transparent 3
 .ludo-reactions{display:flex;justify-content:center;gap:6px;flex-wrap:wrap;margin:8px 0}
 .ludo-reactions button{min-height:36px;padding:6px 10px;border:1px solid var(--line);border-radius:99px;background:var(--surface);color:var(--ink);font-size:.72rem}
 .ludo-reactions button:hover{border-color:var(--accent);transform:translateY(-2px)}
+
+/* Desktop Ludo should read as a compact tabletop, not a full-width billboard. */
+@media(min-width:900px){.app{max-width:430px;gap:12px}.boardwrap{max-width:430px;margin-inline:auto;padding:7px}.card{padding:13px;gap:10px}h1{font-size:26px}.die{width:48px;height:48px}.bar>button{padding:14px 12px}}
+@media(min-width:1400px){.app{max-width:410px}.boardwrap{max-width:410px}}
