@@ -29,7 +29,7 @@ test('Idiom chain uses a dedicated dataset of four-Hanzi idioms with pinyin and 
 
 test('2048 cells animate smoothly and desktop layouts use larger balanced grids',()=>{
  const mini=read('css/mini-games.css'),board=read('css/chinese-board-games.css');
- assert.match(mini,/cubic-bezier\(\.2,\.8,\.2,1\)/);assert.match(mini,/merge-tiles/);assert.match(mini,/transition:left \.24s[^;]*top \.24s/);
+ assert.match(mini,/cubic-bezier\(\.2,\.8,\.2,1\)/);assert.match(mini,/merge-tiles/);assert.match(mini,/transition:transform \.12s/);assert.match(mini,/will-change:transform/);
  assert.match(mini,/@media\(min-width:1000px\)/);
  assert.match(board,/@media\(min-width:1100px\)/);
  assert.match(board,/mj-tile/);assert.match(board,/game-help-overlay/);assert.match(read('css/ludo.css'),/\.app\{max-width:430px/);
