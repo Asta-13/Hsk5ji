@@ -70,3 +70,10 @@ test('2048 movement uses compositor transforms, avoids rebuilding unchanged tile
  assert.match(js,/hsk-2048-best/);assert.match(js,/function canMoveMerge\(board\)/);assert.match(js,/Таны оноо:/);
  assert.match(css,/transition:transform \.12s/);assert.doesNotMatch(css,/transition:left \.24s/);assert.match(css,/touch-action:none/);assert.match(css,/\.merge-hud/);
 });
+
+
+test('Mahjong hand organizer supports document-level pointer dragging and consistent grouped tile sizing',()=>{
+ const js=read('js/games/mahjong-guobiao.js'),css=read('css/chinese-board-games.css');
+ assert.match(js,/document\.addEventListener\('pointermove'/);assert.match(js,/document\.addEventListener\('pointerup'/);assert.match(js,/tile\.style\.pointerEvents='none'/);assert.match(js,/suppressTileClickUntil=Date\.now\(\)\+450/);
+ assert.match(css,/\.mj-hand>\.mj-tile,\.mj-hand-group>\.mj-tile\{box-sizing:border-box/);assert.match(css,/touch-action:none!important/);assert.match(css,/max-height:64px/);
+});
