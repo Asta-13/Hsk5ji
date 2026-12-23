@@ -62,12 +62,12 @@ function doMove(seat,pid,di){
   if(np<=50){const a=(13*o+np)%52;if(!isSafe(a))for(let q=0;q<4;q++){if(q===o||!active(S.seats[q].t)||mate(q,o))continue;
     S.pc[q].forEach((x,j)=>{if(x>=0&&x<=50&&(13*q+x)%52===a){if(S.bs[q]||(S.tm&&S.bs[(q+2)%4])){blk=true}else if(S.sh[q][j]){S.sh[q][j]=false;blk=true}else{S.pc[q][j]=-1;cap=true}}})}}
   S.pc[o][i]=np;let got='',fullItem=false;if(np<=50){const cell=(13*o+np)%52;for(let k=S.it.length-1;k>=0;k--){const item=S.it[k];if(item.c!==cell)continue;if(item.k==='e'){S.it.splice(k,1);S.bn=true;S.ex=true;got=got||'e';continue}if(['c','b','r'].includes(item.k)){if(S.sk[seat].length<ITEM_CAP){S.sk[seat].push(item.k);S.it.splice(k,1);got=got||item.k}else fullItem=true}}}
-  if(own(seat).every(q=>S.pc[q].every(x=>x===56))){S.st='over';S.win=seat;S.msg=S.tm?'Баг ялалаа!':nm+' ялалаа!';pub();return}
+  if(own(seat).every(q=>S.pc[q].every(x=>x===56))){S.st='over';S.win=seat;S.msg=S.tm?'Баг ялалаа! 太棒了！':nm+' ялалаа! 太棒了！胜利！';pub();return}
   let m=nm+': '+v+' нүүлээ';
-  if(cap){S.bn=true;m=nm+' хөл идлээ! Дахин шидэнэ'}
+  if(cap){S.bn=true;m=nm+' хөл идлээ! Дахин шидэнэ · 吃掉了！好厉害！'}
   else if(blk)m=nm+': бамбай хамгаалж, хөл идэгдсэнгүй'; 
   if(got==='e')m+=' · +1 нүдэнд зогсов, дахин шидэнэ';else if(got)m+=' · '+SKN[got]+' авлаа';if(fullItem)m+=' · чадварын цүнх дүүрсэн тул item самбар дээр үлдлээ';
-  if(np===56){S.bn=true;m+=' · гэртээ орлоо, дахин шидэнэ'}
+  if(np===56){S.bn=true;m+=' · гэртээ орлоо, дахин шидэнэ · 回家啦！'}
   else if(S.bn&&!cap&&S.dd.includes(6))m+=' · 6 буусан тул дахин шидэнэ';
   S.msg=m;
   if(!S.dv.some(x=>x)||!combos(seat).length){if(S.bn){S.ph='roll';S.dv=[]}else nextTurn(m)}
@@ -261,7 +261,7 @@ function onPiece(s,i){
 function renderGame(){
   const m=me();
   if(!boardBuilt){
-    app.innerHTML=`<div class="players" id="pl"></div><div class="boardwrap" id="bw"></div><div class="status" id="stt"></div><div class="tmr"><i id="tb"></i></div><div class="bar" id="bar"></div><div class="skills" id="sk"></div><div id="end"></div>`;
+    app.innerHTML=`<div class="players" id="pl"></div><div class="ludo-play-layout"><section class="ludo-board-column"><div class="boardwrap" id="bw"></div></section><aside class="ludo-control-column"><div class="status" id="stt"></div><div class="tmr"><i id="tb"></i></div><div class="bar" id="bar"></div><div class="skills" id="sk"></div><div id="end"></div></aside></div>`;
     $('#bw').innerHTML=buildBoard();boardBuilt=true;
     pieceEls=[0,1,2,3].map(s=>[0,1,2,3].map(i=>{const e=$('#pc'+s+i);e.addEventListener('click',()=>onPiece(s,i));return e}));
     S.pc.forEach((r,s)=>r.forEach((p,i)=>{const[x,y]=pos(s,p,i);pieceEls[s][i].style.transform=`translate(${x}px,${y}px)`}));
