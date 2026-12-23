@@ -130,7 +130,7 @@ async function connect(code){
   try{R=await window.HSKRoom.join('ludo-'+code)}catch(e){R=null;return false}
   myPeer=R.id;
   R.on('hello',()=>{if(isHost&&S)bc()});
-  R.on('react',m=>{const d=m.data||{};if(window.HSKArcadeFX)window.HSKArcadeFX.toast(app,(d.n||'玩家')+'：'+(d.t||''),'reaction')});
+  R.on('react',m=>{const d=m.data||{};if(window.HSKArcadeFX){window.HSKArcadeFX.toast(app,(d.n||'玩家')+'：'+(d.t||''),'reaction');if(window.HSKArcadeFX.soundEnabled&&window.SpeechSynthesisUtterance){try{const u=new SpeechSynthesisUtterance(d.t||'');u.lang='zh-CN';speechSynthesis.speak(u)}catch(e){}}}});
   R.on('state',m=>{
     if(isHost||m.isMe)return;
     if(hostPeer&&hostPeer!==m.peer)return;
