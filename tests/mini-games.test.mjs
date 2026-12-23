@@ -22,10 +22,15 @@ test('Mini Arcade uses the shared HSK1–6 Mongolian vocabulary loader and voice
 });
 
 test('Idiom-chain entries connect by the previous final Hanzi',()=>{
- const ctx={window:{}};vm.createContext(ctx);
- vm.runInContext(read('js/games/mini-games.js').slice(0,read('js/games/mini-games.js').indexOf("var root=")).replace("var root=document.getElementById('miniArcade'),W=window.HSKWords,FX=window.HSKArcadeFX;",""),ctx);
- const entries=[['一心一意','意气风发'],['意气风发','发扬光大'],['发扬光大','大开眼界']];
- for(const [a,b] of entries)assert.equal(Array.from(a).at(-1),Array.from(b)[0]);
+ const js=read('js/games/mini-games.js');
+ const match=js.match(/var idiomBank=(\\[[\\s\\S]*?\\]);/);
+ assert.ok(match,'idiom bank exists');
+ const entries=vm.runInNewContext(match[1]);
+ const map=new Map(entries.map(x=>[x[0],x]));
+ for(const [a,b] of [['一心一意','意气风发'],['意气风发','发扬光大'],['发扬光大','大开眼界']]){
+   assert.equal(Array.from(a).at(-1),Array.from(b)[0]);
+   assert.ok(map.has(a)&&map.has(b));
+ }
 });
 
 test('2048 line merge combines each equal pair once and preserves non-matching order',()=>{
