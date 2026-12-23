@@ -81,9 +81,9 @@ test('Guandan bomb ordering and teammate-aware BOT passing',()=>{
  assert.equal(response.type,'pass');
 });
 test('Online Chinese game pages use encrypted private hands and Supabase Realtime',()=>{
- for(const page of ['mahjong.html','guandan.html']){
+ for(const page of ['chess-online.html','ludo.html','mahjong.html','guandan.html','word-merge.html']){
   const html=read(page);
-  for(const src of ['js/vendor/supabase.min.js','js/games/net.js','js/games/secure-room.js','js/games/arcade-fx.js','js/games/review.js'])assert.ok(html.includes(src),page+' '+src);
+  if(page==='mahjong.html'||page==='guandan.html'){for(const src of ['js/vendor/supabase.min.js','js/games/net.js','js/games/secure-room.js','js/games/arcade-fx.js','js/games/review.js'])assert.ok(html.includes(src),page+' '+src)}else{assert.ok(html.includes('js/games/review.js'),page+' review');assert.ok(html.includes('js/games/arcade-fx.js'),page+' fx')}
   assert.match(html,/cbg-study|gameReview/);
  }
  const secure=read('js/games/secure-room.js');
@@ -95,11 +95,11 @@ test('Ludo enforces the three-consecutive-sixes penalty and adds Chinese reactio
  assert.match(js,/sixStreak\[seat\]>=3/);
  assert.match(js,/гурав дахь дараалсан 6/);
  assert.match(js,/data-react/);
- assert.match(js,/wouldBeThreatened/);
+ assert.match(js,/wouldBeThreatened/);assert.match(js,/data-sound-toggle/);
 });
 test('Arcade screens are responsive, animated, and reduced-motion aware',()=>{
  const css=read('css/chinese-board-games.css'),ludo=read('css/ludo.css'),fx=read('js/games/arcade-fx.js');
- assert.match(css,/@media\(max-width:850px\)/);assert.match(css,/prefers-reduced-motion/);assert.match(css,/\.gd-card\.selected/);
+ assert.match(css,/@media\(max-width:850px\)/);assert.match(css,/prefers-reduced-motion/);assert.match(css,/\.gd-card\.selected/);assert.match(css,/\.cbg-study/);
  assert.match(ludo,/\.ludo-layout/);assert.match(ludo,/prefers-reduced-motion/);
  assert.match(fx,/AudioContext/);assert.match(fx,/arcade-toast/);
 });
