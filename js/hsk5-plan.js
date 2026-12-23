@@ -21,7 +21,7 @@ function due(s){var t=ymd(new Date());return Object.keys(s.err).map(function(k){
 function review(){var s=load(),list=due(s),a=el('div');
 if(!list.length){a.append(el('p','',Object.keys(s.err).length?'Өнөөдөр давтах алдаа алга.':'Дэвтэр хоосон. Mock өгөхөд алдсан асуултууд энд орно.'));return a}
 var q=list[0],c=el('article','exam-card');c.append(el('small','exam-muted','Үлдсэн '+list.length+' · '+(q.audio?'Сонсгол':'Уншлага')));
-if(q.audio)c.append(btn('🔊 Сонсох',function(){var u=new SpeechSynthesisUtterance(q.audio.replace(/[男女]：/g,''));u.lang='zh-CN';u.rate=.9;speechSynthesis.cancel();speechSynthesis.speak(u)}));
+if(q.audio)c.append(btn('🔊 Сонсох',function(){function tts(){var u=new SpeechSynthesisUtterance(q.audio.replace(/[男女]：/g,''));u.lang='zh-CN';u.rate=.9;speechSynthesis.cancel();speechSynthesis.speak(u)}if(!q.file)return tts();var used=false,m=new Audio(q.file);function back(){if(!used){used=true;tts()}}m.onerror=back;var pr=m.play();if(pr&&pr.catch)pr.catch(back)}));
 if(q.text){var t=el('p','exam-chinese',q.text);t.lang='zh-CN';c.append(t)}
 c.append(el('p','exam-q',q.q));var done=false,bs=q.opts.map(function(o,i){return btn(o,function(){if(done)return;done=true;var cur=load(),it=cur.err[q.key],ok=i===q.right;bs[q.right].classList.add('ok');if(!ok)bs[i].classList.add('no');
 if(it){if(ok){it.level++;if(it.level>=3)delete cur.err[q.key];else it.due=addDays([1,3,7][it.level])}else{it.level=0;it.due=addDays(1)}save(cur)}
