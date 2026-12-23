@@ -42,7 +42,7 @@ function doRoll(seat){
   if(!S||S.st!=='play'||S.ph!=='roll'||S.turn!==seat)return;
   const a=1+rnd(6),nm=S.seats[seat].n||CN[seat];
   S.sixStreak=S.sixStreak||[0,0,0,0];if(a===6)S.sixStreak[seat]++;else S.sixStreak[seat]=0;
-  S.dd=[a,0];S.dv=[a,0];S.rid++;S.bn=a===6;S.ex=false;let m=nm+': '+a+' буулаа';
+  S.dd=[a,0];S.dv=[a,0];S.rid++;if(window.HSKArcadeFX)window.HSKArcadeFX.sound('dice');S.bn=a===6;S.ex=false;let m=nm+': '+a+' буулаа';
   if(a===6&&S.sixStreak[seat]>=3){S.sixStreak[seat]=0;S.dv=[0,0];S.bn=false;S.ph='wait';S.msg=nm+': гурав дахь дараалсан 6 · ээлж алгаслаа';pub();return}
   if(!combos(seat).length){S.ph='wait';m+=', нүүх хөл алга'}else S.ph='move';
   S.msg=m;pub();
@@ -56,9 +56,9 @@ function doMove(seat,pid,di){
   if(np<=50){const a=(13*o+np)%52;if(!isSafe(a))for(let q=0;q<4;q++){if(q===o||!active(S.seats[q].t)||mate(q,o))continue;
     S.pc[q].forEach((x,j)=>{if(x>=0&&x<=50&&(13*q+x)%52===a){if(S.bs[q]||(S.tm&&S.bs[(q+2)%4])){blk=true}else if(S.sh[q][j]){S.sh[q][j]=false;blk=true}else{S.pc[q][j]=-1;cap=true}}})}}
   S.pc[o][i]=np;let got='',fullItem=false;if(np<=50){const cell=(13*o+np)%52;for(let k=S.it.length-1;k>=0;k--){const item=S.it[k];if(item.c!==cell)continue;if(item.k==='e'){S.it.splice(k,1);S.bn=true;S.ex=true;got=got||'e';continue}if(['c','b','r'].includes(item.k)){if(S.sk[seat].length<ITEM_CAP){S.sk[seat].push(item.k);S.it.splice(k,1);got=got||item.k}else fullItem=true}}}
-  if(own(seat).every(q=>S.pc[q].every(x=>x===56))){S.st='over';S.win=seat;S.msg=S.tm?'Баг ялалаа!':nm+' ялалаа!';pub();return}
+  if(own(seat).every(q=>S.pc[q].every(x=>x===56))){S.st='over';S.win=seat;S.msg=S.tm?'Баг ялалаа!':nm+' ялалаа!';if(window.HSKArcadeFX)window.HSKArcadeFX.sound('win');pub();return}
   let m=nm+': '+v+' нүүлээ';
-  if(cap){S.bn=true;m=nm+' хөл идлээ! Дахин шидэнэ'}
+  if(cap){S.bn=true;m=nm+' хөл идлээ! Дахин шидэнэ';if(window.HSKArcadeFX)window.HSKArcadeFX.sound('win')}else if(window.HSKArcadeFX)window.HSKArcadeFX.sound('tile')
   else if(blk)m=nm+': бамбай хамгаалж, хөл идэгдсэнгүй'; 
   if(got==='e')m+=' · +1 нүдэнд зогсов, дахин шидэнэ';else if(got)m+=' · '+SKN[got]+' авлаа';if(fullItem)m+=' · чадварын цүнх дүүрсэн тул item самбар дээр үлдлээ';
   if(np===56){S.bn=true;m+=' · гэртээ орлоо, дахин шидэнэ'}
@@ -130,6 +130,7 @@ async function connect(code){
   try{R=await window.HSKRoom.join('ludo-'+code)}catch(e){R=null;return false}
   myPeer=R.id;
   R.on('hello',()=>{if(isHost&&S)bc()});
+  R.on('react',m=>{const d=m.data||{};if(window.HSKArcadeFX)window.HSKArcadeFX.toast(app,(d.n||'玩家')+'：'+(d.t||''),'reaction')});
   R.on('state',m=>{
     if(isHost||m.isMe)return;
     if(hostPeer&&hostPeer!==m.peer)return;
@@ -295,7 +296,8 @@ function renderGame(){
   if(playing&&m>=0&&pend==='c'&&myTurn)$('#sk').insertAdjacentHTML('beforeend','<div class="pick">'+[1,2,3,4,5,6].map(v=>`<button data-v="${v}">${v}</button>`).join('')+'</div>');
   document.querySelectorAll('.pick button').forEach(b=>b.onclick=()=>{act({k:'skill',s:'c',v:+b.dataset.v});pend=null});
   document.querySelectorAll('#sk>button').forEach(b=>b.onclick=()=>{const k=b.dataset.k;if(k==='r'||k==='b'){act({k:'skill',s:k})}else{pend=pend===k?null:k;renderGame()}});
-  $('#end').innerHTML=playing?`<p class="note">Самбар дээр item-ууд үе үе шинээр гарна. Нэг тоглогч 24 хүртэл item хадгалж, ижил төрлийн item-ууд давхарлан тоологдоно; цүнх дүүрвэл item самбар дээр үлдэнэ. Нүүдэл сонгох: 1-6 дотроос хүссэн нүүдлээ сонгоно. Бүрэн бамбай: бүх хөлийг нэг тойрог хамгаална. Нэмэлт шоо: хоёр дахь шоо нэмнэ. Ногоон +1 нүдэнд зогсвол нэг удаа дахин шиднэ. Нэг ээлжид 10 секунд, хугацаа хэтэрвэл автоматаар нүүнэ. 6 буусан, хөл идсэн, гэртээ орсон бол дахин шидэнэ.</p>`:S.st==='over'?(isHost?'<div class="row"><button id="again">Дахин тоглох</button><button class="alt" id="quit">Гарах</button></div>':'<p>Хост дахин эхлүүлэхийг хүлээж байна…</p>'):'';
+  $('#end').innerHTML=playing?`<div class="ludo-reactions">${['加油！','漂亮！','哈哈！','稳住！','再来一局！'].map(t=>`<button data-react="${t}">${t}</button>`).join('')}</div><p class="note">Самбар дээр item-ууд үе үе шинээр гарна. Нэг тоглогч 24 хүртэл item хадгалж, ижил төрлийн item-ууд давхарлан тоологдоно; цүнх дүүрвэл item самбар дээр үлдэнэ. Нүүдэл сонгох: 1-6 дотроос хүссэн нүүдлээ сонгоно. Бүрэн бамбай: бүх хөлийг нэг тойрог хамгаална. Нэмэлт шоо: хоёр дахь шоо нэмнэ. Ногоон +1 нүдэнд зогсвол нэг удаа дахин шиднэ. Нэг ээлжид 10 секунд, хугацаа хэтэрвэл автоматаар нүүнэ. 6 буусан, хөл идсэн, гэртээ орсон бол дахин шидэнэ.</p>`:S.st==='over'?(isHost?'<div class="row"><button id="again">Дахин тоглох</button><button class="alt" id="quit">Гарах</button></div>':'<p>Хост дахин эхлүүлэхийг хүлээж байна…</p>'):'';
+  document.querySelectorAll('#end [data-react]').forEach(b=>b.onclick=()=>{const d={n:myName||'玩家',t:b.dataset.react};if(R)R.emit('react',d).catch(()=>{});if(window.HSKArcadeFX)window.HSKArcadeFX.toast(app,d.t,'reaction')});
   if(S.st==='over'){if($('#again'))$('#again').onclick=()=>{S.seats.forEach(x=>{if(x.t==='off')x.t='empty'});startGame()};if($('#quit'))$('#quit').onclick=()=>location.reload()}
 }
 setInterval(()=>{const b=$('#tb');if(!b)return;if(!localDl||!S||S.st!=='play'){b.style.width='0';return}
