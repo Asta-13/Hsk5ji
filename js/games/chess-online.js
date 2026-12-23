@@ -94,7 +94,7 @@ function renderMenu(){
 }
 var PHRASES=[['你好','nǐ hǎo','Сайн уу'],['很高兴认识你','hěn gāoxìng rènshi nǐ','Танилцсандаа баяртай'],['我们开始吧','wǒmen kāishǐ ba','Эхэлцгээе'],['加油','jiāyóu','Амжилт'],['谢谢','xièxie','Баярлалаа'],['再见','zàijiàn','Баяртай'],['该你了','gāi nǐ le','Чиний ээлж'],['快一点','kuài yìdiǎn','Хурдал'],['等一下','děng yíxià','Түр хүлээ'],['让我想想','ràng wǒ xiǎngxiang','Бодоод үзье'],['将军','jiāngjūn','Шах'],['我吃了','wǒ chī le','Идлээ шүү'],['小心','xiǎoxīn','Болгоомжил'],['你确定吗','nǐ quèdìng ma','Итгэлтэй байна уу'],['好棋','hǎo qí','Сайхан нүүдэл'],['太厉害了','tài lìhai le','Мундаг юм'],['你很聪明','nǐ hěn cōngming','Чи ухаантай юм'],['没关系','méi guānxi','Зүгээр ээ'],['别灰心','bié huīxīn','Бүү шантар'],['下得好','xià de hǎo','Сайн тоглолоо'],['哎呀','āiyā','Пөөх'],['不会吧','bú huì ba','Арай үгүй байлгүй'],['我错了','wǒ cuò le','Алдчихлаа'],['你等着','nǐ děngzhe','Хүлээж бай'],['哈哈','hāhā','Ха ха'],['再来一局','zài lái yì jú','Дахиад нэг']],
  GROUPS=[['Мэнд',0,6],['Тоглолт',6,14],['Урам',14,20],['Хөгжилтэй',20,26]],tabIx=1,bubble='',bubbleTimer=null;
-function speak(t){try{var u=new SpeechSynthesisUtterance(t);u.lang='zh-CN';u.rate=.85;speechSynthesis.cancel();speechSynthesis.speak(u)}catch(e){}}
+function speak(t){if(FX&&!FX.soundEnabled)return;try{var u=new SpeechSynthesisUtterance(t);u.lang='zh-CN';u.rate=.85;speechSynthesis.cancel();speechSynthesis.speak(u)}catch(e){}}
 function showSay(i,who){var p=PHRASES[i];if(!p)return;bubble=who+': '+p[0]+' '+p[1]+' — '+p[2];speak(p[0]);clearTimeout(bubbleTimer);bubbleTimer=setTimeout(function(){bubble='';render()},6000);render()}
 function phrasesHtml(){
  return '<details class="chess-say" open><summary>💬 Тоглох үеийн хэллэг</summary>'+(bubble?'<p class="chess-bubble" aria-live="polite">'+esc(bubble)+'</p>':'')+
