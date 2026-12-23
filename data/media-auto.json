@@ -1,6 +1,70 @@
 {
   "items": [
     {
+      "id": "workflow-2026-12-23-words5-0098",
+      "kind": "video",
+      "level": 4,
+      "title": "📚 Өнөөдрийн хэрэгтэй үгс · HSK 4 · 98/200",
+      "titleZh": "汉字老师 · HSK 视频课",
+      "srcType": "file",
+      "src": "https://raw.githubusercontent.com/Asta-13/Hsk5ji/reels/days/2026-12-23/words5-0098.mp4",
+      "lines": [
+        {
+          "zh": "看来",
+          "mn": "харахад",
+          "pinyin": "kàn lai"
+        },
+        {
+          "zh": "看望",
+          "mn": "эргэж очих",
+          "pinyin": "kàn wàng"
+        },
+        {
+          "zh": "考察",
+          "mn": "газар дээр нь судлах",
+          "pinyin": "kǎo chá"
+        },
+        {
+          "zh": "考虑",
+          "mn": "бодож үзэх",
+          "pinyin": "kǎo lǜ"
+        },
+        {
+          "zh": "口语",
+          "mn": "ярианы хэл",
+          "pinyin": "kǒu yǔ"
+        },
+        {
+          "zh": "老实",
+          "mn": "шударга, номхон",
+          "pinyin": "lǎo shi"
+        },
+        {
+          "zh": "利益",
+          "mn": "ашиг сонирхол",
+          "pinyin": "lì yì"
+        },
+        {
+          "zh": "录取",
+          "mn": "элсүүлэх",
+          "pinyin": "lù qǔ"
+        },
+        {
+          "zh": "轮船",
+          "mn": "усан онгоц",
+          "pinyin": "lún chuán"
+        },
+        {
+          "zh": "秘书",
+          "mn": "нарийн бичгийн дарга",
+          "pinyin": "mì shū"
+        }
+      ],
+      "auto": false,
+      "workflow": true,
+      "createdAt": "2026-12-23"
+    },
+    {
       "id": "workflow-2026-12-23-words5-0097",
       "kind": "video",
       "level": 4,
@@ -936,5 +1000,5 @@
       "createdAt": "2026-12-21"
     }
   ],
-  "updated_at": "2026-12-23T02:54:52.357124+00:00"
+  "updated_at": "2026-12-23T05:58:38.350713+00:00"
 }
