@@ -7,5 +7,6 @@ function setSound(v){enabled=!!v;try{localStorage.setItem('hsk-arcade-sound',ena
 function toast(rootEl,text,kind='info'){if(!rootEl)return;let old=rootEl.querySelector('.arcade-toast');if(old)old.remove();const n=document.createElement('div');n.className='arcade-toast '+kind;n.textContent=text;n.setAttribute('role','status');rootEl.appendChild(n);setTimeout(()=>{if(n.isConnected)n.classList.add('out')},1600);setTimeout(()=>{if(n.isConnected)n.remove()},2050)}
 function escape(v){return String(v==null?'':v).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
 root.HSKArcadeFX={sound,setSound,get soundEnabled(){return enabled},toast,escape};
+document.querySelectorAll('[data-sound-toggle]').forEach(b=>b.textContent=enabled?'🔊':'🔇');
 document.addEventListener('click',function(e){const b=e.target.closest('button');if(!b||b.disabled||b.hasAttribute('data-silent')||b.hasAttribute('data-sound'))return;if(b.hasAttribute('data-sound-toggle')){setSound(!enabled);b.textContent=enabled?'🔊':'🔇';return}sound('click')});
 })(window);
