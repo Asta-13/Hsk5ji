@@ -1,6 +1,70 @@
 {
   "items": [
     {
+      "id": "workflow-2026-12-24-words5-0100",
+      "kind": "video",
+      "level": 4,
+      "title": "📚 Өнөөдрийн хэрэгтэй үгс · HSK 4 · 100/200",
+      "titleZh": "汉字老师 · HSK 视频课",
+      "srcType": "file",
+      "src": "https://raw.githubusercontent.com/Asta-13/Hsk5ji/reels/days/2026-12-24/words5-0100.mp4",
+      "lines": [
+        {
+          "zh": "上楼",
+          "mn": "давхарт гарах",
+          "pinyin": "shàng lóu"
+        },
+        {
+          "zh": "设置",
+          "mn": "тохируулах",
+          "pinyin": "shè zhì"
+        },
+        {
+          "zh": "申请",
+          "mn": "өргөдөл гаргах",
+          "pinyin": "shēn qǐng"
+        },
+        {
+          "zh": "身高",
+          "mn": "өндөр, биеийн өндөр",
+          "pinyin": "shēn gāo"
+        },
+        {
+          "zh": "失望",
+          "mn": "урам хугарах",
+          "pinyin": "shī wàng"
+        },
+        {
+          "zh": "收回",
+          "mn": "буцааж авах",
+          "pinyin": "shōu huí"
+        },
+        {
+          "zh": "收益",
+          "mn": "ашиг, орлого",
+          "pinyin": "shōu yì"
+        },
+        {
+          "zh": "刷牙",
+          "mn": "шүд угаах",
+          "pinyin": "shuā yá"
+        },
+        {
+          "zh": "缩小",
+          "mn": "жижигрүүлэх",
+          "pinyin": "suō xiǎo"
+        },
+        {
+          "zh": "特价",
+          "mn": "хямдралтай үнэ",
+          "pinyin": "tè jià"
+        }
+      ],
+      "auto": false,
+      "workflow": true,
+      "createdAt": "2026-12-24"
+    },
+    {
       "id": "workflow-2026-12-24-words5-0099",
       "kind": "video",
       "level": 4,
@@ -731,5 +795,5 @@
       "createdAt": "2026-12-22"
     }
   ],
-  "updated_at": "2026-12-23T16:29:54.007547+00:00"
+  "updated_at": "2026-12-23T19:57:10.551393+00:00"
 }
