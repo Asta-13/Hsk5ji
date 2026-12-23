@@ -511,14 +511,15 @@ test('weather, question particles and restaurant lessons use context-accurate vo
 });
 
 
-test('root learning dataset edits validate the Service Worker on branch pushes and sync generated assets on main pushes', () => {
+test('Service Worker checks runtime asset edits on branch pushes and dataset edits sync generated assets on main pushes', () => {
   const versionWorkflow = read('.github/workflows/sw-version-check.yml');
   const syncWorkflow = read('.github/workflows/sync-generated-assets.yml');
-  assert.match(versionWorkflow, /push:[\s\S]*data\/\*\.json/);
+  assert.match(versionWorkflow, /push:[\\s\\S]*paths:/);
   assert.doesNotMatch(versionWorkflow, /pull_request:/);
-  assert.match(syncWorkflow, /push:[\s\S]*data\/\*\.json/);
+  assert.doesNotMatch(versionWorkflow, /data\\/\\*\\.json/);
+  assert.match(syncWorkflow, /push:[\\s\\S]*data\\/\\*\\.json/);
   assert.doesNotMatch(syncWorkflow, /pull_request:/);
-  assert.equal((syncWorkflow.match(/data\/\*\.json/g) || []).length, 1);
+  assert.equal((syncWorkflow.match(/data\\/\\*\\.json/g) || []).length, 1);
 });
 
 
