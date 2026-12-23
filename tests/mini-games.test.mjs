@@ -62,3 +62,11 @@ test('Mini Arcade is responsive, keyboard playable and precached',()=>{
  assert.match(sw,/\.\/js\/games\/mini-games\.js/);
  assert.match(html,/js\/sw-register\.js/);
 });
+
+test('2048 movement uses compositor transforms, avoids rebuilding unchanged tile content and supports touch input',()=>{
+ const js=read('js/games/mini-games.js'),css=read('css/mini-games.css');
+ assert.match(js,/style\.setProperty\('--merge-x'/);assert.match(js,/style\.setProperty\('--merge-y'/);
+ assert.match(js,/if\(changed\)\{el\.innerHTML=/);assert.match(js,/root\.addEventListener\('pointerdown'/);assert.match(js,/root\.addEventListener\('pointerup'/);
+ assert.match(js,/hsk-2048-best/);assert.match(js,/function canMoveMerge\(board\)/);assert.match(js,/Таны оноо:/);
+ assert.match(css,/transition:transform \.12s/);assert.doesNotMatch(css,/transition:left \.24s/);assert.match(css,/touch-action:none/);assert.match(css,/\.merge-hud/);
+});
