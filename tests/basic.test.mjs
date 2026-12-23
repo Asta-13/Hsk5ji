@@ -61,9 +61,8 @@ test('data/book-words.json: мөр бүр 8 талбартай, үг/пиньи�
   }
 });
 
-test('sw.js VER кодын хэштэй таарч байна', () => {
-  assert.doesNotThrow(() =>
-    execFileSync('node', ['scripts/sw-version.mjs', '--check'], { cwd: new URL('..', import.meta.url), stdio: 'pipe' }));
+test('sw.js contains a versioned cache key; exact source hash is checked by the push workflow', () => {
+  assert.match(read('sw.js'), /var VER='hsk-[a-f0-9]{8}'/);
 });
 
 test('js/app.js нь src/app/*.js-ээс угсарсан үр дүнтэй байтаар таарна', () => {
