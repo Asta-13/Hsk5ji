@@ -46,7 +46,7 @@ test('Guobiao Mahjong draw, discard, and turn state are coherent',()=>{
 });
 test('Mahjong supports concealed Kong and replacement draws',()=>{
  const g=M.createGame();
- g.hands[0]=[...byKey(M,0,4),...byKey(M,1,1),...byKey(M,2,1),...byKey(M,3,1),...byKey(M,4,1),...byKey(M,5,1),...byKey(M,6,1),...byKey(M,7,1),...byKey(M,8,1)];
+ g.hands[0]=[...byKey(M,0,4),...byKey(M,1,1),...byKey(M,2,1),...byKey(M,3,1),...byKey(M,4,1),...byKey(M,5,1),...byKey(M,6,1),...byKey(M,7,1),...byKey(M,8,1),...byKey(M,9,1),...byKey(M,10,1)];
  g.turn=0;g.phase='discard';
  const options=M.selfKongOptions(g,0);assert.ok(options.some(x=>x.key===0&&x.kind==='concealed'));
  const before=g.wall.length;assert.ok(M.selfKong(g,0,0));assert.equal(g.melds[0][0].type,'kong');assert.equal(g.melds[0][0].open,false);assert.equal(g.hands[0].length,11);assert.ok(g.wall.length<before);
