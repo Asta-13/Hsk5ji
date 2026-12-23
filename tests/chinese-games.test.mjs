@@ -62,12 +62,12 @@ test('Guandan recognizes all implemented core card combinations',()=>{
  assert.equal(D.classify([c(4,0)]).type,'single');
  assert.equal(D.classify([c(8,0),c(8,1)]).type,'pair');
  assert.equal(D.classify([c(9,0),c(9,1),c(9,2)]).type,'triple');
- assert.equal(D.classify([c(10,0),c(10,1),c(10,2),c(11,0),c(11,1)]).type,'fullHouse');
+ const fullHouse=[c(10,0),c(10,1),c(10,2),c(11,0),c(11,1)];assert.equal(D.classify(fullHouse).type,'fullHouse');assert.ok(D.combinations(fullHouse).some(x=>x.combo.type==='fullHouse'));
  assert.equal(D.classify([c(3,0),c(4,1),c(5,2),c(6,3),c(7,0,1)]).type,'straight');
- assert.equal(D.classify([c(3,0),c(4,0),c(5,0),c(6,0),c(7,0)]).type,'straightFlush');
+ const sf=[c(3,0),c(4,0),c(5,0),c(6,0),c(7,0)];assert.equal(D.classify(sf).type,'straightFlush');assert.ok(D.combinations(sf).some(x=>x.combo.type==='straightFlush'));
  assert.equal(D.classify([c(3,0),c(3,1),c(4,0),c(4,1),c(5,0),c(5,1)]).type,'consecutivePairs');
  assert.equal(D.classify([c(3,0),c(3,1),c(3,2),c(4,0),c(4,1),c(4,2),c(5,0),c(5,1),c(5,2)]).type,'consecutiveTriples');
- assert.equal(D.classify([c(6,0),c(6,1),c(6,2),c(6,3),c(7,0),c(7,1),c(8,0),c(8,1)]).type,'fourWithTwoPairs');
+ const fourTwo=[c(6,0),c(6,1),c(6,2),c(6,3),c(7,0),c(7,1),c(8,0),c(8,1)];assert.equal(D.classify(fourTwo).type,'fourWithTwoPairs');assert.ok(D.combinations(fourTwo).some(x=>x.combo.type==='fourWithTwoPairs'));
  assert.equal(D.classify([c(10,0),c(10,1),c(10,2),c(10,3)]).type,'bomb');
  assert.equal(D.classify([deck.find(x=>x.joker===1),deck.find(x=>x.joker===2)]).type,'rocket');
 });
