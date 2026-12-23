@@ -106,3 +106,6 @@ button:focus-visible,a:focus-visible{outline:3px solid var(--accent);outline-off
 /* Хүрэх хэмжээ: утсан дээр хуруугаар дарахад хангалттай (≥40px) */
 .review-lv button,.say-tabs button{min-height:40px}
 .pagebar a,a[href="games.html"],.chess-nav a{display:inline-flex;align-items:center;min-height:40px}
+
+.g-card-chinese:before{background:linear-gradient(#fbbf24,#b45309)}
+.g-card-guandan:before{background:linear-gradient(#fb7185,#7c3aed)}
