@@ -36,7 +36,7 @@ const groups=decompositions(hand,melds.length);
 const pungKeys=groups.length?groups[0].sets.filter(s=>s.type==='pung').map(s=>s.key):[];
 const dragonPungs=[31,32,33].filter(k=>c[k]>=3||melds.some(m=>(m.type==='pung'||m.type==='kong')&&m.key===k));
 dragonPungs.forEach(()=>put('箭刻',2));
-const windPungs=[27,28,29,30].filter(k=>c[k]>=3||melds.some(m=>(m.type==='pung'||m.type==='kong')&&m.key===k));
+const windPungs=[27,28,29,30].filter(k=>c[k]>=3||melds.some(m=>(m.type==='pung'||m.type==='kong')&&m.key===k));\nif(opts.seatWind!=null&&windPungs.includes(27+opts.seatWind))put('门风刻',2);if(opts.roundWind!=null&&windPungs.includes(27+opts.roundWind))put('圈风刻',2);
 if(windPungs.length>=3)put('三风刻',12);
 if(windPungs.length===4)put('大四喜',88);
 if(dragonPungs.length===3)put('大三元',88);
@@ -45,7 +45,7 @@ if(windPungs.length===3&&groups.length&&groups[0].pair>=27&&groups[0].pair<=30)p
 if(groups.length&&groups.every(g=>g.sets.every(s=>s.type==='pung'))&&melds.every(m=>m.type!=='chow'))put('碰碰和',6);
 if(melds.length===0&&!opts.claimed)put('门前清',2);
 if(opts.selfDraw)put('自摸',1);
-if(opts.flowerCount)for(let i=0;i<opts.flowerCount;i++)put('花牌',1);
+if(opts.flowerCount){fan+=opts.flowerCount;patterns.push({name:'花牌 ×'+opts.flowerCount,fan:opts.flowerCount})}
 if(melds.some(m=>m.type==='kong'&&!m.open))put('暗杠',2);if(melds.some(m=>m.type==='kong'&&m.open))put('明杠',1);
 if(!fan&&groups.length)put('无番和',8);
 return{fan,patterns,valid:fan>=8,decomposition:groups[0]||null}}
@@ -63,5 +63,5 @@ function selfKongOptions(g,p){if(!g||g.over||g.turn!==p||g.phase!=='discard')ret
 function selfKong(g,p,key){const option=selfKongOptions(g,p).find(x=>x.key===key);if(!option)return false;const h=g.hands[p],meld=g.melds[p];if(option.kind==='concealed'){const cards=[];for(let i=0;i<4;i++){const n=h.findIndex(t=>t.key===key);cards.push(h.splice(n,1)[0])}meld.push({type:'kong',key,tiles:cards,open:false})}else{const m=meld.find(x=>x.type==='pung'&&x.key===key),n=h.findIndex(t=>t.key===key);m.type='kong';m.tiles.push(h.splice(n,1)[0])}g.history.push({type:'self-kong',player:p,key,kind:option.kind});g.phase='draw';return draw(g,p)}
 function botDiscard(g,p){const h=g.hands[p];let best=0,bs=1e9;h.forEach((t,i)=>{const same=h.filter(x=>x.key===t.key).length,neighbors=t.kind==='suit'?h.filter(x=>x.kind==='suit'&&x.suit===t.suit&&Math.abs(x.rank-t.rank)<=2).length:0;const isolated=t.kind==='suit'&&t.rank>=2&&t.rank<=8?0:3;const value=(same-1)*8+neighbors*3-isolated+Math.random();if(value<bs){bs=value;best=i}});return h[best]}
 function botAction(g,p){if(g.phase==='draw')return draw(g,p);if(g.phase==='discard'){const kong=selfKongOptions(g,p)[0];if(kong)return selfKong(g,p,kong.key);const t=botDiscard(g,p);return discard(g,p,t.id)}if(g.phase==='claim'&&g.lastDiscard){const c=canClaimDiscard(g.hands[p],g.lastDiscard.tile,g.melds[p]);if(c.hu&&score(g.hands[p].concat([g.lastDiscard.tile]),g.melds[p],{claimed:true}).fan>=8)return claim(g,p,'hu');if(c.pong)return claim(g,p,'pong');if(c.kong)return claim(g,p,'kong');if(p===(g.lastDiscard.player+1)%4&&c.chi)return claim(g,p,'chi');next(g);return true}return false}
-root.HSKMahjong={tiles:tiles,flowers:FLOWERS,shuffle:shuffle,counts:counts,isWinning:isWinning,score:score,canClaimDiscard:canClaimDiscard,createGame:createGame,draw:draw,discard:discard,claim:claim,next:next,selfKongOptions:selfKongOptions,selfKong:selfKong,botAction:botAction,botDiscard:botDiscard};
+root.HSKMahjong={tiles:tiles,flowers:FLOWERS,shuffle:shuffle,counts:counts,isWinning:isWinning,score:score,fanCatalog:fanCatalog,canClaimDiscard:canClaimDiscard,createGame:createGame,draw:draw,discard:discard,claim:claim,next:next,selfKongOptions:selfKongOptions,selfKong:selfKong,botAction:botAction,botDiscard:botDiscard};
 })(typeof window!=='undefined'?window:globalThis);
