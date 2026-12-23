@@ -6,7 +6,8 @@ if(!root||!W)return;
 var words=[],level=0,mode='home',score=0,combo=0,round=0,locked=false,selected=[],pairs=[],idiomNow=null,idiomUsed=[],sessionSaved=false,idiomBank=[
 ['一心一意','yī xīn yī yì','нэг санаа, нэг зорилго'],['意气风发','yì qì fēng fā','эрч хүч дүүрэн'],['发扬光大','fā yáng guāng dà','дэлгэрүүлэн хөгжүүлэх'],['大开眼界','dà kāi yǎn jiè','нүд нээх, их зүйл үзэх'],['见多识广','jiàn duō shí guǎng','юм үзэж нүд тайлсан'],['广结良缘','guǎng jié liáng yuán','олон сайхан холбоо тогтоох'],['缘木求鱼','yuán mù qiú yú','буруу аргаар зорилгод хүрэх'],['鱼目混珠','yú mù hùn zhū','хуурамчийг жинхэнэтэй холих'],['珠联璧合','zhū lián bì hé','төгс зохицол'],['合情合理','hé qíng hé lǐ','учир зүйд нийцэх'],['理直气壮','lǐ zhí qì zhuàng','үнэн зөвдөө итгэлтэй'],['壮志凌云','zhuàng zhì líng yún','өндөр хүсэл мөрөөдөлтэй'],['云开见日','yún kāi jiàn rì','бэрхшээл арилж гэрэл гийх'],['日新月异','rì xīn yuè yì','өдөр бүр шинэчлэгдэх'],['异口同声','yì kǒu tóng shēng','нэгэн дуугаар хэлэх'],['声东击西','shēng dōng jī xī','хуурч мэхлэх тактик'],['西窗剪烛','xī chuāng jiǎn zhú','дотно яриа өрнүүлэх'],['烛照数计','zhú zhào shù jì','нарийн тооцоолох'],['计日程功','jì rì chéng gōng','амжилтаа өдөр өдрөөр тооцох'],['功成名就','gōng chéng míng jiù','нэр алдарт хүрэх']
 ];
-try{level=+localStorage.getItem('hsk-play-level')||0}catch(e){}\nvar idioms=idiomBank.map(function(x){return {h:x[0],p:x[1],m:x[2]};});
+try{level=+localStorage.getItem('hsk-play-level')||0}catch(e){}
+var idioms=idiomBank.map(function(x){return {h:x[0],p:x[1],m:x[2]};});
 function esc(v){return W.esc(v)}
 function shuffle(a){return W.shuffle(a)}
 function pickPool(){var p=words.filter(function(w){return !level||w.lv===level});return p.length>=8?p:words}
