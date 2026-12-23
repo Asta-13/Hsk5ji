@@ -44,7 +44,14 @@ test('Guobiao Mahjong draw, discard, and turn state are coherent',()=>{
  assert.ok(dropped);assert.equal(g.phase,'claim');assert.equal(g.lastDiscard.tile.id,dropped.id);
  M.next(g);assert.equal(g.turn,1);assert.equal(g.phase,'draw');
 });
-test('Guandan deals 108 cards as four 27-card hands',()=>{
+test('Mahjong supports concealed Kong and replacement draws',()=>{
+ const g=M.createGame();
+ g.hands[0]=[...byKey(M,0,4),...byKey(M,1,1),...byKey(M,2,1),...byKey(M,3,1),...byKey(M,4,1),...byKey(M,5,1),...byKey(M,6,1),...byKey(M,7,1),...byKey(M,8,1)];
+ g.turn=0;g.phase='discard';
+ const options=M.selfKongOptions(g,0);assert.ok(options.some(x=>x.key===0&&x.kind==='concealed'));
+ const before=g.wall.length;assert.ok(M.selfKong(g,0,0));assert.equal(g.melds[0][0].type,'kong');assert.equal(g.melds[0][0].open,false);assert.equal(g.hands[0].length,11);assert.ok(g.wall.length<before);
+});
+\ntest('Guandan deals 108 cards as four 27-card hands',()=>{
  const deck=D.createDeck();assert.equal(deck.length,108);
  const hands=D.deal(()=>0.42);assert.equal(hands.length,4);assert.ok(hands.every(h=>h.length===27));
  assert.equal(new Set(hands.flat().map(c=>c.id)).size,108);
