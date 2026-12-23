@@ -18,7 +18,7 @@ test('Game Center has category navigation for all five game pages',()=>{
 test('Guobiao Mahjong builds the full 136-tile set and eight flowers',()=>{
  assert.equal(M.tiles.length,136);assert.equal(M.flowers.length,8);
  const g=M.createGame();
- assert.deepEqual(g.hands.map(h=>h.length),[13,13,13,13]);
+ assert.equal(g.hands.length,4);assert.ok(g.hands.every(h=>h.length===13));
  assert.equal(g.wall.length,92);
 });
 test('Guobiao Mahjong recognizes standard hand, seven pairs, and thirteen orphans',()=>{
@@ -46,7 +46,7 @@ test('Guobiao Mahjong draw, discard, and turn state are coherent',()=>{
 });
 test('Guandan deals 108 cards as four 27-card hands',()=>{
  const deck=D.createDeck();assert.equal(deck.length,108);
- const hands=D.deal(()=>0.42);assert.deepEqual(hands.map(h=>h.length),[27,27,27,27]);
+ const hands=D.deal(()=>0.42);assert.equal(hands.length,4);assert.ok(hands.every(h=>h.length===27));
  assert.equal(new Set(hands.flat().map(c=>c.id)).size,108);
 });
 test('Guandan recognizes all implemented core card combinations',()=>{
