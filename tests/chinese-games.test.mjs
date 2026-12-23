@@ -32,9 +32,9 @@ test('Guobiao Mahjong recognizes standard hand, seven pairs, and thirteen orphan
 });
 test('Guobiao Mahjong applies the 8-fan minimum and scores honors',()=>{
  const honors=[...byKey(M,27,3),...byKey(M,28,3),...byKey(M,29,3),...byKey(M,30,3),...byKey(M,31,2)];
- const result=M.score(honors,[],{selfDraw:true});
+ const result=M.score(honors,[],{selfDraw:true,flowerCount:4});
  assert.equal(result.valid,true);assert.ok(result.fan>=8);
- assert.ok(result.patterns.some(p=>p.name==='字一色'));
+ assert.ok(result.patterns.some(p=>p.name==='字一色'));assert.ok(result.patterns.some(p=>p.name==='花牌 ×4'&&p.fan===4));
  assert.equal(M.score(honors.slice(0,13),[],{}).valid,false);
 });
 test('Guobiao Mahjong draw, discard, and turn state are coherent',()=>{
