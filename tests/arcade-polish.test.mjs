@@ -18,7 +18,7 @@ test('Guandan has a first-game guide explaining teams and common combinations',(
 
 test('Idiom chain uses a dedicated dataset of four-Hanzi idioms with pinyin and Mongolian meanings',()=>{
  const data=read('js/games/idioms-chain-data.js');
- const match=data.match(/window\.HSKIdiomChainData=(\\[[\\s\\S]*\\]);/);
+ const match=data.match(/window\.HSKIdiomChainData=(\[[\s\\S]*\]);/);
  assert.ok(match);
  const entries=vm.runInNewContext(match[1]);
  assert.ok(entries.length>=25);
