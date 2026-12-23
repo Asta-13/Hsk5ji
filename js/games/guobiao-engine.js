@@ -36,7 +36,7 @@ const groups=decompositions(hand,melds.length);
 const pungKeys=groups.length?groups[0].sets.filter(s=>s.type==='pung').map(s=>s.key):[];
 const dragonPungs=[31,32,33].filter(k=>c[k]>=3||melds.some(m=>(m.type==='pung'||m.type==='kong')&&m.key===k));
 dragonPungs.forEach(()=>put('箭刻',2));
-const windPungs=[27,28,29,30].filter(k=>c[k]>=3||melds.some(m=>m.type==='pung'&&m.key===k));
+const windPungs=[27,28,29,30].filter(k=>c[k]>=3||melds.some(m=>(m.type==='pung'||m.type==='kong')&&m.key===k));
 if(windPungs.length>=3)put('三风刻',12);
 if(windPungs.length===4)put('大四喜',88);
 if(dragonPungs.length===3)put('大三元',88);
