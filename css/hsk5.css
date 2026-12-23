@@ -17,3 +17,10 @@ textarea{width:100%;font:inherit;font-size:18px;color:var(--text);background:var
 
 /* Grammar examples: Hanzi first, pinyin directly underneath. */
 .grammar-pinyin{margin:-5px 0 12px;color:var(--muted);font-size:.94rem;line-height:1.65;letter-spacing:.025em;font-family:system-ui,sans-serif}.grammar-hanzi{margin-bottom:4px}
+
+/* 1/9-ний төлөвлөгөө */
+.h5-plan h2{margin:0 0 8px;font-size:1.1rem}
+.h5-plan .plan-row{display:flex;gap:10px;align-items:center}
+.h5-plan .plan-row input{width:22px;height:22px;flex:none}
+.h5-plan .plan-row .opt{flex:1;min-width:0;text-align:left}
+.h5-plan input[type=number]{width:100%;box-sizing:border-box;padding:10px;font-size:1rem}
