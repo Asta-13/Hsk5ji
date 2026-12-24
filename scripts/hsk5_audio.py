@@ -17,6 +17,8 @@ def mocks():
     yield '1', a['dialog'] + ax['dialog'], a['long'] + ax['long']
     yield '2', b['dialog'] + bx['dialog'], b['long'] + bx['long']
     yield '3', c['dialog'], c['long']
+    d = load('hsk5-mock4.json')
+    yield '4', d['dialog'], d['long']
 
 def turns(text):
     text = text.replace('男：', '\n男：').replace('女：', '\n女：')
@@ -43,6 +45,8 @@ async def say(who, text, path):
 async def build(name, parts):
     """parts: [(дуу хоолой, текст, дараах чимээгүй секунд)]"""
     target = OUT / f'{name}.mp3'
+    if target.exists():  # байгаа файлыг дахин үүсгэхгүй; текст өөрчилбөл хуучин mp3-ийг устга
+        return
     with tempfile.TemporaryDirectory() as tmp:
         tmp = Path(tmp)
         names = []
