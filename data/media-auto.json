@@ -1,6 +1,70 @@
 {
   "items": [
     {
+      "id": "workflow-2026-12-25-words5-0106",
+      "kind": "video",
+      "level": 4,
+      "title": "📚 Өнөөдрийн хэрэгтэй үгс · HSK 4 · 106/200",
+      "titleZh": "汉字老师 · HSK 视频课",
+      "srcType": "file",
+      "src": "https://raw.githubusercontent.com/Asta-13/Hsk5ji/reels/days/2026-12-25/words5-0106.mp4",
+      "lines": [
+        {
+          "zh": "闪电",
+          "mn": "цахилгаан",
+          "pinyin": "shǎn diàn"
+        },
+        {
+          "zh": "自",
+          "mn": "өөрөө; ...-аас хойш",
+          "pinyin": "zì"
+        },
+        {
+          "zh": "不要紧",
+          "mn": "зүгээр; асуудалгүй; сүртэй биш",
+          "pinyin": "bù yào jǐn"
+        },
+        {
+          "zh": "纯净水",
+          "mn": "цэвэршүүлсэн ус",
+          "pinyin": "chún jìng shuǐ"
+        },
+        {
+          "zh": "电动车",
+          "mn": "цахилгаан дугуй, цахилгаан скутер, цахилгаан машин",
+          "pinyin": "diàndòngchē"
+        },
+        {
+          "zh": "动画片",
+          "mn": "хүүхэлдэйн кино",
+          "pinyin": "dòng huà piàn"
+        },
+        {
+          "zh": "来不及",
+          "mn": "амжихгүй",
+          "pinyin": "lái bu jí"
+        },
+        {
+          "zh": "来得及",
+          "mn": "амжих",
+          "pinyin": "lái de jí"
+        },
+        {
+          "zh": "了不起",
+          "mn": "гайхалтай",
+          "pinyin": "liǎo bu qǐ"
+        },
+        {
+          "zh": "没法儿",
+          "mn": "арга байхгүй, чадахгүй",
+          "pinyin": "méifǎr5"
+        }
+      ],
+      "auto": false,
+      "workflow": true,
+      "createdAt": "2026-12-25"
+    },
+    {
       "id": "workflow-2026-12-25-words5-0105",
       "kind": "video",
       "level": 4,
@@ -124,6 +188,19 @@
           "pinyin": "zhēng fú"
         }
       ],
+      "auto": false,
+      "workflow": true,
+      "createdAt": "2026-12-25"
+    },
+    {
+      "id": "workflow-2026-12-25-scene-0025",
+      "kind": "video",
+      "level": 3,
+      "title": "Ярианы дасгал · 🎬 在饭馆有礼貌地抱怨 — Ресторанд эелдгээр гомдоллох",
+      "titleZh": "汉字老师 · HSK 视频课",
+      "srcType": "file",
+      "src": "https://raw.githubusercontent.com/Asta-13/Hsk5ji/reels/days/2026-12-25/scene-0025.mp4",
+      "lines": [],
       "auto": false,
       "workflow": true,
       "createdAt": "2026-12-25"
@@ -795,5 +872,5 @@
       "createdAt": "2026-12-23"
     }
   ],
-  "updated_at": "2026-12-24T20:02:35.883386+00:00"
+  "updated_at": "2026-12-24T23:30:34.474862+00:00"
 }
