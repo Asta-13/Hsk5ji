@@ -1,6 +1,70 @@
 {
   "items": [
     {
+      "id": "workflow-2026-12-24-words5-0103",
+      "kind": "video",
+      "level": 4,
+      "title": "📚 Өнөөдрийн хэрэгтэй үгс · HSK 4 · 103/200",
+      "titleZh": "汉字老师 · HSK 视频课",
+      "srcType": "file",
+      "src": "https://raw.githubusercontent.com/Asta-13/Hsk5ji/reels/days/2026-12-24/words5-0103.mp4",
+      "lines": [
+        {
+          "zh": "学年",
+          "mn": "хичээлийн жил",
+          "pinyin": "xué nián"
+        },
+        {
+          "zh": "寻找",
+          "mn": "хайх",
+          "pinyin": "xún zhǎo"
+        },
+        {
+          "zh": "延长",
+          "mn": "уртасгах",
+          "pinyin": "yán cháng"
+        },
+        {
+          "zh": "研究",
+          "mn": "судлах, судалгаа",
+          "pinyin": "yán jiū"
+        },
+        {
+          "zh": "研制",
+          "mn": "судалж бүтээх",
+          "pinyin": "yán zhì"
+        },
+        {
+          "zh": "养成",
+          "mn": "дадал болгох, төлөвшүүлэх",
+          "pinyin": "yǎng chéng"
+        },
+        {
+          "zh": "一律",
+          "mn": "бүгдээрээ, нэгэн адил",
+          "pinyin": "yī lǜ"
+        },
+        {
+          "zh": "引导",
+          "mn": "чиглүүлэх, удирдах",
+          "pinyin": "yǐn dǎo"
+        },
+        {
+          "zh": "引进",
+          "mn": "нэвтрүүлэх, оруулж ирэх",
+          "pinyin": "yǐn jìn"
+        },
+        {
+          "zh": "引起",
+          "mn": "үүсгэх",
+          "pinyin": "yǐn qǐ"
+        }
+      ],
+      "auto": false,
+      "workflow": true,
+      "createdAt": "2026-12-24"
+    },
+    {
       "id": "workflow-2026-12-24-words5-0102",
       "kind": "video",
       "level": 4,
@@ -936,5 +1000,5 @@
       "createdAt": "2026-12-22"
     }
   ],
-  "updated_at": "2026-12-24T02:55:10.165848+00:00"
+  "updated_at": "2026-12-24T06:02:50.514548+00:00"
 }
