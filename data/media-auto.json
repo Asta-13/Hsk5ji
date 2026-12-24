@@ -1,6 +1,70 @@
 {
   "items": [
     {
+      "id": "workflow-2026-12-24-words5-0102",
+      "kind": "video",
+      "level": 4,
+      "title": "📚 Өнөөдрийн хэрэгтэй үгс · HSK 4 · 102/200",
+      "titleZh": "汉字老师 · HSK 视频课",
+      "srcType": "file",
+      "src": "https://raw.githubusercontent.com/Asta-13/Hsk5ji/reels/days/2026-12-24/words5-0102.mp4",
+      "lines": [
+        {
+          "zh": "下降",
+          "mn": "буурах, доошлох",
+          "pinyin": "xià jiàng"
+        },
+        {
+          "zh": "下载",
+          "mn": "татаж авах",
+          "pinyin": "xià zǎi"
+        },
+        {
+          "zh": "显著",
+          "mn": "ихээхэн, мэдэгдэхүйц",
+          "pinyin": "xiǎn zhù"
+        },
+        {
+          "zh": "县",
+          "mn": "аймаг, хошуу, шянь",
+          "pinyin": "xiàn"
+        },
+        {
+          "zh": "想念",
+          "mn": "санах",
+          "pinyin": "xiǎng niàn"
+        },
+        {
+          "zh": "消化",
+          "mn": "шингээх, боловсруулах",
+          "pinyin": "xiāo huà"
+        },
+        {
+          "zh": "小吃",
+          "mn": "хөнгөн зууш",
+          "pinyin": "xiǎo chī"
+        },
+        {
+          "zh": "新鲜",
+          "mn": "шинэхэн",
+          "pinyin": "xīn xiān"
+        },
+        {
+          "zh": "新型",
+          "mn": "шинэ хэлбэрийн, шинэ төрлийн",
+          "pinyin": "xīn xíng"
+        },
+        {
+          "zh": "兄弟",
+          "mn": "ах дүү",
+          "pinyin": "xiōng dì"
+        }
+      ],
+      "auto": false,
+      "workflow": true,
+      "createdAt": "2026-12-24"
+    },
+    {
       "id": "workflow-2026-12-24-words5-0101",
       "kind": "video",
       "level": 4,
@@ -872,5 +936,5 @@
       "createdAt": "2026-12-22"
     }
   ],
-  "updated_at": "2026-12-23T23:29:37.910779+00:00"
+  "updated_at": "2026-12-24T02:55:10.165848+00:00"
 }
