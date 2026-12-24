@@ -36,3 +36,9 @@ details.study-fold>summary small{margin-left:auto}
 .ludo-main [class*="react"]{flex-wrap:nowrap;overflow-x:auto;justify-content:safe center;scrollbar-width:none}
 .ludo-main [class*="react"]>*{flex:0 0 auto}
 @media(max-width:560px){.mj-hand{flex-wrap:wrap!important;justify-content:center;overflow:visible!important}}
+.howto{margin:12px 0;padding:0 14px;border:1px solid var(--line,#ffffff22);border-radius:14px;font-size:.85rem}
+.howto summary{min-height:46px;display:flex;align-items:center;cursor:pointer;font-weight:800}
+.howto ol{margin:0 0 12px;padding-left:20px;line-height:1.6}
+.mj-easy{display:flex!important;align-items:center;gap:9px;margin:10px 0;font-size:.82rem}
+.mj-easy input{width:20px!important;height:20px;flex:none;margin:0}
+.mj-progress{margin:10px 0 0;padding:10px;text-align:center;font-weight:800;border-radius:12px;background:#facc1522;border:1px solid #facc1555;color:#fde68a}
