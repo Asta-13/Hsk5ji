@@ -1,6 +1,70 @@
 {
   "items": [
     {
+      "id": "workflow-2026-12-25-words5-0105",
+      "kind": "video",
+      "level": 4,
+      "title": "📚 Өнөөдрийн хэрэгтэй үгс · HSK 4 · 105/200",
+      "titleZh": "汉字老师 · HSK 视频课",
+      "srcType": "file",
+      "src": "https://raw.githubusercontent.com/Asta-13/Hsk5ji/reels/days/2026-12-25/words5-0105.mp4",
+      "lines": [
+        {
+          "zh": "种植",
+          "mn": "тарих, тариалах",
+          "pinyin": "zhòng zhí"
+        },
+        {
+          "zh": "抓紧",
+          "mn": "чанга атгах, яаравчлах, цаг алдалгүй хийх",
+          "pinyin": "zhuā jǐn"
+        },
+        {
+          "zh": "转移",
+          "mn": "шилжих, шилжүүлэх",
+          "pinyin": "zhuǎn yí"
+        },
+        {
+          "zh": "作出",
+          "mn": "гаргах, хийх",
+          "pinyin": "zuò chū"
+        },
+        {
+          "zh": "聊天",
+          "mn": "чатлах, хууч хөөрөх",
+          "pinyin": "liáo tiān"
+        },
+        {
+          "zh": "马虎",
+          "mn": "хайхрамжгүй, болхи",
+          "pinyin": "mǎ hu"
+        },
+        {
+          "zh": "羡慕",
+          "mn": "атаархан биширэх",
+          "pinyin": "xiàn mù"
+        },
+        {
+          "zh": "运动会",
+          "mn": "спортын наадам",
+          "pinyin": "yùn dòng huì"
+        },
+        {
+          "zh": "尺",
+          "mn": "чи; шугам",
+          "pinyin": "chǐ"
+        },
+        {
+          "zh": "伙",
+          "mn": "хамтрагч, хүмүүс",
+          "pinyin": "huǒ"
+        }
+      ],
+      "auto": false,
+      "workflow": true,
+      "createdAt": "2026-12-25"
+    },
+    {
       "id": "workflow-2026-12-25-words5-0104",
       "kind": "video",
       "level": 4,
@@ -731,5 +795,5 @@
       "createdAt": "2026-12-23"
     }
   ],
-  "updated_at": "2026-12-24T16:31:10.936096+00:00"
+  "updated_at": "2026-12-24T20:02:35.883386+00:00"
 }
