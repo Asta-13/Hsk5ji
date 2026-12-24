@@ -51,7 +51,7 @@
     "partOfSpeech": "动、介",
     "homograph": null,
     "sourcePage": 105,
-    "translation": "дарах, дагуу (хийх)"
+    "translation": "дарах; ...-ийн дагуу"
   },
   {
     "id": 1007,
@@ -69,7 +69,7 @@
     "partOfSpeech": "介",
     "homograph": null,
     "sourcePage": 105,
-    "translation": "-ын дагуу"
+    "translation": "...-ийн дагуу"
   },
   {
     "id": 1009,
@@ -96,7 +96,7 @@
     "partOfSpeech": "动",
     "homograph": null,
     "sourcePage": 105,
-    "translation": "хийх, зохицуулах"
+    "translation": "бүртгэж шийдвэрлэх, хөөцөлдөж хийх"
   },
   {
     "id": 1012,
@@ -105,7 +105,7 @@
     "partOfSpeech": "动",
     "homograph": null,
     "sourcePage": 105,
-    "translation": "ажил явуулах, хэрэг хөөх"
+    "translation": "ажил амжуулах"
   },
   {
     "id": 1013,
@@ -114,7 +114,7 @@
     "partOfSpeech": "形、（名）",
     "homograph": null,
     "sourcePage": 105,
-    "translation": "гайхалтай, сайн"
+    "translation": "мундаг, гоё; саваа"
   },
   {
     "id": 1014,
@@ -132,7 +132,7 @@
     "partOfSpeech": "动、名",
     "homograph": null,
     "sourcePage": 105,
-    "translation": "баталгаа, амлах"
+    "translation": "баталгаа өгөх, амлах"
   },
   {
     "id": 1016,
@@ -168,7 +168,7 @@
     "partOfSpeech": "形",
     "homograph": null,
     "sourcePage": 105,
-    "translation": "уучлаарай, харамсах"
+    "translation": "уучлаарай; харамсч байна"
   },
   {
     "id": 1020,
@@ -204,7 +204,7 @@
     "partOfSpeech": "量",
     "homograph": null,
     "sourcePage": 105,
-    "translation": "дахин (үржвэр)"
+    "translation": "дахин, ... дахин их"
   },
   {
     "id": 1024,
@@ -222,7 +222,7 @@
     "partOfSpeech": "形、副",
     "homograph": null,
     "sourcePage": 105,
-    "translation": "анхнаасаа, үнэндээ"
+    "translation": "уг нь, анхнаасаа"
   },
   {
     "id": 1026,
@@ -231,7 +231,7 @@
     "partOfSpeech": "形",
     "homograph": null,
     "sourcePage": 105,
-    "translation": "тэнэг; мунхаг"
+    "translation": "тэнэг, болхи"
   },
   {
     "id": 1027,
@@ -276,7 +276,7 @@
     "partOfSpeech": "动",
     "homograph": null,
     "sourcePage": 105,
-    "translation": "хялбар болгох"
+    "translation": "... хийхэд дөхөм болгох"
   },
   {
     "id": 1032,
@@ -294,7 +294,7 @@
     "partOfSpeech": "名、（动）",
     "homograph": null,
     "sourcePage": 105,
-    "translation": "гадаргуу, хүснэгт, цаг (бугуйн)"
+    "translation": "хүснэгт; бугуйн цаг; гадна тал"
   },
   {
     "id": 1034,
@@ -321,7 +321,7 @@
     "partOfSpeech": "动",
     "homograph": null,
     "sourcePage": 105,
-    "translation": "биеэ авч явах байдал"
+    "translation": "гаргах, илэрхийлэх; биеэ авч явах байдал"
   },
   {
     "id": 1037,
@@ -348,7 +348,7 @@
     "partOfSpeech": "动、副、连",
     "homograph": null,
     "sourcePage": 105,
-    "translation": "мөн, цаашилбал, огт (үгүйсгэх)"
+    "translation": "мөн, бөгөөд; огт (үгүйсгэлд)"
   },
   {
     "id": 1040,
@@ -384,7 +384,7 @@
     "partOfSpeech": "副",
     "homograph": null,
     "sourcePage": 106,
-    "translation": "хэрэггүй"
+    "translation": "... хэрэггүй"
   },
   {
     "id": 1044,
@@ -420,7 +420,7 @@
     "partOfSpeech": "连、（副）",
     "homograph": null,
     "sourcePage": 106,
-    "translation": "гэвч, гэхдээ"
+    "translation": "гэхдээ, харин"
   },
   {
     "id": 1048,
@@ -429,7 +429,7 @@
     "partOfSpeech": "连",
     "homograph": null,
     "sourcePage": 106,
-    "translation": "хамаагүй, ямар ч байсан"
+    "translation": "... ч бай, ялгаагүй"
   },
   {
     "id": 1049,
@@ -438,7 +438,7 @@
     "partOfSpeech": "名",
     "homograph": null,
     "sourcePage": 106,
-    "translation": "алхам, Бу (овог)"
+    "translation": "алхам"
   },
   {
     "id": 1050,
@@ -447,7 +447,7 @@
     "partOfSpeech": "名、量",
     "homograph": null,
     "sourcePage": 106,
-    "translation": "яам, хэсэг, нэгж"
+    "translation": "яам, хэлтэс; хэсэг; боть, кино тоолох үг"
   },
   {
     "id": 1051,
@@ -456,7 +456,7 @@
     "partOfSpeech": "副",
     "homograph": null,
     "sourcePage": 106,
-    "translation": "яах аргагүй, заавал"
+    "translation": "аргагүйн эрхэнд, ... хийхээс өөр аргагүй"
   },
   {
     "id": 1052,
@@ -474,7 +474,7 @@
     "partOfSpeech": "连",
     "homograph": null,
     "sourcePage": 106,
-    "translation": "хамаагүй, юу ч болсон"
+    "translation": "... эсэхээс үл хамааран"
   },
   {
     "id": 1054,
@@ -483,7 +483,7 @@
     "partOfSpeech": "副、连",
     "homograph": null,
     "sourcePage": 106,
-    "translation": "зөвхөн биш"
+    "translation": "зөвхөн ... төдийгүй"
   },
   {
     "id": 1055,
@@ -492,7 +492,7 @@
     "partOfSpeech": "连",
     "homograph": null,
     "sourcePage": 106,
-    "translation": "зөвхөн ... биш"
+    "translation": "зөвхөн ... биш (бас)"
   },
   {
     "id": 1056,
@@ -501,7 +501,7 @@
     "partOfSpeech": "形",
     "homograph": null,
     "sourcePage": 106,
-    "translation": "сэтгэл дундуур, дургүйцэх"
+    "translation": "сэтгэл дундуур, дургүйцсэн"
   },
   {
     "id": 1057,
@@ -519,7 +519,7 @@
     "partOfSpeech": "动",
     "homograph": null,
     "sourcePage": 106,
-    "translation": "дутах, ... нь дээр"
+    "translation": "... шиг биш; ... нь дээр"
   },
   {
     "id": 1059,
@@ -546,7 +546,7 @@
     "partOfSpeech": "名",
     "homograph": null,
     "sourcePage": 106,
-    "translation": "материал"
+    "translation": "материал; бүрдүүлэх бичиг баримт"
   },
   {
     "id": 1062,
@@ -627,7 +627,7 @@
     "partOfSpeech": "形、副",
     "homograph": null,
     "sourcePage": 106,
-    "translation": "арай л ... , бараг"
+    "translation": "арай л ... алдсан, бараг"
   },
   {
     "id": 1071,
@@ -645,7 +645,7 @@
     "partOfSpeech": "名",
     "homograph": null,
     "sourcePage": 106,
-    "translation": "үйлдвэр (бичлэгийн хэсэг)"
+    "translation": "үйлдвэр"
   },
   {
     "id": 1073,
@@ -654,7 +654,7 @@
     "partOfSpeech": "量",
     "homograph": null,
     "sourcePage": 106,
-    "translation": "удаа (тоглолт, тэмцээн)"
+    "translation": "тоглолт, тэмцээнийг тоолох үг; талбай"
   },
   {
     "id": 1074,
@@ -690,7 +690,7 @@
     "partOfSpeech": "名",
     "homograph": null,
     "sourcePage": 106,
-    "translation": "хот, хэрэм"
+    "translation": "хот; хэрэм"
   },
   {
     "id": 1078,
@@ -699,7 +699,7 @@
     "partOfSpeech": "动",
     "homograph": 1,
     "sourcePage": 106,
-    "translation": "унах"
+    "translation": "тээврийн хэрэгслээр явах; үржүүлэх"
   },
   {
     "id": 1079,
@@ -744,7 +744,7 @@
     "partOfSpeech": "动",
     "homograph": null,
     "sourcePage": 107,
-    "translation": "унаж явах"
+    "translation": "тээврийн хэрэгсэлд суух"
   },
   {
     "id": 1084,
@@ -798,7 +798,7 @@
     "partOfSpeech": "名、（动）",
     "homograph": null,
     "sourcePage": 107,
-    "translation": "гарах хаалга, экспорт"
+    "translation": "гарц; экспорт"
   },
   {
     "id": 1090,
@@ -924,7 +924,7 @@
     "partOfSpeech": "副",
     "homograph": null,
     "sourcePage": 107,
-    "translation": "урьд өмнө хэзээ ч"
+    "translation": "хэзээ ч (үгүйсгэлд); ямагт"
   },
   {
     "id": 1104,
@@ -942,7 +942,7 @@
     "partOfSpeech": "形",
     "homograph": null,
     "sourcePage": 107,
-    "translation": "бүдүүн, ширүүн"
+    "translation": "бүдүүн, бүдүүлэг"
   },
   {
     "id": 1106,
@@ -969,7 +969,7 @@
     "partOfSpeech": "动",
     "homograph": null,
     "sourcePage": 107,
-    "translation": "хадгалах, байх"
+    "translation": "хадгалах, хуримтлуулах"
   },
   {
     "id": 1109,
@@ -1050,7 +1050,7 @@
     "partOfSpeech": "动",
     "homograph": null,
     "sourcePage": 107,
-    "translation": "цалинтай ажил хийх"
+    "translation": "хөлсөөр ажиллах"
   },
   {
     "id": 1118,
@@ -1086,7 +1086,7 @@
     "partOfSpeech": "动",
     "homograph": null,
     "sourcePage": 108,
-    "translation": "хямдрал хийх"
+    "translation": "үнэ хөнгөлөх"
   },
   {
     "id": 1122,
@@ -1122,7 +1122,7 @@
     "partOfSpeech": "名",
     "homograph": null,
     "sourcePage": 108,
-    "translation": "эмч"
+    "translation": "эмч (ярианы)"
   },
   {
     "id": 1126,
@@ -1149,7 +1149,7 @@
     "partOfSpeech": "名",
     "homograph": null,
     "sourcePage": 108,
-    "translation": "хурлын танхим, лобби"
+    "translation": "том танхим, лобби"
   },
   {
     "id": 1129,
@@ -1176,7 +1176,7 @@
     "partOfSpeech": "动",
     "homograph": null,
     "sourcePage": 108,
-    "translation": "байх, хүлээх"
+    "translation": "саатах, байх; хандах"
   },
   {
     "id": 1132,
@@ -1185,7 +1185,7 @@
     "partOfSpeech": "动",
     "homograph": null,
     "sourcePage": 108,
-    "translation": "өмсөх, зүүх (малгай, нүдний шил)"
+    "translation": "зүүх, өмсөх (малгай, шил, бээлий)"
   },
   {
     "id": 1133,
@@ -1212,7 +1212,7 @@
     "partOfSpeech": "动、介",
     "homograph": null,
     "sourcePage": 108,
-    "translation": "гэж үзэх, тооцох; ...-аар ажиллах"
+    "translation": "... болох, ... хийх; ... байх үед"
   },
   {
     "id": 1136,
@@ -1248,7 +1248,7 @@
     "partOfSpeech": "动、（副）",
     "homograph": null,
     "sourcePage": 108,
-    "translation": "унах, хөмрөх;倒 (урвуу)"
+    "translation": "унах, нурах; урвуу, асгах (dào)"
   },
   {
     "id": 1140,
@@ -1257,7 +1257,7 @@
     "partOfSpeech": "名、量",
     "homograph": null,
     "sourcePage": 108,
-    "translation": "зам, зарчим"
+    "translation": "зам; ёс; хоол, асуулт тоолох үг"
   },
   {
     "id": 1141,
@@ -1266,7 +1266,7 @@
     "partOfSpeech": "副",
     "homograph": null,
     "sourcePage": 108,
-    "translation": "эцэст нь, яг"
+    "translation": "чухам, ер нь; эцсээ хүртэл"
   },
   {
     "id": 1142,
@@ -1302,7 +1302,7 @@
     "partOfSpeech": "形",
     "homograph": null,
     "sourcePage": 108,
-    "translation": "сэтгэл хангалуун, бардам"
+    "translation": "сэтгэл ханасан, бардамнасан"
   },
   {
     "id": 1146,
@@ -1410,7 +1410,7 @@
     "partOfSpeech": "动",
     "homograph": null,
     "sourcePage": 108,
-    "translation": "нэрсийн жагсаалт уншиж ирц бүртгэх, нэрлэх"
+    "translation": "нэр дуудаж ирц авах"
   },
   {
     "id": 1158,
@@ -1464,7 +1464,7 @@
     "partOfSpeech": "动",
     "homograph": null,
     "sourcePage": 109,
-    "translation": "захиалах, тогтоох"
+    "translation": "захиалах"
   },
   {
     "id": 1164,
@@ -1473,7 +1473,7 @@
     "partOfSpeech": "动",
     "homograph": null,
     "sourcePage": 109,
-    "translation": "тогтоох, шийдэх"
+    "translation": "тогтоох, товлох"
   },
   {
     "id": 1165,
@@ -1491,7 +1491,7 @@
     "partOfSpeech": "名",
     "homograph": null,
     "sourcePage": 109,
-    "translation": "цахилгаан хөдөлгүүрт галт тэрэг"
+    "translation": "хурдны галт тэрэг"
   },
   {
     "id": 1167,
@@ -1527,7 +1527,7 @@
     "partOfSpeech": "动",
     "homograph": null,
     "sourcePage": 109,
-    "translation": "амралтаа өнгөрүүлэх"
+    "translation": "амралтаараа аялах, амрах"
   },
   {
     "id": 1171,
@@ -1608,7 +1608,7 @@
     "partOfSpeech": "量、（动）",
     "homograph": null,
     "sourcePage": 109,
-    "translation": "удаа (хоол, зэмлэл)"
+    "translation": "хоол, загналтыг тоолох үг"
   },
   {
     "id": 1180,
@@ -1680,7 +1680,7 @@
     "partOfSpeech": "名",
     "homograph": null,
     "sourcePage": 109,
-    "translation": "хууль, арга"
+    "translation": "хууль; арга"
   },
   {
     "id": 1188,
@@ -1707,7 +1707,7 @@
     "partOfSpeech": "形、动",
     "homograph": null,
     "sourcePage": 109,
-    "translation": "дургүйцэх, зовоох"
+    "translation": "залхмаар, ядаргаатай; төвөг удах"
   },
   {
     "id": 1191,
@@ -1734,7 +1734,7 @@
     "partOfSpeech": "名",
     "homograph": null,
     "sourcePage": 109,
-    "translation": "талбар, тал"
+    "translation": "тал, салбар"
   },
   {
     "id": 1194,
@@ -1761,7 +1761,7 @@
     "partOfSpeech": "名",
     "homograph": null,
     "sourcePage": 109,
-    "translation": "байрны түрээс"
+    "translation": "байрны түрээсийн төлбөр"
   },
   {
     "id": 1197,
@@ -1779,7 +1779,7 @@
     "partOfSpeech": "动",
     "homograph": null,
     "sourcePage": 109,
-    "translation": "сулрах, амрах"
+    "translation": "сулрах, тайвшрах"
   },
   {
     "id": 1199,
@@ -1788,7 +1788,7 @@
     "partOfSpeech": "名、动",
     "homograph": null,
     "sourcePage": 109,
-    "translation": "зардал, төлбөр"
+    "translation": "төлбөр; их зарцуулах"
   },
   {
     "id": 1200,
@@ -1824,7 +1824,7 @@
     "partOfSpeech": "量",
     "homograph": null,
     "sourcePage": 110,
-    "translation": "хувь, ширхэг (хэвлэл, хоол)"
+    "translation": "хувь; (баримт, ажил, хоол) тоолох үг"
   },
   {
     "id": 1204,
@@ -1860,7 +1860,7 @@
     "partOfSpeech": "量",
     "homograph": null,
     "sourcePage": 110,
-    "translation": "ширхэг (зураг, даавуу)"
+    "translation": "зураг тоолох үг"
   },
   {
     "id": 1208,
@@ -1977,7 +1977,7 @@
     "partOfSpeech": "形、（名）",
     "homograph": null,
     "sourcePage": 110,
-    "translation": "хийх, хуурай"
+    "translation": "хийх; хуурай"
   },
   {
     "id": 1221,
@@ -1986,7 +1986,7 @@
     "partOfSpeech": "动",
     "homograph": null,
     "sourcePage": 110,
-    "translation": "хундага тулгах; хамт уухыг ерөөх"
+    "translation": "хундага өргөх, тогтоох (ууж дуусгах)"
   },
   {
     "id": 1222,
@@ -1995,7 +1995,7 @@
     "partOfSpeech": "动",
     "homograph": null,
     "sourcePage": 110,
-    "translation": "хөөх, гүйцэх, яарах"
+    "translation": "яарах, амжихаар давхих; хөөх"
   },
   {
     "id": 1223,
@@ -2013,7 +2013,7 @@
     "partOfSpeech": "后缀",
     "homograph": null,
     "sourcePage": 110,
-    "translation": "мэдрэмж; мэдрэх"
+    "translation": "мэдрэх; мэдрэмж"
   },
   {
     "id": 1225,
@@ -2031,7 +2031,7 @@
     "partOfSpeech": "副",
     "homograph": null,
     "sourcePage": 110,
-    "translation": "яарах, түргэн"
+    "translation": "яаралтай, даруйхан"
   },
   {
     "id": 1227,
@@ -2049,7 +2049,7 @@
     "partOfSpeech": "副",
     "homograph": null,
     "sourcePage": 110,
-    "translation": "түргэн"
+    "translation": "хурдхан, яаралтай"
   },
   {
     "id": 1229,
@@ -2058,7 +2058,7 @@
     "partOfSpeech": "名",
     "homograph": null,
     "sourcePage": 110,
-    "translation": "мэдрэмж, харилцаа"
+    "translation": "сэтгэл хөдлөл; хайр, харилцаа"
   },
   {
     "id": 1230,
@@ -2085,7 +2085,7 @@
     "partOfSpeech": "动、名",
     "homograph": null,
     "sourcePage": 110,
-    "translation": "мэдрэмж"
+    "translation": "мэдрэх; сэтгэгдэл"
   },
   {
     "id": 1233,
@@ -2166,7 +2166,7 @@
     "partOfSpeech": "名",
     "homograph": null,
     "sourcePage": 111,
-    "translation": "гар (мөр)"
+    "translation": "гар (бугалга, шуу)"
   },
   {
     "id": 1242,
@@ -2256,7 +2256,7 @@
     "partOfSpeech": "名",
     "homograph": null,
     "sourcePage": 111,
-    "translation": "кунг-фү"
+    "translation": "кунг-фу; цаг зав, чармайлт"
   },
   {
     "id": 1252,
@@ -2274,7 +2274,7 @@
     "partOfSpeech": "名",
     "homograph": null,
     "sourcePage": 111,
-    "translation": "хичээл, даалгавар"
+    "translation": "хичээл, гэрийн даалгавар"
   },
   {
     "id": 1254,
@@ -2292,7 +2292,7 @@
     "partOfSpeech": "名",
     "homograph": null,
     "sourcePage": 111,
-    "translation": "авто зам"
+    "translation": "хурдны зам, авто зам"
   },
   {
     "id": 1256,
@@ -2445,7 +2445,7 @@
     "partOfSpeech": "动、（名、量）",
     "homograph": null,
     "sourcePage": 111,
-    "translation": "хоолой, удирдах"
+    "translation": "удирдах, хариуцах; хоолой"
   },
   {
     "id": 1273,
@@ -2463,7 +2463,7 @@
     "partOfSpeech": "名、形、动、副",
     "homograph": null,
     "sourcePage": 111,
-    "translation": "гэрэл, ганц"
+    "translation": "гэрэл; зөвхөн; дууссан"
   },
   {
     "id": 1275,
@@ -2490,7 +2490,7 @@
     "partOfSpeech": "动",
     "homograph": null,
     "sourcePage": 111,
-    "translation": "зугаалах, хэсэх"
+    "translation": "зугаалах, дэлгүүр хэсэх"
   },
   {
     "id": 1278,
@@ -2499,7 +2499,7 @@
     "partOfSpeech": "动、名",
     "homograph": null,
     "sourcePage": 111,
-    "translation": "дүрэм, заасан"
+    "translation": "дүрэм; тогтоох"
   },
   {
     "id": 1279,
@@ -2715,7 +2715,7 @@
     "partOfSpeech": "名",
     "homograph": null,
     "sourcePage": 112,
-    "translation": "жүжиг (драм)"
+    "translation": "драмын жүжиг"
   },
   {
     "id": 1303,
@@ -2760,7 +2760,7 @@
     "partOfSpeech": "动",
     "homograph": null,
     "sourcePage": 112,
-    "translation": "хариу өгөх, сэргэх"
+    "translation": "хариу бичих, хариулах"
   },
   {
     "id": 1308,
@@ -2796,7 +2796,7 @@
     "partOfSpeech": "动、形、名",
     "homograph": null,
     "sourcePage": 112,
-    "translation": "амьдрах, амьд"
+    "translation": "амьд; амьдрах; ажил"
   },
   {
     "id": 1312,
@@ -2931,7 +2931,7 @@
     "partOfSpeech": "连",
     "homograph": null,
     "sourcePage": 113,
-    "translation": "ядаж л ... ч гэсэн"
+    "translation": "... байсан ч"
   },
   {
     "id": 1327,
@@ -2940,7 +2940,7 @@
     "partOfSpeech": "副、连",
     "homograph": null,
     "sourcePage": 113,
-    "translation": "аль хэдийн, ... ч ... ч"
+    "translation": "нэгэнт; ... ч бөгөөд ... ч"
   },
   {
     "id": 1328,
@@ -2967,7 +2967,7 @@
     "partOfSpeech": "连",
     "homograph": null,
     "sourcePage": 113,
-    "translation": "өөрөөр хэлбэл, ... болохоор"
+    "translation": "нэгэнт ... юм чинь"
   },
   {
     "id": 1331,
@@ -3075,7 +3075,7 @@
     "partOfSpeech": "动",
     "homograph": null,
     "sourcePage": 113,
-    "translation": "бензин нөхөх, шамдах, хичээх"
+    "translation": "шатахуун авах; хичээгээрэй, урагшаа"
   },
   {
     "id": 1343,
@@ -3102,7 +3102,7 @@
     "partOfSpeech": "形",
     "homograph": null,
     "sourcePage": 113,
-    "translation": "хуурамч, амралт"
+    "translation": "хуурамч; (jià) амралт, чөлөө"
   },
   {
     "id": 1346,
@@ -3192,7 +3192,7 @@
     "partOfSpeech": "名",
     "homograph": null,
     "sourcePage": 113,
-    "translation": "гол (том), Жян (овог)"
+    "translation": "их мөрөн; Жян (овог)"
   },
   {
     "id": 1356,
@@ -3201,7 +3201,7 @@
     "partOfSpeech": "介、副",
     "homograph": null,
     "sourcePage": 113,
-    "translation": "...х гэж байна, ирээдүйд"
+    "translation": "... болно (ирээдүй); ...-ийг (бичгийн хэл)"
   },
   {
     "id": 1357,
@@ -3255,7 +3255,7 @@
     "partOfSpeech": "动",
     "homograph": null,
     "sourcePage": 114,
-    "translation": "буух, унах"
+    "translation": "буух, буурах"
   },
   {
     "id": 1363,
@@ -3291,7 +3291,7 @@
     "partOfSpeech": "动",
     "homograph": null,
     "sourcePage": 114,
-    "translation": "хүйтрэх, температур буурах"
+    "translation": "агаарын температур буурах"
   },
   {
     "id": 1367,
@@ -3300,7 +3300,7 @@
     "partOfSpeech": "动、（名）",
     "homograph": null,
     "sourcePage": 114,
-    "translation": "өгөх, гардуулах, нөхөрлөх"
+    "translation": "өгөх, тушаах; нөхөрлөх"
   },
   {
     "id": 1368,
@@ -3309,7 +3309,7 @@
     "partOfSpeech": "形、名",
     "homograph": null,
     "sourcePage": 114,
-    "translation": "бахархал, бардам"
+    "translation": "бахархах; ихэмсэг"
   },
   {
     "id": 1369,
@@ -3327,7 +3327,7 @@
     "partOfSpeech": "动",
     "homograph": null,
     "sourcePage": 114,
-    "translation": "солилцох"
+    "translation": "санал солилцох, харилцах"
   },
   {
     "id": 1371,
@@ -3336,7 +3336,7 @@
     "partOfSpeech": "名",
     "homograph": null,
     "sourcePage": 114,
-    "translation": "хотын захын бүс"
+    "translation": "хотын захын хороолол"
   },
   {
     "id": 1372,
@@ -3498,7 +3498,7 @@
     "partOfSpeech": "副、连",
     "homograph": null,
     "sourcePage": 114,
-    "translation": "хэдийгээр, чөлөөтэй"
+    "translation": "хэдийгээр; санаа зоволтгүй"
   },
   {
     "id": 1390,
@@ -3579,7 +3579,7 @@
     "partOfSpeech": "动、名",
     "homograph": null,
     "sourcePage": 114,
-    "translation": "туршлага, туулах"
+    "translation": "туулж өнгөрүүлэх; туршлага"
   },
   {
     "id": 1399,
@@ -3588,7 +3588,7 @@
     "partOfSpeech": "名",
     "homograph": null,
     "sourcePage": 114,
-    "translation": "ур чадвар, туршлага"
+    "translation": "туршлага"
   },
   {
     "id": 1400,
@@ -3633,7 +3633,7 @@
     "partOfSpeech": "副",
     "homograph": null,
     "sourcePage": 115,
-    "translation": "гэнэтийн байдлаар, бүр"
+    "translation": "санаанд оромгүй, гайхалтай нь"
   },
   {
     "id": 1405,
@@ -3660,7 +3660,7 @@
     "partOfSpeech": "副、（名）",
     "homograph": null,
     "sourcePage": 115,
-    "translation": "эцэст нь, яг"
+    "translation": "чухам, ер нь"
   },
   {
     "id": 1408,
@@ -3669,7 +3669,7 @@
     "partOfSpeech": "助、副、连",
     "homograph": null,
     "sourcePage": 115,
-    "translation": "яг, мөн, зүгээр л"
+    "translation": "яг тэр, мөн л; зүгээр л"
   },
   {
     "id": 1409,
@@ -3768,7 +3768,7 @@
     "partOfSpeech": "",
     "homograph": null,
     "sourcePage": 115,
-    "translation": "онигоо хийх"
+    "translation": "тоглоом хийх, хошигнох"
   },
   {
     "id": 1420,
@@ -3840,7 +3840,7 @@
     "partOfSpeech": "动",
     "homograph": null,
     "sourcePage": 115,
-    "translation": "өө (санаа алдах дуу)"
+    "translation": "ай, ёо (харамсах аялга)"
   },
   {
     "id": 1428,
@@ -3885,7 +3885,7 @@
     "partOfSpeech": "形、动",
     "homograph": null,
     "sourcePage": 115,
-    "translation": "эелдэг, төлөв"
+    "translation": "эелдэг, төв даруу; ёсорхох"
   },
   {
     "id": 1433,
@@ -3939,7 +3939,7 @@
     "partOfSpeech": "动、副",
     "homograph": null,
     "sourcePage": 115,
-    "translation": "эмээж байна, магадгүй"
+    "translation": "... байх гэж эмээж байна, магадгүй"
   },
   {
     "id": 1439,
@@ -3966,7 +3966,7 @@
     "partOfSpeech": "形",
     "homograph": null,
     "sourcePage": 116,
-    "translation": "гашуун, зовлонтой"
+    "translation": "гашуун; зовлонтой, хэцүү"
   },
   {
     "id": 1442,
@@ -4002,7 +4002,7 @@
     "partOfSpeech": "形、（动）",
     "homograph": null,
     "sourcePage": 116,
-    "translation": "нойрмог, хэцүү"
+    "translation": "нойр хүрэх; бэрхшээлд орох"
   },
   {
     "id": 1446,
@@ -4074,7 +4074,7 @@
     "partOfSpeech": "动",
     "homograph": null,
     "sourcePage": 116,
-    "translation": "үрэх"
+    "translation": "үрэлгэн зарцуулах, дэмий үрэх"
   },
   {
     "id": 1454,
@@ -4092,7 +4092,7 @@
     "partOfSpeech": "名",
     "homograph": null,
     "sourcePage": 116,
-    "translation": "барс"
+    "translation": "бар"
   },
   {
     "id": 1456,
@@ -4128,7 +4128,7 @@
     "partOfSpeech": "形",
     "homograph": null,
     "sourcePage": 116,
-    "translation": "тайван"
+    "translation": "тайван, хүйтэн ухаантай"
   },
   {
     "id": 1460,
@@ -4155,7 +4155,7 @@
     "partOfSpeech": "名、形",
     "homograph": null,
     "sourcePage": 116,
-    "translation": "ёс зүй, соёлтой"
+    "translation": "эелдэг ёс; соёлтой"
   },
   {
     "id": 1463,
@@ -4218,7 +4218,7 @@
     "partOfSpeech": "介、（动、副）",
     "homograph": null,
     "sourcePage": 116,
-    "translation": "холбох, ч гэсэн"
+    "translation": "хүртэл, ч гэсэн; холбох"
   },
   {
     "id": 1470,
@@ -4245,7 +4245,7 @@
     "partOfSpeech": "动",
     "homograph": null,
     "sourcePage": 116,
-    "translation": "хэмжих"
+    "translation": "хэмжих; хэмжээ"
   },
   {
     "id": 1473,
@@ -4254,7 +4254,7 @@
     "partOfSpeech": "量",
     "homograph": 2,
     "sourcePage": 116,
-    "translation": "хоёр (тоо хэмжээний үг)"
+    "translation": "хоёр"
   },
   {
     "id": 1474,
@@ -4272,7 +4272,7 @@
     "partOfSpeech": "动、量",
     "homograph": null,
     "sourcePage": 116,
-    "translation": "жагсаах, эгнээ"
+    "translation": "эгнээ; жагсаах"
   },
   {
     "id": 1476,
@@ -4281,7 +4281,7 @@
     "partOfSpeech": "",
     "homograph": null,
     "sourcePage": 116,
-    "translation": "хасах хэм"
+    "translation": "тэгээс доош хэм"
   },
   {
     "id": 1477,
@@ -4353,7 +4353,7 @@
     "partOfSpeech": "形",
     "homograph": null,
     "sourcePage": 117,
-    "translation": "сайн, чөлөөтэй (хэл)"
+    "translation": "чөлөөтэй, урсгал (яриа)"
   },
   {
     "id": 1485,
@@ -4434,7 +4434,7 @@
     "partOfSpeech": "动",
     "homograph": null,
     "sourcePage": 117,
-    "translation": "орхигдох, мартах"
+    "translation": "унах; орхигдох"
   },
   {
     "id": 1494,
@@ -4452,7 +4452,7 @@
     "partOfSpeech": "名",
     "homograph": null,
     "sourcePage": 117,
-    "translation": "уураар чанасан талх"
+    "translation": "уурын боов"
   },
   {
     "id": 1496,
@@ -4497,7 +4497,7 @@
     "partOfSpeech": "形",
     "homograph": null,
     "sourcePage": 117,
-    "translation": "үзэсгэлэнтэй, сайхан, Америк"
+    "translation": "үзэсгэлэнтэй, сайхан; Америк"
   },
   {
     "id": 1501,
@@ -4533,7 +4533,7 @@
     "partOfSpeech": "名",
     "homograph": null,
     "sourcePage": 117,
-    "translation": "амттай хоол, сонгомол хоол"
+    "translation": "амтат хоол"
   },
   {
     "id": 1505,
@@ -4704,7 +4704,7 @@
     "partOfSpeech": "副",
     "homograph": null,
     "sourcePage": 118,
-    "translation": "гэж үү (эсэргүүцэх асуулт)"
+    "translation": "... гэж үү дээ (эсрэгээр асуух)"
   },
   {
     "id": 1524,
@@ -4722,7 +4722,7 @@
     "partOfSpeech": "形",
     "homograph": null,
     "sourcePage": 118,
-    "translation": "тавгүй, зовох"
+    "translation": "бие тавгүй, сэтгэл эвгүй"
   },
   {
     "id": 1526,
@@ -4803,7 +4803,7 @@
     "partOfSpeech": "叹",
     "homograph": null,
     "sourcePage": 118,
-    "translation": "аа, тийм (аялга)"
+    "translation": "аан, тийм"
   },
   {
     "id": 1535,
@@ -4875,7 +4875,7 @@
     "partOfSpeech": "动、名",
     "homograph": null,
     "sourcePage": 118,
-    "translation": "алгадах, зураг авах"
+    "translation": "алгадах, цохих; зураг авах"
   },
   {
     "id": 1543,
@@ -4893,7 +4893,7 @@
     "partOfSpeech": "名",
     "homograph": null,
     "sourcePage": 118,
-    "translation": "хөзөр, тоглоомын хавтан"
+    "translation": "хөзөр; брэнд; самбар"
   },
   {
     "id": 1545,
@@ -4983,7 +4983,7 @@
     "partOfSpeech": "名、量",
     "homograph": null,
     "sourcePage": 118,
-    "translation": "ширхэг (өгүүлэл, зохиол)"
+    "translation": "өгүүлэл тоолох үг"
   },
   {
     "id": 1555,
@@ -4992,7 +4992,7 @@
     "partOfSpeech": "名、量",
     "homograph": null,
     "sourcePage": 118,
-    "translation": "хэсэг, хальс"
+    "translation": "зүсэм, хавтгай хэсэг"
   },
   {
     "id": 1556,
@@ -5127,7 +5127,7 @@
     "partOfSpeech": "名、动",
     "homograph": null,
     "sourcePage": 119,
-    "translation": "хий, агаар, уур амьсгал"
+    "translation": "хий, агаар; уур хүрэх"
   },
   {
     "id": 1571,
@@ -5172,7 +5172,7 @@
     "partOfSpeech": "副",
     "homograph": null,
     "sourcePage": 119,
-    "translation": "заавал, ямар ч байсан"
+    "translation": "заавал; ерөөсөө (бүү)"
   },
   {
     "id": 1576,
@@ -5235,7 +5235,7 @@
     "partOfSpeech": "形",
     "homograph": null,
     "sourcePage": 119,
-    "translation": "гэнэт таарах, овсгоотой"
+    "translation": "аз таарах; уран, овсгоотой"
   },
   {
     "id": 1583,
@@ -5262,7 +5262,7 @@
     "partOfSpeech": "名",
     "homograph": null,
     "sourcePage": 119,
-    "translation": "хөгжим, сэнтүр"
+    "translation": "хөгжмийн зэмсэг (утсан, товчлуурт)"
   },
   {
     "id": 1586,
@@ -5325,7 +5325,7 @@
     "partOfSpeech": "名",
     "homograph": null,
     "sourcePage": 119,
-    "translation": "хөл бөмбөгийн хөгжөөн дэмжигч"
+    "translation": "бөмбөгийн хөгжөөн дэмжигч"
   },
   {
     "id": 1593,
@@ -5478,7 +5478,7 @@
     "partOfSpeech": "形、动、名",
     "homograph": null,
     "sourcePage": 120,
-    "translation": "ид шидтэй, хөл хөдөлгөөн ихтэй"
+    "translation": "хөл хөдөлгөөнтэй, хөгжөөнтэй"
   },
   {
     "id": 1610,
@@ -5523,7 +5523,7 @@
     "partOfSpeech": "名",
     "homograph": null,
     "sourcePage": 120,
-    "translation": "даалгавар"
+    "translation": "үүрэг даалгавар"
   },
   {
     "id": 1615,
@@ -5541,7 +5541,7 @@
     "partOfSpeech": "副",
     "homograph": null,
     "sourcePage": 120,
-    "translation": "хэвээр, мөн л"
+    "translation": "мөн л, хэвээр"
   },
   {
     "id": 1617,
@@ -5658,7 +5658,7 @@
     "partOfSpeech": "动",
     "homograph": null,
     "sourcePage": 120,
-    "translation": "зөвлөлдөх"
+    "translation": "зөвлөлдөх, ярилцаж тохирох"
   },
   {
     "id": 1630,
@@ -5685,7 +5685,7 @@
     "partOfSpeech": "动",
     "homograph": null,
     "sourcePage": 120,
-    "translation": "айлд очих, гэрт нь очих"
+    "translation": "гэрт нь очих"
   },
   {
     "id": 1633,
@@ -5757,7 +5757,7 @@
     "partOfSpeech": "量",
     "homograph": null,
     "sourcePage": 120,
-    "translation": "цельсийн градус"
+    "translation": "цельсийн хэм"
   },
   {
     "id": 1641,
@@ -5766,7 +5766,7 @@
     "partOfSpeech": "名、量",
     "homograph": null,
     "sourcePage": 121,
-    "translation": "бие; биеийн урт хэмжих нэгж"
+    "translation": "бие"
   },
   {
     "id": 1642,
@@ -5802,7 +5802,7 @@
     "partOfSpeech": "连",
     "homograph": null,
     "sourcePage": 121,
-    "translation": "бүр ч, ер нь"
+    "translation": "бүр ... хүртэл"
   },
   {
     "id": 1646,
@@ -5847,7 +5847,7 @@
     "partOfSpeech": "名",
     "homograph": 1,
     "sourcePage": 121,
-    "translation": "аймаг, хэмнэх"
+    "translation": "аймаг, муж; хэмнэх"
   },
   {
     "id": 1651,
@@ -5973,7 +5973,7 @@
     "partOfSpeech": "形、副",
     "homograph": null,
     "sourcePage": 121,
-    "translation": "үнэхээр"
+    "translation": "үнэхээр; чин үнэнч"
   },
   {
     "id": 1665,
@@ -5991,7 +5991,7 @@
     "partOfSpeech": "动",
     "homograph": null,
     "sourcePage": 121,
-    "translation": "болгох, хэрэглэх"
+    "translation": "...-эд хүргэх; хэрэглэх"
   },
   {
     "id": 1667,
@@ -6126,7 +6126,7 @@
     "partOfSpeech": "量",
     "homograph": null,
     "sourcePage": 122,
-    "translation": "толгой, тэргүүн, эхний"
+    "translation": "дуу, шүлэг тоолох үг; тэргүүн"
   },
   {
     "id": 1682,
@@ -6153,7 +6153,7 @@
     "partOfSpeech": "动",
     "homograph": null,
     "sourcePage": 122,
-    "translation": "тэвчихгүй"
+    "translation": "тэвчихийн аргагүй"
   },
   {
     "id": 1685,
@@ -6189,7 +6189,7 @@
     "partOfSpeech": "形",
     "homograph": null,
     "sourcePage": 122,
-    "translation": "боловсорсон, хуучин танил, болсон"
+    "translation": "болсон, боловсорсон; сайн мэддэг"
   },
   {
     "id": 1689,
@@ -6261,7 +6261,7 @@
     "partOfSpeech": "副",
     "homograph": null,
     "sourcePage": 122,
-    "translation": "замдаа"
+    "translation": "дашрамд"
   },
   {
     "id": 1697,
@@ -6270,7 +6270,7 @@
     "partOfSpeech": "形",
     "homograph": null,
     "sourcePage": 122,
-    "translation": "амжилттай, гацаагүй"
+    "translation": "саадгүй, амжилттай"
   },
   {
     "id": 1698,
@@ -6369,7 +6369,7 @@
     "partOfSpeech": "动、副",
     "homograph": null,
     "sourcePage": 122,
-    "translation": "тооцох"
+    "translation": "тоолох, тооцох; ... гэж үзэх"
   },
   {
     "id": 1709,
@@ -6423,7 +6423,7 @@
     "partOfSpeech": "量、（名）",
     "homograph": null,
     "sourcePage": 122,
-    "translation": "ширхэг (машин, тайз)"
+    "translation": "машин, техник тоолох үг; тавцан"
   },
   {
     "id": 1715,
@@ -6459,7 +6459,7 @@
     "partOfSpeech": "动",
     "homograph": null,
     "sourcePage": 122,
-    "translation": "тоглох (хөгжим), харвах"
+    "translation": "хөгжим тоглох; цохиж түлхэх"
   },
   {
     "id": 1719,
@@ -6495,7 +6495,7 @@
     "partOfSpeech": "量",
     "homograph": null,
     "sourcePage": 123,
-    "translation": "удаа (явах)"
+    "translation": "явалт тоолох үг"
   },
   {
     "id": 1723,
@@ -6684,7 +6684,7 @@
     "partOfSpeech": "动、形、（量）",
     "homograph": null,
     "sourcePage": 123,
-    "translation": "нэвтрэх, мэддэг"
+    "translation": "нэвтрэх; холбогдох"
   },
   {
     "id": 1744,
@@ -6693,7 +6693,7 @@
     "partOfSpeech": "动、介",
     "homograph": null,
     "sourcePage": 123,
-    "translation": "дамжуулан, давах"
+    "translation": "дамжуулан; давах, тэнцэх"
   },
   {
     "id": 1745,
@@ -6783,7 +6783,7 @@
     "partOfSpeech": "名、（形）",
     "homograph": null,
     "sourcePage": 123,
-    "translation": "шороо, уугуул"
+    "translation": "шороо; хөдөөний, хоцрогдсон"
   },
   {
     "id": 1755,
@@ -6846,7 +6846,7 @@
     "partOfSpeech": "名",
     "homograph": null,
     "sourcePage": 124,
-    "translation": "хүрэм, пальто"
+    "translation": "гадуур хувцас"
   },
   {
     "id": 1762,
@@ -6945,7 +6945,7 @@
     "partOfSpeech": "名",
     "homograph": null,
     "sourcePage": 124,
-    "translation": "амт; үнэр"
+    "translation": "амт, үнэр"
   },
   {
     "id": 1773,
@@ -6981,7 +6981,7 @@
     "partOfSpeech": "动",
     "homograph": null,
     "sourcePage": 124,
-    "translation": "үнэртэх, сонсох"
+    "translation": "үнэрлэх; сонсох"
   },
   {
     "id": 1777,
@@ -7269,7 +7269,7 @@
     "partOfSpeech": "动、形",
     "homograph": null,
     "sourcePage": 125,
-    "translation": "дуугарах"
+    "translation": "дуугарах; чанга дуутай"
   },
   {
     "id": 1809,
@@ -7287,7 +7287,7 @@
     "partOfSpeech": "量",
     "homograph": null,
     "sourcePage": 125,
-    "translation": "зүйл, төсөл"
+    "translation": "төрөл, ажил тоолох үг; зүйл"
   },
   {
     "id": 1811,
@@ -7377,7 +7377,7 @@
     "partOfSpeech": "形、动",
     "homograph": null,
     "sourcePage": 125,
-    "translation": "шаналах, ядрах"
+    "translation": "ядрах, зүдрэх; их хөдөлмөр орсон"
   },
   {
     "id": 1821,
@@ -7449,7 +7449,7 @@
     "partOfSpeech": "后缀",
     "homograph": null,
     "sourcePage": 125,
-    "translation": "шинж чанар, хүйс"
+    "translation": "шинж чанар; хүйс"
   },
   {
     "id": 1829,
@@ -7494,7 +7494,7 @@
     "partOfSpeech": "名",
     "homograph": null,
     "sourcePage": 125,
-    "translation": "баавгай (овог)"
+    "translation": "баавгай"
   },
   {
     "id": 1834,
@@ -7638,7 +7638,7 @@
     "partOfSpeech": "动",
     "homograph": null,
     "sourcePage": 126,
-    "translation": "тоглох, жүжиглэх"
+    "translation": "жүжиглэх, тоглох"
   },
   {
     "id": 1850,
@@ -7701,7 +7701,7 @@
     "partOfSpeech": "动",
     "homograph": null,
     "sourcePage": 126,
-    "translation": "дадуулах"
+    "translation": "дадал болгох, төлөвшүүлэх"
   },
   {
     "id": 1857,
@@ -7710,7 +7710,7 @@
     "partOfSpeech": "名",
     "homograph": null,
     "sourcePage": 126,
-    "translation": "дүр, харагдах байдал"
+    "translation": "дүр төрх, байдал"
   },
   {
     "id": 1858,
@@ -8097,7 +8097,7 @@
     "partOfSpeech": "名、形、副",
     "homograph": null,
     "sourcePage": 127,
-    "translation": "анх, ойлголоо"
+    "translation": "анх; тэгсэн чинь ... байжээ"
   },
   {
     "id": 1901,
@@ -8133,7 +8133,7 @@
     "partOfSpeech": "名",
     "homograph": null,
     "sourcePage": 127,
-    "translation": "захирал (институт, эмнэлэг), тэргүүн"
+    "translation": "захирал, эрхлэгч (эмнэлэг, дээд сургууль)"
   },
   {
     "id": 1905,
@@ -8151,7 +8151,7 @@
     "partOfSpeech": "动、副",
     "homograph": null,
     "sourcePage": 127,
-    "translation": "ойролцоогоор, гэрээ"
+    "translation": "болзох, товлох; ойролцоогоор"
   },
   {
     "id": 1907,
@@ -8232,7 +8232,7 @@
     "partOfSpeech": "动、连",
     "homograph": null,
     "sourcePage": 127,
-    "translation": "цаашилбал, дараа ярих"
+    "translation": "тэгээд ч; дараа ярья"
   },
   {
     "id": 1916,
@@ -8349,7 +8349,7 @@
     "partOfSpeech": "形",
     "homograph": null,
     "sourcePage": 128,
-    "translation": "бүтэн, цэгцтэй"
+    "translation": "бүтэн; цэгцлэх"
   },
   {
     "id": 1929,
@@ -8394,7 +8394,7 @@
     "partOfSpeech": "形、副",
     "homograph": null,
     "sourcePage": 128,
-    "translation": "яг таарах"
+    "translation": "яг таарсан, аятайхан"
   },
   {
     "id": 1934,
@@ -8439,7 +8439,7 @@
     "partOfSpeech": "助",
     "homograph": 1,
     "sourcePage": 128,
-    "translation": "-ын (бичгийн хэл)"
+    "translation": "...-ийн (бичгийн хэл)"
   },
   {
     "id": 1939,
@@ -8511,7 +8511,7 @@
     "partOfSpeech": "动、形",
     "homograph": null,
     "sourcePage": 128,
-    "translation": "үнэ цэнэ, үнэ цэнэтэй байх"
+    "translation": "үнэ цэнэтэй байх; үнэ"
   },
   {
     "id": 1947,
@@ -8520,7 +8520,7 @@
     "partOfSpeech": "动",
     "homograph": null,
     "sourcePage": 128,
-    "translation": "үнэ цэнэтэй"
+    "translation": "... хийх нь зүйтэй, үнэ цэнэтэй"
   },
   {
     "id": 1948,
@@ -8556,7 +8556,7 @@
     "partOfSpeech": "动",
     "homograph": null,
     "sourcePage": 128,
-    "translation": "заах"
+    "translation": "заах; хуруу"
   },
   {
     "id": 1952,
@@ -8574,7 +8574,7 @@
     "partOfSpeech": "副",
     "homograph": null,
     "sourcePage": 128,
-    "translation": "аргагүй, зөвхөн"
+    "translation": "аргагүйн эрхэнд"
   },
   {
     "id": 1954,
@@ -8610,7 +8610,7 @@
     "partOfSpeech": "名",
     "homograph": null,
     "sourcePage": 128,
-    "translation": "өдрийн хоол, хятад хоол"
+    "translation": "хятад хоол; өдрийн хоол"
   },
   {
     "id": 1958,
@@ -8727,7 +8727,7 @@
     "partOfSpeech": "动",
     "homograph": null,
     "sourcePage": 129,
-    "translation": "эргэх, шилжүүлэх"
+    "translation": "эргэх; шилжүүлэх"
   },
   {
     "id": 1971,
@@ -8745,7 +8745,7 @@
     "partOfSpeech": "动",
     "homograph": 1,
     "sourcePage": 129,
-    "translation": "дамжин нисэх; эргэлтийн боломж"
+    "translation": "дамжин нисэх; нөхцөл эргэх боломж"
   },
   {
     "id": 1973,
@@ -8763,7 +8763,7 @@
     "partOfSpeech": "动",
     "homograph": null,
     "sourcePage": 129,
-    "translation": "ачих, дүүргэх"
+    "translation": "ачих, хийх; дүр үзүүлэх"
   },
   {
     "id": 1975,
@@ -8772,7 +8772,7 @@
     "partOfSpeech": "形、（副）",
     "homograph": null,
     "sourcePage": 129,
-    "translation": "зөвшөөрөх, нарийн"
+    "translation": "зөвшөөрөх; үнэн зөв"
   },
   {
     "id": 1976,
@@ -8817,7 +8817,7 @@
     "partOfSpeech": "介",
     "homograph": null,
     "sourcePage": 129,
-    "translation": "өөрөө, -аас (эхлэн)"
+    "translation": "өөрөө; ...-аас хойш"
   },
   {
     "id": 1981,
@@ -8862,7 +8862,7 @@
     "partOfSpeech": "动、名",
     "homograph": null,
     "sourcePage": 129,
-    "translation": "дүгнэх"
+    "translation": "дүгнэх; дүгнэлт"
   },
   {
     "id": 1986,
@@ -8907,7 +8907,7 @@
     "partOfSpeech": "名、（动）",
     "homograph": null,
     "sourcePage": 129,
-    "translation": "зүүн баруун, орчим, нөлөөлөх"
+    "translation": "орчим; зүүн баруун"
   },
   {
     "id": 1991,
@@ -8916,7 +8916,7 @@
     "partOfSpeech": "名、量",
     "homograph": null,
     "sourcePage": 129,
-    "translation": "ширхэг (уул, барилга)"
+    "translation": "уул, барилга тоолох үг"
   },
   {
     "id": 1992,
@@ -8961,7 +8961,7 @@
     "partOfSpeech": "动、介",
     "homograph": 1,
     "sourcePage": 129,
-    "translation": "хийсэн үйлдэл, -ын хувьд"
+    "translation": "...-ийн хувьд; үйлдэл"
   },
   {
     "id": 1997,
