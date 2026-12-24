@@ -1,7 +1,5 @@
 name: SW version check
 on:
-  pull_request:
-    paths: ['index.html', 'css/**', 'js/**', 'data/*.json', 'manifest.json', 'sw.js']
   push:
     branches-ignore: [main]
     paths: ['index.html', 'css/**', 'js/**', 'manifest.json', 'sw.js']

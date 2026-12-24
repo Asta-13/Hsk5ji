@@ -121,3 +121,31 @@ body{background:radial-gradient(ellipse at 0 0,rgba(224,72,58,.10),transparent 3
 @keyframes ludo-item-float{0%,100%{opacity:.88}50%{opacity:1;filter:drop-shadow(0 0 8px #fbbf24dd)}}
 @keyframes ludo-turn-glow{0%,100%{transform:scale(1);opacity:.22}50%{transform:scale(1.025);opacity:.62}}
 @media(prefers-reduced-motion:reduce){.boardwrap #items g,.chip.on:after{animation:none!important}}
+
+/* Desktop Ludo + study rail: keep the board dominant while vocabulary stays visible. */
+.ludo-layout{width:min(100%,1220px);max-width:1220px;margin:0 auto;display:grid;grid-template-columns:minmax(0,1fr) 310px;align-items:start;gap:18px}
+.ludo-main{min-width:0;display:flex;flex-direction:column;gap:12px}
+.ludo-main>.app{max-width:none;width:100%}
+.ludo-nav{display:flex;justify-content:space-between;align-items:center;gap:12px}
+.ludo-nav a:last-child{font-size:.8rem;color:var(--muted);text-decoration:none;font-weight:800}
+.ludo-nav .back{display:inline-flex;align-items:center;min-height:42px;padding:8px 13px;border:1px solid var(--line);border-radius:12px;background:var(--surface);text-decoration:none;font-size:.84rem;font-weight:800}
+.ludo-study{position:sticky;top:14px;min-width:0;padding:14px;border:1px solid var(--line);border-radius:20px;background:linear-gradient(160deg,var(--surface),color-mix(in srgb,var(--surface) 88%,#818cf8));box-shadow:0 12px 30px #02061735}
+.ludo-study .study-head{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:12px}
+.ludo-study .study-head span{font-weight:900}.ludo-study .study-head small{color:var(--muted);font-size:.72rem}
+.ludo-study #gameReview{max-width:none;margin:0;padding:0}
+.ludo-study .review-card{padding:12px;border-radius:14px;gap:10px}
+.ludo-study .review-lv{gap:3px}.ludo-study .review-lv button{min-height:32px;padding:4px 7px;font-size:.68rem}
+.ludo-study .review-question{padding:7px 4px 2px}.ludo-study .review-hanzi{font-size:2.5rem}
+.ludo-study .review-choices{grid-template-columns:1fr}.ludo-study .review-choices button{min-height:40px;font-size:.8rem}
+.ludo-study .study-phrases{margin-top:12px;padding:12px;border:1px solid var(--line);border-radius:14px;background:#ffffff08}
+.ludo-study .study-phrases b{font-size:.82rem}.ludo-study .study-phrases p{font-size:1.15rem;font-weight:900;color:var(--ink);margin:7px 0 2px}.ludo-study .study-phrases small{color:var(--muted);font-size:.72rem}
+#app{min-width:0}
+@media(max-width:850px){.ludo-layout{grid-template-columns:minmax(0,1fr);max-width:720px}.ludo-study{position:static}.ludo-study .review-choices{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+.ludo-reactions{display:flex;justify-content:center;gap:6px;flex-wrap:wrap;margin:8px 0}
+.ludo-reactions button{min-height:36px;padding:6px 10px;border:1px solid var(--line);border-radius:99px;background:var(--surface);color:var(--ink);font-size:.72rem}
+.ludo-reactions button:hover{border-color:var(--accent);transform:translateY(-2px)}
+
+/* Desktop Ludo should read as a compact tabletop, not a full-width billboard. */
+@media(min-width:900px){.app{max-width:430px;gap:12px}.boardwrap{max-width:430px;margin-inline:auto;padding:7px}.card{padding:13px;gap:10px}h1{font-size:26px}.die{width:48px;height:48px}.bar>button{padding:14px 12px}}
+@media(min-width:1400px){.app{max-width:410px}.boardwrap{max-width:410px}}
