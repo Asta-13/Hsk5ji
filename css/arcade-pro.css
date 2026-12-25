@@ -1,0 +1,59 @@
+/* Arcade polish: hub tiles, collapsible study corner, phone-friendly match view. */
+.games-hero{padding:22px 20px!important}
+.games-hero h1{margin:4px 0 8px}
+.games-hero p{margin:0}
+.games-grid{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:12px}
+@media(min-width:760px){.games-grid{grid-template-columns:repeat(3,minmax(0,1fr))!important}}
+.games-grid .g-card{--tile-a:#3b82f6;--tile-b:#1e3a8a;padding:10px!important;gap:8px;min-height:0!important}
+.games-grid .g-card:before{display:none}
+.games-grid .g-card-top{display:block!important;margin:0}
+.games-grid .g-card-icon{display:flex!important;align-items:center;justify-content:center;width:100%!important;height:auto!important;aspect-ratio:16/11;border-radius:12px;font:800 clamp(2.6rem,13vw,3.6rem)/1 "Noto Serif SC","Songti SC",serif!important;color:#fff!important;background:radial-gradient(circle at 30% 20%,#ffffff38,transparent 55%),linear-gradient(150deg,var(--tile-a),var(--tile-b))!important;box-shadow:inset 0 -18px 30px #00000033;text-shadow:0 3px 10px #0006}
+.games-grid .g-card-tag{display:inline-block;margin-top:8px;font-size:.6rem!important;padding:3px 7px!important}
+.games-grid .g-card>b{font-size:.95rem!important;line-height:1.3;margin:0}
+.games-grid .g-card>small{font-size:.74rem!important;line-height:1.45;margin:0;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.games-grid .g-card-cta{margin-top:auto!important;display:flex;justify-content:space-between;font-size:.8rem}
+.games-grid .g-card-chess{--tile-a:#6366f1;--tile-b:#1e1b4b}
+.games-grid .g-card-ludo{--tile-a:#f97316;--tile-b:#9f1239}
+.games-grid .g-card-chinese{--tile-a:#10b981;--tile-b:#064e3b}
+.games-grid .g-card-guandan{--tile-a:#db2777;--tile-b:#4c1d95}
+.games-grid .g-card-merge{--tile-a:#0ea5e9;--tile-b:#134e4a}
+.games-grid .g-card-mini{--tile-a:#f59e0b;--tile-b:#7c2d12}
+.games-grid [hidden]{display:none!important}
+
+details.study-fold>summary{list-style:none;cursor:pointer;min-height:44px;align-items:center}
+details.study-fold>summary::-webkit-details-marker{display:none}
+details.study-fold>summary::after{content:"▾";margin-left:10px;transition:transform .2s}
+details.study-fold[open]>summary::after{transform:rotate(180deg)}
+details.study-fold>summary small{margin-left:auto}
+
+.cbg-main:has(.mj-game-top,.gd-topline) .cbg-hero{display:none}
+@media(max-width:560px){
+  .mj-opponents,.gd-seats{grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:6px}
+  .mj-seat,.gd-seat{padding:7px!important}
+  .mj-backtiles,.gd-back{max-height:14px;overflow:hidden}
+  .gd-table-center{min-height:0;margin:10px 0;padding:12px 8px}
+}
+.ludo-main [class*="react"]{flex-wrap:nowrap;overflow-x:auto;justify-content:safe center;scrollbar-width:none}
+.ludo-main [class*="react"]>*{flex:0 0 auto}
+@media(max-width:560px){.mj-hand{flex-wrap:wrap!important;justify-content:center;overflow:visible!important}}
+.howto{margin:12px 0;padding:0 14px;border:1px solid var(--line,#ffffff22);border-radius:14px;font-size:.85rem}
+.howto summary{min-height:46px;display:flex;align-items:center;cursor:pointer;font-weight:800}
+.howto ol{margin:0 0 12px;padding-left:20px;line-height:1.6}
+.mj-easy{display:flex!important;align-items:center;gap:9px;margin:10px 0;font-size:.82rem}
+.mj-easy input{width:20px!important;height:20px;flex:none;margin:0}
+.mj-progress{margin:10px 0 0;padding:10px;text-align:center;font-weight:800;border-radius:12px;background:#facc1522;border:1px solid #facc1555;color:#fde68a}
+
+.arcade-win{position:fixed;inset:0;z-index:9999;display:grid;place-items:center;padding:20px;background:#04110ccc;overflow:hidden}
+.arcade-win-card{position:relative;width:min(320px,100%);padding:26px 20px;border-radius:22px;border:1px solid #f5d67a66;background:#10281f;color:#fff;text-align:center;box-shadow:0 20px 60px #0009;animation:arcade-pop .35s ease-out}
+.arcade-win-cup{font-size:3.4rem}.arcade-win-card h2{margin:6px 0;color:#f5d67a}.arcade-win-card p{margin:0 0 16px;line-height:1.5}
+.arcade-win-card button{min-height:44px;padding:0 24px;border:0;border-radius:12px;background:#f5d67a;color:#14231c;font-weight:800;cursor:pointer}
+.arcade-confetti{position:absolute;inset:0;pointer-events:none}
+.arcade-confetti i{position:absolute;top:-16px;left:var(--x);width:8px;height:14px;border-radius:2px;background:hsl(var(--h) 85% 62%);animation:arcade-fall 2.4s var(--d) ease-in forwards}
+@keyframes arcade-fall{to{transform:translateY(105vh) rotate(540deg)}}
+@keyframes arcade-pop{from{transform:scale(.7);opacity:0}to{transform:none;opacity:1}}
+@media (prefers-reduced-motion:reduce){.arcade-confetti{display:none}.arcade-win-card{animation:none}}
+.mj-hand-fold{margin:10px 0 12px}
+.mj-hand-fold>summary{min-height:44px;display:flex;align-items:center;justify-content:space-between;gap:8px;padding:0 12px;border:1px solid #ffffff22;border-radius:13px;background:#ffffff09;cursor:pointer;font-weight:700}
+.mj-hand-fold .mj-hand-tools{margin:8px 0 0}
+.mj-discard-btn{width:100%;min-height:48px;margin:8px 0 0;border:0;border-radius:13px;background:#f5d67a;color:#14231c;font-weight:800;cursor:pointer}
+.mj-discard-btn:disabled{opacity:.4;cursor:default}
