@@ -1,6 +1,70 @@
 {
   "items": [
     {
+      "id": "workflow-2026-12-26-words5-0110",
+      "kind": "video",
+      "level": 4,
+      "title": "📚 Өнөөдрийн хэрэгтэй үгс · HSK 4 · 110/200",
+      "titleZh": "汉字老师 · HSK 视频课",
+      "srcType": "file",
+      "src": "https://raw.githubusercontent.com/Asta-13/Hsk5ji/reels/days/2026-12-26/words5-0110.mp4",
+      "lines": [
+        {
+          "zh": "充分",
+          "mn": "хангалттай; бүрэн",
+          "pinyin": "chōng fèn"
+        },
+        {
+          "zh": "抽",
+          "mn": "сугалах; татах; сорох",
+          "pinyin": "chōu"
+        },
+        {
+          "zh": "抽奖",
+          "mn": "сугалаа явуулах; хонжвор сугалах",
+          "pinyin": "chōu jiǎng"
+        },
+        {
+          "zh": "词汇",
+          "mn": "үгсийн сан, үгийн бүрдэл",
+          "pinyin": "cí huì"
+        },
+        {
+          "zh": "此外",
+          "mn": "үүнээс гадна",
+          "pinyin": "cǐ wài"
+        },
+        {
+          "zh": "从此",
+          "mn": "түүнээс хойш",
+          "pinyin": "cóng cǐ"
+        },
+        {
+          "zh": "促使",
+          "mn": "хүргэх, түлхэц өгөх",
+          "pinyin": "cù shǐ"
+        },
+        {
+          "zh": "答案",
+          "mn": "хариулт",
+          "pinyin": "dá àn"
+        },
+        {
+          "zh": "打针",
+          "mn": "тариа хийх",
+          "pinyin": "dǎ zhēn"
+        },
+        {
+          "zh": "大多",
+          "mn": "ихэнх нь, дийлэнх",
+          "pinyin": "dà duō"
+        }
+      ],
+      "auto": false,
+      "workflow": true,
+      "createdAt": "2026-12-26"
+    },
+    {
       "id": "workflow-2026-12-26-words5-0109",
       "kind": "video",
       "level": 4,
@@ -60,6 +124,19 @@
           "pinyin": "chōng diàn"
         }
       ],
+      "auto": false,
+      "workflow": true,
+      "createdAt": "2026-12-26"
+    },
+    {
+      "id": "workflow-2026-12-26-scene-0026",
+      "kind": "video",
+      "level": 3,
+      "title": "Ярианы дасгал · 🎬 手机不见了 — Утас алга боллоо",
+      "titleZh": "汉字老师 · HSK 视频课",
+      "srcType": "file",
+      "src": "https://raw.githubusercontent.com/Asta-13/Hsk5ji/reels/days/2026-12-26/scene-0026.mp4",
+      "lines": [],
       "auto": false,
       "workflow": true,
       "createdAt": "2026-12-26"
@@ -731,5 +808,5 @@
       "createdAt": "2026-12-24"
     }
   ],
-  "updated_at": "2026-12-25T16:30:31.055423+00:00"
+  "updated_at": "2026-12-25T19:52:14.010814+00:00"
 }
