@@ -1,6 +1,70 @@
 {
   "items": [
     {
+      "id": "workflow-2026-12-26-words5-0111",
+      "kind": "video",
+      "level": 4,
+      "title": "📚 Өнөөдрийн хэрэгтэй үгс · HSK 4 · 111/200",
+      "titleZh": "汉字老师 · HSK 视频课",
+      "srcType": "file",
+      "src": "https://raw.githubusercontent.com/Asta-13/Hsk5ji/reels/days/2026-12-26/words5-0111.mp4",
+      "lines": [
+        {
+          "zh": "大会",
+          "mn": "их хурал, чуулган",
+          "pinyin": "dà huì"
+        },
+        {
+          "zh": "大妈",
+          "mn": "ахимаг насны эмэгтэй; авга эгч",
+          "pinyin": "dà mā"
+        },
+        {
+          "zh": "待遇",
+          "mn": "хангамж, нөхцөл; харьцаа",
+          "pinyin": "dài yù"
+        },
+        {
+          "zh": "单纯",
+          "mn": "энгийн, гэнэн",
+          "pinyin": "dān chún"
+        },
+        {
+          "zh": "担保",
+          "mn": "баталгаа гаргах",
+          "pinyin": "dān bǎo"
+        },
+        {
+          "zh": "导致",
+          "mn": "шалтгаалах, хүргэх, бий болгох",
+          "pinyin": "dǎo zhì"
+        },
+        {
+          "zh": "地位",
+          "mn": "байр суурь, статус",
+          "pinyin": "dì wèi"
+        },
+        {
+          "zh": "地址",
+          "mn": "хаяг",
+          "pinyin": "dì zhǐ"
+        },
+        {
+          "zh": "登记",
+          "mn": "бүртгүүлэх, бүртгэх",
+          "pinyin": "dēng jì"
+        },
+        {
+          "zh": "登山",
+          "mn": "уул авирах",
+          "pinyin": "dēng shān"
+        }
+      ],
+      "auto": false,
+      "workflow": true,
+      "createdAt": "2026-12-26"
+    },
+    {
       "id": "workflow-2026-12-26-words5-0110",
       "kind": "video",
       "level": 4,
@@ -808,5 +872,5 @@
       "createdAt": "2026-12-24"
     }
   ],
-  "updated_at": "2026-12-25T19:52:14.010814+00:00"
+  "updated_at": "2026-12-25T22:58:17.175341+00:00"
 }
