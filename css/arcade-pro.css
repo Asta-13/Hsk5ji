@@ -42,3 +42,18 @@ details.study-fold>summary small{margin-left:auto}
 .mj-easy{display:flex!important;align-items:center;gap:9px;margin:10px 0;font-size:.82rem}
 .mj-easy input{width:20px!important;height:20px;flex:none;margin:0}
 .mj-progress{margin:10px 0 0;padding:10px;text-align:center;font-weight:800;border-radius:12px;background:#facc1522;border:1px solid #facc1555;color:#fde68a}
+
+.arcade-win{position:fixed;inset:0;z-index:9999;display:grid;place-items:center;padding:20px;background:#04110ccc;overflow:hidden}
+.arcade-win-card{position:relative;width:min(320px,100%);padding:26px 20px;border-radius:22px;border:1px solid #f5d67a66;background:#10281f;color:#fff;text-align:center;box-shadow:0 20px 60px #0009;animation:arcade-pop .35s ease-out}
+.arcade-win-cup{font-size:3.4rem}.arcade-win-card h2{margin:6px 0;color:#f5d67a}.arcade-win-card p{margin:0 0 16px;line-height:1.5}
+.arcade-win-card button{min-height:44px;padding:0 24px;border:0;border-radius:12px;background:#f5d67a;color:#14231c;font-weight:800;cursor:pointer}
+.arcade-confetti{position:absolute;inset:0;pointer-events:none}
+.arcade-confetti i{position:absolute;top:-16px;left:var(--x);width:8px;height:14px;border-radius:2px;background:hsl(var(--h) 85% 62%);animation:arcade-fall 2.4s var(--d) ease-in forwards}
+@keyframes arcade-fall{to{transform:translateY(105vh) rotate(540deg)}}
+@keyframes arcade-pop{from{transform:scale(.7);opacity:0}to{transform:none;opacity:1}}
+@media (prefers-reduced-motion:reduce){.arcade-confetti{display:none}.arcade-win-card{animation:none}}
+.mj-hand-fold{margin:10px 0 12px}
+.mj-hand-fold>summary{min-height:44px;display:flex;align-items:center;justify-content:space-between;gap:8px;padding:0 12px;border:1px solid #ffffff22;border-radius:13px;background:#ffffff09;cursor:pointer;font-weight:700}
+.mj-hand-fold .mj-hand-tools{margin:8px 0 0}
+.mj-discard-btn{width:100%;min-height:48px;margin:8px 0 0;border:0;border-radius:13px;background:#f5d67a;color:#14231c;font-weight:800;cursor:pointer}
+.mj-discard-btn:disabled{opacity:.4;cursor:default}
