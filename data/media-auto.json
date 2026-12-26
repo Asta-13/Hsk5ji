@@ -1,6 +1,70 @@
 {
   "items": [
     {
+      "id": "workflow-2026-12-27-words5-0116",
+      "kind": "video",
+      "level": 4,
+      "title": "📚 Өнөөдрийн хэрэгтэй үгс · HSK 4 · 116/200",
+      "titleZh": "汉字老师 · HSK 视频课",
+      "srcType": "file",
+      "src": "https://raw.githubusercontent.com/Asta-13/Hsk5ji/reels/days/2026-12-27/words5-0116.mp4",
+      "lines": [
+        {
+          "zh": "含有",
+          "mn": "агуулах",
+          "pinyin": "hán yǒu"
+        },
+        {
+          "zh": "好友",
+          "mn": "дотны найз",
+          "pinyin": "hǎo yǒu"
+        },
+        {
+          "zh": "呼吸",
+          "mn": "амьсгалах",
+          "pinyin": "hū xī"
+        },
+        {
+          "zh": "忽视",
+          "mn": "анхаарахгүй, үл тоох",
+          "pinyin": "hū shì"
+        },
+        {
+          "zh": "怀疑",
+          "mn": "эргэлзэх",
+          "pinyin": "huái yí"
+        },
+        {
+          "zh": "黄瓜",
+          "mn": "өргөст хэмх",
+          "pinyin": "huáng guā"
+        },
+        {
+          "zh": "伙伴",
+          "mn": "хамтрагч",
+          "pinyin": "huǒ bàn"
+        },
+        {
+          "zh": "或许",
+          "mn": "магадгүй",
+          "pinyin": "huò xǔ"
+        },
+        {
+          "zh": "获",
+          "mn": "олж авах, барьж авах",
+          "pinyin": "huò"
+        },
+        {
+          "zh": "机遇",
+          "mn": "боломж, завшаан",
+          "pinyin": "jī yù"
+        }
+      ],
+      "auto": false,
+      "workflow": true,
+      "createdAt": "2026-12-27"
+    },
+    {
       "id": "workflow-2026-12-27-words5-0115",
       "kind": "video",
       "level": 4,
@@ -808,5 +872,5 @@
       "createdAt": "2026-12-25"
     }
   ],
-  "updated_at": "2026-12-26T19:55:41.002992+00:00"
+  "updated_at": "2026-12-26T23:29:06.931006+00:00"
 }
