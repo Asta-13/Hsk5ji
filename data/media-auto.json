@@ -1,6 +1,70 @@
 {
   "items": [
     {
+      "id": "workflow-2026-12-27-words5-0115",
+      "kind": "video",
+      "level": 4,
+      "title": "📚 Өнөөдрийн хэрэгтэй үгс · HSK 4 · 115/200",
+      "titleZh": "汉字老师 · HSK 视频课",
+      "srcType": "file",
+      "src": "https://raw.githubusercontent.com/Asta-13/Hsk5ji/reels/days/2026-12-27/words5-0115.mp4",
+      "lines": [
+        {
+          "zh": "公元",
+          "mn": "нийтийн тооллын",
+          "pinyin": "gōng yuán"
+        },
+        {
+          "zh": "共",
+          "mn": "нийт, хамтдаа",
+          "pinyin": "gòng"
+        },
+        {
+          "zh": "关闭",
+          "mn": "хаах",
+          "pinyin": "guān bì"
+        },
+        {
+          "zh": "逛",
+          "mn": "зугаалах, дэлгүүр хэсэх",
+          "pinyin": "guàng"
+        },
+        {
+          "zh": "归",
+          "mn": "буцах, харьяалагдах",
+          "pinyin": "guī"
+        },
+        {
+          "zh": "规律",
+          "mn": "хууль, зүй тогтол",
+          "pinyin": "guī lǜ"
+        },
+        {
+          "zh": "规则",
+          "mn": "дүрэм",
+          "pinyin": "guī zé"
+        },
+        {
+          "zh": "果实",
+          "mn": "жимс",
+          "pinyin": "guǒ shí"
+        },
+        {
+          "zh": "海水",
+          "mn": "далайн ус",
+          "pinyin": "hǎi shuǐ"
+        },
+        {
+          "zh": "含",
+          "mn": "аманд барих, агуулах",
+          "pinyin": "hán"
+        }
+      ],
+      "auto": false,
+      "workflow": true,
+      "createdAt": "2026-12-27"
+    },
+    {
       "id": "workflow-2026-12-27-words5-0114",
       "kind": "video",
       "level": 4,
@@ -744,5 +808,5 @@
       "createdAt": "2026-12-25"
     }
   ],
-  "updated_at": "2026-12-26T16:31:20.015320+00:00"
+  "updated_at": "2026-12-26T19:55:41.002992+00:00"
 }
