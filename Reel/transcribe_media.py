@@ -88,7 +88,7 @@ def main():
         todo.append((f, rel, fid))
     keep = {fid for _, _, fid in todo}
     r2_base = os.environ.get('R2_PUBLIC_URL', 'https://pub-1ae429bce1a042c0bd81524ad2671773.r2.dev').rstrip('/')
-    items = {k: v for k, v in old.items() if k in keep or (v.get('srcType') == 'file' and str(v.get('src', '')).startswith(r2_base + '/media/'))}  # R2-д шилжсэн media-ийн хадмалыг local файл устсан ч хадгална
+    items = {k: v for k, v in old.items() if not k.startswith('a_') or k in keep or (v.get('srcType') == 'file' and str(v.get('src', '')).startswith(r2_base + '/media/'))}  # R2-д шилжсэн media-ийн хадмал болон бусад workflow-ийн (a_ биш id) бичлэгийг хадгална
     need = [t for t in todo if t[2] not in items]
     if not need:
         print('Шинэ файл алга.'); json.dump({'items': list(items.values())}, open(OUT, 'w', encoding='utf8'), ensure_ascii=False, indent=1); return
