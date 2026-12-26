@@ -1,0 +1,51 @@
+name: Post mushroom series to Instagram
+
+# Өдөр бүр 20:00 (Улаанбаатар) цагт нийтлээгүй хамгийн эхний ангийг нийтэлнэ. Бүгд орсон бол юу ч хийхгүй.
+# Зогсоох: GitHub → Actions → энэ workflow → ⋯ → Disable workflow.
+on:
+  schedule:
+    - cron: '0 12 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: mogu-instagram
+
+jobs:
+  post:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+        with:
+          ref: main
+      - name: Install ffmpeg
+        run: sudo apt-get update -qq && sudo apt-get install -y -qq --no-install-recommends ffmpeg
+      - name: Post next episode
+        env:
+          IG_ACCESS_TOKEN: ${{ secrets.IG_ACCESS_TOKEN }}
+          IG_USER_ID: ${{ secrets.IG_USER_ID }}
+        run: |
+          set -euo pipefail
+          : "${IG_ACCESS_TOKEN:?IG_ACCESS_TOKEN secret алга}"
+          : "${IG_USER_ID:?IG_USER_ID secret алга}"
+          STATE=data/mogu-posted.json
+          mkdir ig-out
+          if [ -f "$STATE" ]; then cp "$STATE" ig-out/ig-posted.json; else echo '{}' > ig-out/ig-posted.json; fi
+          EP=""
+          for n in $(ls Reel/mogu/caption-*.txt | sed -E 's/.*caption-([0-9]+)\.txt/\1/' | sort -n); do
+            if ! grep -q "\"story-mogu-$n.mp4\"" ig-out/ig-posted.json; then EP=$n; break; fi
+          done
+          if [ -z "$EP" ]; then echo "Бүх анги нийтлэгдсэн"; exit 0; fi
+          cp "video/mogu-$EP.mp4" "ig-out/story-mogu-$EP.mp4"
+          cp "Reel/mogu/caption-$EP.txt" "ig-out/story-mogu-$EP.txt"
+          python Reel/post_instagram.py ig-out
+          cp ig-out/ig-posted.json "$STATE"
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add "$STATE"
+          git commit -m "chore: mushroom episode $EP posted to Instagram"
+          git pull --rebase origin main
+          git push origin HEAD:main
