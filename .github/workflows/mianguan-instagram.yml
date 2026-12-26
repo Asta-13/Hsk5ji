@@ -1,0 +1,36 @@
+name: Post Mianguan episode to Instagram
+
+# Гараар: GitHub → Actions → энэ workflow → Run workflow → ангиа сонгоно.
+on:
+  workflow_dispatch:
+    inputs:
+      episode:
+        description: 'Анги'
+        type: choice
+        options: ['1', '2', '3', '4']
+        required: true
+
+permissions:
+  contents: read
+
+jobs:
+  post:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+      - name: Install ffmpeg
+        run: sudo apt-get update -qq && sudo apt-get install -y -qq --no-install-recommends ffmpeg
+      - name: Post
+        env:
+          IG_ACCESS_TOKEN: ${{ secrets.IG_ACCESS_TOKEN }}
+          IG_USER_ID: ${{ secrets.IG_USER_ID }}
+          EP: ${{ inputs.episode }}
+        run: |
+          set -euo pipefail
+          : "${IG_ACCESS_TOKEN:?IG_ACCESS_TOKEN secret алга}"
+          : "${IG_USER_ID:?IG_USER_ID secret алга}"
+          mkdir ig-out
+          cp "video/mianguan-$EP.mp4" "ig-out/story-mianguan-$EP.mp4"
+          cp "Reel/mianguan/caption-$EP.txt" "ig-out/story-mianguan-$EP.txt"
+          python Reel/post_instagram.py ig-out
