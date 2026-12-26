@@ -4,7 +4,8 @@ name: Post animated series to Instagram
 # Зогсоох: GitHub → Actions → энэ workflow → ⋯ → Disable workflow.
 on:
   schedule:
-    - cron: '0 12 * * *'
+    # GitHub cron заримдаа алгасдаг тул 20–23 цагт давтан оролдоно; өдөрт нэг л анги орно.
+    - cron: '7 12-15 * * *'
   workflow_dispatch:
 
 permissions:
@@ -32,6 +33,9 @@ jobs:
           : "${IG_ACCESS_TOKEN:?IG_ACCESS_TOKEN secret алга}"
           : "${IG_USER_ID:?IG_USER_ID secret алга}"
           STATE=data/mogu-posted.json
+          DAY_FILE=data/mogu-last-day.txt
+          TODAY=$(TZ=Asia/Ulaanbaatar date +%F)
+          if [ "$GITHUB_EVENT_NAME" = schedule ] && [ "$(cat "$DAY_FILE" 2>/dev/null)" = "$TODAY" ]; then echo "Өнөөдрийн анги орсон"; exit 0; fi
           mkdir ig-out
           if [ -f "$STATE" ]; then cp "$STATE" ig-out/ig-posted.json; else echo '{}' > ig-out/ig-posted.json; fi
           SERIES=""; EP=""
@@ -48,6 +52,7 @@ jobs:
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add "$STATE"
+          if [ "$GITHUB_EVENT_NAME" = schedule ]; then echo "$TODAY" > "$DAY_FILE"; git add "$DAY_FILE"; fi
           git commit -m "chore: $SERIES episode $EP posted to Instagram"
           git pull --rebase origin main
           git push origin HEAD:main
