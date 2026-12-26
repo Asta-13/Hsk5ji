@@ -281,6 +281,84 @@ def scene2(shot,t,p,m,mouth,ep,idx):
 
 NAME.update({"S":("系统",(130,240,255)),"K":("骷髅",(150,255,180)),"C":("厨师",(255,160,120))})
 
+# ---------- 5–7-р ангийн зургууд ----------
+def recept(mouth):
+    s='<path d="M90 900 Q130 560 350 540 Q570 560 610 900Z" fill="#2f7d6d" stroke="#14241f" stroke-width="10"/><path d="M160 320 Q140 90 350 90 Q560 90 540 320 L590 620 Q500 640 480 500 H220 Q200 640 110 620Z" fill="#c9582f" stroke="#14241f" stroke-width="10"/>'
+    s+='<ellipse cx="350" cy="370" rx="160" ry="175" fill="#f8d2b2" stroke="#14241f" stroke-width="10"/><path d="M185 320 Q230 150 420 190 Q500 220 515 320 Q400 250 360 240 Q300 320 185 320Z" fill="#c9582f" stroke="#14241f" stroke-width="8"/>'
+    for x in (290,410): s+=f'<ellipse cx="{x}" cy="380" rx="24" ry="32" fill="#14241f"/><circle cx="{x-7}" cy="368" r="9" fill="#fff"/>'
+    s+='<ellipse cx="350" cy="478" rx="30" ry="26" fill="#7a2030"/>' if mouth else '<path d="M305 465 Q350 505 395 465" fill="none" stroke="#14241f" stroke-width="10" stroke-linecap="round"/>'
+    s+='<rect x="20" y="760" width="660" height="180" rx="16" fill="#7a4a28" stroke="#2a160a" stroke-width="12"/><rect x="250" y="795" width="200" height="80" rx="10" fill="#f3d37a"/><text x="350" y="852" font-size="50" text-anchor="middle" fill="#2a160a" font-family="Noto Sans CJK SC">接待处</text>'
+    return svg(s,700,950)
+def demon(mouth,cry):
+    s='<defs>'+lg("d","#7b3fb0","#2c0f4a")+'</defs><path d="M40 950 Q80 520 400 500 Q720 520 760 950Z" fill="#1c0a2c" stroke="#ff4060" stroke-width="10"/><path d="M230 260 Q60 220 70 40 Q170 160 300 170Z M570 260 Q740 220 730 40 Q630 160 500 170Z" fill="#e9dcc0" stroke="#14061f" stroke-width="12"/>'
+    s+='<ellipse cx="400" cy="380" rx="215" ry="220" fill="url(#d)" stroke="#14061f" stroke-width="12"/>'
+    for x,k in ((310,1),(490,-1)):
+        s+=f'<path d="M{x-60} {290 if not cry else 320} L{x+60} {290+40*k if not cry else 320-40*k}" stroke="#14061f" stroke-width="22" stroke-linecap="round"/><ellipse cx="{x}" cy="365" rx="42" ry="{34 if not cry else 44}" fill="#ffe14d"/><circle cx="{x}" cy="368" r="{14 if not cry else 24}" fill="#14061f"/>'
+        if cry: s+=f'<path d="M{x-24} 400 Q{x-50} 620 {x-20} 640 Q{x+30} 620 {x+20} 400Z" fill="#7fd8ff" opacity=".9"/>'
+    s+='<path d="M290 470 Q400 600 510 470Z" fill="#3a0714" stroke="#14061f" stroke-width="10"/><path d="M320 476 l20 40 20 -36 M440 480 l20 36 20 -40" fill="#fff"/>' if mouth else ('<path d="M320 530 Q400 470 480 530" fill="none" stroke="#14061f" stroke-width="14"/>' if cry else '<path d="M300 490 Q400 540 500 480" fill="none" stroke="#14061f" stroke-width="14"/><path d="M340 505 l14 34 18 -28" fill="#fff"/>')
+    return svg(s,800,950)
+def bg_guild():
+    s='<defs>'+lg("a","#3b2314","#6a4223","#2a170c")+rg("g","#ffcf7a",.75)+'</defs><rect width="1080" height="1920" fill="url(#a)"/>'
+    for x in range(0,1081,135): s+=f'<path d="M{x} 0 V1920" stroke="#241306" stroke-width="6"/>'
+    s+='<rect x="110" y="300" width="360" height="460" rx="14" fill="#8a6236" stroke="#241306" stroke-width="14"/><text x="290" y="370" font-size="54" text-anchor="middle" fill="#fff1cf" font-family="Noto Sans CJK SC">任务</text>'
+    for x,y in ((140,410),(300,430),(150,580),(310,600)): s+=f'<rect x="{x}" y="{y}" width="130" height="140" fill="#f4e6c2"/><path d="M{x+20} {y+40} h90 M{x+20} {y+70} h90 M{x+20} {y+100} h60" stroke="#6a4223" stroke-width="7"/>'
+    s+='<circle cx="820" cy="420" r="330" fill="url(#g)"/><path d="M700 350 L940 650 M940 350 L700 650" stroke="#c9d1de" stroke-width="22"/><circle cx="820" cy="500" r="95" fill="#a8323a" stroke="#f3d37a" stroke-width="14"/><rect y="1380" width="1080" height="540" fill="#21130a"/>'
+    return svg(s)
+def bg_castle():
+    s='<defs>'+lg("a","#12041f","#4a0f3a","#8a1f2f")+rg("g","#ff7a4a",.8)+'</defs><rect width="1080" height="1920" fill="url(#a)"/><circle cx="780" cy="420" r="340" fill="url(#g)"/><circle cx="780" cy="420" r="130" fill="#ff5a4a"/>'
+    for x,w,h in ((40,150,620),(230,200,820),(470,140,700),(850,190,760)):
+        s+=f'<rect x="{x}" y="{1420-h}" width="{w}" height="{h}" fill="#1a0820"/><path d="M{x-25} {1420-h} L{x+w/2} {1420-h-230} L{x+w+25} {1420-h}Z" fill="#0d0312"/><rect x="{x+w/2-22}" y="{1500-h}" width="44" height="80" rx="22" fill="#ffd23f"/>'
+    s+='<rect y="1400" width="1080" height="520" fill="#0d0312"/>'
+    return svg(s)
+def paper(big,sm,total):
+    s='<rect x="30" y="20" width="540" height="680" rx="20" fill="#fbf3d9" stroke="#3a2a10" stroke-width="12"/>'
+    s+=f'<text x="300" y="140" font-size="80" text-anchor="middle" fill="#2a1a08" font-weight="bold" font-family="Noto Sans CJK SC">{big}</text><text x="300" y="230" font-size="46" text-anchor="middle" fill="#2a1a08" font-family="Noto Sans CJK SC">{sm}</text>'
+    for y in (300,360,420): s+=f'<path d="M90 {y} H510" stroke="#8a7650" stroke-width="10"/>'
+    s+=f'<text x="300" y="540" font-size="62" text-anchor="middle" fill="#c01f2f" font-weight="bold" font-family="Noto Sans CJK SC">{total}</text><circle cx="430" cy="620" r="60" fill="none" stroke="#c01f2f" stroke-width="12"/>'
+    return svg(s,600,720)
+def halo(): return svg('<ellipse cx="300" cy="100" rx="190" ry="55" fill="none" stroke="#ffd83a" stroke-width="30"/><ellipse cx="300" cy="100" rx="190" ry="55" fill="none" stroke="#fff6b0" stroke-width="9"/>',600,200)
+
+GUILD=bg_guild(); CASTLE=bg_castle()
+REC=[recept(0),recept(1)]; DEM={(m,c):demon(m,c) for m in (0,1) for c in (0,1)}
+TAX=paper("税单","三千个小兵 × 十年","罚款：一座城堡"); PAY=paper("工资单","骷髅 × 三百年","加上罚款！"); HALO=halo()
+WANT=paper("通缉","毛腿蘑菇","赏金：三块钱")
+PREV=scene2
+def scene3(shot,t,p,m,mouth,ep,idx):
+    bob=math.sin(t*3)*14
+    if shot in("guild","sweat"):
+        im=GUILD.copy(); sw=shot=="sweat"
+        put(im,WALK[(mouth,1)],540+(math.sin(t*40)*6 if sw else 0),1010+bob*.4,.9)
+        if sw:
+            d=ImageDraw.Draw(im,"RGBA")
+            for k in range(6):
+                u=(t*1.3+k/6)%1; x=540+(-1)**k*(180+k*14+u*70); y=600+u*260
+                d.ellipse((x-14,y-22,x+14,y+22),fill=(130,215,255,int(230*(1-u))))
+        im=zoom(im,1+(.14 if sw else .05)*p,540,900)
+    elif shot=="desk":
+        im=GUILD.copy(); put(im,REC[mouth],540,940+bob*.4,1.2); im=zoom(im,1+.08*p,540,850)
+    elif shot=="wanted":
+        im=GUILD.copy(); put(im,WANT,540,640,min(1.15,.4+p*4),-5); put(im,WALK[(0,1)],540,1220,.42); im=zoom(im,1+.05*p)
+    elif shot=="castle":
+        im=CASTLE.copy(); put(im,DEM[(0,0)],690,780+bob,.75); put(im,WALK[(mouth,1)],270,1100,.62); im=zoom(im,1+.05*p)
+    elif shot in("demon","cry"):
+        c=int(shot=="cry"); im=CASTLE.copy(); put(im,DEM[(mouth,c)],540,900+bob,1.2); im=zoom(im,1+.09*p,540,850)
+    elif shot=="tax":
+        im=CASTLE.copy(); put(im,TAX,540,640+bob*.3,min(1,.55+p*3),3); put(im,WALK[(mouth,1)],330,1190,.55); im=zoom(im,1+.05*p)
+    elif shot=="tax2":
+        im=FOR.copy() if False else GOD_BG.copy(); put(im,PAY,540,640+bob*.3,min(1,.55+p*3),-3); put(im,WALK[(mouth,1)],330,1190,.55); im=zoom(im,1+.05*p)
+    elif shot=="meet":
+        im=GOD_BG.copy(); put(im,WALK[(mouth,1)],540,1040+bob*.4,.9); particles(im,t,(255,235,160,120)); im=zoom(im,1+.06*p)
+    elif shot=="throne":
+        im=GOD_BG.copy(); put(im,WALK[(mouth,1)],540,960+bob,1.05); put(im,HALO,540,430+bob,.85); particles(im,t,(255,225,120,200)); im=zoom(im,1+.08*p,540,850)
+    elif shot=="skull" and ep>=6:
+        im=(CASTLE if ep==6 else GOD_BG).copy(); put(im,SKULL[mouth],540,850+bob,1.15); im=zoom(im,1+.08*p,540,850)
+    else:
+        return PREV(shot,t,p,m,mouth,ep,idx)
+    im.paste(BLACK,(0,0),VIG); return im
+scene2=scene3
+NAME.update({"R":("接待员",(120,235,200)),"M":("魔王",(255,110,140))})
+
+GOD_BG=HEAV
 def pcm(f,extra=""):
     raw=subprocess.run(["ffmpeg","-v","error","-i",f,"-af",extra+"loudnorm=I=-16:TP=-1.5","-f","s16le","-ac","1","-ar",str(SR),"-"],capture_output=True,check=True).stdout
     return np.frombuffer(raw,"<i2").astype(float)
@@ -288,14 +366,14 @@ def render(ep,zh_name,mn_name,L,next_zh,next_mn):
     p=subprocess.Popen(["ffmpeg","-v","error","-y","-f","rawvideo","-pix_fmt","rgb24","-s",f"{W}x{H}","-r",str(FPS),"-i","-","-c:v","libx264","-crf","27","-pix_fmt","yuv420p","v.mp4"],stdin=subprocess.PIPE)
     audio=[]; n=0; marks=[]; hits=[]
     for i,line in enumerate(L):
-        v=pcm(f"voices/ep{ep}/{i+1:02d}.wav"); talk=math.ceil(len(v)/SPF); total=talk+int(line[5]*FPS)
+        v=pcm(f"voices/ep{ep}/{i+1:02d}.wav","asetrate=24000*0.8,aresample=24000,atempo=1.18," if line[0]=="M" else ""); talk=math.ceil(len(v)/SPF); total=talk+int(line[5]*FPS)
         a=np.zeros(total*SPF); a[:len(v)]=v; audio.append(a); sub=subtitles(line); marks.append((n/FPS,(n+total)/FPS))
         if line[0]=="S": hits.append(("ding",n/FPS))
         if line[4]=="trophy": hits.append(("boom",n/FPS+total/FPS*.62))
         for k in range(total):
             op=int(k<talk and np.abs(a[k*SPF:(k+1)*SPF]).max()>2500 and (k//3)%2==0)
             who=line[0]; m=(op if who=="G" else 0, op if who=="H" else 0, op if who=="H" else 0)
-            speaker={"skull":"K","skullclose":"K","cook":"C"}.get(line[4],"H")
+            speaker={"skull":"K","skullclose":"K","cook":"C","desk":"R","demon":"M","cry":"M"}.get(line[4],"H")
             im=scene2(line[4],n/FPS,k/total,m,op if who==speaker else 0,ep,i)
             im.alpha_composite(sub)
             if n<80: title(im,min(1,(80-n)/20),"我转生成了蘑菇",f"Би мөөг болон дахин төрлөө · {ep}")
@@ -322,11 +400,12 @@ def render(ep,zh_name,mn_name,L,next_zh,next_mn):
 
 import json, sys
 from eps import EPISODES
-NEXT={1:("第一次进化","Анхны хувьсал"),2:("第一个朋友","Анхны найз"),3:("蘑菇汤","Мөөгний шөл"),4:("勇者公会","Баатруудын гильд")}
+NEXT={1:("第一次进化","Анхны хувьсал"),2:("第一个朋友","Анхны найз"),3:("蘑菇汤","Мөөгний шөл"),4:("勇者公会","Баатруудын гильд"),5:("魔王","Чөтгөрийн хаан"),6:("神的名额","Бурхны орон тоо"),7:("第二季","2-р улирал")}
 all_marks={}
 for ep,(zn,mnm,L) in EPISODES.items():
+    if len(sys.argv)>1 and str(ep) not in sys.argv[1:]: continue
     all_marks[ep]=render(ep,zn,mnm,L,*NEXT[ep]); print(ep,all_marks[ep][-1][1],flush=True)
     for k,(a,b) in enumerate(all_marks[ep]):
         subprocess.run(["ffmpeg","-v","error","-y","-ss",str(a+(b-a)*.55),"-i",f"mogu-{ep}.mp4","-frames:v","1","-vf","scale=216:-1",f"c{ep}_{k:02d}.png"])
     subprocess.run(f"ffmpeg -v error -y -pattern_type glob -i 'c{ep}_*.png' -vf tile=12x1 -frames:v 1 check{ep}.jpg",shell=True)
-json.dump(all_marks,open("marks.json","w"))
+old=json.load(open("marks.json")); old.update({str(k):v for k,v in all_marks.items()}); json.dump(old,open("marks.json","w"))
