@@ -1,6 +1,6 @@
-name: Post mushroom series to Instagram
+name: Post animated series to Instagram
 
-# Өдөр бүр 20:00 (Улаанбаатар) цагт нийтлээгүй хамгийн эхний ангийг нийтэлнэ. Бүгд орсон бол юу ч хийхгүй.
+# Өдөр бүр 20:00 (Улаанбаатар) цагт нийтлээгүй хамгийн эхний ангийг нийтэлнэ (эхлээд mogu, дараа нь difu). Бүгд орсон бол юу ч хийхгүй.
 # Зогсоох: GitHub → Actions → энэ workflow → ⋯ → Disable workflow.
 on:
   schedule:
@@ -34,18 +34,20 @@ jobs:
           STATE=data/mogu-posted.json
           mkdir ig-out
           if [ -f "$STATE" ]; then cp "$STATE" ig-out/ig-posted.json; else echo '{}' > ig-out/ig-posted.json; fi
-          EP=""
-          for n in $(ls Reel/mogu/caption-*.txt | sed -E 's/.*caption-([0-9]+)\.txt/\1/' | sort -n); do
-            if ! grep -q "\"story-mogu-$n.mp4\"" ig-out/ig-posted.json; then EP=$n; break; fi
+          SERIES=""; EP=""
+          for s in mogu difu; do
+            for n in $(ls Reel/$s/caption-*.txt | sed -E 's/.*caption-([0-9]+)\.txt/\1/' | sort -n); do
+              if ! grep -q "\"story-$s-$n.mp4\"" ig-out/ig-posted.json; then SERIES=$s; EP=$n; break 2; fi
+            done
           done
           if [ -z "$EP" ]; then echo "Бүх анги нийтлэгдсэн"; exit 0; fi
-          cp "video/mogu-$EP.mp4" "ig-out/story-mogu-$EP.mp4"
-          cp "Reel/mogu/caption-$EP.txt" "ig-out/story-mogu-$EP.txt"
+          cp "video/$SERIES-$EP.mp4" "ig-out/story-$SERIES-$EP.mp4"
+          cp "Reel/$SERIES/caption-$EP.txt" "ig-out/story-$SERIES-$EP.txt"
           python Reel/post_instagram.py ig-out
           cp ig-out/ig-posted.json "$STATE"
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add "$STATE"
-          git commit -m "chore: mushroom episode $EP posted to Instagram"
+          git commit -m "chore: $SERIES episode $EP posted to Instagram"
           git pull --rebase origin main
           git push origin HEAD:main
