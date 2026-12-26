@@ -1,6 +1,70 @@
 {
   "items": [
     {
+      "id": "workflow-2026-12-26-words5-0112",
+      "kind": "video",
+      "level": 4,
+      "title": "📚 Өнөөдрийн хэрэгтэй үгс · HSK 4 · 112/200",
+      "titleZh": "汉字老师 · HSK 视频课",
+      "srcType": "file",
+      "src": "https://raw.githubusercontent.com/Asta-13/Hsk5ji/reels/days/2026-12-26/words5-0112.mp4",
+      "lines": [
+        {
+          "zh": "点名",
+          "mn": "нэр дуудаж ирц авах",
+          "pinyin": "diǎn míng"
+        },
+        {
+          "zh": "调皮",
+          "mn": "дэггүй, сахилгагүй",
+          "pinyin": "tiáo pí"
+        },
+        {
+          "zh": "顶",
+          "mn": "орой, хамгийн",
+          "pinyin": "dǐng"
+        },
+        {
+          "zh": "定",
+          "mn": "тогтоох, товлох",
+          "pinyin": "dìng"
+        },
+        {
+          "zh": "独立",
+          "mn": "бие даасан; тусгаар тогтнох",
+          "pinyin": "dú lì"
+        },
+        {
+          "zh": "堵",
+          "mn": "хаах, бөглөх; түгжрэл",
+          "pinyin": "dǔ"
+        },
+        {
+          "zh": "对比",
+          "mn": "харьцуулах; харьцуулалт",
+          "pinyin": "duì bǐ"
+        },
+        {
+          "zh": "对付",
+          "mn": "даван туулах",
+          "pinyin": "duì fu"
+        },
+        {
+          "zh": "多次",
+          "mn": "олон удаа",
+          "pinyin": "duō cì"
+        },
+        {
+          "zh": "多样",
+          "mn": "олон янзын, төрөл бүрийн",
+          "pinyin": "duō yàng"
+        }
+      ],
+      "auto": false,
+      "workflow": true,
+      "createdAt": "2026-12-26"
+    },
+    {
       "id": "workflow-2026-12-26-words5-0111",
       "kind": "video",
       "level": 4,
@@ -872,5 +936,5 @@
       "createdAt": "2026-12-24"
     }
   ],
-  "updated_at": "2026-12-25T22:58:17.175341+00:00"
+  "updated_at": "2026-12-26T02:30:20.557471+00:00"
 }
