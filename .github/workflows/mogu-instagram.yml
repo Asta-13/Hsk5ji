@@ -1,6 +1,6 @@
 name: Post animated series to Instagram
 
-# Өдөр бүр 20:00 (Улаанбаатар) цагт нийтлээгүй хамгийн эхний ангийг нийтэлнэ (эхлээд mogu, дараа нь difu). Бүгд орсон бол юу ч хийхгүй.
+# Өдөр бүр 20:00 (Улаанбаатар) цагт нийтлээгүй хамгийн эхний ангийг нийтэлнэ (эхлээд mogu, дараа нь difu, дараа нь vend). Бүгд орсон бол юу ч хийхгүй.
 # Зогсоох: GitHub → Actions → энэ workflow → ⋯ → Disable workflow.
 on:
   schedule:
@@ -35,7 +35,7 @@ jobs:
           mkdir ig-out
           if [ -f "$STATE" ]; then cp "$STATE" ig-out/ig-posted.json; else echo '{}' > ig-out/ig-posted.json; fi
           SERIES=""; EP=""
-          for s in mogu difu; do
+          for s in mogu difu vend; do
             for n in $(ls Reel/$s/caption-*.txt | sed -E 's/.*caption-([0-9]+)\.txt/\1/' | sort -n); do
               if ! grep -q "\"story-$s-$n.mp4\"" ig-out/ig-posted.json; then SERIES=$s; EP=$n; break 2; fi
             done
