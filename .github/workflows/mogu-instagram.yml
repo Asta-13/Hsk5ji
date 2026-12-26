@@ -1,11 +1,17 @@
 name: Post animated series to Instagram
 
-# Өдөр бүр 20:00 (Улаанбаатар) цагт нийтлээгүй хамгийн эхний ангийг нийтэлнэ (эхлээд mogu, дараа нь difu, дараа нь vend). Бүгд орсон бол юу ч хийхгүй.
+# Өдөрт 2 анги: өглөө (09:00–17:59) 1, орой (19:00–23:59) 1 — Улаанбаатарын цагаар.
+# Дараалал: mogu → difu → vend. Бүгд орсон бол юу ч хийхгүй.
+# GitHub cron их алгасдаг тул олон удаа оролдож, бусад хуваарьт workflow дуусахад бас шалгана.
 # Зогсоох: GitHub → Actions → энэ workflow → ⋯ → Disable workflow.
 on:
   schedule:
-    # GitHub cron заримдаа алгасдаг тул 20–23 цагт давтан оролдоно; өдөрт нэг л анги орно.
-    - cron: '7 12-15 * * *'
+    - cron: '7,37 1-9 * * *'     # өглөө
+    - cron: '7,37 11-15 * * *'   # орой
+  workflow_run:
+    workflows: ['Push reminders', 'Daily news', 'Daily 10 words · 200-video series', 'Daily Hanzi carousel', 'Daily scene', 'Daily story video']
+    types: [completed]
+    branches: [main]
   workflow_dispatch:
 
 permissions:
@@ -22,37 +28,58 @@ jobs:
       - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
         with:
           ref: main
+      - name: Pick the slot and episode
+        id: pick
+        run: |
+          set -euo pipefail
+          TODAY=$(TZ=Asia/Ulaanbaatar date +%F)
+          HOUR=$((10#$(TZ=Asia/Ulaanbaatar date +%H)))
+          SLOT=""
+          if [ "$HOUR" -ge 9 ] && [ "$HOUR" -le 17 ]; then SLOT="$TODAY am"; fi
+          if [ "$HOUR" -ge 19 ]; then SLOT="$TODAY pm"; fi
+          if [ "$GITHUB_EVENT_NAME" != workflow_dispatch ]; then
+            if [ -z "$SLOT" ]; then echo "Нийтлэх цаг биш"; exit 0; fi
+            if grep -qxF "$SLOT" data/mogu-slots.txt 2>/dev/null; then echo "Энэ ээлжийн анги орсон"; exit 0; fi
+          fi
+          for s in mogu difu vend; do
+            for n in $(ls Reel/$s/caption-*.txt | sed -E 's/.*caption-([0-9]+)\.txt/\1/' | sort -n); do
+              if ! grep -q "\"story-$s-$n.mp4\"" data/mogu-posted.json 2>/dev/null; then
+                { echo "series=$s"; echo "ep=$n"; echo "slot=$SLOT"; } >> "$GITHUB_OUTPUT"
+                exit 0
+              fi
+            done
+          done
+          echo "Бүх анги нийтлэгдсэн"
       - name: Install ffmpeg
+        if: steps.pick.outputs.ep != ''
         run: sudo apt-get update -qq && sudo apt-get install -y -qq --no-install-recommends ffmpeg
       - name: Post next episode
+        if: steps.pick.outputs.ep != ''
         env:
           IG_ACCESS_TOKEN: ${{ secrets.IG_ACCESS_TOKEN }}
           IG_USER_ID: ${{ secrets.IG_USER_ID }}
+          SERIES: ${{ steps.pick.outputs.series }}
+          EP: ${{ steps.pick.outputs.ep }}
+          SLOT: ${{ steps.pick.outputs.slot }}
         run: |
           set -euo pipefail
           : "${IG_ACCESS_TOKEN:?IG_ACCESS_TOKEN secret алга}"
           : "${IG_USER_ID:?IG_USER_ID secret алга}"
           STATE=data/mogu-posted.json
-          DAY_FILE=data/mogu-last-day.txt
-          TODAY=$(TZ=Asia/Ulaanbaatar date +%F)
-          if [ "$GITHUB_EVENT_NAME" = schedule ] && [ "$(cat "$DAY_FILE" 2>/dev/null)" = "$TODAY" ]; then echo "Өнөөдрийн анги орсон"; exit 0; fi
           mkdir ig-out
           if [ -f "$STATE" ]; then cp "$STATE" ig-out/ig-posted.json; else echo '{}' > ig-out/ig-posted.json; fi
-          SERIES=""; EP=""
-          for s in mogu difu vend; do
-            for n in $(ls Reel/$s/caption-*.txt | sed -E 's/.*caption-([0-9]+)\.txt/\1/' | sort -n); do
-              if ! grep -q "\"story-$s-$n.mp4\"" ig-out/ig-posted.json; then SERIES=$s; EP=$n; break 2; fi
-            done
-          done
-          if [ -z "$EP" ]; then echo "Бүх анги нийтлэгдсэн"; exit 0; fi
           cp "video/$SERIES-$EP.mp4" "ig-out/story-$SERIES-$EP.mp4"
           cp "Reel/$SERIES/caption-$EP.txt" "ig-out/story-$SERIES-$EP.txt"
           python Reel/post_instagram.py ig-out
           cp ig-out/ig-posted.json "$STATE"
+          git add "$STATE"
+          if [ -n "$SLOT" ]; then echo "$SLOT" >> data/mogu-slots.txt; git add data/mogu-slots.txt; fi
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add "$STATE"
-          if [ "$GITHUB_EVENT_NAME" = schedule ]; then echo "$TODAY" > "$DAY_FILE"; git add "$DAY_FILE"; fi
           git commit -m "chore: $SERIES episode $EP posted to Instagram"
-          git pull --rebase origin main
-          git push origin HEAD:main
+          # Бүртгэл хадгалагдахгүй бол дараагийн оролдлого давхар нийтэлнэ — тиймээс push-ийг давтана.
+          for i in 1 2 3 4 5; do
+            git pull --rebase origin main && git push origin HEAD:main && exit 0
+            sleep 15
+          done
+          exit 1
