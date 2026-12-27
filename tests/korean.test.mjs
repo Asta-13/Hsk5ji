@@ -24,3 +24,12 @@ test('Korean data is complete and the page is linked and cached', () => {
   assert.match(read('index.html'), /href="korean\.html"/);
   for (const f of ['./korean.html', './js/korean.js', './css/korean.css', './data/korean.json']) assert.ok(read('sw.js').includes("'" + f + "'"), f);
 });
+
+test('Korean study streak counts consecutive days, today optional', () => {
+  const now = new Date(2026, 11, 27, 12).getTime();
+  const key = (d) => ko.dayKey(new Date(2026, 11, d));
+  assert.equal(ko.streak({}, now), 0);
+  assert.equal(ko.streak({ [key(27)]: 1, [key(26)]: 2 }, now), 2);
+  assert.equal(ko.streak({ [key(26)]: 1, [key(25)]: 1 }, now), 2);
+  assert.equal(ko.streak({ [key(25)]: 1 }, now), 0);
+});
