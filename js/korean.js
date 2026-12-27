@@ -47,7 +47,7 @@ function read(text){
         if(x.l==='ㄹ'&&prev.t==='ㄹ')on='л';
       }
       /* 학꾜 → «хаккёо» (гурван к бичихгүй) */
-      if(prev&&prev.t&&on.length===2&&on===prev.t+prev.t)on=prev.t;
+      if(prev&&prev.t&&on.length===2&&on===CT[prev.t]+CT[prev.t])on=CT[prev.t];
       var v=CV[x.v];
       if((x.l==='ㅅ'||x.l==='ㅆ')&&x.v===20)on=x.l==='ㅅ'?'ш':'щ';
       if((x.l==='ㅈ'||x.l==='ㅉ'||x.l==='ㅊ'))v=v.replace(/^я/,'а').replace(/^ё/,'о').replace(/^ю[үу]/,'ү');
