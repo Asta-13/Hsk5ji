@@ -1,6 +1,70 @@
 {
   "items": [
     {
+      "id": "workflow-2026-12-28-words5-0120",
+      "kind": "video",
+      "level": 5,
+      "title": "📚 Өнөөдрийн хэрэгтэй үгс · HSK 5 · 120/200",
+      "titleZh": "汉字老师 · HSK 视频课",
+      "srcType": "file",
+      "src": "https://raw.githubusercontent.com/Asta-13/Hsk5ji/reels/days/2026-12-28/words5-0120.mp4",
+      "lines": [
+        {
+          "zh": "豆制品",
+          "mn": "буурцагт бүтээгдэхүүн",
+          "pinyin": "dòu zhì pǐn"
+        },
+        {
+          "zh": "用于",
+          "mn": "хэрэглэх, ашиглах",
+          "pinyin": "yòng yú"
+        },
+        {
+          "zh": "餐馆",
+          "mn": "ресторан, хоолны газар",
+          "pinyin": "cān guǎn"
+        },
+        {
+          "zh": "存款",
+          "mn": "хадгаламж; мөнгө хадгалуулах",
+          "pinyin": "cún kuǎn"
+        },
+        {
+          "zh": "盒饭",
+          "mn": "хайрцагтай хоол",
+          "pinyin": "hé fàn"
+        },
+        {
+          "zh": "汇款",
+          "mn": "мөнгө шилжүүлэх; гуйвуулга",
+          "pinyin": "huì kuǎn"
+        },
+        {
+          "zh": "艰苦",
+          "mn": "хүнд хэцүү, зовлонтой",
+          "pinyin": "jiān kǔ"
+        },
+        {
+          "zh": "艰难",
+          "mn": "хүнд хэцүү",
+          "pinyin": "jiān nán"
+        },
+        {
+          "zh": "客户",
+          "mn": "үйлчлүүлэгч, харилцагч",
+          "pinyin": "kè hù"
+        },
+        {
+          "zh": "买卖",
+          "mn": "худалдаа, наймаа",
+          "pinyin": "mǎi mài"
+        }
+      ],
+      "auto": false,
+      "workflow": true,
+      "createdAt": "2026-12-28"
+    },
+    {
       "id": "workflow-2026-12-28-words5-0119",
       "kind": "video",
       "level": 5,
@@ -744,5 +808,5 @@
       "createdAt": "2026-12-26"
     }
   ],
-  "updated_at": "2026-12-27T16:32:13.304083+00:00"
+  "updated_at": "2026-12-27T19:57:09.391897+00:00"
 }
