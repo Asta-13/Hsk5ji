@@ -33,3 +33,9 @@ test('Korean study streak counts consecutive days, today optional', () => {
   assert.equal(ko.streak({ [key(26)]: 1, [key(25)]: 1 }, now), 2);
   assert.equal(ko.streak({ [key(25)]: 1 }, now), 0);
 });
+
+test('every Chinese comparison string has pinyin', () => {
+  const d = JSON.parse(read('data/korean.json'));
+  const zh = [...d.words.flatMap((u) => u.w.map((w) => w[2])), ...d.hanja.same.map((r) => r[2]), ...d.hanja.false.map((r) => r[2]), ...d.compare.map((c) => c.zh), ...d.dialogs.flatMap((t) => t.l.map((l) => l[3]))];
+  for (const s of zh) assert.ok(d.py[s], s);
+});

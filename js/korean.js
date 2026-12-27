@@ -79,10 +79,17 @@ function el(tag,attrs){
   return n;
 }
 function btn(text,fn,pressed){var b=el('button',{type:'button',text:text,on:fn});if(pressed!==undefined)b.setAttribute('aria-pressed',String(pressed));return b}
-function speak(t){if(!window.speechSynthesis)return;speechSynthesis.cancel();var u=new SpeechSynthesisUtterance(t);u.lang='ko-KR';u.rate=.8;var v=speechSynthesis.getVoices().filter(function(x){return /^ko/i.test(x.lang)})[0];if(v)u.voice=v;speechSynthesis.speak(u)}
+function speak(t,lang){if(!window.speechSynthesis)return;lang=lang||'ko-KR';speechSynthesis.cancel();var u=new SpeechSynthesisUtterance(t);u.lang=lang;u.rate=.8;var v=speechSynthesis.getVoices().filter(function(x){return x.lang.replace('_','-').toLowerCase()===lang.toLowerCase()})[0];if(v)u.voice=v;speechSynthesis.speak(u)}
 function sayBtn(t){var b=btn('🔊',function(){speak(t)});b.setAttribute('aria-label',t+' сонсох');return b}
+function pinyin(zh){return DATA.py[zh]||''}
+/* Хятад мөр: ханз + пиньинь + хятад дуу */
+function zhLine(zh){
+  if(!/[\u4e00-\u9fff]/.test(zh))return el('div',{class:'hint',text:zh});
+  var b=btn('🔊 中',function(){speak(zh.replace(/[（(].*?[)）]/g,''),'zh-CN')});b.className='zhsay';b.setAttribute('aria-label',zh+' хятадаар сонсох');
+  return el('div',{class:'zhl'},el('span',{class:'zh',lang:'zh',text:zh}),el('span',{class:'py',text:pinyin(zh)}),b);
+}
 function row(ko,mn,extra,say){
-  var m=el('div',{class:'main'},el('div',{class:'ko',lang:'ko',text:ko}),st.rd&&/[가-힣]/.test(ko)?el('div',{class:'rd',text:'['+read(ko)+']'}):null,el('div',{text:mn}),extra?el('div',{class:'hint',text:extra}):null);
+  var m=el('div',{class:'main'},el('div',{class:'ko',lang:'ko',text:ko}),st.rd&&/[가-힣]/.test(ko)?el('div',{class:'rd',text:'['+read(ko)+']'}):null,el('div',{text:mn}),extra?zhLine(extra):null);
   return el('div',{class:'row'},m,sayBtn(say||ko));
 }
 function allWords(lv){var out=[];DATA.words.forEach(function(u){if(!lv||u.lv===lv)out=out.concat(u.w)});return out}
@@ -218,6 +225,54 @@ function talk(){
   });
 }
 
+/* ---------- 中 ↔ 한 харьцуулах ---------- */
+var sec='same',game=null;
+function compare(){
+  main.appendChild(chips([['same','Ижил ханз'],['false','Андуурдаг үг'],['sound','Авианы зүй'],['gram','Дүрэм'],['game','Таах тоглоом']],sec,function(v){sec=v;game=null;render()}));
+  var H=DATA.hanja;
+  if(sec==='same'||sec==='false'){
+    main.appendChild(el('p',{class:'hint',text:sec==='same'?'Солонгос үгийн их хэсэг нь хятад ханзнаас гаралтай. Хятад үгээ мэдвэл эдгээрийг хурдан тогтооно.':'Ханз нь адил ч утга нь өөр. Эдгээрийг тусад нь цээжил.'}));
+    var list=el('div',{class:'card'});
+    H[sec].forEach(function(r){list.appendChild(pair(r))});main.appendChild(list);
+  }else if(sec==='sound'){
+    main.appendChild(el('p',{class:'hint',text:'Энэ нь ойролцоо зүй тогтол, бүх үгэнд тохирохгүй.'}));
+    H.sound.forEach(function(s){
+      var c=el('section',{class:'card'},el('h2',{text:s.t}));
+      s.r.forEach(function(x){c.appendChild(el('div',{class:'row'},el('div',{class:'main duo'},zhLine(x[0]),el('div',{class:'arrow',text:'→'}),el('div',{},el('span',{class:'ko',lang:'ko',text:x[2]}),el('div',{class:'rd',text:'['+read(x[2])+']'}))),sayBtn(x[2])))});
+      main.appendChild(c);
+    });
+  }else if(sec==='gram'){
+    DATA.compare.forEach(function(g){
+      main.appendChild(el('section',{class:'card'},el('h2',{text:g.t}),el('p',{class:'hint',text:g.n}),
+        el('div',{class:'side ko-side'},el('b',{text:'한'}),el('div',{class:'main'},el('div',{class:'ko',lang:'ko',text:g.ko}),el('div',{class:'rd',text:'['+read(g.ko)+']'})),sayBtn(g.ko)),
+        el('div',{class:'side zh-side'},el('b',{text:'中'}),el('div',{class:'main'},zhLine(g.zh))),
+        el('div',{text:g.mn})));
+    });
+  }else hanjaGame();
+}
+function pair(r){
+  return el('div',{class:'row'},el('div',{class:'main'},
+    el('div',{class:'duo'},el('span',{class:'ko',lang:'ko',text:r[0]}),el('span',{class:'rd',text:'['+read(r[0])+']'}),el('span',{class:'hanja',lang:'zh-Hant',text:r[1]})),
+    zhLine(r[2]),el('div',{text:r[3]})),sayBtn(r[0]));
+}
+function hanjaGame(){
+  var all=DATA.hanja.same;
+  if(!game)game={q:shuffle(all).slice(0,10),i:0,score:0,pick:null,opts:null};
+  if(game.i>=game.q.length){main.appendChild(el('div',{class:'card'},el('b',{text:'Дүн: '+game.score+' / '+game.q.length}),btn('Дахин',function(){game=null;render()})));return}
+  var w=game.q[game.i];
+  if(!game.opts)game.opts=shuffle(shuffle(all).filter(function(x){return x[0]!==w[0]}).slice(0,3).concat([w]));
+  var c=el('div',{class:'card'},el('div',{class:'hint',text:(game.i+1)+' / '+game.q.length+' · Энэ хятад үг солонгосоор аль нь вэ?'}),el('span',{class:'big',lang:'zh',text:w[2]}),el('div',{class:'py center',text:pinyin(w[2])}));
+  var o=el('div',{class:'opts'});
+  game.opts.forEach(function(x){
+    var b=btn(x[0],function(){if(game.pick!==null)return;game.pick=x[0];if(x===w)game.score++;speak(w[0]);mark();render()});
+    if(game.pick!==null){if(x===w)b.className='good';else if(x[0]===game.pick)b.className='bad'}
+    o.appendChild(b);
+  });
+  c.appendChild(o);
+  if(game.pick!==null){c.appendChild(el('p',{text:w[0]+' ['+read(w[0])+'] · '+w[1]+' · '+w[3]}));c.appendChild(btn('Дараах →',function(){game.i++;game.pick=null;game.opts=null;render()}))}
+  main.appendChild(c);
+}
+
 /* ---------- Карт (SRS) ---------- */
 var deck=null,flipped=false,DAYS=[0,1,2,4,8,16,32];
 function cards(){
@@ -232,7 +287,7 @@ function cards(){
   main.appendChild(el('div',{class:'hint',text:'Үлдсэн: '+deck.length+' · Сайн тогтоосон: '+learned+' / '+allWords(st.lv).length}));
   if(!deck.length){main.appendChild(el('div',{class:'card'},el('b',{text:'Өнөөдрийн карт дууслаа 🎉'}),el('div',{class:'chips'},btn('Дараагийн 10 шинэ үг',function(){deck=null;render()}))));return}
   var w=deck[0],c=el('div',{class:'card'},el('span',{class:'big',lang:'ko',text:w[0]}),sayBtn(w[0]));
-  if(flipped){c.appendChild(el('p',{class:'rd',text:'['+read(w[0])+']'}));c.appendChild(el('p',{text:w[1]}));c.appendChild(el('p',{class:'ko',lang:'zh',text:w[2]}))}
+  if(flipped){c.appendChild(el('p',{class:'rd',text:'['+read(w[0])+']'}));c.appendChild(el('p',{text:w[1]}));c.appendChild(zhLine(w[2]))}
   main.appendChild(c);
   function grade(ok){
     var s=st.srs[w[0]]||{box:0};s.box=ok?Math.min(s.box+1,6):0;s.due=Date.now()+DAYS[s.box]*864e5;st.srs[w[0]]=s;
@@ -275,7 +330,7 @@ function question(){
     c.appendChild(o);
   }
   if(quiz.picked!==null){
-    c.appendChild(el('p',{text:(quiz.ok?'✓ Зөв: ':'✗ Зөв хариулт: ')+w[0]+' ['+read(w[0])+'] — '+w[1]+' · '+w[2]}));
+    c.appendChild(el('p',{text:(quiz.ok?'✓ Зөв: ':'✗ Зөв хариулт: ')+w[0]+' ['+read(w[0])+'] — '+w[1]+' · '+w[2]+' '+pinyin(w[2])}));
     c.appendChild(btn('Дараах →',function(){quiz.i++;quiz.picked=null;quiz.opts=null;render()}));
   }
   main.appendChild(c);
@@ -302,13 +357,13 @@ function exam(){
   if(quiz.i>=quiz.items.length)result();else question();
 }
 
-var VIEWS={basic:basic,words:words,gram:gram,talk:talk,cards:cards,play:play,exam:exam};
+var VIEWS={basic:basic,words:words,gram:gram,talk:talk,compare:compare,cards:cards,play:play,exam:exam};
 function render(){
   var y=window.scrollY;main.textContent='';
   document.querySelectorAll('.ko-tabs button').forEach(function(b){if(b.dataset.tab===st.tab)b.setAttribute('aria-current','page');else b.removeAttribute('aria-current')});
   VIEWS[st.tab]();window.scrollTo(0,y);
 }
-document.querySelectorAll('.ko-tabs button').forEach(function(b){b.addEventListener('click',function(){st.tab=b.dataset.tab;quiz=null;deck=null;check=null;save();window.scrollTo(0,0);if(DATA)render()})});
+document.querySelectorAll('.ko-tabs button').forEach(function(b){b.addEventListener('click',function(){st.tab=b.dataset.tab;quiz=null;deck=null;check=null;game=null;save();window.scrollTo(0,0);if(DATA)render()})});
 if(!VIEWS[st.tab])st.tab='basic';
 function voiceCheck(){var vs=window.speechSynthesis?speechSynthesis.getVoices():[];document.getElementById('ko-voice').hidden=!window.speechSynthesis?false:!vs.length||vs.some(function(v){return /^ko/i.test(v.lang)})}
 if(window.speechSynthesis)speechSynthesis.onvoiceschanged=voiceCheck;voiceCheck();
