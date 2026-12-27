@@ -39,3 +39,18 @@ test('every Chinese comparison string has pinyin', () => {
   const zh = [...d.words.flatMap((u) => u.w.map((w) => w[2])), ...d.hanja.same.map((r) => r[2]), ...d.hanja.false.map((r) => r[2]), ...d.compare.map((c) => c.zh), ...d.dialogs.flatMap((t) => t.l.map((l) => l[3]))];
   for (const s of zh) assert.ok(d.py[s], s);
 });
+
+test('Korean conjugator handles regular and irregular verbs', () => {
+  const cases = {
+    '가다': ['가요', '갔어요', '갈 거예요'], '오다': ['와요', '왔어요', '올 거예요'], '먹다': ['먹어요', '먹었어요', '먹을 거예요'],
+    '마시다': ['마셔요', '마셨어요', '마실 거예요'], '주다': ['줘요', '줬어요', '줄 거예요'], '공부하다': ['공부해요', '공부했어요', '공부할 거예요'],
+    '쓰다': ['써요', '썼어요', '쓸 거예요'], '바쁘다': ['바빠요', '바빴어요', '바쁠 거예요'], '예쁘다': ['예뻐요', '예뻤어요', '예쁠 거예요'],
+    '덥다': ['더워요', '더웠어요', '더울 거예요'], '듣다': ['들어요', '들었어요', '들을 거예요'], '모르다': ['몰라요', '몰랐어요', '모를 거예요'],
+    '알다': ['알아요', '알았어요', '알 거예요'], '배우다': ['배워요', '배웠어요', '배울 거예요'], '좋다': ['좋아요', '좋았어요', '좋을 거예요'],
+    '보다': ['봐요', '봤어요', '볼 거예요'], '기다리다': ['기다려요', '기다렸어요', '기다릴 거예요'], '켜다': ['켜요', '켰어요', '켤 거예요']
+  };
+  for (const [verb, [now, past, future]] of Object.entries(cases)) {
+    const f = ko.conjugate(verb);
+    assert.deepEqual([f.now, f.past, f.future], [now, past, future], verb);
+  }
+});
