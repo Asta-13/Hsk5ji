@@ -1,6 +1,70 @@
 {
   "items": [
     {
+      "id": "workflow-2026-12-27-words5-0117",
+      "kind": "video",
+      "level": 4,
+      "title": "📚 Өнөөдрийн хэрэгтэй үгс · HSK 4–5 · 117/200",
+      "titleZh": "汉字老师 · HSK 视频课",
+      "srcType": "file",
+      "src": "https://raw.githubusercontent.com/Asta-13/Hsk5ji/reels/days/2026-12-27/words5-0117.mp4",
+      "lines": [
+        {
+          "zh": "积累",
+          "mn": "хуримтлуулах",
+          "pinyin": "jī lěi"
+        },
+        {
+          "zh": "及格",
+          "mn": "тэнцэх",
+          "pinyin": "jí gé"
+        },
+        {
+          "zh": "集合",
+          "mn": "цуглах",
+          "pinyin": "jí hé"
+        },
+        {
+          "zh": "几乎",
+          "mn": "бараг",
+          "pinyin": "jī hū"
+        },
+        {
+          "zh": "记载",
+          "mn": "тэмдэглэл, бичлэг",
+          "pinyin": "jì zǎi"
+        },
+        {
+          "zh": "寄",
+          "mn": "шуудангаар илгээх",
+          "pinyin": "jì"
+        },
+        {
+          "zh": "加入",
+          "mn": "элсэх, нэгдэх",
+          "pinyin": "jiā rù"
+        },
+        {
+          "zh": "减",
+          "mn": "хасах, бууруулах",
+          "pinyin": "jiǎn"
+        },
+        {
+          "zh": "减肥",
+          "mn": "турах",
+          "pinyin": "jiǎn féi"
+        },
+        {
+          "zh": "蛋糕",
+          "mn": "бялуу, торт",
+          "pinyin": "dàn gāo"
+        }
+      ],
+      "auto": false,
+      "workflow": true,
+      "createdAt": "2026-12-27"
+    },
+    {
       "id": "workflow-2026-12-27-words5-0116",
       "kind": "video",
       "level": 4,
@@ -872,5 +936,5 @@
       "createdAt": "2026-12-25"
     }
   ],
-  "updated_at": "2026-12-26T23:29:06.931006+00:00"
+  "updated_at": "2026-12-27T02:56:25.265929+00:00"
 }
