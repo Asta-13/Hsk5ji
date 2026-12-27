@@ -9,7 +9,7 @@ const read = (p) => readFileSync(new URL('../' + p, import.meta.url), 'utf8');
 test('Korean reading applies the main sound-change rules', () => {
   const cases = {
     '한국어': 'хангүго', '감사합니다': 'камсахамнида', '작년': 'чангнён', '연락': 'ёллак',
-    '좋다': 'чутха', '좋아요': 'чуаёо', '같이': 'качхи', '학교': 'хаккёо', '아버지': 'абожи', '물': 'мүл', '없어요': 'опсоёо'
+    '좋다': 'чутха', '좋아요': 'чуаёо', '같이': 'качхи', '학교': 'хаккёо', '아버지': 'абожи', '학꾜': 'хаккёо', '물': 'мүл', '없어요': 'опсоёо'
   };
   for (const [word, expected] of Object.entries(cases)) assert.equal(ko.read(word), expected, word);
 });
@@ -53,4 +53,25 @@ test('Korean conjugator handles regular and irregular verbs', () => {
     const f = ko.conjugate(verb);
     assert.deepEqual([f.now, f.past, f.future], [now, past, future], verb);
   }
+});
+
+test('TOPIK word bank is complete, levelled and searchable', () => {
+  const { counts } = JSON.parse(read('data/kobank/index.json'));
+  assert.equal(counts.length, 6);
+  const all = [];
+  counts.forEach((n, i) => {
+    const rows = JSON.parse(read(`data/kobank/${i + 1}.json`));
+    assert.equal(rows.length, n);
+    for (const r of rows) { assert.equal(r.length, 9, r[0]); assert.ok(r[0] && r[4], r[0]); if (r[6]) assert.ok(r[7], r[0]); r.lv = i + 1; }
+    all.push(...rows);
+  });
+  assert.ok(all.length > 10000);
+  const top = (q) => ko.search(all, q).slice(0, 8).map((r) => r[0]);
+  assert.ok(top('학교').includes('학교'));
+  assert.ok(top('сургууль').includes('학교'));
+  assert.ok(top('学校').includes('학교'));
+  assert.ok(top('xuexiao').includes('학교'));
+  assert.ok(top('가요').includes('가다'));
+  assert.equal(ko.kindOf('ㅎㄱ'), 'cho');
+  assert.ok(ko.search(all, 'ㅎㄱ').some((r) => r[0] === '학교'));
 });

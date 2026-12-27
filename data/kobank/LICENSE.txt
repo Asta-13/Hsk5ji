@@ -1,0 +1,7 @@
+Source: 한국어기초사전 (Basic Korean Dictionary), 국립국어원 (National Institute of Korean Language)
+https://krdict.korean.go.kr
+License: CC BY-SA 2.0 KR — https://creativecommons.org/licenses/by-sa/2.0/kr/
+Downloaded via https://github.com/spellcheck-ko/korean-dict-nikl
+Changes: selected single words by vocabulary level, kept Mongolian and Chinese equivalents,
+added pinyin, split each level in two by number of usage examples (tools/build_korean_bank.py).
+The files in this folder are shared under the same license.

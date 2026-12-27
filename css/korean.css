@@ -113,3 +113,9 @@ progress::-moz-progress-bar{background:#54e6ff}
 @keyframes fall{to{transform:translateY(105vh) rotate(720deg)}}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 #ko-main{overflow-x:clip}
+.word{border-top:1px solid var(--line)}.word>.row{border-top:0}
+.word-head{flex:1;min-width:0;display:flex;flex-wrap:wrap;align-items:center;gap:2px 8px;text-align:left;border:0;background:transparent;padding:2px 0;overflow-wrap:anywhere}
+.word-head .mean{flex-basis:100%}
+.tag{font-size:.68rem;padding:1px 8px;border-radius:9px;border:1px solid var(--line);color:var(--muted)}
+.word-body{padding:2px 0 10px;animation:rise .25s}
+.filters{display:flex;gap:8px;margin:8px 0}.filters select{flex:1;min-width:0}.filters button{white-space:nowrap}
