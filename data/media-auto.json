@@ -1,6 +1,70 @@
 {
   "items": [
     {
+      "id": "workflow-2026-12-28-words5-0121",
+      "kind": "video",
+      "level": 5,
+      "title": "📚 Өнөөдрийн хэрэгтэй үгс · HSK 5 · 121/200",
+      "titleZh": "汉字老师 · HSK 视频课",
+      "srcType": "file",
+      "src": "https://raw.githubusercontent.com/Asta-13/Hsk5ji/reels/days/2026-12-28/words5-0121.mp4",
+      "lines": [
+        {
+          "zh": "贸易",
+          "mn": "худалдаа",
+          "pinyin": "mào yì"
+        },
+        {
+          "zh": "签约",
+          "mn": "гэрээ байгуулах",
+          "pinyin": "qiān yuē"
+        },
+        {
+          "zh": "入门",
+          "mn": "эхлэн суралцах, оршил",
+          "pinyin": "rù mén"
+        },
+        {
+          "zh": "蔬菜",
+          "mn": "хүнсний ногоо",
+          "pinyin": "shū cài"
+        },
+        {
+          "zh": "押金",
+          "mn": "барьцаа мөнгө, урьдчилгаа төлбөр",
+          "pinyin": "yā jīn"
+        },
+        {
+          "zh": "业务",
+          "mn": "ажил хэрэг, бизнес",
+          "pinyin": "yè wù"
+        },
+        {
+          "zh": "饮食",
+          "mn": "хоол хүнс, хооллолт",
+          "pinyin": "yǐn shí"
+        },
+        {
+          "zh": "元旦",
+          "mn": "шинэ жилийн өдөр",
+          "pinyin": "yuán dàn"
+        },
+        {
+          "zh": "挣钱",
+          "mn": "мөнгө олох",
+          "pinyin": "zhèng qián"
+        },
+        {
+          "zh": "主管",
+          "mn": "хариуцах, дарга, хариуцсан хүн",
+          "pinyin": "zhǔ guǎn"
+        }
+      ],
+      "auto": false,
+      "workflow": true,
+      "createdAt": "2026-12-28"
+    },
+    {
       "id": "workflow-2026-12-28-words5-0120",
       "kind": "video",
       "level": 5,
@@ -808,5 +872,5 @@
       "createdAt": "2026-12-26"
     }
   ],
-  "updated_at": "2026-12-27T19:57:09.391897+00:00"
+  "updated_at": "2026-12-27T23:30:41.578074+00:00"
 }
