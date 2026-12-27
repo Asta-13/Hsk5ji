@@ -41,7 +41,7 @@ jobs:
             if [ -z "$SLOT" ]; then echo "Нийтлэх цаг биш"; exit 0; fi
             if grep -qxF "$SLOT" data/mogu-slots.txt 2>/dev/null; then echo "Энэ ээлжийн анги орсон"; exit 0; fi
           fi
-          for s in mogu difu vend hero loop reaper; do
+          for s in mogu difu vend hero loop reaper memory; do
             for n in $(ls Reel/$s/caption-*.txt | sed -E 's/.*caption-([0-9]+)\.txt/\1/' | sort -n); do
               if ! grep -q "\"story-$s-$n.mp4\"" data/mogu-posted.json 2>/dev/null; then
                 { echo "series=$s"; echo "ep=$n"; echo "slot=$SLOT"; } >> "$GITHUB_OUTPUT"
