@@ -43,7 +43,7 @@ function moveTo(dest,index){
 function pick(where,index){
  if(finished)return;
  if(where==='stock'){saveUndo();if(game.stock.length){var n=+document.getElementById('solDraw').value;for(var k=0;k<n&&game.stock.length;k++){var c=game.stock.pop();c.face=true;game.waste.push(c)}}
- else if(game.waste.length){game.stock=game.waste.reverse().map(function(c){c.face=false});game.waste=[]}else{history.pop();message('Нөөц хөзөр дууссан байна.');return}moves++;selected=null;render();return}
+ else if(game.waste.length){game.stock=game.waste.slice().reverse().map(function(c){c.face=false;return c});game.waste=[];message('↻ Хаягдсан хөзрүүдийг нөөц рүү буцаан эргүүллээ. Дахин татаж болно.')}else{history.pop();message('Нөөц болон хаягдал хоёулаа хоосон байна.');return}moves++;selected=null;render();return}
  var src=sourceArray(where,index);if(!src)return;
  if(where==='tableau'){
    var parts=String(index).split(':'),col=game.tableau[+parts[0]],at=+parts[1];
