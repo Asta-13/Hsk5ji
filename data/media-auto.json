@@ -1,6 +1,70 @@
 {
   "items": [
     {
+      "id": "workflow-2026-12-29-words5-0126",
+      "kind": "video",
+      "level": 5,
+      "title": "📚 Өнөөдрийн хэрэгтэй үгс · HSK 5 · 126/200",
+      "titleZh": "汉字老师 · HSK 视频课",
+      "srcType": "file",
+      "src": "https://raw.githubusercontent.com/Asta-13/Hsk5ji/reels/days/2026-12-29/words5-0126.mp4",
+      "lines": [
+        {
+          "zh": "选修",
+          "mn": "сонгон суралцах",
+          "pinyin": "xuǎn xiū"
+        },
+        {
+          "zh": "亚军",
+          "mn": "хоёрдугаар байр, мөнгөн медальт",
+          "pinyin": "yà jūn"
+        },
+        {
+          "zh": "证书",
+          "mn": "гэрчилгээ, диплом",
+          "pinyin": "zhèng shū"
+        },
+        {
+          "zh": "零钱",
+          "mn": "задгай мөнгө",
+          "pinyin": "líng qián"
+        },
+        {
+          "zh": "酸甜苦辣",
+          "mn": "амьдралын сайн муу, зовлон жаргал",
+          "pinyin": "suān tián kǔ là"
+        },
+        {
+          "zh": "变动",
+          "mn": "өөрчлөлт; өөрчлөгдөх",
+          "pinyin": "biàn dòng"
+        },
+        {
+          "zh": "不许",
+          "mn": "зөвшөөрөхгүй, болохгүй",
+          "pinyin": "bù xǔ"
+        },
+        {
+          "zh": "厂长",
+          "mn": "үйлдвэрийн захирал",
+          "pinyin": "chǎng zhǎng"
+        },
+        {
+          "zh": "出差",
+          "mn": "томилолтоор явах",
+          "pinyin": "chū chāi"
+        },
+        {
+          "zh": "防治",
+          "mn": "сэргийлж эмчлэх",
+          "pinyin": "fáng zhì"
+        }
+      ],
+      "auto": false,
+      "workflow": true,
+      "createdAt": "2026-12-29"
+    },
+    {
       "id": "workflow-2026-12-29-words5-0125",
       "kind": "video",
       "level": 5,
@@ -795,5 +859,5 @@
       "createdAt": "2026-12-27"
     }
   ],
-  "updated_at": "2026-12-28T19:56:58.153520+00:00"
+  "updated_at": "2026-12-28T23:31:08.745607+00:00"
 }
