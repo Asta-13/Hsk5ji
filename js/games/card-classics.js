@@ -9,7 +9,7 @@ function card(rank,suit,id){return {rank:rank,suit:suit,id:id||suit+rank,face:tr
 function copy(v){return JSON.parse(JSON.stringify(v))}
 function freshSession(){session=mode+'-'+Date.now()+'-'+Math.random().toString(36).slice(2);started=Date.now();finished=false;history=[];selected=null;try{if(window.HSKArcadeProgress&&window.HSKArcadeProgress.start)window.HSKArcadeProgress.start(session,mode)}catch(err){console.warn('Arcade progression unavailable; card game continues.',err)}}
 function message(s){var el=root.querySelector('[data-message]');if(el)el.textContent=s}
-function fmt(n){return String(Math.floor(n/60)).padStart(2,'0')+':'+String(n%60).padStart(2,'0')}
+function fmt(n){n=Math.floor(n);return String(Math.floor(n/60)).padStart(2,'0')+':'+String(n%60).padStart(2,'0')}
 function tick(){var el=root.querySelector('[data-time]');if(el&&!finished)el.textContent=fmt((Date.now()-started)/1000)}
 function snapshot(){return copy({state:state,selected:selected})}
 function save(){history.push(snapshot());if(history.length>100)history.shift();var b=root.querySelector('[data-undo]');if(b)b.disabled=!history.length}
