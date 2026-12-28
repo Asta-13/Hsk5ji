@@ -252,13 +252,14 @@ function wordCard(r,redraw){
   var box=el('div',{class:'word'+(open?' open':'')});
   var head=btn('',function(){openW=open?null:key;redraw()});head.className='word-head';head.setAttribute('aria-expanded',String(open));
   head.appendChild(el('span',{class:'ko',lang:'ko',text:r[0]}));
+  if(st.rd)head.appendChild(el('span',{class:'rd word-pron',text:'['+read(r[1]||r[0])+']'}));
   if(r[2])head.appendChild(el('span',{class:'hanja',lang:'zh-Hant',text:r[2]}));
   head.appendChild(el('span',{class:'tag',text:'TOPIK '+r.lv}));
   head.appendChild(el('span',{class:'mean',text:r[4]}));
   box.appendChild(el('div',{class:'row'},head,sayBtn(r[0])));
   if(open){
     var d=el('div',{class:'word-body'});
-    if(st.rd)d.appendChild(el('div',{class:'pron-card'},el('span',{class:'hint',text:'Дуудлага'}),el('b',{class:'rd',text:read(r[1]||r[0])}),el('span',{class:'hint',text:r[1]&&r[1]!==r[0]?'Толь бичгийн тэмдэглэгээ: '+r[1]:'Ойролцоо кирилл галиг (автоматаар тооцоолсон)'})));
+    if(st.rd)d.appendChild(el('div',{class:'pron-card'},el('span',{class:'hint',text:'Дуудлага'}),el('b',{class:'rd',text:read(r[1]||r[0])}),el('span',{class:'hint',text:r[1]&&r[1]!==r[0]?'Дуудлагын бичлэг: '+r[1]:'Ойролцоо кирилл галиг (автоматаар тооцоолсон)'})));
     d.appendChild(el('div',{class:'word-meta'},el('span',{class:'tag',text:r[3]||'Үгийн аймаг тодорхойгүй'}),el('span',{class:'tag',text:'TOPIK '+r.lv})));
     if(r[5])d.appendChild(el('section',{class:'meaning-panel'},el('b',{text:'Утга, тайлбар'}),el('p',{text:r[5]})));
     if(r[2])d.appendChild(el('div',{class:'hint',text:'Ханз (байвал): '+r[2]}));
@@ -331,8 +332,16 @@ function words(){
   function paint(rows,searching){
     var f=rows.filter(function(r){return(!wq.pos||r[3]===wq.pos)&&(!wq.han||r[2])});
     tools.textContent='';list.textContent='';
-    if(!searching&&st.wlv!=='star'&&f.length)tools.appendChild(el('div',{class:'chips'},btn('🃏 10 шинэ үг цээжлэх',function(){studyBank(f)}),btn('🎯 10 асуулт',function(){quizBank(f)})));
-    list.appendChild(el('div',{class:'hint',text:f.length+(searching?' илэрц (TOPIK 1–6)':' үг')+(f.length?' · дарвал дэлгэрэнгүй':'')}));
+    var unique=f.filter(function(r,i,a){return a.findIndex(function(x){return x[0]===r[0]})===i});
+    var learned=unique.filter(function(r){return st.srs[r[0]]&&st.srs[r[0]].box>=3}).length;
+    var due=unique.filter(function(r){return st.srs[r[0]]&&st.srs[r[0]].due<=Date.now()}).length;
+    var savedCount=unique.filter(function(r){return !!st.stars[findKey(r)]}).length;
+    tools.appendChild(el('div',{class:'stats word-stats'},
+      el('div',{},el('b',{text:String(unique.length)}),el('span',{text:'Үг'})),
+      el('div',{},el('b',{text:String(learned)}),el('span',{text:'Тогтоосон'})),
+      el('div',{},el('b',{text:String(due)}),el('span',{text:'Давтах'}))));
+    if(!searching&&st.wlv!=='star'&&f.length)tools.appendChild(el('div',{class:'chips'},btn('🃏 10 шинэ үг цээжлэх',function(){studyBank(f)}),btn('🎯 10 асуулт',function(){quizBank(f)}),btn('★ Хадгалсан '+savedCount,function(){st.wlv='star';save();render()})));
+    list.appendChild(el('div',{class:'hint',text:f.length+(searching?' илэрц (TOPIK 1–6)':' үг')+(f.length?' · дарвал дэлгэрэнгүй':'' )}));
     if(!f.length)list.appendChild(el('p',{text:searching?'Олдсонгүй. Өөр бичлэгээр оролдоорой.':st.wlv==='star'?'Үг дээр дарж «☆ Хадгалах» гэвэл энд цугларна.':'Энэ шүүлтүүрт үг алга.'}));
     f.slice(0,shownN).forEach(function(r){list.appendChild(wordCard(r,function(){paint(rows,searching)}))});
     if(f.length>shownN)list.appendChild(btn('Цааш үзэх ('+(f.length-shownN)+')',function(){shownN+=40;paint(rows,searching)}));
