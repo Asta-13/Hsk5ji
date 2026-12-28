@@ -167,9 +167,9 @@ if(typeof module!=='undefined'){module.exports={analyzeSentence:analyzeKoreanSen
 if(typeof document==='undefined')return;
 
 var main=document.getElementById('ko-main'),DATA=null,STORE='hsk-ko-v1';
-var st={tab:'basic',lv:1,unit:'',q:'',done:{},srs:{},best:{},rd:true,days:{},hide:false,units:{},xp:0,stage:0,stars:{},wlv:1,glv:1,plan:null,drafts:{},rev:false};
-try{var saved=JSON.parse(localStorage.getItem(STORE)||'{}');['lv','done','srs','best','rd','days','units','xp','stage','stars','wlv','glv','plan','drafts','rev'].forEach(function(k){if(saved[k]!==undefined)st[k]=saved[k]})}catch(e){}
-function save(){try{localStorage.setItem(STORE,JSON.stringify({lv:st.lv,done:st.done,srs:st.srs,best:st.best,rd:st.rd,days:st.days,units:st.units,xp:st.xp,stage:st.stage,stars:st.stars,wlv:st.wlv,glv:st.glv,plan:st.plan,drafts:st.drafts,rev:st.rev}))}catch(e){}}
+var st={tab:'basic',lv:1,unit:'',q:'',done:{},srs:{},best:{},rd:true,days:{},hide:false,units:{},xp:0,stage:0,stars:{},wlv:1,glv:1,plan:null,drafts:{},coach:'',rev:false};
+try{var saved=JSON.parse(localStorage.getItem(STORE)||'{}');['lv','done','srs','best','rd','days','units','xp','stage','stars','wlv','glv','plan','drafts','coach','rev'].forEach(function(k){if(saved[k]!==undefined)st[k]=saved[k]})}catch(e){}
+function save(){try{localStorage.setItem(STORE,JSON.stringify({lv:st.lv,done:st.done,srs:st.srs,best:st.best,rd:st.rd,days:st.days,units:st.units,xp:st.xp,stage:st.stage,stars:st.stars,wlv:st.wlv,glv:st.glv,plan:st.plan,drafts:st.drafts,coach:st.coach,rev:st.rev}))}catch(e){}}
 /* Өдрийн дараалал: карт, асуулт, яриа бүр тоологдоно */
 function mark(){var k=dayKey(new Date());st.days[k]=(st.days[k]||0)+1;save()}
 function el(tag,attrs){
@@ -879,6 +879,26 @@ function listening(){
   });
 }
 var openW51=null,showModel=false;
+function sentenceCoach(){
+  main.appendChild(el('section',{class:'card coach-intro'},el('h2',{text:'🧑‍🏫 Өөрийн өгүүлбэрээ шалгая'}),el('p',{text:'Солонгосоор өөрийн өгүүлбэрээ бич. Туслах нь түгээмэл бичлэг, зай, зарим анхан шатны дүрмийн алдааг тайлбарлана.'}),el('p',{class:'hint',text:'Энэ нь интернэтгүй ажиллах дүрэмд суурилсан эхний туслах болохоос бүх утга, нөхцөлийг ойлгодог AI багш биш. Илрүүлээгүй алдаа байж болно.'})));
+  var ta=el('textarea',{rows:4,lang:'ko','aria-label':'Шалгуулах солонгос өгүүлбэр',placeholder:'예: 저는 한국어를 공부해요.'});ta.value=st.coach||'';
+  ta.addEventListener('input',function(){st.coach=ta.value;save()});
+  main.appendChild(ta);
+  var samples=el('div',{class:'chips'});
+  [['Би оюутан','저는 학생이에요.'],['Би сургууль руу явна','저는 학교에 가요.'],['Би солонгос хэл сурч байна','저는 한국어를 공부해요.'],['Би хоол иднэ','저는 밥을 먹어요.']].forEach(function(x){samples.appendChild(btn(x[0],function(){st.coach=x[1];coachResult=null;save();render()}))});
+  main.appendChild(el('p',{class:'hint',text:'Жишээ өгүүлбэрээс сонгох эсвэл өөрөө бичээд «Шалгах» товчийг дар.'}));main.appendChild(samples);
+  main.appendChild(btn('🔎 Өгүүлбэр шалгах',function(){coachResult=analyzeKoreanSentence(st.coach);mark();render()}));
+  if(coachResult){
+    var result=el('section',{class:'card coach-results'},el('div',{class:'stats'},el('div',{},el('b',{text:String(coachResult.count)}),el('span',{text:'тэмдэгт'})),el('div',{},el('b',{text:String(coachResult.issues.length})),el('span',{text:'санал'})),el('div',{},el('b',{text:'한글'}),el('span',{text:'өгүүлбэр'}))));
+    result.appendChild(el('h2',{text:'Шалгалтын санал'}));
+    coachResult.issues.forEach(function(x){var item=el('div',{class:'coach-item '+x.kind},el('b',{text:(x.kind==='good'?'✓ ':x.kind==='fix'?'✎ ':x.kind==='warn'?'⚠ ':'💡 ')+x.title}),el('p',{text:x.detail}));
+      if(x.before)item.appendChild(el('p',{class:'hint',lang:'ko',text:'Одоогийн: '+x.before}));
+      if(x.after)item.appendChild(el('p',{class:'coach-after',lang:'ko',text:'Санал: '+x.after}));result.appendChild(item)});
+    if(coachResult.normalized)result.appendChild(el('div',{class:'chips'},btn('🔊 Санал болгосон өгүүлбэрийг сонсох',function(){speak(coachResult.normalized)}),btn('Засварыг текстэд оруулах',function(){st.coach=coachResult.normalized;coachResult=null;save();render()})));
+    result.appendChild(el('p',{class:'hint',text:'Санамж: зарим засвар нь өгүүлбэрийн утга, нөхцөлөөс хамаарна. Саналыг ойлгож байж ашиглаарай.'}));main.appendChild(result);
+  }
+}
+var coachResult=null;
 function writing(){
   main.appendChild(el('p',{class:'hint',text:'TOPIK II-ын бичих хэсэг (51-54). Өөрөө бичсэний дараа л жишээг нээ. Оноог автоматаар тавихгүй тул бичсэнээ багш, солонгос найзаар засуулбал хамгийн үр дүнтэй.'}));
   DATA.write.forEach(function(w){
@@ -1013,7 +1033,7 @@ function flashHub(){
 }
 
 /* ---------- Дасгалын төв ---------- */
-var HUB=[['plan','🎯','18–24 сарын төлөвлөгөө','Анхан шатнаас TOPIK 6'],['read','📖','Унших','Эх, асуулт'],['listen','🎧','Сонсох','Яриа, зарлал'],['write','✍️','Бичих','TOPIK 51–54'],['cloze','🧠','Дүрмийн сорил','TOPIK 3–6'],['flash','🃏','Карт давтах','Чирж баруун тийш = мэдсэн'],['play','🎯','Дасгал','Утга, сонсгол, бичих'],['match','🧩','Хос тааруулах','Хугацаатай тоглоом'],['talk','💬','Яриа','Өдөр тутмын харилцаа'],['conj','🔁','Үйл үг хувиргагч','Цаг, хэлбэр'],['exam','📝','Шалгалт','30 асуулт']];
+var HUB=[['plan','🎯','18–24 сарын төлөвлөгөө','Анхан шатнаас TOPIK 6'],['read','📖','Унших','Эх, асуулт'],['listen','🎧','Сонсох','Яриа, зарлал'],['write','✍️','Бичих','TOPIK 51–54'],['coach','🧑‍🏫','Өгүүлбэр шалгах','Өөрөө бичиж, тайлбар авах'],['cloze','🧠','Дүрмийн сорил','TOPIK 3–6'],['flash','🃏','Карт давтах','Чирж баруун тийш = мэдсэн'],['play','🎯','Дасгал','Утга, сонсгол, бичих'],['match','🧩','Хос тааруулах','Хугацаатай тоглоом'],['talk','💬','Яриа','Өдөр тутмын харилцаа'],['conj','🔁','Үйл үг хувиргагч','Цаг, хэлбэр'],['exam','📝','Шалгалт','30 асуулт']];
 function hub(){
   var due=Object.keys(st.srs).filter(function(k){return st.srs[k].due<=Date.now()}).length;
   if(due)main.appendChild(el('div',{class:'card'},el('b',{text:'⏰ Давтах цаг болсон '+due+' үг байна'}),el('div',{class:'chips'},btn('Одоо давтах',function(){go('cards')}))));
@@ -1023,8 +1043,8 @@ function hub(){
 }
 
 /* ---------- Чиглүүлэлт ---------- */
-var VIEWS={path:path,unit:unit,words:words,gram:gram,practice:hub,compare:compare,talk:talk,cards:cards,play:play,match:matching,exam:exam,conj:conj,plan:plan,read:reading,listen:listening,write:writing,cloze:cloze,flash:flashHub};
-var PARENT={unit:'path',talk:'practice',cards:'flash',play:'practice',match:'practice',exam:'practice',conj:'practice',read:'practice',listen:'practice',write:'practice',cloze:'practice',plan:'path'},entering=true,shown='';
+var VIEWS={path:path,unit:unit,words:words,gram:gram,practice:hub,compare:compare,talk:talk,cards:cards,play:play,match:matching,exam:exam,conj:conj,plan:plan,read:reading,listen:listening,write:writing,coach:sentenceCoach,cloze:cloze,flash:flashHub};
+var PARENT={unit:'path',talk:'practice',cards:'flash',play:'practice',match:'practice',exam:'practice',conj:'practice',read:'practice',listen:'practice',write:'practice',coach:'practice',cloze:'practice',plan:'path'},entering=true,shown='';
 function render(){
   var y=window.scrollY;main.textContent='';
   entering=shown!==st.tab;shown=st.tab;
