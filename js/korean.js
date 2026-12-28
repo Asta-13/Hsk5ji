@@ -258,7 +258,7 @@ function wordCard(r,redraw){
   box.appendChild(el('div',{class:'row'},head,sayBtn(r[0])));
   if(open){
     var d=el('div',{class:'word-body'});
-    if(st.rd&&r[1])d.appendChild(el('div',{class:'pron-card'},el('span',{class:'hint',text:'Дуудлага'}),el('b',{class:'rd',text:read(r[1]||r[0])}),el('span',{class:'hint',text:r[1]&&r[1]!==r[0]?'Толь бичгийн тэмдэглэгээ: '+r[1]:'Ойролцоо кирилл галиг'})));
+    if(st.rd)d.appendChild(el('div',{class:'pron-card'},el('span',{class:'hint',text:'Дуудлага'}),el('b',{class:'rd',text:read(r[1]||r[0])}),el('span',{class:'hint',text:r[1]&&r[1]!==r[0]?'Толь бичгийн тэмдэглэгээ: '+r[1]:'Ойролцоо кирилл галиг (автоматаар тооцоолсон)'})));
     d.appendChild(el('div',{class:'word-meta'},el('span',{class:'tag',text:r[3]||'Үгийн аймаг тодорхойгүй'}),el('span',{class:'tag',text:'TOPIK '+r.lv})));
     if(r[5])d.appendChild(el('section',{class:'meaning-panel'},el('b',{text:'Утга, тайлбар'}),el('p',{text:r[5]})));
     if(r[2])d.appendChild(el('div',{class:'hint',text:'Ханз (байвал): '+r[2]}));
