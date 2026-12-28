@@ -27,7 +27,7 @@ test('Arcade progression has escalating levels, daily XP cap and duplicate rewar
 test('Klondike contains a 52-card deck, 7 tableau columns, draw-one/three and undo',()=>{
  const src=read('js/games/solitaire.js');
  assert.match(src,/for\(var n=1;n<=13;n\+\+\)/);
- assert.match(src,/game\.foundations=\[\[\],\[\],\[\],\[\]\]/);
+ assert.match(src,/foundations=\[\[\],\[\],\[\],\[\]\]/);
  assert.match(src,/for\(var c=0;c<7;c\+\+\)/);
  assert.match(src,/solDraw/);
  assert.match(src,/solUndo/);
