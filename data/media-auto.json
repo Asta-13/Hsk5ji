@@ -1,6 +1,70 @@
 {
   "items": [
     {
+      "id": "workflow-2026-12-28-words5-0122",
+      "kind": "video",
+      "level": 5,
+      "title": "📚 Өнөөдрийн хэрэгтэй үгс · HSK 5 · 122/200",
+      "titleZh": "汉字老师 · HSK 视频课",
+      "srcType": "file",
+      "src": "https://raw.githubusercontent.com/Asta-13/Hsk5ji/reels/days/2026-12-28/words5-0122.mp4",
+      "lines": [
+        {
+          "zh": "尊敬",
+          "mn": "хүндэтгэх",
+          "pinyin": "zūn jìng"
+        },
+        {
+          "zh": "尊重",
+          "mn": "хүндэтгэх",
+          "pinyin": "zūn zhòng"
+        },
+        {
+          "zh": "艰巨",
+          "mn": "хүнд хэцүү",
+          "pinyin": "jiān jù"
+        },
+        {
+          "zh": "行驶",
+          "mn": "хөдлөх, явах",
+          "pinyin": "xíng shǐ"
+        },
+        {
+          "zh": "月球",
+          "mn": "сар",
+          "pinyin": "yuè qiú"
+        },
+        {
+          "zh": "辅助",
+          "mn": "туслах, дэмжих",
+          "pinyin": "fǔ zhù"
+        },
+        {
+          "zh": "个儿",
+          "mn": "биеийн өндөр, хэмжээ",
+          "pinyin": "gè r"
+        },
+        {
+          "zh": "共享",
+          "mn": "хуваалцах, хамтдаа эдлэх",
+          "pinyin": "gòng xiǎng"
+        },
+        {
+          "zh": "回信",
+          "mn": "хариу бичих, хариу захидал",
+          "pinyin": "huí xìn"
+        },
+        {
+          "zh": "减轻",
+          "mn": "хөнгөрүүлэх, багасгах",
+          "pinyin": "jiǎn qīng"
+        }
+      ],
+      "auto": false,
+      "workflow": true,
+      "createdAt": "2026-12-28"
+    },
+    {
       "id": "workflow-2026-12-28-words5-0121",
       "kind": "video",
       "level": 5,
@@ -872,5 +936,5 @@
       "createdAt": "2026-12-26"
     }
   ],
-  "updated_at": "2026-12-27T23:30:41.578074+00:00"
+  "updated_at": "2026-12-28T02:56:16.037217+00:00"
 }
