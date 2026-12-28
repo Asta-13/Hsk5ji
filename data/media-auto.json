@@ -1,6 +1,70 @@
 {
   "items": [
     {
+      "id": "workflow-2026-12-28-words5-0123",
+      "kind": "video",
+      "level": 5,
+      "title": "📚 Өнөөдрийн хэрэгтэй үгс · HSK 5 · 123/200",
+      "titleZh": "汉字老师 · HSK 视频课",
+      "srcType": "file",
+      "src": "https://raw.githubusercontent.com/Asta-13/Hsk5ji/reels/days/2026-12-28/words5-0123.mp4",
+      "lines": [
+        {
+          "zh": "看成",
+          "mn": "...гэж үзэх, ...мэт харах",
+          "pinyin": "kàn chéng"
+        },
+        {
+          "zh": "考核",
+          "mn": "үнэлэх, шалгах",
+          "pinyin": "kǎo hé"
+        },
+        {
+          "zh": "杀毒",
+          "mn": "вирус устгах, халдваргүйжүүлэх",
+          "pinyin": "shā dú"
+        },
+        {
+          "zh": "收拾",
+          "mn": "цэвэрлэх, цуглуулах",
+          "pinyin": "shōu shi"
+        },
+        {
+          "zh": "增产",
+          "mn": "бүтээгдэхүүн нэмэгдүүлэх",
+          "pinyin": "zēng chǎn"
+        },
+        {
+          "zh": "增大",
+          "mn": "томрох, нэмэгдэх",
+          "pinyin": "zēng dà"
+        },
+        {
+          "zh": "过期",
+          "mn": "хугацаа дуусах",
+          "pinyin": "guò qī"
+        },
+        {
+          "zh": "合影",
+          "mn": "хамт зураг авах",
+          "pinyin": "hé yǐng"
+        },
+        {
+          "zh": "浏览",
+          "mn": "үзэх, гүйлгэн унших",
+          "pinyin": "liú lǎn"
+        },
+        {
+          "zh": "疼爱",
+          "mn": "эрхлүүлэх, хайрлах",
+          "pinyin": "téng ài"
+        }
+      ],
+      "auto": false,
+      "workflow": true,
+      "createdAt": "2026-12-28"
+    },
+    {
       "id": "workflow-2026-12-28-words5-0122",
       "kind": "video",
       "level": 5,
@@ -936,5 +1000,5 @@
       "createdAt": "2026-12-26"
     }
   ],
-  "updated_at": "2026-12-28T02:56:16.037217+00:00"
+  "updated_at": "2026-12-28T06:18:07.370051+00:00"
 }

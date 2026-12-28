@@ -130,3 +130,45 @@ textarea{width:100%;font:inherit;color:inherit;padding:11px;border:1px solid var
 .q{margin:12px 0}
 .card>.chips+button,.card>button+button{margin-left:0}
 .big.small{font-size:1.8rem}.lead{font-size:1.3rem}
+
+/* Vocabulary detail: clear hierarchy for meaning, pronunciation and real examples */
+.word.open{border:1px solid rgba(84,230,255,.28);border-radius:16px;padding:8px 10px;margin:8px 0;background:rgba(84,230,255,.035)}
+.word-meta{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}
+.pron-card{display:flex;align-items:center;gap:10px;flex-wrap:wrap;padding:10px 12px;margin:8px 0;border-radius:13px;background:rgba(84,230,255,.08);border:1px solid rgba(84,230,255,.18)}
+.pron-card .rd{font-size:1.08rem;font-weight:800}
+.meaning-panel,.example-panel{padding:12px;margin:9px 0;border:1px solid var(--line);border-radius:14px;background:rgba(8,20,35,.38)}
+.meaning-panel>p{margin:5px 0 0;line-height:1.65}
+.meaning-panel .zhl{margin-top:8px}
+.example-panel{border-color:rgba(72,224,164,.2);background:rgba(72,224,164,.045)}
+.example-ko{font-size:1.15rem;line-height:1.8;font-weight:650;margin:6px 0}
+.word-actions{margin-top:12px}
+.word-actions button{flex:1}
+.word-head .ko{font-size:1.42rem;letter-spacing:.01em}
+.word-head .mean{font-weight:650;line-height:1.45}
+@media(min-width:560px){.word-actions{display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}}
+
+.word-pron{font-size:.78rem;flex-basis:auto}
+.word-stats{margin:8px 0 12px}
+.word-stats div{min-width:0}
+.word-stats b{font-variant-numeric:tabular-nums}
+.word-head .word-pron{font-weight:500}
+@media(max-width:380px){.word-stats{gap:5px}.word-stats div{padding:8px 2px}.word-stats span{font-size:.65rem}}
+
+/* Анхлан суралцагчийн эхлэх заавар */
+.beginner-start{border-color:rgba(84,230,255,.38);background:linear-gradient(145deg,rgba(24,49,72,.98),rgba(15,27,45,.98))}
+.beginner-start h2{color:var(--accent);margin-bottom:8px}
+.beginner-start p{margin:8px 0}
+.beginner-start .formula p{margin:4px 0 0}
+
+/* Өгүүлбэрийн туслах */
+.coach-intro{border-color:rgba(84,230,255,.35);background:linear-gradient(145deg,rgba(24,49,72,.96),rgba(15,27,45,.96))}
+.coach-intro h2{color:var(--accent)}
+.coach-intro p{margin:6px 0}
+.coach-results{margin-top:14px}
+.coach-item{padding:11px 12px;margin:9px 0;border:1px solid var(--line);border-radius:14px;background:rgba(8,20,35,.38)}
+.coach-item p{margin:5px 0}
+.coach-item.good{border-color:rgba(72,224,164,.35)}
+.coach-item.fix{border-color:rgba(84,230,255,.35)}
+.coach-item.warn{border-color:rgba(255,113,135,.4)}
+.coach-after{padding:8px 10px;border-radius:10px;background:rgba(72,224,164,.09);font-weight:700;font-size:1.04rem;overflow-wrap:anywhere}
+.coach-results .chips button{flex:1}
