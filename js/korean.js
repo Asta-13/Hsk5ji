@@ -795,7 +795,7 @@ function finishSet(item){
 }
 var openSet=null;
 function setList(items,body){
-  var lv=curLv();main.appendChild(lvRow(lv,4,setLv));
+  var lv=curLv();main.appendChild(lvRow(lv,6,setLv));
   items.filter(function(x){return x.lv===lv}).forEach(function(item){
     var open=openSet===item.id,sec=el('section',{class:'card'});
     var head=btn((st.best[item.id]!==undefined?(st.best[item.id]===100?'✅ ':'🔸 '):'')+item.t,function(){openSet=open?null:item.id;pick={};render()});
