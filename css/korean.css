@@ -153,3 +153,9 @@ textarea{width:100%;font:inherit;color:inherit;padding:11px;border:1px solid var
 .word-stats b{font-variant-numeric:tabular-nums}
 .word-head .word-pron{font-weight:500}
 @media(max-width:380px){.word-stats{gap:5px}.word-stats div{padding:8px 2px}.word-stats span{font-size:.65rem}}
+
+/* Анхлан суралцагчийн эхлэх заавар */
+.beginner-start{border-color:rgba(84,230,255,.38);background:linear-gradient(145deg,rgba(24,49,72,.98),rgba(15,27,45,.98))}
+.beginner-start h2{color:var(--accent);margin-bottom:8px}
+.beginner-start p{margin:8px 0}
+.beginner-start .formula p{margin:4px 0 0}
