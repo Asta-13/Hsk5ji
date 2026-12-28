@@ -12,7 +12,7 @@ function message(s){var el=document.getElementById('solMessage');if(el)el.textCo
 function saveUndo(){history.push({game:clone(game),moves:moves,score:score});if(history.length>100)history.shift();document.getElementById('solUndo').disabled=false}
 function color(c){return red[c.suit]?'red':'black'}
 function top(arr){return arr[arr.length-1]}
-function cardHTML(c,where,index,extra){var cls='sol-card '+color(c)+(c.face?'':' down')+(selected&&selected.where===where&&selected.index===index?' selected':'')+(extra?' '+extra:'');return '<button type="button" class="'+cls+'" data-pile="'+where+'" data-index="'+index+'" aria-label="'+(c.face?names[c.rank]+c.suit:'Доош харсан хөзөр')+'" '+(c.face?'':'aria-disabled="true"')+'>'+(c.face?'<span class="sol-rank">'+names[c.rank]+c.suit+'</span><span class="sol-suit">'+c.suit+'</span><span class="sol-rank sol-bottom">'+names[c.rank]+c.suit+'</span>':'')+'</button>'}
+function cardHTML(c,where,index,extra){var offset=0;if(where==='tableau'){var parts=String(index).split(':');offset=+parts[1]||0}var cls='sol-card '+color(c)+(c.face?'':' down')+(selected&&selected.where===where&&selected.index===index?' selected':'')+(extra?' '+extra:'');return '<button type="button" class="'+cls+'" data-pile="'+where+'" data-index="'+index+'" style="top:calc('+offset+' * clamp(18px,3.3vw,28px))" aria-label="'+(c.face?names[c.rank]+c.suit:'Доош харсан хөзөр')+'" '+(c.face?'':'aria-disabled="true"')+'>'+(c.face?'<span class="sol-rank">'+names[c.rank]+c.suit+'</span><span class="sol-suit">'+c.suit+'</span><span class="sol-rank sol-bottom">'+names[c.rank]+c.suit+'</span>':'')+'</button>'}
 function render(){
  document.getElementById('solMoves').textContent=moves;document.getElementById('solScore').textContent=score;
  document.getElementById('solUndo').disabled=!history.length;
@@ -20,7 +20,7 @@ function render(){
  stock.innerHTML=game.stock.length?cardHTML({rank:0,suit:'♠',face:false},'stock',0):'<span class="sol-slot-label">↻</span>';
  waste.innerHTML=game.waste.length?cardHTML(top(game.waste),'waste',game.waste.length-1):'<span class="sol-slot-label">Хаягдал</span>';
  f.innerHTML=game.foundations.map(function(a,i){return '<div class="sol-pile" data-pile="foundation" data-index="'+i+'">'+(a.length?cardHTML(top(a),'foundation',i):'<span class="sol-slot-label">A</span>')+'</div>'}).join('');
- t.innerHTML=game.tableau.map(function(col,i){return '<div class="sol-column" data-pile="tableau" data-index="'+i+'">'+(col.length?col.map(function(c,j){return cardHTML(c,'tableau',i+':'+j)}).join(''):'<span class="sol-slot-label">K</span>')+'</div>'}).join('');
+ t.innerHTML=game.tableau.map(function(col,i){return '<div class="sol-column" style="min-height:calc(100px + '+Math.max(0,col.length-1)+' * clamp(18px,3.3vw,28px))" data-pile="tableau" data-index="'+i+'">'+(col.length?col.map(function(c,j){return cardHTML(c,'tableau',i+':'+j)}).join(''):'<span class="sol-slot-label">K</span>')+'</div>'}).join('');
 }
 function sourceArray(where,index){if(where==='waste')return game.waste;if(where==='foundation')return game.foundations[+index];if(where==='tableau')return game.tableau[+String(index).split(':')[0]];return null}
 function canStack(moving,target){return target.rank===moving.rank+1&&color(target)!==color(moving)}
