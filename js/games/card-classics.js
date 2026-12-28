@@ -15,14 +15,14 @@ function snapshot(){return copy({state:state,selected:selected})}
 function save(){history.push(snapshot());if(history.length>100)history.shift();var b=root.querySelector('[data-undo]');if(b)b.disabled=!history.length}
 function restore(){if(!history.length)return;var s=history.pop();state=s.state;selected=s.selected;render();message('Өмнөх нүүдлийг буцаалаа.')}
 function finish(win,score){if(finished)return;finished=true;var sec=Math.max(1,Math.floor((Date.now()-started)/1000));clearInterval(timer);var r=window.HSKArcadeProgress?window.HSKArcadeProgress.award(session,mode,win?'win':'loss',win?100:15,{score:score||0,time:sec}):null;message((win?'🎉 ЯЛАЛТ!':'Тоглолт дууслаа.')+' '+fmt(sec)+' · +'+(r?r.earned:0)+' XP'+(r&&r.levelUp?' · LEVEL UP!':''))}
-function button(label,action,disabled){return '<button type="button" data-action="'+action+'" '+(action==='hint'?'data-hint':'')+' '+(disabled?'disabled':'')+'>'+label+'</button>'}
+function button(label,action,disabled){return '<button type="button" data-action="'+action+'" '+(action==='hint'?'data-hint':action==='undo'?'data-undo':'')+' '+(disabled?'disabled':'')+'>'+label+'</button>'}
 function cardView(c,pile,index,offset,active){return '<button type="button" draggable="'+(mode==='freecell'?'true':'false')+'" class="cc-card '+(red[c.suit]?'red':'')+(!c.face?' down':'')+(active?' selected':'')+'" data-pile="'+pile+'" data-index="'+index+'" style="top:'+offset+'px" aria-label="'+names[c.rank]+c.suit+'"><b>'+names[c.rank]+' '+c.suit+'</b><span>'+c.suit+'</span><small>'+names[c.rank]+' '+c.suit+'</small></button>'}
 function shell(){return '<div class="cc-toolbar"><div class="cc-stats"><span>Нүүдэл <b data-moves>0</b></span><span>Хугацаа <b data-time>00:00</b></span><span>Оноо <b data-score>0</b></span></div><div class="cc-actions">'+button('Шинэ тоглоом','new')+button('↶ Буцаах','undo',true)+button('💡 Зөвлөгөө','hint')+'</div></div><div class="cc-board" data-board></div><p class="cc-message" data-message role="status" aria-live="polite"></p><details class="sol-rules"><summary>Тоглох дүрэм</summary><p data-rules></p></details>'}
 function setScore(n){var e=root.querySelector('[data-score]');if(e)e.textContent=n}
 function setMoves(n){var e=root.querySelector('[data-moves]');if(e)e.textContent=n}
 function start(){freshSession();try{if(mode==='spider')newSpider();else if(mode==='freecell')newFreecell();else newHearts();render();tick()}catch(err){console.error('Card game initialization failed:',err);message('Тоглоом эхлэхэд алдаа гарлаа. “Шинэ тоглоом” товчийг дахин дарна уу.');}}
 function newSpider(){
- var deck=[];for(var d=0;d<2;d++)for(var n=1;n<=13;n++)deck.push(card(n,'♠','s'+d+'-'+n));shuffle(deck);
+ var deck=[];for(var d=0;d<8;d++)for(var n=1;n<=13;n++)deck.push(card(n,'♠','s'+d+'-'+n));shuffle(deck);
  var cols=Array.from({length:10},()=>[]);for(var i=0;i<54;i++){var col=i%10;cols[col].push(deck.pop())}
  cols.forEach(function(c){c[c.length-1].face=true;c.slice(0,-1).forEach(x=>x.face=false)});
  state={cols:cols,stock:deck,done:0,moves:0,score:500};message('Тоглоом эхэллээ — ил байгаа хөзрийг дарааллын дагуу зөөж, нөөцөөс 10-аар тараана.');
