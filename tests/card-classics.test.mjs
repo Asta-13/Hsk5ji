@@ -41,3 +41,32 @@ test('Card classics pages are keyboard-operable semantic button interfaces',()=>
  assert.match(css,/@media\(max-width:600px\)/);
  assert.match(css,/@media\(prefers-reduced-motion:reduce\)/);
 });
+
+
+test('Card game startup is resilient and FreeCell never auto-moves cards unexpectedly',()=>{
+ const src=read('js/games/card-classics.js');
+ assert.match(src,/Arcade progression unavailable; card game continues/);
+ assert.match(src,/Card game initialization failed/);
+ const move=src.slice(src.indexOf('function freeMove(to)'),src.indexOf('function autoFoundation'));
+ assert.doesNotMatch(move,/autoFoundation\(\)/);
+ assert.match(src,/root\.addEventListener\('dragstart'/);
+ assert.match(src,/root\.addEventListener\('drop'/);
+ assert.match(src,/s\.from===to/);
+});
+
+test('Hearts scores first-trick penalty cards when legally forced and shows rules expanded',()=>{
+ const src=read('js/games/card-classics.js');
+ const resolve=src.slice(src.indexOf('function resolveTrick'),src.indexOf('function advanceBots'));
+ assert.match(resolve,/state\.scores\[winner\]\+=pts/);
+ assert.doesNotMatch(resolve,/state\.tricks===0\)pts=0/);
+ assert.match(src,/rules\.open=true/);
+ assert.match(src,/♥ бүр 1 оноо/);
+ assert.match(src,/♠Q 13 оноо/);
+});
+
+test('Klondike recycles the waste pile back into a face-down stock',()=>{
+ const src=read('js/games/solitaire.js');
+ assert.match(src,/game\.stock=game\.waste\.slice\(\)\.reverse\(\)/);
+ assert.match(src,/c\.face=false/);
+ assert.match(src,/Хаягдсан хөзрүүдийг нөөц рүү буцаан эргүүллээ/);
+});
