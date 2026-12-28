@@ -8,7 +8,7 @@ test('Game Center exposes an independent Arcade profile and Solitaire entry',()=
  const html=read('games.html'),page=read('solitaire.html'),sw=read('sw.js');
  assert.match(html,/data-arcade-profile/);
  assert.match(html,/href="solitaire\.html"/);
- assert.match(html,/7 тоглоом/);
+ assert.match(html,/10 тоглоом/);
  assert.match(page,/data-arcade-profile/);
  assert.match(page,/solDraw/);
  for(const asset of ['./solitaire.html','./css/game-progression.css','./css/solitaire.css','./js/games/progression.js','./js/games/solitaire.js'])assert.ok(sw.includes(asset),asset+' must be precached');
