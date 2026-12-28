@@ -73,6 +73,9 @@ jobs:
           python Reel/post_instagram.py ig-out
           cp ig-out/ig-posted.json "$STATE"
           git add "$STATE"
+          # Орсон ангийн видео, дууг шууд устгана (сайтын бичлэгээс бас хасна).
+          python scripts/delete-posted.py
+          git add -A video Reel data/media.json
           if [ -n "$SLOT" ]; then echo "$SLOT" >> data/mogu-slots.txt; git add data/mogu-slots.txt; fi
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
