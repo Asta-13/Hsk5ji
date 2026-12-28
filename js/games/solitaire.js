@@ -12,7 +12,7 @@ function message(s){var el=document.getElementById('solMessage');if(el)el.textCo
 function saveUndo(){history.push({game:clone(game),moves:moves,score:score});if(history.length>100)history.shift();document.getElementById('solUndo').disabled=false}
 function color(c){return red[c.suit]?'red':'black'}
 function top(arr){return arr[arr.length-1]}
-function cardHTML(c,where,index,extra){var offset=0;if(where==='tableau'){var parts=String(index).split(':');offset=+parts[1]||0}var cls='sol-card '+color(c)+(c.face?'':' down')+(selected&&selected.where===where&&selected.index===index?' selected':'')+(extra?' '+extra:'');return '<button type="button" class="'+cls+'" data-pile="'+where+'" data-index="'+index+'" style="top:calc('+offset+' * clamp(18px,3.3vw,28px))" aria-label="'+(c.face?names[c.rank]+c.suit:'Доош харсан хөзөр')+'" '+(c.face?'':'aria-disabled="true"')+'>'+(c.face?'<span class="sol-rank">'+names[c.rank]+c.suit+'</span><span class="sol-suit">'+c.suit+'</span><span class="sol-rank sol-bottom">'+names[c.rank]+c.suit+'</span>':'')+'</button>'}
+function cardHTML(c,where,index,extra){var offset=0;if(where==='tableau'){var parts=String(index).split(':');offset=+parts[1]||0}var cls='sol-card '+color(c)+(c.face?'':' down')+(selected&&selected.where===where&&selected.index===index?' selected':'')+(extra?' '+extra:'');return '<button type="button" class="'+cls+'" data-pile="'+where+'" data-index="'+index+'" draggable="'+(c.face?'true':'false')+'" style="top:calc('+offset+' * clamp(18px,3.3vw,28px))" aria-label="'+(c.face?names[c.rank]+c.suit:'Доош харсан хөзөр')+'" '+(c.face?'':'aria-disabled="true"')+'>'+(c.face?'<span class="sol-rank">'+names[c.rank]+c.suit+'</span><span class="sol-suit">'+c.suit+'</span><span class="sol-rank sol-bottom">'+names[c.rank]+c.suit+'</span>':'')+'</button>'}
 function render(){
  document.getElementById('solMoves').textContent=moves;document.getElementById('solScore').textContent=score;
  document.getElementById('solUndo').disabled=!history.length;
@@ -80,6 +80,9 @@ board.addEventListener('click',function(e){var el=e.target.closest('[data-pile]'
  if(where==='foundation'){if(selected)moveTo('foundation',+index);return}
  pick(where,index);
 });
+board.addEventListener('dragstart',function(e){var el=e.target.closest('button.sol-card');if(!el||el.classList.contains('down')){e.preventDefault();return}selected={where:el.dataset.pile,index:el.dataset.index};if(e.dataTransfer){e.dataTransfer.effectAllowed='move';e.dataTransfer.setData('text/plain','solitaire-card')}});
+board.addEventListener('dragover',function(e){var el=e.target.closest('[data-pile="tableau"],[data-pile="foundation"]');if(el)e.preventDefault()});
+board.addEventListener('drop',function(e){var el=e.target.closest('[data-pile="tableau"],[data-pile="foundation"]');if(!el||!selected)return;e.preventDefault();var dest=el.dataset.pile,index=el.dataset.index;if(dest==='tableau')index=String(index).split(':')[0];if(!moveTo(dest,+index)){selected=null;render();message('Энэ хөзрийг энд тавих боломжгүй.')}});
 document.getElementById('solNew').addEventListener('click',function(){fresh();tick()});
 document.getElementById('solUndo').addEventListener('click',function(){if(!history.length)return;var h=history.pop();game=h.game;moves=h.moves;score=h.score;selected=null;render();message('Өмнөх нүүдлийг буцаалаа.')});
 document.getElementById('solHint').addEventListener('click',hint);
