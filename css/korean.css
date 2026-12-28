@@ -14,7 +14,7 @@ h1{margin:0;font-size:1.6rem;line-height:1.25}h2{margin:0 0 4px;font-size:1.1rem
 .lang a[aria-current]{background:linear-gradient(120deg,#54e6ff,#8e8bff);color:var(--on)}
 .hero{margin-top:12px;padding:18px;border:1px solid rgba(84,230,255,.3);border-radius:22px;background:linear-gradient(135deg,#142b43,#101b30 62%,#151b37)}
 .hero p{margin:6px 0 0;color:var(--muted);font-size:.9rem}
-.ko-tabs{position:fixed;z-index:5;left:50%;bottom:max(8px,env(safe-area-inset-bottom));transform:translateX(-50%);width:min(704px,calc(100% - 16px));display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:4px;padding:6px;border:1px solid rgba(109,193,225,.25);border-radius:22px;background:rgba(13,23,39,.94);backdrop-filter:blur(16px)}
+.ko-tabs{position:fixed;z-index:5;left:50%;bottom:max(8px,env(safe-area-inset-bottom));transform:translateX(-50%);width:min(704px,calc(100% - 16px));display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:2px;padding:6px;border:1px solid rgba(109,193,225,.25);border-radius:22px;background:rgba(13,23,39,.94);backdrop-filter:blur(16px)}
 button,select,input{font:inherit;color:inherit}
 button{border:1px solid var(--line);background:var(--surface);border-radius:13px;padding:9px 12px;min-height:42px;cursor:pointer}
 button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
@@ -129,3 +129,4 @@ textarea{width:100%;font:inherit;color:inherit;padding:11px;border:1px solid var
 .task.done .main b{text-decoration:line-through;color:var(--muted)}
 .q{margin:12px 0}
 .card>.chips+button,.card>button+button{margin-left:0}
+.big.small{font-size:1.8rem}.lead{font-size:1.3rem}
