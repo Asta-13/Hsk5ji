@@ -889,7 +889,7 @@ function sentenceCoach(){
   main.appendChild(el('p',{class:'hint',text:'Жишээ өгүүлбэрээс сонгох эсвэл өөрөө бичээд «Шалгах» товчийг дар.'}));main.appendChild(samples);
   main.appendChild(btn('🔎 Өгүүлбэр шалгах',function(){coachResult=analyzeKoreanSentence(st.coach);mark();render()}));
   if(coachResult){
-    var result=el('section',{class:'card coach-results'},el('div',{class:'stats'},el('div',{},el('b',{text:String(coachResult.count)}),el('span',{text:'тэмдэгт'})),el('div',{},el('b',{text:String(coachResult.issues.length})),el('span',{text:'санал'})),el('div',{},el('b',{text:'한글'}),el('span',{text:'өгүүлбэр'}))));
+    var result=el('section',{class:'card coach-results'},el('div',{class:'stats'},el('div',{},el('b',{text:String(coachResult.count)}),el('span',{text:'тэмдэгт'})),el('div',{},el('b',{text:String(coachResult.issues.length))),el('span',{text:'санал'})),el('div',{},el('b',{text:'한글'}),el('span',{text:'өгүүлбэр'}))));
     result.appendChild(el('h2',{text:'Шалгалтын санал'}));
     coachResult.issues.forEach(function(x){var item=el('div',{class:'coach-item '+x.kind},el('b',{text:(x.kind==='good'?'✓ ':x.kind==='fix'?'✎ ':x.kind==='warn'?'⚠ ':'💡 ')+x.title}),el('p',{text:x.detail}));
       if(x.before)item.appendChild(el('p',{class:'hint',lang:'ko',text:'Одоогийн: '+x.before}));
@@ -1078,3 +1078,5 @@ Promise.all([getJson('data/korean.json'),getJson('data/korean-topik.json')]).the
   var d=a[0],t=a[1];d.grammar=d.grammar.concat(t.grammar);Object.keys(t.py).forEach(function(k){d.py[k]=t.py[k]});d.read=t.read;d.listen=t.listen;d.write=t.write;DATA=d;render()}).catch(function(){main.textContent='Өгөгдөл ачаалж чадсангүй. Интернэтээ шалгаад хуудсыг дахин нээнэ үү.'});
 if('serviceWorker' in navigator&&location.protocol.indexOf('http')===0)navigator.serviceWorker.register('sw.js').catch(function(){});
 })();
+
+/* Өгүүлбэр шалгагчийн үр дүнгийн загвар */
