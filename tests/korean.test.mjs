@@ -113,3 +113,36 @@ test('Korean beginner onboarding and realistic learning load are present', () =>
   assert.match(js, /TOPIK 6 хүртэл/);
   assert.match(js, /18–19 сарын уян хатан зам/);
 });
+
+
+test('offline Korean sentence coach catches a few common beginner patterns', () => {
+  const check = ko.analyzeSentence;
+  let r = check('저는 학교를 가요');
+  assert.ok(r.issues.some(x => x.title === 'Очих газрын -에'));
+  assert.ok(r.issues.some(x => x.after === '저는 학교에 가요'));
+  r = check('저는 한국어가 공부해요.');
+  assert.ok(r.issues.some(x => x.after === '저는 한국어를 공부해요.'));
+  r = check('저는 밥을 먹다.');
+  assert.ok(r.issues.some(x => x.after === '저는 밥을 먹어요.'));
+  r = check('안먹어요');
+  assert.equal(r.normalized, '안 먹어요');
+  assert.ok(r.issues.some(x => x.title === 'Үг хоорондын зай'));
+});
+
+test('sentence coach avoids splitting 안녕하세요 and explains its limits for empty input', () => {
+  const r = ko.analyzeSentence('안녕하세요');
+  assert.equal(r.normalized, '안녕하세요');
+  assert.ok(!r.issues.some(x => x.after === '안 녕하세요'));
+  const empty = ko.analyzeSentence('   ');
+  assert.equal(empty.count, 0);
+  assert.match(empty.issues[0].title, /Эхлээд/);
+});
+
+test('sentence coach is exposed in the Korean practice hub and saves its draft', () => {
+  const js = read('js/korean.js');
+  assert.match(js, /function sentenceCoach\(\)/);
+  assert.match(js, /coach:sentenceCoach/);
+  assert.match(js, /coach:st\.coach/);
+  assert.match(js, /Өөрийн өгүүлбэрээ шалгая/);
+  assert.match(js, /дүрэмд суурилсан/);
+});
