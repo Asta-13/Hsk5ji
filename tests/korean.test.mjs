@@ -76,16 +76,16 @@ test('TOPIK word bank is complete, levelled and searchable', () => {
   assert.ok(ko.search(all, 'ㅎㄱ').some((r) => r[0] === '학교'));
 });
 
-test('TOPIK 3-4 content is well formed', () => {
+test('TOPIK 3-6 content is well formed', () => {
   const t = JSON.parse(readFileSync(new URL('../data/korean-topik.json', import.meta.url)));
   for (const g of t.grammar) {
-    assert.ok([3, 4].includes(g.lv) && g.p && g.m && g.f && g.x && g.z && g.e.length === 2, g.p);
+    assert.ok([3, 4, 5, 6].includes(g.lv) && g.p && g.m && g.f && g.x && g.z && g.e.length === 2, g.p);
     assert.equal(g.c[0].split('___').length, 2, g.p);
     assert.equal(new Set(g.c.slice(1)).size, 4, g.p);
     for (const zh of [g.z, ...g.e.map(e => e[2])]) assert.ok(t.py[zh], zh);
   }
   for (const set of [...t.read, ...t.listen]) for (const q of set.q) assert.equal(new Set(q.o).size, 4, q.q);
-  for (let lv = 1; lv <= 4; lv++) for (const k of ['read', 'listen']) assert.ok(t[k].some(x => x.lv === lv), k + lv);
+  for (let lv = 1; lv <= 6; lv++) for (const k of ['read', 'listen']) assert.ok(t[k].some(x => x.lv === lv), k + lv);
   for (const w of t.write) {
     const n = w.model.replace(/\n/g, '').length;
     assert.ok(n >= w.min && n <= w.max, w.t + ' ' + n);
@@ -97,6 +97,19 @@ test('plan days and phases', () => {
   assert.equal(ko.planDay('2026-12-28', new Date(2027, 0, 1, 1, 0)), 4);
   assert.equal(ko.phaseOf(0).lv, 0);
   assert.equal(ko.phaseOf(14).lv, 1);
-  assert.equal(ko.phaseOf(153).lv, 4);
-  assert.ok(ko.phaseOf(500).exam);
+  assert.equal(ko.phaseOf(153).lv, 2);
+  assert.equal(ko.phaseOf(500).lv, 6);
+  assert.equal(ko.phaseOf(500).exam, undefined);
+  assert.equal(ko.phaseOf(584).exam, true);
+  assert.deepEqual(ko.PHASES.map((p) => p.lv), [0, 1, 2, 3, 4, 5, 6, 6]);
+  assert.equal(ko.PHASES.at(-1).to, 584);
+});
+
+test('Korean beginner onboarding and realistic learning load are present', () => {
+  const js = read('js/korean.js');
+  assert.match(js, /Солонгос хэлийг тэгээс эхэлье/);
+  assert.match(js, /Өдөр бүрийн энгийн арга/);
+  assert.match(js, /var NEW_PER_DAY=10/);
+  assert.match(js, /TOPIK 6 хүртэл/);
+  assert.match(js, /18–19 сарын уян хатан зам/);
 });
