@@ -142,7 +142,7 @@ test('sentence coach is exposed in the Korean practice hub and saves its draft',
   const js = read('js/korean.js');
   assert.match(js, /function sentenceCoach\(\)/);
   assert.match(js, /coach:sentenceCoach/);
-  assert.match(js, /coach:st\.coach/);
+  assert.match(js, /KEYS=\[[^\]]*'coach'/);
   assert.match(js, /Өөрийн өгүүлбэрээ шалгая/);
   assert.match(js, /дүрэмд суурилсан/);
 });

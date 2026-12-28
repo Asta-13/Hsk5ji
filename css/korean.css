@@ -172,3 +172,7 @@ textarea{width:100%;font:inherit;color:inherit;padding:11px;border:1px solid var
 .coach-item.warn{border-color:rgba(255,113,135,.4)}
 .coach-after{padding:8px 10px;border-radius:10px;background:rgba(72,224,164,.09);font-weight:700;font-size:1.04rem;overflow-wrap:anywhere}
 .coach-results .chips button{flex:1}
+
+.mock-bar{position:sticky;top:8px;z-index:3;text-align:center;padding:8px;background:#0f1b2d}
+.opts button[aria-pressed=true]{border-color:var(--accent);background:rgba(84,230,255,.18)}
+.big.say{font-size:1.5rem;line-height:1.5}

@@ -72,3 +72,7 @@ Migration `20261222180000_audit_security_fixes.sql` prepares fixes for:
 Rollout order: apply `20261222180000_audit_security_fixes.sql` to Supabase **before** deploying the updated `worker/lib-worker.js` (or set `PREMIUM_REQUIRED = "true"` / `"false"` in `worker/wrangler.toml`).
 
 Note: `hsk_game_stats` XP/games/best remain client-submitted until replaced by server-side RPC scoring, and `hsk_game_rooms_read` remains readable for unexpired rooms so `joinRoom()` can look up rooms by code prior to joining.
+
+## 2026-12-29: ko_progress
+
+Миграц `ko_progress`: солонгос хэсгийн ахиц (jsonb, нэг хүн нэг мөр). RLS идэвхтэй, зөвхөн өөрийн мөрийг унших/бичих; `anon` эрхгүй.
