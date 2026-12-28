@@ -7,7 +7,7 @@ const read=p=>fs.readFileSync(new URL('../'+p,import.meta.url),'utf8');
 test('Mini Arcade is linked from Game Center and includes all five learning games',()=>{
  const html=read('games.html'),page=read('mini-games.html'),js=read('js/games/mini-games.js');
  assert.match(html,/href="mini-games\.html"/);
- assert.match(html,/6 тоглоом/);
+ assert.match(html,/7 тоглоом/);
  for(const id of ['match','listen','idiom','puzzle','merge'])assert.match(js,new RegExp("card\\('"+id+"'"));
  for(const label of ['连连看','听力闪电战','成语接龙','七巧板','数字合成'])assert.ok(page.includes('mini-games.js')&&js.includes(label));
  assert.match(page,/data-sound-toggle|arcade-fx/);
