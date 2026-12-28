@@ -899,7 +899,7 @@ function todayTasks(d){
   function add(id,title,note,fn){t.push({id:id,title:title,note:note,fn:fn})}
   if(!lv){
     add('hangul','한글 хичээл','Өдөрт 1 хичээл + бичих дасгал',function(){st.stage=0;go('path')});
-    add('cards','Эхний үгсийн карт','10–20 үг',function(){st.lv=1;go('cards')});
+    add('cards','Эхний үгсийн карт','5–10 үг',function(){st.lv=1;go('cards')});
   }else{
     add('review','Давталт','Өмнө үзсэн үгс',function(){reviewDue(Math.min(lv,6))});
     if(!p.exam){
@@ -915,7 +915,7 @@ function todayTasks(d){
   }
   if(p.exam)add('past','Өмнөх жилийн шалгалт','topik.go.kr-ийн материал, хугацаа барьж',null);
   else add('book','Сурах бичиг 1 сэдэв','Сайтаас гадуур: дунд шатны номоор',null);
-  add('media','Бодит солонгос яриа 30 мин','Драм, подкаст, YouTube (солонгос хадмалтай)',null);
+  add('media','Богино солонгос сонсгол','Эхлээд 5–10 минутын удаан, ойлгомжтой аудио сонс.',null);
   return t;
 }
 var resetAsk=false;
