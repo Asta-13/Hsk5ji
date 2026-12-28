@@ -121,7 +121,49 @@ function conjugate(dict){
   return{now:a+'요',past:past,future:fut+' 거예요',want:stem+'고 싶어요',neg:'안 '+a+'요',because:a+'서'};
 }
 
-if(typeof module!=='undefined'){module.exports={kindOf:function(k){return kindOf(k)},search:function(rows,k){return searchBank(rows,k)},conjugate:conjugate,streak:streak,dayKey:dayKey,read:read,compose:compose,planDay:planDay,phaseOf:phaseOf,PHASES:PHASES,split:split,L:L,V:V,T:T};}
+function analyzeKoreanSentence(input){
+  var original=String(input||''),text=original.trim().replace(/[ \t]+/g,' '),issues=[];
+  function add(kind,title,detail,before,after){
+    issues.push({kind:kind,title:title,detail:detail,before:before||'',after:after||''});
+  }
+  if(!text)return{normalized:'',issues:[{kind:'info',title:'Эхлээд өгүүлбэр бичээрэй',detail:'Жишээ өгүүлбэрээс сонгох эсвэл өөрийн мэдэх үгээр 3–8 үгтэй өгүүлбэр бичээд шалгаарай.'}],count:0};
+  if(!/[가-힣]/.test(text)){
+    add('warn','Солонгос үсэг олдсонгүй','Өгүүлбэрээ 한글 үсгээр бичээрэй. Жишээ: 저는 학교에 가요.');
+    return{normalized:text,issues:issues,count:Array.from(text).length};
+  }
+  if(/[ \t]{2,}/.test(original))add('fix','Илүү зай байна','Үг хооронд нэг зай үлдээгээрэй.',original.trim().replace(/[ \t]+/g,' '),text);
+  var spaced=text
+    .replace(/안(?=(?:먹|가|오|하|보|읽|마시|자|배우|공부|만나|좋아|싫어|기다리|듣|쓰|입|사|보내|일하|운동하))/g,'안 ')
+    .replace(/(수)(있|없)(?=다|어요|습니다|습니까|을|는|고|지)/g,'$1 $2')
+    .replace(/것(?=같)/g,'것 ');
+  if(spaced!==text){
+    add('fix','Үг хоорондын зай','Эдгээр хэллэгийг тусад нь бичдэг.',''+text,spaced);
+    text=spaced;
+  }
+  var particleRules=[
+    {re:/(한국어|한국말|영어|일본어|중국어)가 (공부(?:해|하|합))/g,to:'$1를 $2',title:'Үйлдлийн тусагдахуун -를/-을',detail:'공부하다 үйл үгийн өмнө сурч байгаа хэлээ тусагдахуун болгон -를/-을 хэрэглэнэ.'},
+    {re:/밥이 (먹(?:어|습니다|어요|었))/g,to:'밥을 $1',title:'먹다-тай -을/-를 хэрэглэнэ',detail:'밥 бол 먹다 үйл үгийн тусагдахуун тул 밥을 먹어요 гэж хэлнэ.'},
+    {re:/학교를 (가(?:요|요|ㅂ니다|ㄴ다)?)/g,to:'학교에 $1',title:'Очих газрын -에',detail:'가다-тай очих газрыг ихэвчлэн -에 гэж тэмдэглэнэ: 학교에 가요.'},
+    {re:/집을 (가(?:요|요|ㅂ니다|ㄴ다)?)/g,to:'집에 $1',title:'Очих газрын -에',detail:'가다-тай очих газрыг ихэвчлэн -에 гэж тэмдэглэнэ: 집에 가요.'}
+  ];
+  particleRules.forEach(function(rule){
+    var next=text.replace(rule.re,rule.to);
+    if(next!==text){add('fix',rule.title,rule.detail,text,next);text=next}
+  });
+  var last=text.match(/(^| )([가-힣]+다)([.!?]?)$/);
+  if(last&&last[2]!=='이다'&&last[2]!=='아니다'){
+    var form=conjugate(last[2]);
+    if(form&&form.now){
+      var next=text.slice(0,last.index)+last[1]+form.now+last[3];
+      add('suggest','Ярианы эелдэг хэлбэр','Толь бичгийн -다 хэлбэрийг өдөр тутмын эелдэг ярианд ихэвчлэн -아요/-어요 болгоно.',text,next);
+    }
+  }
+  if(!/[.!?。]$/.test(text))add('suggest','Цэг тэмдэг нэмээрэй','Бичгийн өгүүлбэрийн төгсгөлд цэг тавих нь уншихад ойлгомжтой болгоно.',text,text+'.');
+  if(Array.from(text).length<4)add('info','Өгүүлбэрээ дэлгэрүүлээрэй','Нэг үгнээс эхэлсэн нь сайн. Дараа нь хэн? хаана? юу хийж байна? гэсэн мэдээлэл нэмээрэй.');
+  if(issues.length===0)add('good','Эхний шалгалт OK','Танигдсан түгээмэл бичлэгийн алдаа илэрсэнгүй. Энэ нь өгүүлбэрийн бүх дүрэм, утга 100% зөв гэсэн баталгаа биш.');
+  return{normalized:text,issues:issues,count:Array.from(text).length};
+}
+if(typeof module!=='undefined'){module.exports={analyzeSentence:analyzeKoreanSentence,kindOf:function(k){return kindOf(k)},search:function(rows,k){return searchBank(rows,k)},conjugate:conjugate,streak:streak,dayKey:dayKey,read:read,compose:compose,planDay:planDay,phaseOf:phaseOf,PHASES:PHASES,split:split,L:L,V:V,T:T};}
 if(typeof document==='undefined')return;
 
 var main=document.getElementById('ko-main'),DATA=null,STORE='hsk-ko-v1';
