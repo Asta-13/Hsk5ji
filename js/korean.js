@@ -258,11 +258,17 @@ function wordCard(r,redraw){
   box.appendChild(el('div',{class:'row'},head,sayBtn(r[0])));
   if(open){
     var d=el('div',{class:'word-body'});
-    if(st.rd)d.appendChild(el('div',{class:'rd',text:'['+read(r[1]||r[0])+']'+(r[1]&&r[1]!==r[0]?' · '+r[1]:'')}));
-    d.appendChild(el('div',{class:'hint',text:r[3]+' · '+r[5]}));
-    if(r[6])d.appendChild(zhLine(r[6]));
-    if(r[8])d.appendChild(el('div',{class:'row'},el('div',{class:'main'},el('div',{lang:'ko',text:r[8]}),st.rd?el('div',{class:'rd',text:'['+read(r[8])+']'}):null),sayBtn(r[8])));
-    d.appendChild(el('div',{class:'chips'},
+    if(st.rd&&r[1])d.appendChild(el('div',{class:'pron-card'},el('span',{class:'hint',text:'Дуудлага'}),el('b',{class:'rd',text:read(r[1]||r[0])}),el('span',{class:'hint',text:r[1]&&r[1]!==r[0]?'Толь бичгийн тэмдэглэгээ: '+r[1]:'Ойролцоо кирилл галиг'})));
+    d.appendChild(el('div',{class:'word-meta'},el('span',{class:'tag',text:r[3]||'Үгийн аймаг тодорхойгүй'}),el('span',{class:'tag',text:'TOPIK '+r.lv})));
+    if(r[5])d.appendChild(el('section',{class:'meaning-panel'},el('b',{text:'Утга, тайлбар'}),el('p',{text:r[5]})));
+    if(r[2])d.appendChild(el('div',{class:'hint',text:'Ханз (байвал): '+r[2]}));
+    if(r[6]){
+      d.appendChild(el('section',{class:'meaning-panel'},el('b',{text:'Хятад хэлтэй харьцуулалт'}),zhLine(r[6])));
+      if(r[7])d.appendChild(el('div',{class:'hint',text:'Хятад пиньинь: '+r[7]}));
+    }
+    if(r[8])d.appendChild(el('section',{class:'example-panel'},el('b',{text:'Жишээ өгүүлбэр'}),el('div',{class:'ko example-ko',lang:'ko',text:r[8]}),st.rd?el('div',{class:'rd',text:'['+read(r[8])+']'}):null,el('div',{class:'hint',text:'Өгүүлбэрийг сонсоод дагаж хэлээрэй.'}),sayBtn(r[8])));
+    d.appendChild(el('div',{class:'chips word-actions'},
+      btn('🔊 Үгийг сонсох',function(){speak(r[0])}),
       btn(saved?'★ Хадгалсан':'☆ Хадгалах',function(){if(saved)delete st.stars[key];else st.stars[key]={lv:r.lv,w:r[0]};save();redraw()},saved),
       btn(st.srs[r[0]]?'✓ Картанд байгаа':'＋ Картанд нэмэх',function(){if(!st.srs[r[0]]){st.srs[r[0]]={box:0,due:Date.now()};save();redraw()}},!!st.srs[r[0]])));
     box.appendChild(d);
