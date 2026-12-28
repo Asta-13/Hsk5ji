@@ -146,3 +146,10 @@ textarea{width:100%;font:inherit;color:inherit;padding:11px;border:1px solid var
 .word-head .ko{font-size:1.42rem;letter-spacing:.01em}
 .word-head .mean{font-weight:650;line-height:1.45}
 @media(min-width:560px){.word-actions{display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}}
+
+.word-pron{font-size:.78rem;flex-basis:auto}
+.word-stats{margin:8px 0 12px}
+.word-stats div{min-width:0}
+.word-stats b{font-variant-numeric:tabular-nums}
+.word-head .word-pron{font-weight:500}
+@media(max-width:380px){.word-stats{gap:5px}.word-stats div{padding:8px 2px}.word-stats span{font-size:.65rem}}
