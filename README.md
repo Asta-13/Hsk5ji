@@ -37,8 +37,7 @@ APK-г Android утсандаа суулгасны дараа Home Screen дээ
 - `book-data/` — гаргасан үгсийн эх сурвалж (ном/хэсэг бүрээр JSON). Орчуулга засах бол энд.
 - `build_book_words.py` — `book-data/` → `data/book-words.json` (HSK-д байгааг давхарлахгүй).
   `python tools/build_book_words.py`
-- `source-pdfs/` — OCR-д ашигласан эх PDF-үүд.
-- `make_library.py`, `merge_examples.py` (+ `ex_batch*.txt`) — номын сан, жишээ өгүүлбэр нэгтгэх.
+- `make_library.py`, `merge_examples.py` — номын сан, жишээ өгүүлбэр нэгтгэх.
 
 ## Үг засах/нэмэх урсгал
 0. Код засвал: `src/app/*.js` засаад `node scripts/build-app.mjs` ажиллуул
