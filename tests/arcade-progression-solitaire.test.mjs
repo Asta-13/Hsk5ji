@@ -16,6 +16,7 @@ test('Game Center exposes an independent Arcade profile and Solitaire entry',()=
 
 test('Arcade progression has escalating levels, daily XP cap and duplicate reward protection',()=>{
  const src=read('js/games/progression.js');
+ assert.doesNotThrow(()=>new vm.Script(src));
  assert.match(src,/function xpForLevel\(level\)/);
  assert.match(src,/DAILY_CAP=300/);
  assert.match(src,/state\.rewarded\.indexOf\(id\)/);
@@ -26,6 +27,7 @@ test('Arcade progression has escalating levels, daily XP cap and duplicate rewar
 
 test('Klondike contains a 52-card deck, 7 tableau columns, draw-one/three and undo',()=>{
  const src=read('js/games/solitaire.js');
+ assert.doesNotThrow(()=>new vm.Script(src));
  assert.match(src,/for\(var n=1;n<=13;n\+\+\)/);
   assert.match(src,/foundations:\[\[\],\[\],\[\],\[\]\]/);
  assert.match(src,/for\(var c=0;c<7;c\+\+\)/);
