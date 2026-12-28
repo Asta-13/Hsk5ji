@@ -59,15 +59,17 @@ function read(text){
 }
 
 function dayKey(d){return d.getFullYear()+'-'+(d.getMonth()+1)+'-'+d.getDate()}
-var NEW_PER_DAY=30;
+var NEW_PER_DAY=10;
 var PHASES=[
   {from:0,to:14,lv:0,name:'한글 үсэг ба дуудлага'},
-  {from:14,to:42,lv:1,name:'TOPIK 1 суурь'},
-  {from:42,to:70,lv:2,name:'TOPIK 2 өдөр тутмын хэл'},
-  {from:70,to:112,lv:3,name:'TOPIK 3 дунд шат'},
-  {from:112,to:154,lv:4,name:'TOPIK 4 зорилтот шат'},
-  {from:154,to:182,lv:4,exam:true,name:'Шалгалтын бэлтгэл'}];
-var PLAN_DAYS=182;
+  {from:14,to:104,lv:1,name:'TOPIK 1 · анхан шат'},
+  {from:104,to:194,lv:2,name:'TOPIK 2 · суурь харилцаа'},
+  {from:194,to:284,lv:3,name:'TOPIK 3 · дунд шат'},
+  {from:284,to:374,lv:4,name:'TOPIK 4 · ахисан дунд шат'},
+  {from:374,to:464,lv:5,name:'TOPIK 5 · ахисан шат'},
+  {from:464,to:554,lv:6,name:'TOPIK 6 · өндөр түвшин'},
+  {from:554,to:584,lv:6,exam:true,name:'Шалгалтын бэлтгэл'}];
+var PLAN_DAYS=584;
 function planDay(start,now){
   var a=start.split('-'),d=new Date(now);
   return Math.max(0,Math.round((Date.UTC(d.getFullYear(),d.getMonth(),d.getDate())-Date.UTC(+a[0],a[1]-1,+a[2]))/864e5));
@@ -203,7 +205,7 @@ function nextStep(){
 }
 function basic(){
   var n=Object.keys(st.done).length;
-  main.appendChild(el('div',{class:'card'},el('b',{text:'한글: '+n+' / '+DATA.basics.length+' хичээл'}),el('progress',{max:DATA.basics.length,value:n}),nextStep()));
+  main.appendChild(el('section',{class:'card beginner-start'},el('h2',{text:'👋 Солонгос хэлийг тэгээс эхэлье'}),el('p',{text:'Өмнө нь солонгос хэл үзээгүй байсан ч болно. Эхлээд 한글 үсгийг таньж, үе уншиж сурна. Дараа нь үг, өгүүлбэр, дүрэм, сонсгол руу аажмаар орно.'}),el('div',{class:'formula'},el('b',{text:'Өдөр бүрийн энгийн арга'}),el('p',{text:'① Шинэ хичээлээ ойлго · ② Дууг нь сонсоод дагаж хэл · ③ Жишээг өөрөө хийж үз · ④ Маргааш нь дахин сана.'})),el('p',{class:'hint',text:'Зөвлөгөө: өдөрт 15–30 минут тогтмол сурахад хангалттай эхлэл болно. Яарах хэрэггүй. Кирилл дуудлага нь зөвхөн ойролцоо тусламж; жинхэнэ дуудлагыг аудиогоор сонсоорой.'}),el('b',{text:'Таны эхний алхам: доорх 1-р хичээл.'})),el('div',{class:'card'},el('b',{text:'한글: '+n+' / '+DATA.basics.length+' хичээл'}),el('progress',{max:DATA.basics.length,value:n}),nextStep()));
   DATA.basics.forEach(function(ls,i){
     var card=el('section',{class:'card'}),open=openLesson===i;
     var head=btn((st.done[i]?'✅ ':'')+ls.t,function(){openLesson=open?null:i;render()});
@@ -659,7 +661,7 @@ function path(){
     el('div',{},el('b',{text:'✨ '+(st.xp||0)}),el('span',{text:'XP'})),
     el('div',{},el('b',{text:Math.min(today,goal)+'/'+goal}),el('span',{text:'өнөөдрийн зорилго'}))));
   var pc=btn('',function(){go('plan')});pc.className='plan-card';
-  pc.appendChild(el('b',{text:'🎯 6 сард TOPIK 4'}));pc.appendChild(el('small',{text:st.plan?'Өнөөдрийн даалгавраа харах →':'Төлөвлөгөөгөө эхлүүлэх →'}));main.appendChild(pc);
+  pc.appendChild(el('b',{text:'🎯 Анхан шатнаас TOPIK 6 хүртэл'}));pc.appendChild(el('small',{text:st.plan?'Өнөөдрийн даалгавраа харах →':'18–19 сарын уян хатан төлөвлөгөө →'}));main.appendChild(pc);
   main.appendChild(chips([[0,'한글 Үсэг'],[1,'TOPIK 1'],[2,'TOPIK 2'],[3,'TOPIK 3'],[4,'TOPIK 4'],[5,'TOPIK 5'],[6,'TOPIK 6']],st.stage,function(v){
     if(v>=3&&!BANK[v]){
       main.appendChild(el('p',{class:'hint',text:'TOPIK '+v+' үгийн санг ачаалж байна…'}));
@@ -899,13 +901,13 @@ function todayTasks(d){
     add('hangul','한글 хичээл','Өдөрт 1 хичээл + бичих дасгал',function(){st.stage=0;go('path')});
     add('cards','Эхний үгсийн карт','10–20 үг',function(){st.lv=1;go('cards')});
   }else{
-    add('review','Давталт','Өмнө үзсэн үгс',function(){reviewDue(Math.min(lv,4))});
+    add('review','Давталт','Өмнө үзсэн үгс',function(){reviewDue(Math.min(lv,6))});
     if(!p.exam){
       add('words',NEW_PER_DAY+' шинэ үг','TOPIK '+lv+' үгийн сан',function(){newWords(lv)});
-      if(lv<=4)add('unit','Замын 1 нэгж','Үг, жишээ, сонсгол, өгүүлбэр бүтээх',function(){st.stage=lv;st.lv=lv;go('path')});
+      if(lv<=6)add('unit','Замын 1 нэгж','Үг, жишээ, сонсгол, өгүүлбэр бүтээх',function(){st.stage=lv;st.lv=lv;go('path')});
       var gi=grammarIndex(lv),i=gi[Math.min(gi.length-1,Math.floor(into*gi.length/(p.to-p.from)))];
       add('gram','Дүрэм: '+DATA.grammar[i].p,DATA.grammar[i].m,function(){gq='';st.glv=lv;openG=i;gtry={};go('gram')});
-    }else add('drill','Дүрмийн сорил','TOPIK 3–4, 10 асуулт',function(){tlv=into%2?4:3;drill=null;go('cloze')});
+    }else add('drill','Дүрмийн сорил','TOPIK 3–6, 10 асуулт',function(){tlv=3+(into%4);drill=null;go('cloze')});
     var ls=DATA.listen.filter(function(x){return x.lv===lv}),rd=DATA.read.filter(function(x){return x.lv===lv});
     add('listen','Сонсох: '+ls[d%ls.length].t,'Дасгал давтагдвал текстгүйгээр дагаж хэл',function(){tlv=lv;openSet=ls[d%ls.length].id;pick={};go('listen')});
     add('read','Унших: '+rd[d%rd.length].t,'Хугацаа тавьж унш',function(){tlv=lv;openSet=rd[d%rd.length].id;pick={};go('read')});
@@ -919,9 +921,9 @@ function todayTasks(d){
 var resetAsk=false;
 function plan(){
   if(!st.plan){
-    main.appendChild(el('div',{class:'card'},el('h2',{text:'🎯 6 сард TOPIK 4'}),
-      el('p',{text:'26 долоо хоногийн төлөвлөгөө: үсэг → TOPIK 1 → 2 → 3 → 4 → шалгалтын бэлтгэл. Өдөр бүр юу хийхийг энд харуулна.'}),
-      el('div',{class:'warnbox'},el('b',{text:'Шударгаар: '}),'энэ бол хүнд зорилго. Өдөрт 5–6 цаг гэж тооцоол. Сайт нь үүний нэг хэсэг; сурах бичиг, бодит сонсгол, бичгээ засуулах хүн хэрэгтэй.'),
+    main.appendChild(el('div',{class:'card'},el('h2',{text:'🎯 Тэгээс TOPIK 6 хүртэл'}),
+      el('p',{text:'18–19 сарын уян хатан зам: 한글 → TOPIK 1 → 2 → 3 → 4 → 5 → 6 → шалгалтын бэлтгэл. Өдөр бүрийн даалгаврыг түвшинд тань тааруулна.'}),
+      el('div',{class:'warnbox'},el('b',{text:'Бодит хүлээлт: '}),'TOPIK 6 бол өндөр түвшин. Анхан шатнаас эхэлж өдөр бүр 45–90 минут тогтмол сурах, нэмэлт сонсгол/уншлага хийх шаардлагатай. Энэ хугацаа бол чиглүүлэх төлөвлөгөө болохоос шалгалтын баталгаа биш; өөрийн хурдаар сунгаж болно.'),
       btn('Өнөөдрөөс эхлэх',function(){st.plan={start:dayKey(new Date()),done:{}};save();render()})));
     return;
   }
@@ -937,7 +939,7 @@ function plan(){
     list.appendChild(r);
   });
   main.appendChild(list);
-  var road=el('div',{class:'card'},el('h2',{text:'🗺️ 6 сарын зам'}));
+  var road=el('div',{class:'card'},el('h2',{text:'🗺️ Таны сурах зам'}));
   PHASES.forEach(function(x){road.appendChild(el('div',{class:'row'},el('div',{class:'main'},el('b',{text:(x===p?'▶ ':d>=x.to?'✓ ':'')+x.name}),el('div',{class:'hint',text:(x.from/7+1)+'–'+(x.to/7)+'-р долоо хоног'}))))});
   main.appendChild(road);
   main.appendChild(btn(resetAsk?'Дахин дарвал төлөвлөгөө устна':'Төлөвлөгөөг шинээр эхлэх',function(){if(resetAsk){delete st.plan;st.plan=null;resetAsk=false;save()}else resetAsk=true;render()}));
@@ -960,12 +962,12 @@ function savedDeck(){
 function flashHub(){
   main.appendChild(el('h2',{text:'🃏 Flashcard'}));
   main.appendChild(chips([[false,'한국어 → Монгол'],[true,'Монгол → 한국어']],st.rev,function(v){st.rev=v;save();render()}));
-  var c=el('div',{class:'card'},el('b',{text:'Үгийн карт (TOPIK 1–6)'}),el('p',{class:'hint',text:'Нэг удаад '+NEW_PER_DAY+' шинэ үг. Дарж эргүүлээд, мэдвэл баруун, мартвал зүүн тийш чирнэ.'}));
+  var c=el('div',{class:'card'},el('b',{text:'Үгийн карт (TOPIK 1–6)'}),el('p',{class:'hint',text:'Нэг удаад '+NEW_PER_DAY+' шинэ үг. Эхлээд цөөн үг тогтоож, дараа нь давталтаар бататгаарай.'}));
   var g=el('div',{class:'grid'});[1,2,3,4,5,6].forEach(function(n){g.appendChild(btn('TOPIK '+n,function(){newWords(n)}))});c.appendChild(g);
   c.appendChild(el('div',{class:'chips'},btn('⏰ Давтах',function(){reviewDue(6)}),btn('★ Хадгалсан ('+Object.keys(st.stars).length+')',savedDeck)));
   main.appendChild(c);
   var d=el('div',{class:'card'},el('b',{text:'Дүрмийн карт'}),el('p',{class:'hint',text:'Урд талд дүрэм, ард талд утга ба жишээ.'}));
-  var g2=el('div',{class:'grid'});[1,2,3,4].forEach(function(n){g2.appendChild(btn('TOPIK '+n,function(){grammarDeck(n)}))});d.appendChild(g2);main.appendChild(d);
+  var g2=el('div',{class:'grid'});[1,2,3,4,5,6].forEach(function(n){g2.appendChild(btn('TOPIK '+n,function(){grammarDeck(n)}))});d.appendChild(g2);main.appendChild(d);
 }
 
 /* ---------- Дасгалын төв ---------- */
