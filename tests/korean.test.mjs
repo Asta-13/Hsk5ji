@@ -97,6 +97,19 @@ test('plan days and phases', () => {
   assert.equal(ko.planDay('2026-12-28', new Date(2027, 0, 1, 1, 0)), 4);
   assert.equal(ko.phaseOf(0).lv, 0);
   assert.equal(ko.phaseOf(14).lv, 1);
-  assert.equal(ko.phaseOf(153).lv, 4);
-  assert.ok(ko.phaseOf(500).exam);
+  assert.equal(ko.phaseOf(153).lv, 2);
+  assert.equal(ko.phaseOf(500).lv, 6);
+  assert.equal(ko.phaseOf(500).exam, undefined);
+  assert.equal(ko.phaseOf(584).exam, true);
+  assert.deepEqual(ko.PHASES.map((p) => p.lv), [0, 1, 2, 3, 4, 5, 6, 6]);
+  assert.equal(ko.PHASES.at(-1).to, 584);
+});
+
+test('Korean beginner onboarding and realistic learning load are present', () => {
+  const js = read('js/korean.js');
+  assert.match(js, /Солонгос хэлийг тэгээс эхэлье/);
+  assert.match(js, /Өдөр бүрийн энгийн арга/);
+  assert.match(js, /var NEW_PER_DAY=10/);
+  assert.match(js, /TOPIK 6 хүртэл/);
+  assert.match(js, /18–19 сарын уян хатан зам/);
 });
