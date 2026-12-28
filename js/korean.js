@@ -237,7 +237,7 @@ function builder(){
 
 /* ---------- Үгийн сан (TOPIK 1–6) ба хайлт ---------- */
 /* мөр: [үг, дуудлага, ханз, үгсийн аймаг, монгол, тайлбар, 中文, pinyin, жишээ] */
-var BANK={},loading={},openW=null,shownN=40,wq={pos:'',han:false},bankDeck=null;
+var BANK={},loading={},openW=null,shownN=50,wq={pos:'',han:false},bankDeck=null;
 function loadLv(n){
   if(BANK[n])return Promise.resolve(BANK[n]);
   if(!loading[n])loading[n]=fetch('data/kobank/'+n+'.json').then(function(r){if(!r.ok)throw new Error(r.status);return r.json()}).then(function(rows){
@@ -321,12 +321,12 @@ function quizBank(rows){
   go('play',function(){quiz={kind:'mean',items:shuffle(pool).slice(0,10),i:0,score:0,pool:pool,picked:null,exam:false,wrong:[],tag:'b'+rows[0].lv}});
 }
 function words(){
-  main.appendChild(chips([[1,'TOPIK 1'],[2,'2'],[3,'3'],[4,'4'],[5,'5'],[6,'6'],['star','★'],['unit','Хичээлийн']],st.wlv,function(v){st.wlv=v;openW=null;shownN=40;save();render()}));
+  main.appendChild(chips([[1,'TOPIK 1'],[2,'2'],[3,'3'],[4,'4'],[5,'5'],[6,'6'],['star','★'],['unit','Хичээлийн']],st.wlv,function(v){st.wlv=v;openW=null;shownN=50;save();render()}));
   if(st.wlv==='unit'){unitWords();return}
   var q=el('input',{type:'search',placeholder:'Бүх TOPIK-оос хайх: 학교 · сургууль · 学校 · xuexiao · ㅎㄱ','aria-label':'Үг хайх',autocomplete:'off'});q.value=st.q;main.appendChild(q);
   var pos=el('select',{'aria-label':'Үгсийн аймаг'});
   [['','Бүх үгсийн аймаг'],['명사','Нэр үг (명사)'],['동사','Үйл үг (동사)'],['형용사','Тэмдэг нэр (형용사)'],['부사','Дайвар үг (부사)']].forEach(function(x){pos.appendChild(el('option',{value:x[0],text:x[1]}))});
-  pos.value=wq.pos;pos.addEventListener('change',function(){wq.pos=pos.value;shownN=40;fill()});main.appendChild(el('div',{class:'filters'},pos,btn('漢 ханзтай',function(){wq.han=!wq.han;shownN=40;render()},wq.han)));
+  pos.value=wq.pos;pos.addEventListener('change',function(){wq.pos=pos.value;shownN=50;fill()});main.appendChild(el('div',{class:'filters'},pos,btn('漢 ханзтай',function(){wq.han=!wq.han;shownN=50;render()},wq.han)));
   var tools=el('div',{}),list=el('div',{class:'card'});main.appendChild(tools);main.appendChild(list);
   var ticket=0,timer=null;
   function paint(rows,searching){
@@ -344,7 +344,7 @@ function words(){
     list.appendChild(el('div',{class:'hint',text:f.length+(searching?' илэрц (TOPIK 1–6)':' үг')+(f.length?' · дарвал дэлгэрэнгүй':'' )}));
     if(!f.length)list.appendChild(el('p',{text:searching?'Олдсонгүй. Өөр бичлэгээр оролдоорой.':st.wlv==='star'?'Үг дээр дарж «☆ Хадгалах» гэвэл энд цугларна.':'Энэ шүүлтүүрт үг алга.'}));
     f.slice(0,shownN).forEach(function(r){list.appendChild(wordCard(r,function(){paint(rows,searching)}))});
-    if(f.length>shownN)list.appendChild(btn('Цааш үзэх ('+(f.length-shownN)+')',function(){shownN+=40;paint(rows,searching)}));
+    if(f.length>shownN)list.appendChild(btn('Цааш үзэх ('+(f.length-shownN)+')',function(){shownN+=50;paint(rows,searching)}));
   }
   function fill(){
     var k=st.q.trim().toLowerCase(),mine=++ticket;
@@ -359,7 +359,7 @@ function words(){
       paint(rows,!!k);
     }).catch(function(){if(mine!==ticket)return;list.textContent='';list.appendChild(el('p',{text:'Үгийн сан ачаалж чадсангүй. Интернэтээ шалгана уу.'}));list.appendChild(btn('Дахин оролдох',fill))});
   }
-  q.addEventListener('input',function(){st.q=q.value;shownN=40;openW=null;clearTimeout(timer);timer=setTimeout(fill,220)});
+  q.addEventListener('input',function(){st.q=q.value;shownN=50;openW=null;clearTimeout(timer);timer=setTimeout(fill,220)});
   main.appendChild(el('p',{class:'hint'},'Эх сурвалж: ',el('a',{href:'https://krdict.korean.go.kr',rel:'noopener',target:'_blank',text:'한국어기초사전'}),' (국립국어원), ',el('a',{href:'data/kobank/LICENSE.txt',text:'CC BY-SA 2.0 KR'}),'. TOPIK хуваарь нь ойролцоо, албан ёсны жагсаалт биш.'));
   fill();
 }
