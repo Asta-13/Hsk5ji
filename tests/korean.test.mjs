@@ -75,3 +75,28 @@ test('TOPIK word bank is complete, levelled and searchable', () => {
   assert.equal(ko.kindOf('ㅎㄱ'), 'cho');
   assert.ok(ko.search(all, 'ㅎㄱ').some((r) => r[0] === '학교'));
 });
+
+test('TOPIK 3-4 content is well formed', () => {
+  const t = JSON.parse(readFileSync(new URL('../data/korean-topik.json', import.meta.url)));
+  for (const g of t.grammar) {
+    assert.ok([3, 4].includes(g.lv) && g.p && g.m && g.f && g.x && g.z && g.e.length === 2, g.p);
+    assert.equal(g.c[0].split('___').length, 2, g.p);
+    assert.equal(new Set(g.c.slice(1)).size, 4, g.p);
+    for (const zh of [g.z, ...g.e.map(e => e[2])]) assert.ok(t.py[zh], zh);
+  }
+  for (const set of [...t.read, ...t.listen]) for (const q of set.q) assert.equal(new Set(q.o).size, 4, q.q);
+  for (let lv = 1; lv <= 4; lv++) for (const k of ['read', 'listen']) assert.ok(t[k].some(x => x.lv === lv), k + lv);
+  for (const w of t.write) {
+    const n = w.model.replace(/\n/g, '').length;
+    assert.ok(n >= w.min && n <= w.max, w.t + ' ' + n);
+  }
+});
+
+test('plan days and phases', () => {
+  assert.equal(ko.planDay('2026-12-28', new Date(2026, 11, 28, 23, 0)), 0);
+  assert.equal(ko.planDay('2026-12-28', new Date(2027, 0, 1, 1, 0)), 4);
+  assert.equal(ko.phaseOf(0).lv, 0);
+  assert.equal(ko.phaseOf(14).lv, 1);
+  assert.equal(ko.phaseOf(153).lv, 4);
+  assert.ok(ko.phaseOf(500).exam);
+});

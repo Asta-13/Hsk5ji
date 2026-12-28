@@ -119,3 +119,13 @@ progress::-moz-progress-bar{background:#54e6ff}
 .tag{font-size:.68rem;padding:1px 8px;border-radius:9px;border:1px solid var(--line);color:var(--muted)}
 .word-body{padding:2px 0 10px;animation:rise .25s}
 .filters{display:flex;gap:8px;margin:8px 0}.filters select{flex:1;min-width:0}.filters button{white-space:nowrap}
+
+.plan-card{display:flex;flex-direction:column;align-items:flex-start;width:100%;margin:12px 0;padding:14px 16px;border-color:rgba(84,230,255,.45);background:linear-gradient(135deg,#1b3a52,#241f45)}
+.plan-card b{font-size:1.1rem}.plan-card small{color:var(--accent)}
+.passage{white-space:pre-line;font-size:1.08rem;line-height:1.9;padding:12px;border:1px solid var(--line);border-radius:14px;background:rgba(8,20,35,.5);word-break:keep-all;overflow-wrap:anywhere}
+textarea{width:100%;font:inherit;color:inherit;padding:11px;border:1px solid var(--line);border-radius:13px;background:var(--surface);resize:vertical}
+.tick{display:block;padding:6px 0}
+.task input{width:22px;height:22px;accent-color:var(--ok);flex:none}
+.task.done .main b{text-decoration:line-through;color:var(--muted)}
+.q{margin:12px 0}
+.card>.chips+button,.card>button+button{margin-left:0}
