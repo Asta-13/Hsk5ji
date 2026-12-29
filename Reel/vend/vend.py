@@ -213,7 +213,6 @@ for ep,(zn,mn,L) in EPISODES.items():
         enc.stdin.write(im.convert("RGB").tobytes()); audio.append(np.zeros(SPF))
     enc.stdin.close(); enc.wait()
     x=np.concatenate(audio); t=np.arange(len(x))/SR
-    x=x+sum(np.sin(2*np.pi*f*t) for f in (130.8,164.8,196))*220*(.7+.3*np.sin(2*np.pi*.16*t))
     for at in hits:  # зоосны дуу
         at0=int(max(0,at-.05)*SR); u=np.arange(int(.35*SR))/SR
         s=(np.sin(2*np.pi*1976*u)+np.sin(2*np.pi*2637*u))*1800*np.exp(-u*11); x[at0:at0+len(u)]+=s[:len(x[at0:at0+len(u)])]

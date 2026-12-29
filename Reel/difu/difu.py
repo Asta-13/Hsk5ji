@@ -213,7 +213,6 @@ for ep,(zn,mn,L) in EPISODES.items():
         enc.stdin.write(im.convert("RGB").tobytes()); audio.append(np.zeros(SPF))
     enc.stdin.close(); enc.wait()
     x=np.concatenate(audio); t=np.arange(len(x))/SR
-    x=x+sum(np.sin(2*np.pi*f*t) for f in (98,116.5,146.8))*260*(.7+.3*np.sin(2*np.pi*.12*t))
     for kind,at in hits:
         at0=int(at*SR); u=np.arange(int(.8*SR))/SR
         s=(np.sin(2*np.pi*1318*u)+np.sin(2*np.pi*1760*u))*3500*np.exp(-u*6) if kind!="nofeet" else np.sin(2*np.pi*50*u)*13000*np.exp(-u*5)
