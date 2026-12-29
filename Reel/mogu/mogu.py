@@ -387,7 +387,6 @@ def render(ep,zh_name,mn_name,L,next_zh,next_mn):
         p.stdin.write(im.convert("RGB").tobytes()); n+=1; audio.append(np.zeros(SPF))
     p.stdin.close(); p.wait()
     x=np.concatenate(audio); t=np.arange(len(x))/SR
-    x=x+sum(np.sin(2*np.pi*f*t) for f in (110,130.8,164.8))*260*(0.7+0.3*np.sin(2*np.pi*.12*t))
     for kind,at in hits:
         h=int(at*SR); u=np.arange(int(.7*SR))/SR
         if kind=="boom": s=(np.sin(2*np.pi*55*u)*14000+np.random.default_rng(1).normal(0,5000,len(u)))*np.exp(-u*7)
