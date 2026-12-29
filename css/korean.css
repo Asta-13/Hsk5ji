@@ -176,3 +176,9 @@ textarea{width:100%;font:inherit;color:inherit;padding:11px;border:1px solid var
 .mock-bar{position:sticky;top:8px;z-index:3;text-align:center;padding:8px;background:#0f1b2d}
 .opts button[aria-pressed=true]{border-color:var(--accent);background:rgba(84,230,255,.18)}
 .big.say{font-size:1.5rem;line-height:1.5}
+
+/* Анхан шатны тайлбар */
+.ko-guide>button{display:block;width:100%;margin:6px 0;text-align:left}
+.ko-guide table{width:100%;border-collapse:collapse;margin:8px 0;font-size:14px}
+.ko-guide th,.ko-guide td{border:1px solid var(--line);padding:6px;text-align:left;vertical-align:middle;overflow-wrap:anywhere}
+.ko-guide td button.ko{font-size:16px;margin:0;padding:2px;text-align:left;border:0;background:none;box-shadow:none;word-break:keep-all}

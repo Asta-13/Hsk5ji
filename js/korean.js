@@ -291,6 +291,8 @@ function nextStep(){
 function basic(){
   var n=Object.keys(st.done).length;
   main.appendChild(el('section',{class:'card beginner-start'},el('h2',{text:'👋 Солонгос хэлийг тэгээс эхэлье'}),el('p',{text:'Өмнө нь солонгос хэл үзээгүй байсан ч болно. Эхлээд 한글 үсгийг таньж, үе уншиж сурна. Дараа нь үг, өгүүлбэр, дүрэм, сонсгол руу аажмаар орно.'}),el('div',{class:'formula'},el('b',{text:'Өдөр бүрийн энгийн арга'}),el('p',{text:'① Шинэ хичээлээ ойлго · ② Дууг нь сонсоод дагаж хэл · ③ Жишээг өөрөө хийж үз · ④ Маргааш нь дахин сана.'})),el('p',{class:'hint',text:'Зөвлөгөө: өдөрт 15–30 минут тогтмол сурахад хангалттай эхлэл болно. Яарах хэрэггүй. Кирилл дуудлага нь зөвхөн ойролцоо тусламж; жинхэнэ дуудлагыг аудиогоор сонсоорой.'}),el('b',{text:'Таны эхний алхам: доорх 1-р хичээл.'})),el('div',{class:'card'},el('b',{text:'한글: '+n+' / '+DATA.basics.length+' хичээл'}),el('progress',{max:DATA.basics.length,value:n}),nextStep()));
+  if(DATA.guide)main.appendChild(guide());
+  main.appendChild(el('h2',{text:'✏️ Хичээлүүд'}));
   DATA.basics.forEach(function(ls,i){
     var card=el('section',{class:'card'}),open=openLesson===i;
     var head=btn((st.done[i]?'✅ ':'')+ls.t,function(){openLesson=open?null:i;render()});
@@ -309,6 +311,36 @@ function basic(){
     }
     main.appendChild(card);
   });
+}
+/* Анхан шатны тайлбар: блок бүр нь гарчиг, догол мөр, хүснэгт эсвэл жишээ */
+var openGuide=null;
+function guide(){
+  var box=el('section',{class:'card ko-guide'},el('h2',{text:'📘 Анхан шатны тайлбар'}),el('p',{class:'hint',text:'Хичээл эхлэхээс өмнө уншаарай. Солонгос үсэгтэй нүд дээр дарвал дуудна.'}));
+  DATA.guide.forEach(function(g,i){
+    var open=openGuide===i,head=btn(g.t,function(){openGuide=open?null:i;render()});
+    head.setAttribute('aria-expanded',String(open));box.appendChild(head);
+    if(!open)return;
+    g.b.forEach(function(x){
+      if(x.h)box.appendChild(el('h3',{text:x.h}));
+      if(x.p)box.appendChild(el('p',{text:x.p}));
+      if(x.ex)x.ex.forEach(function(e){box.appendChild(row(e[0],e[1]))});
+      if(x.rows){
+        var t=el('table'),tr=el('tr');x.head.forEach(function(h){tr.appendChild(el('th',{text:h}))});t.appendChild(tr);
+        x.rows.forEach(function(r){
+          var line=el('tr');
+          r.forEach(function(c){
+            var td=el('td');
+            if(/[ㄱ-ㅣ가-힣]/.test(c)&&!/[а-яөүё]/i.test(c))td.appendChild(el('button',{type:'button',class:'ko',lang:'ko',text:c,on:function(){speak(sayOf(c))}}));
+            else td.textContent=c;
+            line.appendChild(td);
+          });
+          t.appendChild(line);
+        });
+        box.appendChild(t);
+      }
+    });
+  });
+  return box;
 }
 function builder(){
   var box=el('div',{class:'card'},el('b',{text:'Үе угсрагч'})),out=el('span',{class:'big',lang:'ko'}),rd=el('div',{class:'hint'});
