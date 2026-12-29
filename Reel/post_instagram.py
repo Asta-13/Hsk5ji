@@ -76,7 +76,7 @@ def reencode(src, dst, p=PROFILES[0]):
                     '-c:v', 'libx264', '-profile:v', p['prof'], '-level', p['level'], '-preset', 'fast', '-b:v', p['vb'], '-maxrate', p['maxrate'], '-bufsize', p['buf'],
                     '-g', str(p['fps'] * 2), '-keyint_min', str(p['fps'] * 2), '-sc_threshold', '0', '-bf', '2', '-video_track_timescale', '15360',
                     '-c:a', 'aac', '-b:a', '128k', '-ar', '48000', '-ac', '2', '-af', 'aresample=async=1:first_pts=0', '-shortest',
-                    '-movflags', '+faststart', '-map_metadata', '-1', dst], check=True)
+                    '-movflags', '+faststart+negative_cts_offsets', '-use_editlist', '0', '-map_metadata', '-1', dst], check=True)
     return dst
 
 
