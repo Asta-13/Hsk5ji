@@ -402,7 +402,7 @@ test('PWA manifest colors match the app shell and all shortcut icons exist', () 
   assert.equal(manifest.launch_handler.client_mode, 'navigate-existing');
   assert.equal(manifest.shortcuts.length, 4, 'Android launchers support up to four app shortcuts');
   for (const shortcut of manifest.shortcuts || []) {
-    assert.match(shortcut.url, /^\.\/(index\.html#(today|cards)|hsk[45]\.html)$/u, 'shortcut must stay inside the app scope');
+    assert.match(shortcut.url, /^\.\/(index\.html#(today|cards)|(korean|games)\.html)$/u, 'shortcut must stay inside the app scope');
     for (const icon of shortcut.icons || []) assert.ok(existsSync(icon.src), 'missing shortcut icon: ' + icon.src);
   }
   const twa = JSON.parse(read('android/twa-manifest.json'));

@@ -35,6 +35,10 @@ public class HskWidgetProvider extends AppWidgetProvider {
     public static final String ACTION_REVIEW = "mn.hsk5ji.widget.REVIEW";
     public static final String ACTION_REFRESH = "mn.hsk5ji.widget.REFRESH";
     public static final String ACTION_AUTO_REFRESH = "mn.hsk5ji.widget.AUTO_REFRESH";
+    public static final String ACTION_PREV = "mn.hsk5ji.widget.PREV";
+    public static final String ACTION_REVEAL = "mn.hsk5ji.widget.REVEAL";
+    private static final int GOAL = 10;
+    private static final int MAX_PENDING = 100;
     private static final String PREFS = "hsk_widget_state";
     private static final String FEED = "https://asta-13.github.io/Hsk5ji/data/widget/daily.json";
     private static final String SITE = "https://asta-13.github.io/Hsk5ji/";
@@ -63,31 +67,48 @@ public class HskWidgetProvider extends AppWidgetProvider {
         super.onReceive(context, intent);
         if (intent == null || intent.getAction() == null) return;
         String action = intent.getAction();
-        if (ACTION_KNOWN.equals(action)) {
-            SharedPreferences p = context.getSharedPreferences(PREFS, Context.MODE_PRIVATE);
-            String today = today();
-            String savedDay = p.getString("known_day", "");
-            int count = savedDay.equals(today) ? p.getInt("known_today", 0) : 0;
-            String current = p.getString("word", "学习");
-            String payload = "index.html?widget=grade&h=" + Uri.encode(current) + "&g=2#cards";
-            int next = p.getInt("feed_index", 0) + 1;
-            JSONArray words = storedWords(p);
-            if (words != null && words.length() > 0) {
-                next = Math.floorMod(next, words.length());
-                p.edit().putInt("feed_index", next).apply();
-                applyWord(context, words.optJSONObject(next));
+        SharedPreferences p = context.getSharedPreferences(PREFS, Context.MODE_PRIVATE);
+        if (ACTION_KNOWN.equals(action) || ACTION_REVIEW.equals(action)) {
+            // The app is not opened for every word: grades wait here until the user taps sync.
+            grade(p, p.getString("word", "学习"), ACTION_KNOWN.equals(action) ? 2 : 0);
+            if (ACTION_KNOWN.equals(action)) {
+                String today = today();
+                int count = p.getString("known_day", "").equals(today) ? p.getInt("known_today", 0) : 0;
+                p.edit().putString("known_day", today).putInt("known_today", count + 1).apply();
             }
-            p.edit().putString("known_day", today).putInt("known_today", count + 1)
-                    .putInt("known_total", p.getInt("known_total", 0) + 1).apply();
+            step(context, p, 1);
+        } else if (ACTION_PREV.equals(action)) {
+            step(context, p, -1);
+        } else if (ACTION_REVEAL.equals(action)) {
+            p.edit().putBoolean("hide_meaning", !p.getBoolean("hide_meaning", false)).apply();
             refreshAll(context);
-            open(context, payload);
-        } else if (ACTION_REVIEW.equals(action)) {
-            SharedPreferences p = context.getSharedPreferences(PREFS, Context.MODE_PRIVATE);
-            String current = p.getString("word", "学习");
-            open(context, "index.html?widget=grade&h=" + Uri.encode(current) + "&g=0#cards");
         } else if (ACTION_REFRESH.equals(action) || ACTION_AUTO_REFRESH.equals(action)) {
             refreshFeed(context);
         }
+    }
+
+    private static void step(Context context, SharedPreferences p, int delta) {
+        JSONArray words = storedWords(p);
+        if (words != null && words.length() > 0) {
+            int next = Math.floorMod(p.getInt("feed_index", 0) + delta, words.length());
+            p.edit().putInt("feed_index", next).apply();
+            applyWord(context, words.optJSONObject(next));
+        }
+        refreshAll(context);
+    }
+
+    private static void grade(SharedPreferences p, String word, int grade) {
+        java.util.ArrayList<String> list = pending(p);
+        for (int i = list.size() - 1; i >= 0; i--) if (list.get(i).startsWith(word + ".")) list.remove(i);
+        list.add(word + "." + grade);
+        while (list.size() > MAX_PENDING) list.remove(0);
+        p.edit().putString("pending", android.text.TextUtils.join(",", list)).apply();
+    }
+
+    private static java.util.ArrayList<String> pending(SharedPreferences p) {
+        java.util.ArrayList<String> list = new java.util.ArrayList<>();
+        for (String item : p.getString("pending", "").split(",")) if (!item.isEmpty()) list.add(item);
+        return list;
     }
 
     private static void refreshAll(Context context) {
@@ -170,16 +191,21 @@ public class HskWidgetProvider extends AppWidgetProvider {
                 : wide ? R.layout.hsk_widget_wide : R.layout.hsk_widget_small;
         RemoteViews views = new RemoteViews(context.getPackageName(), layout);
         views.setTextViewText(R.id.widget_word, p.getString("word", "学习"));
-        views.setTextViewText(R.id.widget_pinyin, p.getString("pinyin", "xué xí"));
-        views.setTextViewText(R.id.widget_meaning, p.getString("mn", "суралцах"));
-        views.setTextViewText(R.id.widget_level, "HSK " + p.getInt("level", 5));
+        boolean hidden = p.getBoolean("hide_meaning", false);
+        views.setTextViewText(R.id.widget_pinyin, hidden ? "• • •" : p.getString("pinyin", "xué xí"));
+        views.setTextViewText(R.id.widget_meaning, hidden ? "Ханз дээр дарж утгыг харах" : p.getString("mn", "суралцах"));
+        views.setTextViewText(R.id.widget_level, "HSK " + p.getInt("level", 5) + (p.getBoolean("feed_ok", true) ? "" : " · offline"));
         String day = today();
         int known = p.getString("known_day", "").equals(day) ? p.getInt("known_today", 0) : 0;
-        views.setTextViewText(R.id.widget_progress, "Өнөөдөр " + known + " үг мэдсэн · дараагийн үг");
-        views.setTextViewText(R.id.widget_status, p.getBoolean("feed_ok", false)
-                ? "Өдрийн үг · шинэчлэгдсэн" : "Offline · хадгалсан үг");
+        StringBuilder dots = new StringBuilder();
+        for (int i = 0; i < GOAL; i++) dots.append(i < known ? '●' : '○');
+        views.setTextViewText(R.id.widget_progress, wide ? "Өнөөдөр " + known + "/" + GOAL
+                : known + "/" + GOAL + "  " + dots);
+        int waiting = pending(p).size();
+        views.setTextViewText(R.id.widget_sync, waiting > 0 ? "⇪ " + waiting + " үг хадгалах" : "Апп нээх");
         if (wide) {
             views.setTextViewText(R.id.widget_example, p.getString("example", "Өдөр бүр бага багаар давтаарай."));
+            views.setViewVisibility(R.id.widget_example_mn, hidden ? android.view.View.INVISIBLE : android.view.View.VISIBLE);
             views.setTextViewText(R.id.widget_example_mn, p.getString("example_mn", "Тогтмол давтах нь үр дүнтэй."));
         }
         views.setOnClickPendingIntent(R.id.widget_root, activityPending(context, "index.html#today", 1));
@@ -187,8 +213,26 @@ public class HskWidgetProvider extends AppWidgetProvider {
                 broadcastPending(context, ACTION_KNOWN, id, 2));
         views.setOnClickPendingIntent(R.id.widget_review,
                 broadcastPending(context, ACTION_REVIEW, id, 3));
+        views.setOnClickPendingIntent(R.id.widget_word, broadcastPending(context, ACTION_REVEAL, id, 5));
+        views.setOnClickPendingIntent(R.id.widget_prev, broadcastPending(context, ACTION_PREV, id, 6));
+        views.setOnClickPendingIntent(R.id.widget_sync, PendingIntent.getActivity(context, 7,
+                new Intent(context, HskSyncActivity.class)
+                        .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_CLEAR_TASK), flags()));
+        views.setViewVisibility(R.id.widget_nav, height >= 180 ? android.view.View.VISIBLE : android.view.View.GONE);
+        if (wide) {
+            views.setOnClickPendingIntent(R.id.widget_nav_cards, activityPending(context, "index.html#cards", 2));
+            views.setOnClickPendingIntent(R.id.widget_nav_search, activityPending(context, "index.html?widget=search", 3));
+            views.setOnClickPendingIntent(R.id.widget_nav_korean, activityPending(context, "korean.html", 4));
+            views.setOnClickPendingIntent(R.id.widget_nav_games, activityPending(context, "games.html", 5));
+        }
         views.setOnClickPendingIntent(R.id.widget_refresh, broadcastPending(context, ACTION_REFRESH, id, 4));
         manager.updateAppWidget(id, views);
+    }
+
+    private static String syncPath(SharedPreferences p) {
+        java.util.ArrayList<String> list = pending(p);
+        if (list.isEmpty()) return "index.html#today";
+        return "index.html?widget=grade&q=" + Uri.encode(android.text.TextUtils.join(",", list)) + "#cards";
     }
 
     private static PendingIntent activityPending(Context c, String path, int request) {
@@ -211,12 +255,15 @@ public class HskWidgetProvider extends AppWidgetProvider {
         return PendingIntent.FLAG_UPDATE_CURRENT | (Build.VERSION.SDK_INT >= 23 ? PendingIntent.FLAG_IMMUTABLE : 0);
     }
 
-    private static void open(Context c, String path) {
+    static void sync(Context c) {
+        SharedPreferences p = c.getSharedPreferences(PREFS, Context.MODE_PRIVATE);
         try {
-            Intent i = new Intent(Intent.ACTION_VIEW, Uri.parse(SITE + path));
-            i.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_CLEAR_TOP);
+            Intent i = new Intent(Intent.ACTION_VIEW, Uri.parse(SITE + syncPath(p)));
+            i.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
             c.startActivity(i);
-        } catch (Exception ignored) { }
+            p.edit().remove("pending").apply();
+            refreshAll(c);
+        } catch (Exception ignored) { } // nothing opened: keep the grades for the next try
     }
 
     private static void scheduleRefresh(Context c) {
