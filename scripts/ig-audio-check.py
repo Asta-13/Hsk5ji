@@ -9,7 +9,14 @@ import post_instagram as ig
 def main():
     base = f'https://{ig.HOST}/{ig.VER}'
     q = urllib.parse.urlencode({'fields': 'id,timestamp,media_type,media_url,caption', 'limit': 12, 'access_token': ig.TOKEN})
-    for m in ig.req('GET', f'{base}/{ig.USER}/media?{q}').get('data', []):
+    items = ig.req('GET', f'{base}/{ig.USER}/media?{q}').get('data', [])
+    for name, rec in json.load(open('data/mogu-posted.json', encoding='utf8')).items():
+        try:
+            m = ig.req('GET', f"{base}/{rec['id']}?" + urllib.parse.urlencode({'fields': 'id,timestamp,media_type,media_url,caption', 'access_token': ig.TOKEN}), tries=1)
+            items.insert(0, m)
+        except Exception as e:
+            print('MOGU', name, '| уншигдсангүй (устгасан байж болно)')
+    for m in items:
         if m.get('media_type') != 'VIDEO':
             continue
         title = (m.get('caption') or '').split('\n')[0][:50]
