@@ -1,6 +1,70 @@
 {
   "items": [
     {
+      "id": "workflow-2026-12-30-words5-0130",
+      "kind": "video",
+      "level": 5,
+      "title": "📚 Өнөөдрийн хэрэгтэй үгс · HSK 5 · 130/200",
+      "titleZh": "汉字老师 · HSK 视频课",
+      "srcType": "file",
+      "src": "https://raw.githubusercontent.com/Asta-13/Hsk5ji/reels/days/2026-12-30/words5-0130.mp4",
+      "lines": [
+        {
+          "zh": "用来",
+          "mn": "... хийхэд хэрэглэх",
+          "pinyin": "yòng lái"
+        },
+        {
+          "zh": "优先",
+          "mn": "тэргүүн ээлжид, давуу эрхтэй",
+          "pinyin": "yōu xiān"
+        },
+        {
+          "zh": "有着",
+          "mn": "эзэмших, ...-тай байх",
+          "pinyin": "yǒu zhe"
+        },
+        {
+          "zh": "预期",
+          "mn": "хүлээх, урьдчилан тооцоолох",
+          "pinyin": "yù qī"
+        },
+        {
+          "zh": "糟糕",
+          "mn": "балаг боллоо, муу",
+          "pinyin": "zāo gāo"
+        },
+        {
+          "zh": "增强",
+          "mn": "хүчирхэгжүүлэх, нэмэгдүүлэх",
+          "pinyin": "zēng qiáng"
+        },
+        {
+          "zh": "占领",
+          "mn": "эзлэн авах",
+          "pinyin": "zhàn lǐng"
+        },
+        {
+          "zh": "珍惜",
+          "mn": "үнэлж хайрлах",
+          "pinyin": "zhēn xī"
+        },
+        {
+          "zh": "真诚",
+          "mn": "чин үнэнч, үнэнч шударга",
+          "pinyin": "zhēn chéng"
+        },
+        {
+          "zh": "真相",
+          "mn": "үнэн байдал, бодит үнэн",
+          "pinyin": "zhēn xiàng"
+        }
+      ],
+      "auto": false,
+      "workflow": true,
+      "createdAt": "2026-12-30"
+    },
+    {
       "id": "workflow-2026-12-30-words5-0129",
       "kind": "video",
       "level": 5,
@@ -731,5 +795,5 @@
       "createdAt": "2026-12-28"
     }
   ],
-  "updated_at": "2026-12-29T16:31:13.776542+00:00"
+  "updated_at": "2026-12-29T19:56:19.180659+00:00"
 }
