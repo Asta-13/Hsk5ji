@@ -146,3 +146,9 @@ test('sentence coach is exposed in the Korean practice hub and saves its draft',
   assert.match(js, /Өөрийн өгүүлбэрээ шалгая/);
   assert.match(js, /дүрэмд суурилсан/);
 });
+
+test('beginner guide tables are rectangular', () => {
+  const d = JSON.parse(read('data/korean.json'));
+  assert.ok(d.guide.length >= 8);
+  for (const g of d.guide) for (const b of g.b) if (b.rows) for (const r of b.rows) assert.equal(r.length, b.head.length, g.t);
+});
