@@ -44,32 +44,6 @@
       ]
     },
     {
-      "name": "HSK5 шалгалтын бэлтгэл",
-      "short_name": "HSK5",
-      "description": "HSK5 үг, дүрэм, уншлага, сонсгол",
-      "url": "./hsk5.html",
-      "icons": [
-        {
-          "src": "icons/hz-hi.png",
-          "sizes": "256x256",
-          "type": "image/png"
-        }
-      ]
-    },
-    {
-      "name": "HSK4 шалгалтын бэлтгэл",
-      "short_name": "HSK4",
-      "description": "HSK4 үг, дүрэм, шалгалтын дасгал",
-      "url": "./hsk4.html",
-      "icons": [
-        {
-          "src": "icons/hz-hi.png",
-          "sizes": "256x256",
-          "type": "image/png"
-        }
-      ]
-    },
-    {
       "name": "Флаш карт · Давтлага",
       "short_name": "Карт",
       "description": "Үгсээ флаш картаар давтах",
@@ -81,9 +55,42 @@
           "type": "image/png"
         }
       ]
+    },
+    {
+      "name": "Солонгос хэл",
+      "short_name": "Солонгос",
+      "description": "Солонгос хэлний хичээл, TOPIK бэлтгэл",
+      "url": "./korean.html",
+      "icons": [
+        {
+          "src": "icons/hz-hi.png",
+          "sizes": "256x256",
+          "type": "image/png"
+        }
+      ]
+    },
+    {
+      "name": "Тоглоомын төв",
+      "short_name": "Тоглоом",
+      "description": "Тоглож давтах",
+      "url": "./games.html",
+      "icons": [
+        {
+          "src": "icons/hz-hi.png",
+          "sizes": "256x256",
+          "type": "image/png"
+        }
+      ]
     }
   ],
   "launch_handler": {
     "client_mode": "navigate-existing"
+  },
+  "share_target": {
+    "action": "./index.html",
+    "method": "GET",
+    "params": {
+      "text": "share_text"
+    }
   }
 }

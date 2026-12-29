@@ -17,8 +17,8 @@
   "iconUrl": "https://asta-13.github.io/Hsk5ji/icon-512.png",
   "maskableIconUrl": "https://asta-13.github.io/Hsk5ji/icon-maskable-512.png",
   "webManifestUrl": "https://asta-13.github.io/Hsk5ji/manifest.json",
-  "appVersionName": "1.0.0",
-  "appVersionCode": 1,
+  "appVersionName": "1.1.0",
+  "appVersionCode": 2,
   "enableNotifications": true,
   "enableSiteSettingsShortcut": true,
   "splashScreenFadeOutDuration": 300,
@@ -38,21 +38,21 @@
       "chosenIconUrl": "https://asta-13.github.io/Hsk5ji/icons/hz-hi.png"
     },
     {
-      "name": "HSK5 шалгалтын бэлтгэл",
-      "shortName": "HSK5",
-      "url": "/Hsk5ji/hsk5.html",
-      "chosenIconUrl": "https://asta-13.github.io/Hsk5ji/icons/hz-hi.png"
-    },
-    {
-      "name": "HSK4 шалгалтын бэлтгэл",
-      "shortName": "HSK4",
-      "url": "/Hsk5ji/hsk4.html",
-      "chosenIconUrl": "https://asta-13.github.io/Hsk5ji/icons/hz-hi.png"
-    },
-    {
       "name": "Флаш карт · Давтлага",
       "shortName": "Карт",
       "url": "/Hsk5ji/index.html#cards",
+      "chosenIconUrl": "https://asta-13.github.io/Hsk5ji/icons/hz-hi.png"
+    },
+    {
+      "name": "Солонгос хэл",
+      "shortName": "Солонгос",
+      "url": "/Hsk5ji/korean.html",
+      "chosenIconUrl": "https://asta-13.github.io/Hsk5ji/icons/hz-hi.png"
+    },
+    {
+      "name": "Тоглоомын төв",
+      "shortName": "Тоглоом",
+      "url": "/Hsk5ji/games.html",
       "chosenIconUrl": "https://asta-13.github.io/Hsk5ji/icons/hz-hi.png"
     }
   ],
@@ -61,5 +61,12 @@
     "path": "./hsk5ji.keystore",
     "alias": "hsk5ji"
   },
-  "launchHandlerClientMode": "navigate-existing"
+  "launchHandlerClientMode": "navigate-existing",
+  "shareTarget": {
+    "action": "https://asta-13.github.io/Hsk5ji/index.html",
+    "method": "GET",
+    "params": {
+      "text": "share_text"
+    }
+  }
 }

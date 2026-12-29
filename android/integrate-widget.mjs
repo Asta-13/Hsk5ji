@@ -57,6 +57,9 @@ for (const [name, label, resource] of receivers) {
 `;
   xml = xml.replace('</application>', receiver + '    </application>');
 }
+if (!xml.includes('mn.hsk5ji.app.widget.HskSyncActivity')) {
+  xml = xml.replace('</application>', '    <activity android:name="mn.hsk5ji.app.widget.HskSyncActivity" android:exported="false" android:theme="@android:style/Theme.NoDisplay" android:taskAffinity="" android:excludeFromRecents="true" />\n    </application>');
+}
 if (!xml.includes('android.permission.INTERNET')) {
   xml = xml.replace('</manifest>', '    <uses-permission android:name="android.permission.INTERNET" />\n</manifest>');
 }

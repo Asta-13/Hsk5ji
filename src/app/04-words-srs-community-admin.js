@@ -220,22 +220,42 @@
 
   /* ---------- Android widget -> shared HSK SRS bridge ---------- */
   (function consumeWidgetGrade(){
+    var KEY='hsk5ji_widget_q';
+    function load(){try{var a=JSON.parse(localStorage.getItem(KEY)||'[]');return Array.isArray(a)?a:[]}catch(e){return []}}
     try{
       var params=new URLSearchParams(location.search);
-      if(params.get('widget')!=='grade')return;
-      var h=params.get('h')||'',g=Number(params.get('g'));
-      if(!h||!hskLookup(h)||[0,1,2].indexOf(g)<0)return;
-      if(hasProfile()){
-        srsGrade(h,g);
-        if(g===2){if(!S.profile.hk)S.profile.hk={};S.profile.hk[h]=1;hkDirty++}
-        else{var it=hskLookup(h);missAdd({h:h,p:hP(h,it&&it.p),m:hM(h)});hkDirty++}
-        hkFlush();
-        try{toast(g===2?'Widget · Мэддэг үгэнд нэмлээ':'Widget · Давтах жагсаалтад нэмлээ',g===2?'cheer':'think')}catch(e){}
-      }
-      params.delete('widget');params.delete('h');params.delete('g');
+      if(params.get('widget')!=='grade')return resume();
+      /* q=үг.үнэлгээ,… (шинэ виджет); h,g (хуучин APK) */
+      var items=(params.get('q')||'').split(',');
+      if(params.get('h'))items.push(params.get('h')+'.'+params.get('g'));
+      var queue=load();
+      items.forEach(function(it){var i=it.lastIndexOf('.'),h=it.slice(0,i),g=Number(it.slice(i+1));
+        if(i>0&&[0,1,2].indexOf(g)>=0)queue.push([h,g])});
+      try{localStorage.setItem(KEY,JSON.stringify(queue.slice(-200)))}catch(e){}
+      ['widget','q','h','g'].forEach(function(k){params.delete(k)});
       var clean=location.pathname+(params.toString()?'?'+params.toString():'')+location.hash;
       history.replaceState(history.state,'',clean);
+      resume();
     }catch(e){}
+    /* Нэвтэрсэн профайл бэлэн болтол хүлээнэ; амжихгүй бол дараагийн нээлтэд үргэлжилнэ */
+    function resume(){
+      var tries=0;
+      /* толь бичгийн өгөгдөл энэ мөрөөс хойш бэлдэгддэг тул шууд биш, дараа нь ажиллуулна */
+      setTimeout(function apply(){
+        var queue=load();if(!queue.length)return;
+        if(!hasProfile()||(window.supabase&&!authReady)){if(++tries<60)setTimeout(apply,1000);return}
+        try{localStorage.removeItem(KEY)}catch(e){}
+        queue.forEach(function(x){
+          var h=x[0],g=x[1];if(!hskLookup(h))return;
+          srsGrade(h,g);
+          if(g===2){if(!S.profile.hk)S.profile.hk={};S.profile.hk[h]=1}
+          else{var it=hskLookup(h);missAdd({h:h,p:hP(h,it&&it.p),m:hM(h)})}
+          hkDirty++;
+        });
+        hkFlush();
+        try{toast('Widget · '+queue.length+' үгийн үнэлгээ хадгаллаа','cheer')}catch(e){}
+      },0);
+    }
   })();
 
   /* ---------- Adaptive HSK4/HSK5 flashcard quiz ---------- */
