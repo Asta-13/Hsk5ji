@@ -1,6 +1,70 @@
 {
   "items": [
     {
+      "id": "workflow-2026-12-29-words5-0128",
+      "kind": "video",
+      "level": 5,
+      "title": "📚 Өнөөдрийн хэрэгтэй үгс · HSK 5 · 128/200",
+      "titleZh": "汉字老师 · HSK 视频课",
+      "srcType": "file",
+      "src": "https://raw.githubusercontent.com/Asta-13/Hsk5ji/reels/days/2026-12-29/words5-0128.mp4",
+      "lines": [
+        {
+          "zh": "模仿",
+          "mn": "дууриах",
+          "pinyin": "mó fǎng"
+        },
+        {
+          "zh": "偶然",
+          "mn": "санамсаргүй",
+          "pinyin": "ǒu rán"
+        },
+        {
+          "zh": "拍摄",
+          "mn": "зураг авах, хальс буулгах",
+          "pinyin": "pāi shè"
+        },
+        {
+          "zh": "抢救",
+          "mn": "аврах, яаралтай тусламж",
+          "pinyin": "qiǎng jiù"
+        },
+        {
+          "zh": "实惠",
+          "mn": "бодит ашиг, хямд",
+          "pinyin": "shí huì"
+        },
+        {
+          "zh": "收购",
+          "mn": "худалдан авах",
+          "pinyin": "shōu gòu"
+        },
+        {
+          "zh": "说法",
+          "mn": "хэлэх арга, мэдэгдэл",
+          "pinyin": "shuō fǎ"
+        },
+        {
+          "zh": "损害",
+          "mn": "хохирол учруулах, гэмтээх",
+          "pinyin": "sǔn hài"
+        },
+        {
+          "zh": "台风",
+          "mn": "хар салхи, тайфун",
+          "pinyin": "tái fēng"
+        },
+        {
+          "zh": "通用",
+          "mn": "нийтээр хэрэглэх",
+          "pinyin": "tōng yòng"
+        }
+      ],
+      "auto": false,
+      "workflow": true,
+      "createdAt": "2026-12-29"
+    },
+    {
       "id": "workflow-2026-12-29-words5-0127",
       "kind": "video",
       "level": 5,
@@ -923,5 +987,5 @@
       "createdAt": "2026-12-27"
     }
   ],
-  "updated_at": "2026-12-29T02:55:39.345731+00:00"
+  "updated_at": "2026-12-29T06:32:11.526565+00:00"
 }
