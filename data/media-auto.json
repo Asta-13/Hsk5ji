@@ -1,6 +1,70 @@
 {
   "items": [
     {
+      "id": "workflow-2026-12-29-words5-0127",
+      "kind": "video",
+      "level": 5,
+      "title": "📚 Өнөөдрийн хэрэгтэй үгс · HSK 5 · 127/200",
+      "titleZh": "汉字老师 · HSK 视频课",
+      "srcType": "file",
+      "src": "https://raw.githubusercontent.com/Asta-13/Hsk5ji/reels/days/2026-12-29/words5-0127.mp4",
+      "lines": [
+        {
+          "zh": "放弃",
+          "mn": "орхих, татгалзах",
+          "pinyin": "fàng qì"
+        },
+        {
+          "zh": "风度",
+          "mn": "биеэ авч яваа байдал, дүр төрх",
+          "pinyin": "fēng dù"
+        },
+        {
+          "zh": "搞好",
+          "mn": "сайн хийх, зохицуулах",
+          "pinyin": "gǎo hǎo"
+        },
+        {
+          "zh": "更换",
+          "mn": "солих, сольж өөрчлөх",
+          "pinyin": "gēng huàn"
+        },
+        {
+          "zh": "公认",
+          "mn": "бүгдээрээ хүлээн зөвшөөрөх",
+          "pinyin": "gōng rèn"
+        },
+        {
+          "zh": "关键",
+          "mn": "гол, шийдвэрлэх",
+          "pinyin": "guān jiàn"
+        },
+        {
+          "zh": "驾照",
+          "mn": "жолооны үнэмлэх",
+          "pinyin": "jià zhào"
+        },
+        {
+          "zh": "郊区",
+          "mn": "хотын захын хороолол",
+          "pinyin": "jiāo qū"
+        },
+        {
+          "zh": "看待",
+          "mn": "хандах, үзэх",
+          "pinyin": "kàn dài"
+        },
+        {
+          "zh": "可",
+          "mn": "зөвшөөрөх, болох; харин, гэхдээ; үнэхээр",
+          "pinyin": "kě"
+        }
+      ],
+      "auto": false,
+      "workflow": true,
+      "createdAt": "2026-12-29"
+    },
+    {
       "id": "workflow-2026-12-29-words5-0126",
       "kind": "video",
       "level": 5,
@@ -859,5 +923,5 @@
       "createdAt": "2026-12-27"
     }
   ],
-  "updated_at": "2026-12-28T23:31:08.745607+00:00"
+  "updated_at": "2026-12-29T02:55:39.345731+00:00"
 }
