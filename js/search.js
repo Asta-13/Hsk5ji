@@ -1,0 +1,34 @@
+/* Нэг хайлт: хуудас, хичээл (алхам), үг */
+(function () {
+  var input = document.getElementById('sq'), box = document.getElementById('sr'), db, el = HSK.el, btn = HSK.btn;
+  function plain(s) { return String(s).normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[\s']/g, '').toLowerCase(); }
+  function row(href, title, sub) { var a = el('a', 'card'); a.href = href; a.append(el('b', '', title), el('div', 'muted', sub)); return a; }
+  function run() {
+    var q = input.value.trim(), k = plain(q), pages = [];
+    PAGES.forEach(function (g) { g[1].forEach(function (p) { if (!q || plain(p[2] + ' ' + p[3] + ' ' + g[0]).indexOf(k) >= 0) pages.push(row(p[0], p[1] + ' ' + p[2], g[0])); }); });
+    box.replaceChildren();
+    if (q && db) {
+      var exact = [], some = [];
+      db.all.forEach(function (w) {
+        var py = plain(w[1]);
+        if (w[0] === q || py === k) exact.push(w);
+        else if (some.length < 40 && (w[0].indexOf(q) >= 0 || (k.length > 1 && /^[a-z]+$/.test(k) && py.indexOf(k) === 0) || (/[а-яөү]/i.test(q) && q.length > 1 && w[2].toLowerCase().indexOf(q.toLowerCase()) >= 0))) some.push(w);
+      });
+      var words = exact.concat(some).slice(0, 30);
+      if (words.length) box.append(el('h2', '', 'Үг'));
+      words.forEach(function (w) {
+        var c = el('div', 'card'), t = el('div'), e = db.ex[w[0]], a = el('a', 'link', 'HSK' + w[3] + ' · ' + (w[4] + 1) + '-р алхам →');
+        a.href = 'path.html#u' + w[3] + '-' + (w[4] + 1);
+        t.append(el('span', 'zh', w[0]), el('div', 'muted', w[1]), el('div', '', w[2])); if (e) t.append(el('div', 'muted', e[0] + ' — ' + e[1]));
+        var acts = el('div', 'row'), add = btn(HSK.cards()[w[0]] ? '✓ Картанд бий' : '＋ Карт', function () { if (!HSK.cards()[w[0]]) HSK.grade(w[0], false); add.textContent = '✓ Картанд бий'; });
+        acts.append(btn('🔊', function () { HSK.say(w[0]); }), add);
+        c.append(t, acts, a); box.append(c);
+      });
+    }
+    if (pages.length) { box.append(el('h2', '', 'Хуудас, хичээл')); box.append.apply(box, pages); }
+    if (!box.children.length) box.append(el('p', 'muted', 'Олдсонгүй. Ханз, пиньинь эсвэл монгол утгаар хайгаарай.'));
+  }
+  input.addEventListener('input', run);
+  run();
+  HSK.load().then(function (d) { db = d; run(); }).catch(function () { box.prepend(el('p', 'muted', 'Үгийн сан ачаалж чадсангүй.')); });
+})();

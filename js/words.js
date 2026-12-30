@@ -1,0 +1,36 @@
+/* Шинэ хуудсуудын нийтлэг үгийн сан: түвшин, алхам, жишээ, карт хадгалалт */
+window.HSK = (function () {
+  var SIZE = 15, CARDS = 'hsk5ji_cards', DAYS = [0, 1, 3, 7, 14, 30], cache;
+  var FIRST = '我 你 他 她 我们 好 是 不 吗 的 叫 什么 名字 人 很 谢谢 不客气 再见 请 对不起 没关系 这 那 哪 谁 几 一 二 三 四 五 六 七 八 九 十 个 有 没有 爸爸 妈妈 家 老师 学生 朋友 吃 喝 水 茶 饭 去 来 看 听 说 学习 喜欢 今天 明天 现在'.split(' ');
+  function get(f) { return fetch('data/' + f).then(function (r) { if (!r.ok) throw new Error(f); return r.json(); }); }
+  function load() {
+    return cache || (cache = Promise.all([get('hsk-words.json'), get('hsk-mongolian.json'), get('examples.json')]).then(function (d) {
+      var mn = {}, units = {}, all = [], map = {};
+      d[1].split('|').forEach(function (p) { var i = p.indexOf('='); if (i > 0) mn[p.slice(0, i)] = p.slice(i + 1); });
+      for (var l = 1; l <= 6; l++) {
+        var list = d[0][l].split(',').map(function (r) { var a = r.split('|'); return [a[0], a[1] || '', mn[a[0]], l]; }).filter(function (w) { return w[2]; });
+        /* HSK жагсаалт пиньинь эрэмбэтэй тул HSK1-ийг хамгийн хэрэгтэй үгээс эхлүүлнэ */
+        if (l === 1) { var rank = function (w) { var i = FIRST.indexOf(w[0]); return i < 0 ? FIRST.length : i; }; list.sort(function (a, b) { return rank(a) - rank(b); }); }
+        units[l] = [];
+        for (var i = 0; i < list.length; i += SIZE) units[l].push(list.slice(i, i + SIZE));
+        list.forEach(function (w, i) { w[4] = Math.floor(i / SIZE); if (!map[w[0]]) { map[w[0]] = w; all.push(w); } });
+      }
+      return { units: units, all: all, map: map, ex: d[2] };
+    }));
+  }
+  function say(t) { if (!window.speechSynthesis) return; speechSynthesis.cancel(); var u = new SpeechSynthesisUtterance(t); u.lang = 'zh-CN'; u.rate = 0.85; speechSynthesis.speak(u); }
+  function el(tag, cls, text) { var n = document.createElement(tag); if (cls) n.className = cls; if (text !== undefined) n.textContent = text; return n; }
+  function btn(text, fn, cls) { var b = el('button', cls, text); b.type = 'button'; b.addEventListener('click', fn); return b; }
+  function cards() { try { return JSON.parse(localStorage.getItem(CARDS) || '{}') || {}; } catch (e) { return {}; } }
+  /* Лейтнерийн хайрцаг: мэдвэл дараагийн давталт холдоно, алдвал өнөөдөр дахина */
+  function grade(word, known, now) {
+    var c = cards(), box = known ? Math.min((c[word] ? c[word].box : 0) + 1, DAYS.length - 1) : 0;
+    c[word] = { box: box, due: (now || Date.now()) + DAYS[box] * 864e5 };
+    try {
+      localStorage.setItem(CARDS, JSON.stringify(c));
+      var q = JSON.parse(localStorage.getItem('hsk5ji_widget_q') || '[]'); q.push([word, known ? 2 : 0]);
+      localStorage.setItem('hsk5ji_widget_q', JSON.stringify(q.slice(-200)));
+    } catch (e) {}
+  }
+  return { load: load, say: say, el: el, btn: btn, cards: cards, grade: grade };
+})();

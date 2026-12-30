@@ -16,3 +16,9 @@ test('study pages share the site menu', () => {
   for (const f of ['hsk4.html', 'hsk5.html', 'hsk5-writing.html', 'sentences.html', 'games.html']) assert.match(read(f), /js\/site-nav\.js/, f);
   assert.match(read('korean.html'), /href="start\.html"/);
 });
+
+test('menu pages exist, are cached, and every listed page is a real file', () => {
+  for (const f of ['review.html', 'search.html', 'menu.html', 'js/words.js', 'js/review.js', 'js/search.js', 'js/menu.js', 'js/pages.js']) assert.ok(existsSync(f) && read('sw.js').includes("'./" + f + "'"), f);
+  for (const m of read('js/pages.js').matchAll(/\['([a-z0-9-]+\.html)(#[a-z]+)?'/g)) assert.ok(existsSync(m[1]), m[1]);
+  assert.doesNotMatch(read('js/site-nav.js'), /index\.html#/);
+});
