@@ -32,5 +32,17 @@ window.HSK = (function () {
       localStorage.setItem('hsk5ji_widget_q', JSON.stringify(q.slice(-200)));
     } catch (e) {}
   }
-  return { load: load, say: say, el: el, btn: btn, cards: cards, grade: grade };
+  /* Үндсэн апп-ын өгөгдөл (зөвхөн уншина): нэвтэрсэн бол серверийн хуулбар, үгүй бол энэ төхөөрөмжийнх */
+  function account() {
+    function read(k) { try { return JSON.parse(localStorage.getItem(k) || 'null'); } catch (e) { return null; } }
+    var t = read('sb-nyrhcrsylkhdkzahtgnl-auth-token'), u = t && (t.user || (t.currentSession && t.currentSession.user));
+    if (u && u.id) { var snap = read('hsk-snap-' + u.id); return { signedIn: true, data: (snap && snap.S) || null }; }
+    return { signedIn: false, data: read('hsk-v3') };
+  }
+  function myWords() {
+    var d = account().data, w = (d && d.words) || {};
+    return Object.keys(w).map(function (k) { return w[k]; }).filter(function (x) { return x && x.h; })
+      .sort(function (a, b) { return String(b.d || '').localeCompare(String(a.d || '')); });
+  }
+  return { account: account, myWords: myWords, load: load, say: say, el: el, btn: btn, cards: cards, grade: grade };
 })();
