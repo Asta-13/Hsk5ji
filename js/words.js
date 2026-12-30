@@ -18,7 +18,8 @@ window.HSK = (function () {
       return { units: units, all: all, map: map, ex: d[2] };
     }));
   }
-  function say(t) { if (!window.speechSynthesis) return; speechSynthesis.cancel(); var u = new SpeechSynthesisUtterance(t); u.lang = 'zh-CN'; u.rate = 0.85; speechSynthesis.speak(u); }
+  function slow() { try { return localStorage.getItem('hsk-rate') === 'slow'; } catch (e) { return false; } }
+  function say(t) { if (!window.speechSynthesis) return; speechSynthesis.cancel(); var u = new SpeechSynthesisUtterance(t); u.lang = 'zh-CN'; u.rate = slow() ? 0.55 : 0.85; speechSynthesis.speak(u); }
   function el(tag, cls, text) { var n = document.createElement(tag); if (cls) n.className = cls; if (text !== undefined) n.textContent = text; return n; }
   function btn(text, fn, cls) { var b = el('button', cls, text); b.type = 'button'; b.addEventListener('click', fn); return b; }
   function cards() { try { return JSON.parse(localStorage.getItem(CARDS) || '{}') || {}; } catch (e) { return {}; } }
@@ -36,7 +37,7 @@ window.HSK = (function () {
   function account() {
     function read(k) { try { return JSON.parse(localStorage.getItem(k) || 'null'); } catch (e) { return null; } }
     var t = read('sb-nyrhcrsylkhdkzahtgnl-auth-token'), u = t && (t.user || (t.currentSession && t.currentSession.user));
-    if (u && u.id) { var snap = read('hsk-snap-' + u.id); return { signedIn: true, data: (snap && snap.S) || null }; }
+    if (u && u.id) { var snap = read('hsk-snap-' + u.id); return { signedIn: true, id: u.id, snap: snap || null, data: (snap && snap.S) || null }; }
     return { signedIn: false, data: read('hsk-v3') };
   }
   function myWords() {
