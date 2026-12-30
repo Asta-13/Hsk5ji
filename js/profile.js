@@ -23,7 +23,7 @@
     return c;
   }
   function backup() {
-    var c = card('💾 Карт, замын явц'), msg = el('p', 'muted', 'Эдгээр нь зөвхөн энэ төхөөрөмжид хадгалагддаг. Утсаа солих бол нөөцөлж аваарай.');
+    var c = card('💾 Карт, замын явц'), msg = el('p', 'muted', HSK.account().signedIn ? 'Нэвтэрсэн тул бүртгэлд тань автоматаар хадгалагдана. Файлаар нөөцөлж бас болно.' : 'Нэвтрээгүй бол зөвхөн энэ төхөөрөмжид хадгалагдана. Нэвтрэх эсвэл нөөцөлж аваарай.');
     var file = el('input');
     file.type = 'file'; file.accept = 'application/json,.json'; file.hidden = true;
     function save() {
@@ -47,6 +47,7 @@
         var path = Object.assign({}, theirs, mine, { done: Object.assign({}, theirs.done, mine.done) });
         localStorage.setItem('hsk5ji_cards', JSON.stringify(cards));
         localStorage.setItem('hsk5ji_path', JSON.stringify(path));
+        if (window.HSKSync) window.HSKSync.queue();
         msg.textContent = '✓ Сэргээлээ: ' + Object.keys(cards).length + ' карт, ' + Object.keys(path.done).length + ' алхам.';
       }).catch(function () { msg.textContent = 'Энэ файлыг уншиж чадсангүй.'; }).then(function () { file.value = ''; });
     });

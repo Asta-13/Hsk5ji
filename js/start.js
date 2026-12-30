@@ -1,5 +1,6 @@
 /* Нүүр: замын дараагийн алхмыг харуулна */
-(function () {
+(function show() {
+  if (!show.on) { show.on = true; window.addEventListener('hsk-synced', show); }
   var s = {};
   try { s = JSON.parse(localStorage.getItem('hsk5ji_path') || '{}'); } catch (e) {}
   var done = Object.keys(s.done || {}).length;

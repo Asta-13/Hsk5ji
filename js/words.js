@@ -26,11 +26,12 @@ window.HSK = (function () {
   /* Лейтнерийн хайрцаг: мэдвэл дараагийн давталт холдоно, алдвал өнөөдөр дахина */
   function grade(word, known, now) {
     var c = cards(), box = known ? Math.min((c[word] ? c[word].box : 0) + 1, DAYS.length - 1) : 0;
-    c[word] = { box: box, due: (now || Date.now()) + DAYS[box] * 864e5 };
+    c[word] = { box: box, due: (now || Date.now()) + DAYS[box] * 864e5, at: now || Date.now() };
     try {
       localStorage.setItem(CARDS, JSON.stringify(c));
       var q = JSON.parse(localStorage.getItem('hsk5ji_widget_q') || '[]'); q.push([word, known ? 2 : 0]);
       localStorage.setItem('hsk5ji_widget_q', JSON.stringify(q.slice(-200)));
+      if (window.HSKSync) window.HSKSync.queue();
     } catch (e) {}
   }
   /* Үндсэн апп-ын өгөгдөл (зөвхөн уншина): нэвтэрсэн бол серверийн хуулбар, үгүй бол энэ төхөөрөмжийнх */
