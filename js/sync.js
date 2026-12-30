@@ -11,12 +11,18 @@
   function get(k) { try { return localStorage.getItem(k); } catch (e) { return null; } }
   function at(x) { return (x && x.at) || 0; }
 
+  /* Хуучин үгийн дарааллыг хадгалах түвшнүүд (words.js-ийн legacy()-тай ижил дүрэм) */
+  function legacy(p) {
+    if (p.v === 2) return p.legacy || [];
+    return Object.keys(p.done || {}).map(function (k) { return Number(k.charAt(1)); }).filter(function (l) { return l > 1; });
+  }
   function mergePath(a, b) {
     a = a || {}; b = b || {};
     var done = Object.assign({}, a.done);
     Object.keys(b.done || {}).forEach(function (k) { done[k] = Math.max(done[k] || 0, b.done[k]); });
     var newer = at(b.cur) > at(a.cur) ? b : a, older = newer === a ? b : a;
-    return Object.assign({}, older, newer, { done: done });
+    var old = legacy(a).concat(legacy(b)).filter(function (l, i, x) { return x.indexOf(l) === i; }).sort();
+    return Object.assign({}, older, newer, { done: done, v: 2, legacy: old });
   }
   function mergeCards(a, b) {
     var out = Object.assign({}, a);
@@ -90,7 +96,19 @@
   }
   function queue() { clearTimeout(timer); timer = setTimeout(sync, 1200); }
 
-  window.HSKSync = { sync: sync, queue: queue, merge: merge, state: '' };
+  /* Бусад хуудсанд: нэвтэрсэн хэрэглэгч болон Supabase клиент */
+  function session() {
+    if (!get(TOKEN)) return Promise.reject(new Error('guest'));
+    return library().then(function () {
+      client = client || window.supabase.createClient(URL_, KEY);
+      return client.auth.getSession();
+    }).then(function (r) {
+      var user = r.data && r.data.session && r.data.session.user;
+      if (!user) throw new Error('guest');
+      return { client: client, user: user };
+    });
+  }
+  window.HSKSync = { sync: sync, queue: queue, merge: merge, session: session, state: '' };
   window.addEventListener('online', queue);
   document.addEventListener('visibilitychange', function () { if (document.visibilityState === 'hidden') sync(); });
   sync();

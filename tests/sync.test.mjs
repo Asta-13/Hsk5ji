@@ -33,3 +33,9 @@ test('progress pages load sync, may reach Supabase, and the table is private', (
   assert.match(sql, /enable row level security/);
   assert.match(sql, /using \(uid = \(select auth\.uid\(\)\)\)/);
 });
+
+test('levels studied in the old word order keep it after merging', () => {
+  const m = load().merge({ path: { done: { 'u3-1': 90, 'u1-1': 80 } } }, { path: { v: 2, legacy: [2], done: { 'u4-1': 80 } } });
+  assert.deepEqual([...m.path.legacy], [2, 3]);
+  assert.equal(m.path.v, 2);
+});

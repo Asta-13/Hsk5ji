@@ -1,7 +1,9 @@
 /* Бүлгийн жагсаалт: апп-ын хамгийн сүүлд татсан өгөгдлөөс (зөвхөн уншина) */
 (function () {
   var $ = function (id) { return document.getElementById(id); }, el = HSK.el;
-  var acc = HSK.account(), snap = acc.snap || {}, P = snap.P || {}, hidden = (snap.CFG && snap.CFG.hidden) || {}, sort = 'week';
+  var acc, snap, P, hidden, sort = 'week';
+  function load() { acc = HSK.account(); snap = acc.snap || {}; P = snap.P || {}; hidden = (snap.CFG && snap.CFG.hidden) || {}; }
+  load();
   var SORTS = [['week', 'Долоо хоногийн үг'], ['xp', 'XP'], ['words', 'Нийт үг'], ['streak', 'Дараалсан өдөр']];
   function iso(d) { return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0'); }
   function day(back) { var d = new Date(); d.setHours(12, 0, 0, 0); d.setDate(d.getDate() - back); return iso(d); }
@@ -21,6 +23,7 @@
   function draw() {
     UI.chips($('chips'), SORTS, sort, function (s) { sort = s; draw(); });
     var list = members();
+    $('chips').hidden = false;
     if (!list.length) {
       var a = el('a', 'link', acc.signedIn ? 'Апп нээж жагсаалт татах →' : 'Нэвтрэх →');
       a.href = 'index.html#group';
@@ -36,4 +39,5 @@
     }));
   }
   draw();
+  if (acc.signedIn) HSKAccount.refresh().then(function (changed) { if (changed) { load(); draw(); } }).catch(function () {});
 })();

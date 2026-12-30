@@ -28,3 +28,4 @@ input[type=search]{width:100%;font:inherit;font-size:17px;padding:13px 16px;bord
 .task{display:flex;align-items:center;gap:14px}.task input{width:26px;height:26px;flex:0 0 auto;accent-color:var(--accent)}.task a{flex:1}
 .player{display:block;width:100%;max-height:65vh;margin-top:10px;border-radius:14px;background:#000}
 .rank{flex:0 0 42px}.word>div{flex:1}
+.field{display:block;width:100%;font:inherit;font-size:16px;padding:11px 14px;margin:6px 0;border-radius:14px;border:1px solid var(--line);background:var(--bg);color:var(--text)}label.muted{display:block}
