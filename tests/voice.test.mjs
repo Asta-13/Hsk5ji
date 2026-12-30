@@ -21,7 +21,7 @@ test('the page and the generator name an audio file the same way', (t) => {
 });
 
 test('pages with a speaker button load the shared voice first', () => {
-  for (const n of ['index', 'korean', 'hsk4', 'hsk5', 'path', 'review', 'search', 'dict', 'grammar', 'book', 'mywords', 'today']) {
+  for (const n of ['index', 'korean', 'hsk4', 'hsk5', 'path', 'review', 'search', 'dict', 'grammar', 'book', 'mywords', 'today', 'media']) {
     const html = read(n + '.html');
     assert.equal(html.indexOf('<script'), html.indexOf('<script src="js/voice.js"'), n);
   }
