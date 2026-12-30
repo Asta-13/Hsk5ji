@@ -1,8 +1,6 @@
 /* Хятад хэлний алхамчилсан зам: үзэх → утга → сонсох → өгүүлбэр */
 (function () {
-  var SIZE = 15, box = document.getElementById('pt'), units = {}, mnMap = {}, ex = {}, level = 1, openGuide = -1;
-  /* HSK жагсаалт пиньинь цагаан толгойгоор эрэмбэтэй тул HSK1-ийг хамгийн хэрэгтэй үгээс эхлүүлнэ */
-  var FIRST = '我 你 他 她 我们 好 是 不 吗 的 叫 什么 名字 人 很 谢谢 不客气 再见 请 对不起 没关系 这 那 哪 谁 几 一 二 三 四 五 六 七 八 九 十 个 有 没有 爸爸 妈妈 家 老师 学生 朋友 吃 喝 水 茶 饭 去 来 看 听 说 学习 喜欢 今天 明天 现在'.split(' ');
+  var box = document.getElementById('pt'), units = {}, ex = {}, level = 1, openGuide = -1;
   var GUIDE = [
     ['🔤 Пиньинь гэж юу вэ', ['Пиньинь бол хятад ханзны дуудлагыг латин үсгээр тэмдэглэсэн бичиг. Үе бүр эхлэл (b, p, m, f…) ба төгсгөл (a, o, e, ai, ang…) хоёроос бүтнэ.', 'Анхаарах авиа: q = «ч» (зөөлөн), x = «ш» (зөөлөн), zh = «ж» (хэл эргүүлж), c = «ц», z = «з/дз».']],
     ['🎵 4 өргөлт', ['mā 妈 (ээж) — өндөр тэгш. má 麻 — доороос дээш. mǎ 马 (морь) — доошлоод өгсөнө. mà 骂 (загнах) — огцом доошилно. ma 吗 — өргөлтгүй, асуулт.', 'Өргөлт өөр бол үгийн утга өөр. Шинэ үгээ үргэлж өргөлттэй нь цээжил.']],
@@ -11,9 +9,7 @@
   ];
   var state = { done: {} };
   try { state = JSON.parse(localStorage.getItem('hsk5ji_path')) || state; } catch (e) {}
-  function el(tag, cls, text) { var n = document.createElement(tag); if (cls) n.className = cls; if (text !== undefined) n.textContent = text; return n; }
-  function btn(text, fn, cls) { var b = el('button', cls, text); b.type = 'button'; b.addEventListener('click', fn); return b; }
-  function say(t) { if (!window.speechSynthesis) return; speechSynthesis.cancel(); var u = new SpeechSynthesisUtterance(t); u.lang = 'zh-CN'; u.rate = 0.85; speechSynthesis.speak(u); }
+    var say = HSK.say, el = HSK.el, btn = HSK.btn;
   function shuffle(a) { a = a.slice(); for (var i = a.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)), t = a[i]; a[i] = a[j]; a[j] = t; } return a; }
   function uid(l, i) { return 'u' + l + '-' + (i + 1); }
   function title(l, i) { return 'HSK' + l + ' · ' + (i + 1) + '-р алхам'; }
@@ -25,11 +21,6 @@
     state.next = nextAfter(); state.total = Object.keys(units).reduce(function (n, l) { return n + units[l].length; }, 0);
     try { localStorage.setItem('hsk5ji_path', JSON.stringify(state)); } catch (e) {}
   }
-  /* Алдсан/мэдсэн үгийг үндсэн апп-ын давталт (SRS) руу дараалалд хийнэ */
-  function toReview(word, grade) {
-    try { var q = JSON.parse(localStorage.getItem('hsk5ji_widget_q') || '[]'); q.push([word, grade]); localStorage.setItem('hsk5ji_widget_q', JSON.stringify(q.slice(-200))); } catch (e) {}
-  }
-
   function map() {
     var chips = el('div', 'chips');
     [0, 1, 2, 3, 4, 5, 6].forEach(function (l) { var b = btn(l ? 'HSK' + l : 'Эхлэл', function () { level = l; map(); }); b.setAttribute('aria-pressed', l === level); chips.append(b); });
@@ -86,7 +77,7 @@
         shuffle(others.concat(q.answer)).forEach(function (o) {
           var b = btn(o, function () {
             if (answered) return; answered = true; asked++;
-            var ok = o === q.answer; b.classList.add(ok ? 'ok' : 'no'); if (ok) right++; else toReview(q.word[0], 0);
+            var ok = o === q.answer; b.classList.add(ok ? 'ok' : 'no'); if (ok) right++; else HSK.grade(q.word[0], false);
             box.querySelectorAll('.opt').forEach(function (x) { if (x.textContent === q.answer) x.classList.add('ok'); });
             box.append(btn('Дараах →', function () { k++; ask(); }, 'primary'));
           }, 'opt');
@@ -109,18 +100,8 @@
     var m = /^#u([1-6])-(\d+)$/.exec(location.hash);
     if (m && units[m[1]][m[2] - 1]) { level = +m[1]; unit(level, m[2] - 1); } else map();
   }
-  function get(f) { return fetch('data/' + f).then(function (r) { if (!r.ok) throw new Error(f); return r.json(); }); }
-  Promise.all([get('hsk-words.json'), get('hsk-mongolian.json'), get('examples.json')]).then(function (d) {
-    d[1].split('|').forEach(function (p) { var i = p.indexOf('='); if (i > 0) mnMap[p.slice(0, i)] = p.slice(i + 1); });
-    ex = d[2];
-    for (var l = 1; l <= 6; l++) {
-      var all = d[0][l].split(',').map(function (r) { var a = r.split('|'); return [a[0], a[1] || '', mnMap[a[0]]]; }).filter(function (w) { return w[2]; });
-      if (l === 1) {
-        var rank = function (w) { var i = FIRST.indexOf(w[0]); return i < 0 ? FIRST.length : i; };
-        all.sort(function (a, b) { return rank(a) - rank(b); });
-      }
-      units[l] = []; for (var i = 0; i < all.length; i += SIZE) units[l].push(all.slice(i, i + SIZE));
-    }
+  HSK.load().then(function (d) {
+    units = d.units; ex = d.ex;
     var n = nextAfter(); if (n) level = Object.keys(state.done).length ? n.l : 0;
     window.addEventListener('hashchange', route); route();
   }).catch(function () { box.textContent = 'Өгөгдөл ачаалж чадсангүй. Интернетээ шалгаад дахин нээнэ үү.'; });
