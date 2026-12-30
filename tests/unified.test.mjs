@@ -37,3 +37,12 @@ test('every old-app link in the menu is a tab the app opens from the address', (
   const app = read('js/app.js');
   for (const m of read('js/pages.js').matchAll(/index\.html#([a-z]+)/g)) assert.ok(app.includes("h==='" + m[1] + "'"), m[1]);
 });
+
+test('today and my words read the app data and are linked from the menu', () => {
+  for (const n of ['today', 'mywords']) {
+    assert.match(read('js/pages.js'), new RegExp(n + '\\.html'));
+    for (const f of [n + '.html', 'js/' + n + '.js']) assert.ok(read('sw.js').includes("'./" + f + "'"), f);
+  }
+  assert.match(read('js/words.js'), /hsk-snap-/);
+  assert.match(read('js/review.js'), /HSK\.myWords\(\)/);
+});

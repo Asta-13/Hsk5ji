@@ -1,11 +1,9 @@
 /* Флаш карт: давтах, шинэ үг, миний үг */
 (function () {
-  var box = document.getElementById('rv'), db, mode = location.hash === '#new' ? 'new' : 'due', level = 1, el = HSK.el, btn = HSK.btn;
+  var box = document.getElementById('rv'), db, mode = location.hash === '#new' ? 'new' : location.hash === '#mine' ? 'mine' : 'due', level = 1, el = HSK.el, btn = HSK.btn;
   try { level = Number(localStorage.getItem('hsk5ji_cards_lv')) || 1; } catch (e) {}
-  /* Үндсэн апп-д өөрөө нэмсэн үгс (энэ төхөөрөмж дээр хадгалагдсан бол) */
-  function mine() {
-    try { var w = JSON.parse(localStorage.getItem('hsk-v3') || '{}').words || {}; return Object.keys(w).map(function (k) { return [w[k].h, w[k].p || '', w[k].m || '', 0]; }).filter(function (x) { return x[0]; }); } catch (e) { return []; }
-  }
+  /* Үндсэн апп-д өөрөө нэмсэн үгс */
+  function mine() { return HSK.myWords().map(function (w) { return [w.h, w.p || '', w.m || '', 0]; }); }
   function pool() {
     var c = HSK.cards(), now = Date.now();
     if (mode === 'mine') return mine();
