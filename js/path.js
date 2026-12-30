@@ -25,6 +25,7 @@
     return null;
   }
   function save() {
+    state.legacy = HSK.legacy(); state.v = 2;
     state.next = nextAfter(); state.total = Object.keys(units).reduce(function (n, l) { return n + units[l].length; }, 0);
     try { localStorage.setItem('hsk5ji_path', JSON.stringify(state)); } catch (e) {}
     if (window.HSKSync) window.HSKSync.queue();
@@ -118,10 +119,11 @@
   }
   HSK.load().then(function (d) {
     units = d.units; ex = d.ex;
+    var order = String(HSK.legacy());
     function pickLevel() { var n = nextAfter(); if (n) level = state.cur || Object.keys(state.done).length ? n.l : 0; }
     pickLevel();
     window.addEventListener('hashchange', route);
-    window.addEventListener('hsk-synced', function () { reload(); if (!/^#u/.test(location.hash)) { pickLevel(); map(); } });
+    window.addEventListener('hsk-synced', function () { if (String(HSK.legacy()) !== order) return location.reload(); reload(); if (!/^#u/.test(location.hash)) { pickLevel(); map(); } });
     route();
   }).catch(function () { box.textContent = 'Өгөгдөл ачаалж чадсангүй. Интернетээ шалгаад дахин нээнэ үү.'; });
 })();

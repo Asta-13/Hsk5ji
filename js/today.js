@@ -75,4 +75,5 @@
   draw();
   window.addEventListener('pageshow', draw);
   window.addEventListener('hsk-synced', draw);
+  if (HSK.account().signedIn) HSKAccount.refresh().then(function (changed) { if (changed) draw(); }).catch(function () {});
 })();

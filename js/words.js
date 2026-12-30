@@ -3,14 +3,28 @@ window.HSK = (function () {
   var SIZE = 15, CARDS = 'hsk5ji_cards', DAYS = [0, 1, 3, 7, 14, 30], cache;
   var FIRST = '我 你 他 她 我们 好 是 不 吗 的 叫 什么 名字 人 很 谢谢 不客气 再见 请 对不起 没关系 这 那 哪 谁 几 一 二 三 四 五 六 七 八 九 十 个 有 没有 爸爸 妈妈 家 老师 学生 朋友 吃 喝 水 茶 饭 去 来 看 听 说 学习 喜欢 今天 明天 现在'.split(' ');
   function get(f) { return fetch('data/' + f).then(function (r) { if (!r.ok) throw new Error(f); return r.json(); }); }
+  /* Хуучин (пиньинь) дарааллаар алхам дуусгасан түвшний дарааллыг өөрчлөхгүй — дууссан алхам зөөгдөхгүй */
+  function legacy() {
+    var s = {};
+    try { s = JSON.parse(localStorage.getItem('hsk5ji_path') || '{}') || {}; } catch (e) {}
+    if (s.v === 2) return s.legacy || [];
+    return Object.keys(s.done || {}).map(function (k) { return Number(k.charAt(1)); }).filter(function (l, i, a) { return l > 1 && a.indexOf(l) === i; }).sort();
+  }
+  /* Амархнаас нь: жишээ өгүүлбэрүүдэд олон таардаг, богино үг түрүүлнэ */
+  function byUse(list, ex) {
+    var text = Object.keys(ex).map(function (k) { return ex[k][0]; }).join(' '), n = {};
+    list.forEach(function (w) { n[w[0]] = text.split(w[0]).length - 1; });
+    return list.sort(function (a, b) { return n[b[0]] - n[a[0]] || a[0].length - b[0].length; });
+  }
   function load() {
     return cache || (cache = Promise.all([get('hsk-words.json'), get('hsk-mongolian.json'), get('examples.json')]).then(function (d) {
-      var mn = {}, units = {}, all = [], map = {};
+      var mn = {}, units = {}, all = [], map = {}, keep = legacy();
       d[1].split('|').forEach(function (p) { var i = p.indexOf('='); if (i > 0) mn[p.slice(0, i)] = p.slice(i + 1); });
       for (var l = 1; l <= 6; l++) {
         var list = d[0][l].split(',').map(function (r) { var a = r.split('|'); return [a[0], a[1] || '', mn[a[0]], l]; }).filter(function (w) { return w[2]; });
         /* HSK жагсаалт пиньинь эрэмбэтэй тул HSK1-ийг хамгийн хэрэгтэй үгээс эхлүүлнэ */
         if (l === 1) { var rank = function (w) { var i = FIRST.indexOf(w[0]); return i < 0 ? FIRST.length : i; }; list.sort(function (a, b) { return rank(a) - rank(b); }); }
+        else if (keep.indexOf(l) < 0) byUse(list, d[2]);
         units[l] = [];
         for (var i = 0; i < list.length; i += SIZE) units[l].push(list.slice(i, i + SIZE));
         list.forEach(function (w, i) { w[4] = Math.floor(i / SIZE); if (!map[w[0]]) { map[w[0]] = w; all.push(w); } });
@@ -46,5 +60,5 @@ window.HSK = (function () {
     return Object.keys(w).map(function (k) { return w[k]; }).filter(function (x) { return x && x.h; })
       .sort(function (a, b) { return String(b.d || '').localeCompare(String(a.d || '')); });
   }
-  return { account: account, myWords: myWords, load: load, say: say, el: el, btn: btn, cards: cards, grade: grade };
+  return { legacy: legacy, account: account, myWords: myWords, load: load, say: say, el: el, btn: btn, cards: cards, grade: grade };
 })();
