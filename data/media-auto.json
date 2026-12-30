@@ -1,6 +1,70 @@
 {
   "items": [
     {
+      "id": "workflow-2026-12-30-words5-0133",
+      "kind": "video",
+      "level": 5,
+      "title": "📚 Өнөөдрийн хэрэгтэй үгс · HSK 5 · 133/200",
+      "titleZh": "汉字老师 · HSK 视频课",
+      "srcType": "file",
+      "src": "https://raw.githubusercontent.com/Asta-13/Hsk5ji/reels/days/2026-12-30/words5-0133.mp4",
+      "lines": [
+        {
+          "zh": "戒",
+          "mn": "муу зуршлаа хаях, цээрлэх",
+          "pinyin": "jiè"
+        },
+        {
+          "zh": "挂号",
+          "mn": "бүртгүүлэх",
+          "pinyin": "guà hào"
+        },
+        {
+          "zh": "电饭锅",
+          "mn": "цахилгаан будаа чанагч",
+          "pinyin": "diàn fàn guō"
+        },
+        {
+          "zh": "农产品",
+          "mn": "хөдөө аж ахуйн бүтээгдэхүүн",
+          "pinyin": "nóng chǎn pǐn"
+        },
+        {
+          "zh": "水产品",
+          "mn": "усан гаралтай бүтээгдэхүүн",
+          "pinyin": "shuǐ chǎn pǐn"
+        },
+        {
+          "zh": "白酒",
+          "mn": "цагаан архи",
+          "pinyin": "bái jiǔ"
+        },
+        {
+          "zh": "调解",
+          "mn": "эвлэрүүлэх",
+          "pinyin": "tiáo jiě"
+        },
+        {
+          "zh": "工艺",
+          "mn": "урлахуй, боловсруулах технологи",
+          "pinyin": "gōng yì"
+        },
+        {
+          "zh": "光线",
+          "mn": "гэрэл, туяа",
+          "pinyin": "guāng xiàn"
+        },
+        {
+          "zh": "盒",
+          "mn": "хайрцаг",
+          "pinyin": "hé"
+        }
+      ],
+      "auto": false,
+      "workflow": true,
+      "createdAt": "2026-12-30"
+    },
+    {
       "id": "workflow-2026-12-30-words5-0132",
       "kind": "video",
       "level": 5,
@@ -252,6 +316,19 @@
           "pinyin": "yōng yǒu"
         }
       ],
+      "auto": false,
+      "workflow": true,
+      "createdAt": "2026-12-30"
+    },
+    {
+      "id": "workflow-2026-12-30-scene-0031",
+      "kind": "video",
+      "level": 4,
+      "title": "Ярианы дасгал · 🎬 办签证 — Виз мэдүүлэх",
+      "titleZh": "汉字老师 · HSK 视频课",
+      "srcType": "file",
+      "src": "https://raw.githubusercontent.com/Asta-13/Hsk5ji/reels/days/2026-12-30/scene-0031.mp4",
+      "lines": [],
       "auto": false,
       "workflow": true,
       "createdAt": "2026-12-30"
@@ -923,5 +1000,5 @@
       "createdAt": "2026-12-28"
     }
   ],
-  "updated_at": "2026-12-30T02:55:34.706141+00:00"
+  "updated_at": "2026-12-30T06:14:41.178919+00:00"
 }
