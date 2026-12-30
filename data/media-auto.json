@@ -1,6 +1,70 @@
 {
   "items": [
     {
+      "id": "workflow-2026-12-31-words5-0135",
+      "kind": "video",
+      "level": 5,
+      "title": "📚 Өнөөдрийн хэрэгтэй үгс · HSK 5 · 135/200",
+      "titleZh": "汉字老师 · HSK 视频课",
+      "srcType": "file",
+      "src": "https://raw.githubusercontent.com/Asta-13/Hsk5ji/reels/days/2026-12-31/words5-0135.mp4",
+      "lines": [
+        {
+          "zh": "一带",
+          "mn": "орчим, нутаг дэвсгэр",
+          "pinyin": "yī dài"
+        },
+        {
+          "zh": "运",
+          "mn": "зөөвөрлөх, тээвэрлэх",
+          "pinyin": "yùn"
+        },
+        {
+          "zh": "诚恳",
+          "mn": "чин сэтгэлийн",
+          "pinyin": "chéng kěn"
+        },
+        {
+          "zh": "登机牌",
+          "mn": "онгоцонд суух тасалбар",
+          "pinyin": "dēng jī pái"
+        },
+        {
+          "zh": "管子",
+          "mn": "хоолой",
+          "pinyin": "guǎn zǐ"
+        },
+        {
+          "zh": "罐头",
+          "mn": "лаазалсан хоол",
+          "pinyin": "guàn tou"
+        },
+        {
+          "zh": "婚姻",
+          "mn": "гэрлэлт",
+          "pinyin": "hūn yīn"
+        },
+        {
+          "zh": "空闲",
+          "mn": "чөлөөт цаг",
+          "pinyin": "kòng xián"
+        },
+        {
+          "zh": "人事",
+          "mn": "хүний нөөц",
+          "pinyin": "rén shì"
+        },
+        {
+          "zh": "日程",
+          "mn": "цагийн хуваарь",
+          "pinyin": "rì chéng"
+        }
+      ],
+      "auto": false,
+      "workflow": true,
+      "createdAt": "2026-12-31"
+    },
+    {
       "id": "workflow-2026-12-31-words5-0134",
       "kind": "video",
       "level": 5,
@@ -731,5 +795,5 @@
       "createdAt": "2026-12-29"
     }
   ],
-  "updated_at": "2026-12-30T16:31:04.816034+00:00"
+  "updated_at": "2026-12-30T19:56:10.764265+00:00"
 }
