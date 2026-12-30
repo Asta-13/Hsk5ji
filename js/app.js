@@ -3697,7 +3697,7 @@ var DATA=window.DATA;
   function speak(t,cb){
     if(!window.speechSynthesis){toast(T('speakErr'),'oops');return}
     var vs=speechSynthesis.getVoices(),v=vs.filter(function(x){return /^zh/i.test(x.lang)})[0];
-    if(vs.length&&!v){toast(T('speakErr'),'oops');return}
+    if(!window.HSKVoice&&vs.length&&!v){toast(T('speakErr'),'oops');return}
     var u=new SpeechSynthesisUtterance(t);u.lang='zh-CN';u.rate=spRate();if(v)u.voice=v;
     if(cb){u.onend=cb;u.onerror=cb}
     speechSynthesis.cancel();speechSynthesis.speak(u);
