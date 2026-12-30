@@ -51,3 +51,8 @@ test('video and news page is in the menu and cached', () => {
   assert.match(read('js/pages.js'), /media\.html/);
   for (const f of ['media.html', 'js/media.js']) assert.ok(read('sw.js').includes("'./" + f + "'"), f);
 });
+
+test('group and profile pages replace the old menu links', () => {
+  assert.doesNotMatch(read('js/pages.js'), /index\.html#(group|me|media|today|words)'/);
+  for (const f of ['group.html', 'js/group.js', 'profile.html', 'js/profile.js']) assert.ok(read('sw.js').includes("'./" + f + "'"), f);
+});
