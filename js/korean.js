@@ -1291,7 +1291,7 @@ function startSync(){
 function syncCard(){
   var text={off:'Ахиц зөвхөн энэ төхөөрөмжид байна. Хятад хэсэгт нэвтэрвэл утас, компьютерт адилхан харагдана.',wait:'☁️ Синк хийж байна…',ok:'☁️ Ахиц бүртгэлтэй тань синк хийгдсэн.',err:'⚠️ Синк амжилтгүй. Ахиц энэ төхөөрөмжид хадгалагдсан; дараа дахин оролдоно.'}[sync.state];
   var c=el('div',{class:'card'},el('p',{class:'hint',text:text}));
-  if(sync.state==='off')c.appendChild(el('a',{href:'index.html',text:'Нэвтрэх →'}));
+  if(sync.state==='off')c.appendChild(el('a',{href:'index.html#today',text:'Нэвтрэх →'}));
   return c;
 }
 
