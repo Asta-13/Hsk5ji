@@ -497,7 +497,7 @@
       sb.auth.onAuthStateChange(function(ev){if(ev==='PASSWORD_RECOVERY'){var c=$('recov');c.hidden=false;c.scrollIntoView({block:'center'})}});
       var pu=peekUser(),snap=pu&&readSnap(pu.id);
       if(snap){                      /* өмнөх удаагийн мэдээллээр шууд гаргана */
-        applySnap(pu,snap);renderTasks();renderAll();startDeck();fast=true;
+        applySnap(pu,snap);renderTasks();renderAll();startDeck();hashTab();fast=true;
         window.__bootDone&&window.__bootDone();
       }
       var r=await sb.auth.getSession();
