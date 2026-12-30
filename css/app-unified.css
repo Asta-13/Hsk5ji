@@ -1,0 +1,6 @@
+/* Үндсэн апп-ыг шинэ нүүртэй ижил өнгөтэй болгоно; цайвар горим хэвээр */
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0b1422;--surface:#132238;--line:#243a58;--fg:#eef4fb;--muted:#93a9c2;--accent:#4fd1a5;--on-accent:#06251b;--accent-soft:#14483a}}
+:root[data-theme="dark"]{--bg:#0b1422;--surface:#132238;--line:#243a58;--fg:#eef4fb;--muted:#93a9c2;--accent:#4fd1a5;--on-accent:#06251b;--accent-soft:#14483a}
+.card{border-radius:18px}
+body .footbar{bottom:calc(82px + env(safe-area-inset-bottom,0px))}
+body{padding-bottom:170px!important}

@@ -10,4 +10,12 @@
     nav.append(a);
   });
   document.body.append(nav);
+  /* Үндсэн апп дотор идэвхтэй товчийг # хэсгээс нь тодруулна */
+  if (page === '' || page === 'index.html') {
+    var mark = function () {
+      var cards = location.hash === '#cards';
+      nav.querySelectorAll('a').forEach(function (a) { if (cards && a.getAttribute('href') === 'index.html#cards') a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current'); });
+    };
+    window.addEventListener('hashchange', mark); mark();
+  }
 })();
