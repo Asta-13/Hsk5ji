@@ -11,3 +11,8 @@ test('start page is the front door, deep links stay in the app, and pages are ca
     assert.ok(existsSync(f) && read('sw.js').includes("'./" + f + "'"), f);
   }
 });
+
+test('study pages share the site menu', () => {
+  for (const f of ['hsk4.html', 'hsk5.html', 'hsk5-writing.html', 'sentences.html', 'games.html']) assert.match(read(f), /js\/site-nav\.js/, f);
+  assert.match(read('korean.html'), /href="start\.html"/);
+});
