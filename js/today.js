@@ -6,7 +6,9 @@
   function day(offset) { var d = new Date(); d.setHours(12, 0, 0, 0); d.setDate(d.getDate() + offset); return iso(d); }
   function read(k) { try { return JSON.parse(localStorage.getItem(k) || '{}') || {}; } catch (e) { return {}; } }
   function checked() { var s = read(KEY); return s.date === day(0) ? s.done || {} : {}; }
-  function save(done) { try { localStorage.setItem(KEY, JSON.stringify({ date: day(0), done: done })); } catch (e) {} }
+  function save(done) { try { localStorage.setItem(KEY, JSON.stringify({ date: day(0), done: done })); } catch (e) {}
+    if (window.HSKSync) window.HSKSync.queue();
+  }
   function streak(act) {
     var on = function (i) { var a = act[day(-i)]; return !!a && (a.w > 0 || a.m > 0); };
     var i = on(0) ? 0 : 1, n = 0;
@@ -72,4 +74,5 @@
   document.getElementById('date').textContent = day(0);
   draw();
   window.addEventListener('pageshow', draw);
+  window.addEventListener('hsk-synced', draw);
 })();

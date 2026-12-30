@@ -9,17 +9,29 @@
   ];
   var state = { done: {} };
   try { state = JSON.parse(localStorage.getItem('hsk5ji_path')) || state; } catch (e) {}
-    var say = HSK.say, el = HSK.el, btn = HSK.btn;
+  state.done = state.done || {};
+  var say = HSK.say, el = HSK.el, btn = HSK.btn;
   function shuffle(a) { a = a.slice(); for (var i = a.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)), t = a[i]; a[i] = a[j]; a[j] = t; } return a; }
   function uid(l, i) { return 'u' + l + '-' + (i + 1); }
   function title(l, i) { return 'HSK' + l + ' · ' + (i + 1) + '-р алхам'; }
+  /* Үргэлжлүүлэх алхам: хамгийн сүүлд хийж байсан (эсвэл хамгийн хол дуусгасан) алхмаас цааш */
   function nextAfter() {
-    for (var l = 1; l <= 6; l++) for (var i = 0; i < units[l].length; i++) if (!state.done[uid(l, i)]) return { id: uid(l, i), title: title(l, i), l: l };
+    var list = [];
+    for (var l = 1; l <= 6; l++) for (var i = 0; i < units[l].length; i++) list.push({ id: uid(l, i), title: title(l, i), l: l });
+    var from = 0;
+    if (state.cur) from = Math.max(0, list.map(function (x) { return x.id; }).indexOf(state.cur.id));
+    else list.forEach(function (x, i) { if (state.done[x.id]) from = i; });
+    for (var k = 0; k < list.length; k++) { var x = list[(from + k) % list.length]; if (!state.done[x.id]) return x; }
     return null;
   }
   function save() {
     state.next = nextAfter(); state.total = Object.keys(units).reduce(function (n, l) { return n + units[l].length; }, 0);
     try { localStorage.setItem('hsk5ji_path', JSON.stringify(state)); } catch (e) {}
+    if (window.HSKSync) window.HSKSync.queue();
+  }
+  function reload() {
+    try { state = JSON.parse(localStorage.getItem('hsk5ji_path')) || state; } catch (e) {}
+    state.done = state.done || {};
   }
   function map() {
     var chips = el('div', 'chips');
@@ -43,10 +55,14 @@
       var info = el('div'); info.append(el('b', '', (i + 1) + '-р алхам'), el('div', 'muted', words.slice(0, 4).map(function (w) { return w[0]; }).join(' · ') + ' …' + (score ? ' · ' + score + '%' : '')));
       b.append(el('span', 'dot', score ? '✓' : String(i + 1)), info); box.append(b);
     });
+    if (!HSK.account().signedIn) { var a = el('a', 'link', 'Нэвтэрвэл явц тань бүртгэлд хадгалагдана →'); a.href = 'index.html#me'; box.insertBefore(a, chips); }
+    var here = box.querySelector('.node.next');
+    if (here && next && next.l === level && !/-1$/.test(next.id)) here.scrollIntoView({ block: 'center' });
   }
 
   function unit(l, i) {
     var words = units[l][i], right = 0, asked = 0;
+    state.cur = { id: uid(l, i), at: Date.now() }; save();
     function head(step, name) { var p = el('progress'); p.max = 4; p.value = step; box.replaceChildren(btn('← Зам', function () { location.hash = ''; }), el('h2', '', title(l, i) + ' · ' + name), p); window.scrollTo(0, 0); }
     function look() {
       head(1, 'Шинэ үг');
@@ -102,7 +118,10 @@
   }
   HSK.load().then(function (d) {
     units = d.units; ex = d.ex;
-    var n = nextAfter(); if (n) level = Object.keys(state.done).length ? n.l : 0;
-    window.addEventListener('hashchange', route); route();
+    function pickLevel() { var n = nextAfter(); if (n) level = state.cur || Object.keys(state.done).length ? n.l : 0; }
+    pickLevel();
+    window.addEventListener('hashchange', route);
+    window.addEventListener('hsk-synced', function () { reload(); if (!/^#u/.test(location.hash)) { pickLevel(); map(); } });
+    route();
   }).catch(function () { box.textContent = 'Өгөгдөл ачаалж чадсангүй. Интернетээ шалгаад дахин нээнэ үү.'; });
 })();

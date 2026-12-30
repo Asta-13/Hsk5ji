@@ -1,6 +1,6 @@
 /* Флаш карт: давтах, шинэ үг, миний үг */
 (function () {
-  var box = document.getElementById('rv'), db, mode = location.hash === '#new' ? 'new' : location.hash === '#mine' ? 'mine' : 'due', level = 1, el = HSK.el, btn = HSK.btn;
+  var box = document.getElementById('rv'), db, mode = location.hash === '#new' ? 'new' : location.hash === '#mine' ? 'mine' : 'due', level = 1, answered = false, el = HSK.el, btn = HSK.btn;
   try { level = Number(localStorage.getItem('hsk5ji_cards_lv')) || 1; } catch (e) {}
   /* Үндсэн апп-д өөрөө нэмсэн үгс */
   function mine() { return HSK.myWords().map(function (w) { return [w.h, w.p || '', w.m || '', 0]; }); }
@@ -34,11 +34,12 @@
       function flip() { back.hidden = !back.hidden; hint.hidden = !back.hidden; }
       card.addEventListener('click', flip);
       card.addEventListener('keydown', function (ev) { if (ev.key === 'Enter' || ev.key === ' ') { ev.preventDefault(); flip(); } });
-      function answer(known) { HSK.grade(w[0], known); if (known) ok++; else if (deck.length < 40) deck.push(w); i++; show(); }
+      function answer(known) { answered = true; HSK.grade(w[0], known); if (known) ok++; else if (deck.length < 40) deck.push(w); i++; show(); }
       var row = el('div', 'row'); row.append(btn('✗ Мэдэхгүй', function () { answer(false); }, 'opt no'), btn('✓ Мэднэ', function () { answer(true); }, 'opt ok'));
       stage.replaceChildren(el('p', 'muted', (i + 1) + ' / ' + deck.length), card, btn('🔊 Сонсох', function () { HSK.say(w[0]); }, 'primary ghost'), row);
     }
     show();
   }
+  window.addEventListener('hsk-synced', function () { if (db && !answered) home(); });
   HSK.load().then(function (d) { db = d; home(); }).catch(function () { box.textContent = 'Өгөгдөл ачаалж чадсангүй. Интернетээ шалгаад дахин нээнэ үү.'; });
 })();
