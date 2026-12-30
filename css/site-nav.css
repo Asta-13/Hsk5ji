@@ -1,0 +1,6 @@
+/* Бүх хуудсанд нэг өнгө, нэг доод цэс (start.html-тэй ижил) */
+:root:not([data-theme="light"]){--bg:#0b1422;--panel:#132238;--surface:#132238;--line:#243a58}
+body{padding-bottom:96px!important}
+.sitenav{position:fixed;z-index:6;left:50%;transform:translateX(-50%);bottom:max(10px,env(safe-area-inset-bottom));display:flex;gap:4px;width:min(612px,calc(100% - 24px));box-sizing:border-box;padding:6px;margin:0;background:#132238;border:1px solid #243a58;border-radius:20px}
+.sitenav a{flex:1;display:block;min-width:0;text-align:center;font:11px/1.5 system-ui,sans-serif;padding:6px 0;border-radius:14px;color:#eef4fb;text-decoration:none}
+.sitenav i{display:block!important;width:auto;height:auto;margin:0;font-style:normal;font-size:18px;line-height:1.5}.sitenav a[aria-current]{background:#5b8cfa;color:#fff}

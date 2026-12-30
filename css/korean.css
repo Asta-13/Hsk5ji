@@ -182,3 +182,4 @@ textarea{width:100%;font:inherit;color:inherit;padding:11px;border:1px solid var
 .ko-guide table{width:100%;border-collapse:collapse;margin:8px 0;font-size:14px}
 .ko-guide th,.ko-guide td{border:1px solid var(--line);padding:6px;text-align:left;vertical-align:middle;overflow-wrap:anywhere}
 .ko-guide td button.ko{font-size:16px;margin:0;padding:2px;text-align:left;border:0;background:none;box-shadow:none;word-break:keep-all}
+.topbar a.home{font-size:24px;line-height:40px;width:40px;text-align:center;text-decoration:none}
