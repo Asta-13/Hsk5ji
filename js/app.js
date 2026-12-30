@@ -2868,7 +2868,7 @@ var DATA=window.DATA;
   fillSelect('fL',false,lvOf());fillSelect('cLv',true,0);
   renderTasks();renderAll();startDeck();
   /* зочдод зориулсан шууд холбоос: …/#hsk эсвэл …/#gram (#guest = HSK үгийн сан) */
-  function hashTab(){var h=(location.hash||'').replace('#','');if(h==='hsk'||h==='gram'||h==='cards'||h==='play'||h==='media'||h==='words')showTab(h);else if(h==='guest')showTab('hsk')}
+  function hashTab(){var h=(location.hash||'').replace('#','');if(h==='hsk'||h==='gram'||h==='cards'||h==='play'||h==='media'||h==='words'||h==='book'||h==='today'||h==='group'||h==='me')showTab(h);else if(h==='guest')showTab('hsk')}
   hashTab();window.addEventListener('hashchange',hashTab);
 
   /* ---------- Бичлэг · Дуу (media): хадмал дээрх үгийг товшиж сурах ---------- */
@@ -3689,7 +3689,7 @@ var DATA=window.DATA;
     await premLoad();
     try{refreshApply(res[3])}catch(e){}
     renderTasks();renderAll();
-    if(!bg){startDeck();showTab('today')}
+    if(!bg){startDeck();showTab('today');hashTab()}
     saveSnap();
   }
   function emailOf(l){return l.toLowerCase()+'@hskapp.mn'}
@@ -5520,7 +5520,7 @@ var DATA=window.DATA;
       sb.auth.onAuthStateChange(function(ev){if(ev==='PASSWORD_RECOVERY'){var c=$('recov');c.hidden=false;c.scrollIntoView({block:'center'})}});
       var pu=peekUser(),snap=pu&&readSnap(pu.id);
       if(snap){                      /* өмнөх удаагийн мэдээллээр шууд гаргана */
-        applySnap(pu,snap);renderTasks();renderAll();startDeck();fast=true;
+        applySnap(pu,snap);renderTasks();renderAll();startDeck();hashTab();fast=true;
         window.__bootDone&&window.__bootDone();
       }
       var r=await sb.auth.getSession();

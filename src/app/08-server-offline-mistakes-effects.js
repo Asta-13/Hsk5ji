@@ -86,7 +86,7 @@
     await premLoad();
     try{refreshApply(res[3])}catch(e){}
     renderTasks();renderAll();
-    if(!bg){startDeck();showTab('today')}
+    if(!bg){startDeck();showTab('today');hashTab()}
     saveSnap();
   }
   function emailOf(l){return l.toLowerCase()+'@hskapp.mn'}

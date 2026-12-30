@@ -22,3 +22,18 @@ test('menu pages exist, are cached, and every listed page is a real file', () =>
   for (const m of read('js/pages.js').matchAll(/\['([a-z0-9-]+\.html)(#[a-z]+)?'/g)) assert.ok(existsSync(m[1]), m[1]);
   assert.doesNotMatch(read('js/site-nav.js'), /index\.html#/);
 });
+
+test('grammar, dictionary and textbook have their own pages in the new style', () => {
+  const pages = read('js/pages.js'), sw = read('sw.js');
+  assert.doesNotMatch(pages, /index\.html#(gram|hsk|book)'/);
+  for (const n of ['grammar', 'dict', 'book']) {
+    assert.match(read(n + '.html'), /class="u"/);
+    assert.match(read(n + '.html'), /js\/site-nav\.js/);
+    for (const f of [n + '.html', 'js/' + n + '.js']) assert.ok(existsSync(f) && sw.includes("'./" + f + "'"), f);
+  }
+});
+
+test('every old-app link in the menu is a tab the app opens from the address', () => {
+  const app = read('js/app.js');
+  for (const m of read('js/pages.js').matchAll(/index\.html#([a-z]+)/g)) assert.ok(app.includes("h==='" + m[1] + "'"), m[1]);
+});

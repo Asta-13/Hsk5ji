@@ -25,6 +25,10 @@
         c.append(t, acts, a); box.append(c);
       });
     }
+    if (q) {
+      var tail = '#' + encodeURIComponent(q);
+      box.append(row('grammar.html' + tail, '📐 Дүрмээс хайх', q), row('dict.html' + tail, '📖 Толиос хайх', q));
+    }
     if (pages.length) { box.append(el('h2', '', 'Хуудас, хичээл')); box.append.apply(box, pages); }
     if (!box.children.length) box.append(el('p', 'muted', 'Олдсонгүй. Ханз, пиньинь эсвэл монгол утгаар хайгаарай.'));
   }
