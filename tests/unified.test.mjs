@@ -46,3 +46,8 @@ test('today and my words read the app data and are linked from the menu', () => 
   assert.match(read('js/words.js'), /hsk-snap-/);
   assert.match(read('js/review.js'), /HSK\.myWords\(\)/);
 });
+
+test('video and news page is in the menu and cached', () => {
+  assert.match(read('js/pages.js'), /media\.html/);
+  for (const f of ['media.html', 'js/media.js']) assert.ok(read('sw.js').includes("'./" + f + "'"), f);
+});
