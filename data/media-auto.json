@@ -1,6 +1,70 @@
 {
   "items": [
     {
+      "id": "workflow-2026-12-31-words5-0137",
+      "kind": "video",
+      "level": 5,
+      "title": "📚 Өнөөдрийн хэрэгтэй үгс · HSK 5 · 137/200",
+      "titleZh": "汉字老师 · HSK 视频课",
+      "srcType": "file",
+      "src": "https://raw.githubusercontent.com/Asta-13/Hsk5ji/reels/days/2026-12-31/words5-0137.mp4",
+      "lines": [
+        {
+          "zh": "查询",
+          "mn": "лавлах, лавлагаа хийх",
+          "pinyin": "chá xún"
+        },
+        {
+          "zh": "倡导",
+          "mn": "дэвшүүлэх, уриалах",
+          "pinyin": "chàng dǎo"
+        },
+        {
+          "zh": "超越",
+          "mn": "давах",
+          "pinyin": "chāo yuè"
+        },
+        {
+          "zh": "承办",
+          "mn": "хариуцан зохион байгуулах",
+          "pinyin": "chéng bàn"
+        },
+        {
+          "zh": "乘车",
+          "mn": "машинд суух",
+          "pinyin": "chéng chē"
+        },
+        {
+          "zh": "乘坐",
+          "mn": "тээврийн хэрэгсэлд суух",
+          "pinyin": "chéng zuò"
+        },
+        {
+          "zh": "丑",
+          "mn": "муухай, үзэмжгүй; шороон үхэр жил",
+          "pinyin": "chǒu"
+        },
+        {
+          "zh": "处分",
+          "mn": "шийтгэл, арга хэмжээ",
+          "pinyin": "chǔ fèn"
+        },
+        {
+          "zh": "处在",
+          "mn": "байрлах, оршин байх",
+          "pinyin": "chǔ zài"
+        },
+        {
+          "zh": "辞职",
+          "mn": "ажлаасаа гарах, огцрох",
+          "pinyin": "cí zhí"
+        }
+      ],
+      "auto": false,
+      "workflow": true,
+      "createdAt": "2026-12-31"
+    },
+    {
       "id": "workflow-2026-12-31-words5-0136",
       "kind": "video",
       "level": 5,
@@ -188,6 +252,19 @@
           "pinyin": "yè jiān"
         }
       ],
+      "auto": false,
+      "workflow": true,
+      "createdAt": "2026-12-31"
+    },
+    {
+      "id": "workflow-2026-12-31-scene-0032",
+      "kind": "video",
+      "level": 4,
+      "title": "Ярианы дасгал · 🎬 选专业 — Мэргэжил сонгох",
+      "titleZh": "汉字老师 · HSK 视频课",
+      "srcType": "file",
+      "src": "https://raw.githubusercontent.com/Asta-13/Hsk5ji/reels/days/2026-12-31/scene-0032.mp4",
+      "lines": [],
       "auto": false,
       "workflow": true,
       "createdAt": "2026-12-31"
@@ -859,5 +936,5 @@
       "createdAt": "2026-12-29"
     }
   ],
-  "updated_at": "2026-12-30T23:31:30.619138+00:00"
+  "updated_at": "2026-12-31T02:55:39.474733+00:00"
 }
