@@ -10,7 +10,7 @@
     if (p && p.nick) c.append(el('div', 'muted', 'HSK ' + (p.level || '?') + (p.exam ? ' · шалгалт ' + p.exam : '')));
     else c.append(el('p', 'muted', acc.signedIn ? 'Мэдээллээ татахын тулд апп-аа нэг удаа нээнэ үү.' : 'Нэвтэрвэл үг, явц тань бүх төхөөрөмж дээр хадгалагдана.'));
     if (!acc.signedIn) c.append(link('Нэвтрэх, бүртгүүлэх →', 'index.html#me'));
-    else if (!(p && p.nick)) c.append(link('Апп дотор профайл үүсгэх →', 'index.html#today'));
+    else if (!(p && p.nick)) c.append(link('Апп дотор профайл үүсгэх →', 'index.html#me'));
     return c;
   }
   function field(c, label, type, value) {

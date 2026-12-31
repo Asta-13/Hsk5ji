@@ -48,7 +48,7 @@
   /* Апп-ын профайл: шалгалт, цуврал, үг, өдрийн 5 даалгавар */
   function account() {
     var acc = HSK.account(), S = acc.data, p = S && S.profile;
-    if (!p || !p.nick) return [link(acc.signedIn ? 'Апп-ын явцаа татах →' : 'Нэвтэрч шалгалтын төлөвлөгөө гаргах →', 'index.html#today')];
+    if (!p || !p.nick) return [link(acc.signedIn ? 'Апп-ын явцаа татах →' : 'Нэвтэрч шалгалтын төлөвлөгөө гаргах →', 'index.html#me')];
     var lv = p.level || 5, act = S.act || {}, words = HSK.myWords(), today = day(0);
     var stats = el('div', 'tiles');
     stats.append(stat(streak(act), 'өдөр дараалсан'), stat(words.filter(function (w) { return w.d === today; }).length, 'өнөөдөр нэмсэн үг'), stat(words.length, 'нийт үг'));
@@ -68,7 +68,7 @@
       row.append(el('div', '', (checks[x[0]] ? '✅ ' : '⬜ ') + x[1]), el('span', 'muted', mins[i] + ' мин'));
       plan.append(row);
     });
-    plan.append(link('Апп дотор тэмдэглэх →', 'index.html#today'));
+    plan.append(link('Апп дотор тэмдэглэх →', 'index.html#me'));
     return [el('h2', '', 'HSK' + lv + ' төлөвлөгөө'), stats, plan];
   }
   document.getElementById('date').textContent = day(0);

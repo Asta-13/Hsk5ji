@@ -4,3 +4,14 @@
 .card{border-radius:18px}
 body .footbar{bottom:calc(82px + env(safe-area-inset-bottom,0px))}
 body{padding-bottom:170px!important}
+/* Шинэ хуудаснаас нээсэн ганц хэсэг (js/embed.js) */
+html.embed .topbar,html.embed .quicknav{display:none!important}
+html.embed:not([data-pane="hsk"]) body .footbar{display:none!important}
+html.embed:not([data-pane="hsk"]) body{padding-bottom:96px!important}
+html.embed.gated .pane{display:none!important}
+#embedHead{display:flex;align-items:center;gap:12px;padding:6px 0 14px}
+#embedHead h1{margin:0;font-size:22px}
+#embedHead button{width:44px;height:44px;border-radius:14px;border:1px solid var(--line);background:var(--surface);color:var(--fg);font-size:20px}
+#embedGate{text-align:center}
+#embedGate[hidden]{display:none}
+#embedGate .btn{background:var(--accent);color:var(--on-accent);width:100%}
