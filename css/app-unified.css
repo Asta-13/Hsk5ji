@@ -15,3 +15,6 @@ html.embed.gated .pane{display:none!important}
 #embedGate{text-align:center}
 #embedGate[hidden]{display:none}
 #embedGate .btn{background:var(--accent);color:var(--on-accent);width:100%}
+/* Дотоод хэсгүүд: товч нэг өнгөтэй, хайлтын дүрс бичиг дээр давхцахгүй */
+.btn{background:var(--accent);color:var(--on-accent);border-color:transparent;box-shadow:none}
+.search input[type=search]{padding-left:40px;padding-right:40px}

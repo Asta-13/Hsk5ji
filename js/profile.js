@@ -49,10 +49,10 @@
   }
   function security() {
     if (!HSK.account().signedIn) return [];
-    var c = card('🔒 Нууц үг'), pass = field(c, 'Шинэ нууц үг (6-аас дээш тэмдэгт)', 'password');
+    var c = card('🔒 Нууц үг'), pass = field(c, 'Шинэ нууц үг (8+ тэмдэгт)', 'password');
     pass.autocomplete = 'new-password';
     action(c, 'Нууц үг солих', function () {
-      if (pass.value.length < 6) return invalid('Нууц үг 6-аас дээш тэмдэгт байна.');
+      if (pass.value.length < 8) return invalid('Нууц үг 8-аас дээш тэмдэгт байна.');
       return HSKAccount.password(pass.value).then(function () { pass.value = ''; return '✓ Нууц үг солигдлоо'; });
     });
     var out = btn('Гарах', function () {
