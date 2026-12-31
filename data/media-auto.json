@@ -1,6 +1,70 @@
 {
   "items": [
     {
+      "id": "workflow-2026-12-31-words5-0138",
+      "kind": "video",
+      "level": 5,
+      "title": "📚 Өнөөдрийн хэрэгтэй үгс · HSK 5 · 138/200",
+      "titleZh": "汉字老师 · HSK 视频课",
+      "srcType": "file",
+      "src": "https://raw.githubusercontent.com/Asta-13/Hsk5ji/reels/days/2026-12-31/words5-0138.mp4",
+      "lines": [
+        {
+          "zh": "打击",
+          "mn": "цохих, цохилт",
+          "pinyin": "dǎ jī"
+        },
+        {
+          "zh": "带有",
+          "mn": "агуулах, шинжтэй байх",
+          "pinyin": "dài yǒu"
+        },
+        {
+          "zh": "待",
+          "mn": "саатах, байх; хандах",
+          "pinyin": "dāi"
+        },
+        {
+          "zh": "到来",
+          "mn": "ирэх, ирэлт",
+          "pinyin": "dào lái"
+        },
+        {
+          "zh": "倒是",
+          "mn": "харин ч, уг нь",
+          "pinyin": "dào shi"
+        },
+        {
+          "zh": "道德",
+          "mn": "ёс суртахуун",
+          "pinyin": "dào dé"
+        },
+        {
+          "zh": "得以",
+          "mn": "чадах, боломж олдох",
+          "pinyin": "dé yǐ"
+        },
+        {
+          "zh": "等候",
+          "mn": "хүлээх, хүлээн зогсох",
+          "pinyin": "děng hòu"
+        },
+        {
+          "zh": "低于",
+          "mn": "-аас доогуур байх",
+          "pinyin": "dī yú"
+        },
+        {
+          "zh": "动手",
+          "mn": "гар хүрэх, хийж эхлэх",
+          "pinyin": "dòng shǒu"
+        }
+      ],
+      "auto": false,
+      "workflow": true,
+      "createdAt": "2026-12-31"
+    },
+    {
       "id": "workflow-2026-12-31-words5-0137",
       "kind": "video",
       "level": 5,
@@ -936,5 +1000,5 @@
       "createdAt": "2026-12-29"
     }
   ],
-  "updated_at": "2026-12-31T02:55:39.474733+00:00"
+  "updated_at": "2026-12-31T06:13:56.446721+00:00"
 }
