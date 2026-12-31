@@ -27,7 +27,8 @@ test('progress pages load sync, may reach Supabase, and the table is private', (
   for (const n of ['start', 'path', 'review', 'search', 'dict', 'book', 'mywords', 'today', 'profile']) {
     const html = read(n + '.html');
     assert.match(html, /js\/sync\.js/, n);
-    assert.match(html, /connect-src 'self' https:\/\/nyrhcrsylkhdkzahtgnl\.supabase\.co;/, n);
+    const extra = n === 'search' || n === 'dict' ? ' https://inputtools.google.com https://cdn.jsdelivr.net' : '';
+    assert.ok(html.includes("connect-src 'self' https://nyrhcrsylkhdkzahtgnl.supabase.co" + extra + ';'), n);
   }
   const sql = read('supabase/migrations/20261230110000_zh_progress.sql');
   assert.match(sql, /enable row level security/);

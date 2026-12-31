@@ -57,6 +57,11 @@ if(!wordQueue.length){wordQueue=shuf(D.words.slice());wordCycle++}
 var w=wordQueue.shift(),a=el('article'),hint=el('p',''),result=el('p',''),opts=el('div'),answered=false;
 var status=due.some(function(x){return x.h===w.h})?'Хугацаа болсон давталт':weak.some(function(x){return x.h===w.h})?'Сул үг':fresh.some(function(x){return x.h===w.h})?'Шинэ үг':'Өмнө үзсэн';
 var choices=shuf([w].concat(shuf(D.words.filter(function(x){return x.h!==w.h&&x.m&&x.m!==w.m})).slice(0,3)));
+function record(good){var wordKey=keyOf(w),prev=S.review[wordKey]||S.review[w.h]||{level:0},level=good?Math.min(5,(prev.level||0)+1):0,days=[1,1,2,4,7,15];
+S.review[wordKey]={level:level,due:Date.now()+days[level]*864e5,last:Date.now()};
+if(good){S.known[wordKey]=1;delete S.weak[wordKey]}else{S.weak[wordKey]=1;delete S.known[wordKey]}
+save();count('word')}
+if(window.HSKFlash.mode()==='card'){box.replaceChildren(window.HSKFlash.switcher(word),window.HSKFlash.card({level:5,h:w.h,p:w.p,m:w.m,ex:w.example&&w.exampleMn?[w.example,w.exampleMn]:D.ex[w.h],status:status+' · үлдсэн '+wordQueue.length,say:say,answer:record,next:word}));return}
 a.append(el('small','',status+' · HSK5 үг '+D.words.length+' · энэ холилтын үлдсэн '+wordQueue.length+' · мөчлөг '+wordCycle));
 a.append(zh('div','big',w.h),el('p','',w.p||''));
 choices.forEach(function(x){var b=btn(x.m,function(){
@@ -66,14 +71,11 @@ var good=x.h===w.h;b.classList.add(good?'ok':'no');
 if(!good){opts.querySelectorAll('button').forEach(function(z){if(z.textContent===w.m)z.classList.add('ok')})}
 result.textContent=good?'✓ Зөв. Утгыг өгүүлбэрт нь хэрэглэж чадвал баттай сурсан гэсэн үг.':'✗ Зөв хариулт: '+w.m;
 var example=w.example&&w.exampleMn?[w.example,w.exampleMn]:D.ex[w.h];hint.textContent=(example&&example[0]?'Жишээ: '+example[0]+' — '+example[1]:'');
-var wordKey=keyOf(w),prev=S.review[wordKey]||S.review[w.h]||{level:0},level=good?Math.min(5,(prev.level||0)+1):0,days=[1,1,2,4,7,15];
-S.review[wordKey]={level:level,due:Date.now()+days[level]*864e5,last:Date.now()};
-if(good){S.known[wordKey]=1;delete S.weak[wordKey]}else{S.weak[wordKey]=1;delete S.known[wordKey]}
-save();count('word');
+record(good);
 var next=btn(wordQueue.length?'Дараагийн үг →':'Сүүлчийн үг. Шинэ холилт →',word);a.append(next);
 },'opt');opts.append(b)});
 a.append(el('small','','Монгол утгыг сонго:'),opts,result,hint);
-box.replaceChildren(a)
+box.replaceChildren(window.HSKFlash.switcher(word),a)
 }
 function syllabus(){var box=$('box');box.replaceChildren(el('h2','','HSK 3.0 · Албан ёсны HSK5 дүрэм ('+D.official.length+')'),el('p','exam-muted','2025 оны албан ёсны syllabus-ийн HSK5 түвшний бүтцийн жагсаалт. Эх жишээнүүдийг хадгалсан; Монгол тайлбаруудыг нягталж үе шаттай нэмнэ.'));D.official.forEach(function(g){var a=el('article','exam-card');a.append(el('small','exam-muted',(g.mnCategory||g.category)+' · '+(g.mnDetail||g.detail||'')),zh('p','zh',g.content),el('p','exam-muted',g.mnHint||''));(g.examples||[]).slice(0,2).forEach(function(x){grammarExample(a,x)});box.append(a)})}
 function gram(){

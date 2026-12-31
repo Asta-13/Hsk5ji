@@ -22,10 +22,13 @@ function wordPractice(){box.replaceChildren();if(!WORDS.length){box.append(el('p
 S.review=S.review||{};var now=Date.now(),due=WORDS.filter(function(x){return S.review[x.word]&&S.review[x.word].due<=now}),weak=WORDS.filter(function(x){return S.wrong[x.word]}),fresh=WORDS.filter(function(x){return !S.review[x.word]&&!S.known[x.word]&&!S.wrong[x.word]});
 var pool=due.length?due:(weak.length?weak:fresh);if(!pool.length){box.append(el('p','h4-muted','Өнөөдрийн шинэ болон давтах үгс дууслаа. Маргаашийн давталтаа хүлээгээрэй.'));return}
 var w=pool[Math.floor(Math.random()*pool.length)],c=el('section','h4-card h4-quiz');
+function record(ok){S.seen[w.word]=(S.seen[w.word]||0)+1;var level=ok?Math.min(5,((S.review[w.word]||{}).level||0)+1):0;S.review[w.word]={level:level,due:Date.now()+[1,1,2,4,7,15][level]*864e5};
+if(ok){S.known[w.word]=true;delete S.wrong[w.word]}else{S.wrong[w.word]=true;delete S.known[w.word]}save();header()}
+box.append(window.HSKFlash.switcher(render));
+if(window.HSKFlash.mode()==='card'){box.append(window.HSKFlash.card({level:4,h:w.word,p:w.pinyin,m:w.meaning,ex:EXAMPLES[w.word],status:(due.indexOf(w)>-1?'Давталт':weak.indexOf(w)>-1?'Сул үг':'Шинэ үг')+' · шинэ '+fresh.length+' · давтах '+(due.length+weak.length),say:function(t){speakChinese(t,{rate:.85})},answer:record,next:render}));return}
 c.append(el('small','h4-muted',(due.indexOf(w)>-1?'Хугацаа болсон давталт':weak.indexOf(w)>-1?'Сул үг':'Шинэ үг')+' · шинэ '+fresh.length+' · давтах '+(due.length+weak.length)),el('div','h4-word',w.word),el('div','h4-pinyin',w.pinyin),btn('🔊 Сонсох',function(){speakChinese(w.word,{rate:.85})},'h4-quiet-btn'),el('p','h4-muted','Монгол утгыг сонго:'));
 var distract=shuffle(WORDS.filter(function(x){return x.word!==w.word&&x.meaning!==w.meaning})).slice(0,3).map(function(x){return x.meaning});var opts=shuffle([w.meaning].concat(distract));
-options(c,opts,opts.indexOf(w.meaning),function(ok){S.seen[w.word]=(S.seen[w.word]||0)+1;var level=ok?Math.min(5,((S.review[w.word]||{}).level||0)+1):0;S.review[w.word]={level:level,due:Date.now()+[1,1,2,4,7,15][level]*864e5};
-if(ok){S.known[w.word]=true;delete S.wrong[w.word]}else{S.wrong[w.word]=true;delete S.known[w.word]}save();header();
+options(c,opts,opts.indexOf(w.meaning),function(ok){record(ok);
 c.append(el('p',ok?'h4-meaning':'h4-muted',ok?'✓ Зөв.':'✗ Зөв хариулт: '+w.meaning));var ex=EXAMPLES[w.word];if(ex&&ex[0])c.append(el('p','h4-example','Жишээ: '+ex[0]+' — '+ex[1]));c.append(btn('Дараагийн үг →',wordPractice,'h4-next'))});
 box.append(c)}
 function wrongWords(){var list=WORDS.filter(function(w){return S.wrong[w.word]});box.replaceChildren(el('h2','','Алдаатай үгс · '+list.length));if(!list.length){box.append(el('p','h4-muted','Одоогоор алдаатай үг алга.'));box.append(btn('Үг давтах',wordPractice));return}list.slice(0,30).forEach(function(w){var c=el('div','h4-card');c.append(el('b','h4-word',w.word),el('span','h4-pinyin',w.pinyin),el('p','',w.meaning),btn('Мэддэг',function(){delete S.wrong[w.word];S.known[w.word]=true;save();wrongWords();header()}));box.append(c)})}
