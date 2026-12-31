@@ -2,12 +2,23 @@
 (function () {
   var $ = function (id) { return document.getElementById(id); }, el = HSK.el, btn = HSK.btn;
   var words = [], known = {}, mnMap = {}, ex = {}, shards = {}, level = '1', token = 0;
-  var LEVELS = [['1', 'HSK1'], ['2', 'HSK2'], ['3', 'HSK3'], ['4', 'HSK4'], ['5', 'HSK5'], ['6', 'HSK6'], ['b', 'Номын үг']];
+  var LEVELS = [['1', 'HSK1'], ['2', 'HSK2'], ['3', 'HSK3'], ['4', 'HSK4'], ['5', 'HSK5'], ['6', 'HSK6'], ['初', '📖 初级'], ['中', '📖 中级'], ['高', '📖 高级']];
   function shard(n) {
     var k = (n < 10 ? '0' : '') + n;
     return shards[k] || (shards[k] = UI.get('cd/' + k + '.json').catch(function (e) { delete shards[k]; throw e; }));
   }
-  function make(w) { return UI.wordCard(w, ex[w[0]], true); }
+  function related(w) {
+    var chars = Array.from(w[0]);
+    return words.filter(function (x) { return x[0] !== w[0] && chars.some(function (c) { return x[0].indexOf(c) >= 0; }); }).slice(0, 12);
+  }
+  function options(w) { return { ex: ex[w[0]], related: related(w), pick: options, card: String(w[3]).indexOf('HSK') === 0 }; }
+  function make(w) {
+    var c = UI.wordCard(w, ex[w[0]], true);
+    c.classList.add('tap');
+    c.querySelector('.row').append(btn('✍️ Зураас', function () { HSKDetail.open(w, options(w)); }));
+    c.addEventListener('click', function (e) { if (!e.target.closest('button')) HSKDetail.open(w, options(w)); });
+    return c;
+  }
   function matches(q) {
     var k = UI.plain(q), latin = /^[a-z0-9]+$/.test(k), low = q.toLowerCase();
     var found = words.filter(function (w) {
@@ -43,23 +54,29 @@
     token++;
     $('more').replaceChildren();
     $('chips').hidden = !!q;
-    var list = q ? matches(q) : words.filter(function (w) { return level === 'b' ? w[4] : w[6] === level; });
+    var list = q ? matches(q) : words.filter(function (w) { return /\d/.test(level) ? w[6] === level : w[7] === level; });
     $('count').textContent = list.length + ' үг';
     UI.paged($('list'), list, make, 30);
+    auto();
     if (q) $('more').append(btn('📚 Бүрэн толиос хайх (CC-CEDICT)', function () { cedict(q); }, 'primary ghost'));
   }
+  /* Доош гүйлгэхэд дараагийн хэсэг өөрөө гарна */
+  var watcher = window.IntersectionObserver && new IntersectionObserver(function (es) {
+    es.forEach(function (e) { if (e.isIntersecting) { watcher.unobserve(e.target); e.target.click(); auto(); } });
+  }, { rootMargin: '300px' });
+  function auto() { var m = $('list').lastElementChild; if (watcher && m && m.tagName === 'BUTTON') watcher.observe(m); }
   function pick(l) { level = l; UI.chips($('chips'), LEVELS, level, pick); run(); }
-  function add(h, py, mn, tag, lv, book) {
-    if (known[h]) return;
-    known[h] = 1;
-    words.push([h, py, mn, tag, book, UI.plain(py), lv]);
+  function add(h, py, mn, tag, lv, grade) {
+    if (known[h]) { if (grade) known[h][7] = grade; return; }
+    words.push(known[h] = [h, py, mn, tag, !!grade, UI.plain(py), lv, grade]);
   }
   Promise.all([HSK.load(), UI.get('book-words.json'), UI.get('cedict-mn.json')]).then(function (d) {
     ex = d[0].ex;
     mnMap = d[2];
-    d[0].all.forEach(function (w) { add(w[0], w[1], w[2], 'HSK' + w[3], String(w[3]), false); });
-    d[1].w.forEach(function (w) { add(w[0], w[1], w[3], w[6], 'b', true); });
+    d[0].all.forEach(function (w) { add(w[0], w[1], w[2], 'HSK' + w[3], String(w[3])); });
+    d[1].w.forEach(function (w) { add(w[0], w[1], w[3], w[6], 'b', w[7]); });
     $('q').value = decodeURIComponent(location.hash.slice(1));
+    HSKDraw.attach($('q'));
     $('q').addEventListener('input', run);
     pick(level);
   }).catch(function () { UI.fail($('list')); });

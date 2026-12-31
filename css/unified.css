@@ -29,3 +29,14 @@ input[type=search]{width:100%;font:inherit;font-size:17px;padding:13px 16px;bord
 .player{display:block;width:100%;max-height:65vh;margin-top:10px;border-radius:14px;background:#000}
 .rank{flex:0 0 42px}.word>div{flex:1}
 .field{display:block;width:100%;font:inherit;font-size:16px;padding:11px 14px;margin:6px 0;border-radius:14px;border:1px solid var(--line);background:var(--bg);color:var(--text)}label.muted{display:block}
+/* Дэлгэрэнгүй ба зурж хайх цонх */
+.sheet{position:fixed;inset:0;z-index:60;display:flex;align-items:flex-end;justify-content:center;background:#0008}
+.panel{width:100%;max-width:640px;max-height:92vh;overflow-y:auto;background:var(--bg);border:1px solid var(--line);border-radius:24px 24px 0 0;padding:16px 16px 28px}
+.strokes{display:flex;justify-content:center;flex-wrap:wrap;gap:8px;margin:10px 0}
+.stroke,.pad{background:var(--card);border:1px solid var(--line);border-radius:18px}
+.stroke{line-height:0;touch-action:none}
+.pad{display:block;width:min(280px,100%);aspect-ratio:1;margin:8px auto;touch-action:none}
+.cands{display:flex;gap:6px;overflow-x:auto;min-height:52px;align-items:center}
+.cands button{flex:0 0 auto;font-size:22px}
+.searchbar{display:flex;gap:8px}.searchbar input{flex:1;min-width:0}.searchbar button{flex:0 0 56px;font-size:22px}
+.tap{cursor:pointer}

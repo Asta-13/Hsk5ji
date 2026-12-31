@@ -1,0 +1,11 @@
+/* HSK4/5 карт: хуудасны өнгийг дагана */
+.fc-modes,.fc-row{display:flex;gap:8px;margin:10px 0}.fc-modes>*,.fc-row>*{flex:1}
+.fc-modes button,.fc-row button,.fc-link{min-height:48px;display:flex;align-items:center;justify-content:center;border:1px solid var(--line);border-radius:14px;background:none;color:inherit;font:inherit;font-weight:750;text-decoration:none;cursor:pointer}
+.fc-modes button[aria-pressed=true]{background:#4fd1a5;border-color:#4fd1a5;color:#06251b}
+.fc-card{min-height:250px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;text-align:center;padding:20px;border:1px solid var(--line);border-radius:22px;background:linear-gradient(160deg,#4fd1a522,#5b8cfa14);cursor:pointer;touch-action:pan-y;user-select:none}
+.fc-card.open{border-color:#4fd1a5}
+.fc-word{font-size:60px;font-weight:700;line-height:1.2}
+.fc-pinyin{font-size:20px;color:#4fd1a5;font-weight:700}
+.fc-meaning{font-size:20px;font-weight:700}
+.fc-dim{opacity:.7}
+.fc-row .fc-no{border-color:#e5736b}.fc-row .fc-ok{background:#4fd1a5;border-color:#4fd1a5;color:#06251b}

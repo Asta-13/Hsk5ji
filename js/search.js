@@ -21,7 +21,7 @@
         a.href = 'path.html#u' + w[3] + '-' + (w[4] + 1);
         t.append(el('span', 'zh', w[0]), el('div', 'muted', w[1]), el('div', '', w[2])); if (e) t.append(el('div', 'muted', e[0] + ' — ' + e[1]));
         var acts = el('div', 'row'), add = btn(HSK.cards()[w[0]] ? '✓ Картанд бий' : '＋ Карт', function () { if (!HSK.cards()[w[0]]) HSK.grade(w[0], false); add.textContent = '✓ Картанд бий'; });
-        acts.append(btn('🔊', function () { HSK.say(w[0]); }), add);
+        acts.append(btn('🔊', function () { HSK.say(w[0]); }), add, btn('✍️', function () { HSKDetail.open([w[0], w[1], w[2], 'HSK' + w[3]], { ex: e, card: true }); }));
         c.append(t, acts, a); box.append(c);
       });
     }
@@ -32,6 +32,7 @@
     if (pages.length) { box.append(el('h2', '', 'Хуудас, хичээл')); box.append.apply(box, pages); }
     if (!box.children.length) box.append(el('p', 'muted', 'Олдсонгүй. Ханз, пиньинь эсвэл монгол утгаар хайгаарай.'));
   }
+  HSKDraw.attach(input);
   input.addEventListener('input', run);
   run();
   HSK.load().then(function (d) { db = d; run(); }).catch(function () { box.prepend(el('p', 'muted', 'Үгийн сан ачаалж чадсангүй.')); });
