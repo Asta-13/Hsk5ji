@@ -1,6 +1,70 @@
 {
   "items": [
     {
+      "id": "workflow-2027-01-01-words5-0140",
+      "kind": "video",
+      "level": 5,
+      "title": "📚 Өнөөдрийн хэрэгтэй үгс · HSK 5 · 140/200",
+      "titleZh": "汉字老师 · HSK 视频课",
+      "srcType": "file",
+      "src": "https://raw.githubusercontent.com/Asta-13/Hsk5ji/reels/days/2027-01-01/words5-0140.mp4",
+      "lines": [
+        {
+          "zh": "服从",
+          "mn": "дуулгавартай байх",
+          "pinyin": "fú cóng"
+        },
+        {
+          "zh": "幅度",
+          "mn": "далайц, хэмжээ",
+          "pinyin": "fú dù"
+        },
+        {
+          "zh": "福利",
+          "mn": "халамж, тэтгэмж",
+          "pinyin": "fú lì"
+        },
+        {
+          "zh": "高大",
+          "mn": "өндөр том, өндөр",
+          "pinyin": "gāo dà"
+        },
+        {
+          "zh": "高温",
+          "mn": "өндөр температур, халуун",
+          "pinyin": "gāo wēn"
+        },
+        {
+          "zh": "高于",
+          "mn": "-аас өндөр байх",
+          "pinyin": "gāo yú"
+        },
+        {
+          "zh": "搞",
+          "mn": "хийх, зохион байгуулах",
+          "pinyin": "gǎo"
+        },
+        {
+          "zh": "更新",
+          "mn": "шинэчлэх",
+          "pinyin": "gēng xīn"
+        },
+        {
+          "zh": "回顾",
+          "mn": "эргэн харах",
+          "pinyin": "huí gù"
+        },
+        {
+          "zh": "回收",
+          "mn": "буцаан авах, дахин боловсруулах",
+          "pinyin": "huí shōu"
+        }
+      ],
+      "auto": false,
+      "workflow": true,
+      "createdAt": "2027-01-01"
+    },
+    {
       "id": "workflow-2027-01-01-words5-0139",
       "kind": "video",
       "level": 5,
@@ -731,5 +795,5 @@
       "createdAt": "2026-12-30"
     }
   ],
-  "updated_at": "2026-12-31T16:30:58.248619+00:00"
+  "updated_at": "2026-12-31T19:56:17.866819+00:00"
 }
