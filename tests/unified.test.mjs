@@ -5,7 +5,7 @@ import { readFileSync, existsSync } from 'node:fs';
 const read = (p) => readFileSync(p, 'utf8');
 test('start page is the front door, deep links stay in the app, and pages are cached', () => {
   assert.match(read('index.html'), /src="js\/front\.js"/);
-  assert.match(read('js/front.js'), /!location\.search && !location\.hash/);
+  assert.match(read('js/front.js'), /!h \|\| h === '#today' \? 'start\.html'/);
   assert.doesNotMatch(read('start.html'), /href="index\.html"/);
   for (const f of ['start.html', 'path.html', 'js/start.js', 'js/path.js', 'js/front.js', 'css/unified.css']) {
     assert.ok(existsSync(f) && read('sw.js').includes("'./" + f + "'"), f);
@@ -55,4 +55,10 @@ test('video and news page is in the menu and cached', () => {
 test('group and profile pages replace the old menu links', () => {
   assert.doesNotMatch(read('js/pages.js'), /index\.html#(group|me|media|today|words)'/);
   for (const f of ['group.html', 'js/group.js', 'profile.html', 'js/profile.js']) assert.ok(read('sw.js').includes("'./" + f + "'"), f);
+});
+
+test('a part of the old app opened from the new pages hides the old frame', () => {
+  assert.match(read('index.html'), /js\/embed\.js/);
+  assert.match(read('css/app-unified.css'), /html\.embed \.topbar/);
+  for (const f of ['js/today.js', 'js/profile.js', 'js/korean.js']) assert.doesNotMatch(read(f), /index\.html#today/);
 });
