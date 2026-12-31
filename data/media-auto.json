@@ -1,6 +1,70 @@
 {
   "items": [
     {
+      "id": "workflow-2027-01-01-words5-0139",
+      "kind": "video",
+      "level": 5,
+      "title": "📚 Өнөөдрийн хэрэгтэй үгс · HSK 5 · 139/200",
+      "titleZh": "汉字老师 · HSK 视频课",
+      "srcType": "file",
+      "src": "https://raw.githubusercontent.com/Asta-13/Hsk5ji/reels/days/2027-01-01/words5-0139.mp4",
+      "lines": [
+        {
+          "zh": "对应",
+          "mn": "харгалзах, тохирох",
+          "pinyin": "duì yìng"
+        },
+        {
+          "zh": "发射",
+          "mn": "харвах, хөөргөх",
+          "pinyin": "fā shè"
+        },
+        {
+          "zh": "法规",
+          "mn": "хууль дүрэм",
+          "pinyin": "fǎ guī"
+        },
+        {
+          "zh": "法制",
+          "mn": "хууль ёсны тогтолцоо",
+          "pinyin": "fǎ zhì"
+        },
+        {
+          "zh": "繁荣",
+          "mn": "цэцэглэн хөгжих",
+          "pinyin": "fán róng"
+        },
+        {
+          "zh": "返回",
+          "mn": "буцах",
+          "pinyin": "fǎn huí"
+        },
+        {
+          "zh": "放大",
+          "mn": "томруулах",
+          "pinyin": "fàng dà"
+        },
+        {
+          "zh": "分成",
+          "mn": "хуваах, хувааж авах",
+          "pinyin": "fēn chéng"
+        },
+        {
+          "zh": "分离",
+          "mn": "салгах, тусгаарлах",
+          "pinyin": "fēn lí"
+        },
+        {
+          "zh": "分享",
+          "mn": "хуваалцах",
+          "pinyin": "fēn xiǎng"
+        }
+      ],
+      "auto": false,
+      "workflow": true,
+      "createdAt": "2027-01-01"
+    },
+    {
       "id": "workflow-2026-12-31-words5-0138",
       "kind": "video",
       "level": 5,
@@ -665,340 +729,7 @@
       "auto": false,
       "workflow": true,
       "createdAt": "2026-12-30"
-    },
-    {
-      "id": "workflow-2026-12-29-words5-0128",
-      "kind": "video",
-      "level": 5,
-      "title": "📚 Өнөөдрийн хэрэгтэй үгс · HSK 5 · 128/200",
-      "titleZh": "汉字老师 · HSK 视频课",
-      "srcType": "file",
-      "src": "https://raw.githubusercontent.com/Asta-13/Hsk5ji/reels/days/2026-12-29/words5-0128.mp4",
-      "lines": [
-        {
-          "zh": "模仿",
-          "mn": "дууриах",
-          "pinyin": "mó fǎng"
-        },
-        {
-          "zh": "偶然",
-          "mn": "санамсаргүй",
-          "pinyin": "ǒu rán"
-        },
-        {
-          "zh": "拍摄",
-          "mn": "зураг авах, хальс буулгах",
-          "pinyin": "pāi shè"
-        },
-        {
-          "zh": "抢救",
-          "mn": "аврах, яаралтай тусламж",
-          "pinyin": "qiǎng jiù"
-        },
-        {
-          "zh": "实惠",
-          "mn": "бодит ашиг, хямд",
-          "pinyin": "shí huì"
-        },
-        {
-          "zh": "收购",
-          "mn": "худалдан авах",
-          "pinyin": "shōu gòu"
-        },
-        {
-          "zh": "说法",
-          "mn": "хэлэх арга, мэдэгдэл",
-          "pinyin": "shuō fǎ"
-        },
-        {
-          "zh": "损害",
-          "mn": "хохирол учруулах, гэмтээх",
-          "pinyin": "sǔn hài"
-        },
-        {
-          "zh": "台风",
-          "mn": "хар салхи, тайфун",
-          "pinyin": "tái fēng"
-        },
-        {
-          "zh": "通用",
-          "mn": "нийтээр хэрэглэх",
-          "pinyin": "tōng yòng"
-        }
-      ],
-      "auto": false,
-      "workflow": true,
-      "createdAt": "2026-12-29"
-    },
-    {
-      "id": "workflow-2026-12-29-words5-0127",
-      "kind": "video",
-      "level": 5,
-      "title": "📚 Өнөөдрийн хэрэгтэй үгс · HSK 5 · 127/200",
-      "titleZh": "汉字老师 · HSK 视频课",
-      "srcType": "file",
-      "src": "https://raw.githubusercontent.com/Asta-13/Hsk5ji/reels/days/2026-12-29/words5-0127.mp4",
-      "lines": [
-        {
-          "zh": "放弃",
-          "mn": "орхих, татгалзах",
-          "pinyin": "fàng qì"
-        },
-        {
-          "zh": "风度",
-          "mn": "биеэ авч яваа байдал, дүр төрх",
-          "pinyin": "fēng dù"
-        },
-        {
-          "zh": "搞好",
-          "mn": "сайн хийх, зохицуулах",
-          "pinyin": "gǎo hǎo"
-        },
-        {
-          "zh": "更换",
-          "mn": "солих, сольж өөрчлөх",
-          "pinyin": "gēng huàn"
-        },
-        {
-          "zh": "公认",
-          "mn": "бүгдээрээ хүлээн зөвшөөрөх",
-          "pinyin": "gōng rèn"
-        },
-        {
-          "zh": "关键",
-          "mn": "гол, шийдвэрлэх",
-          "pinyin": "guān jiàn"
-        },
-        {
-          "zh": "驾照",
-          "mn": "жолооны үнэмлэх",
-          "pinyin": "jià zhào"
-        },
-        {
-          "zh": "郊区",
-          "mn": "хотын захын хороолол",
-          "pinyin": "jiāo qū"
-        },
-        {
-          "zh": "看待",
-          "mn": "хандах, үзэх",
-          "pinyin": "kàn dài"
-        },
-        {
-          "zh": "可",
-          "mn": "зөвшөөрөх, болох; харин, гэхдээ; үнэхээр",
-          "pinyin": "kě"
-        }
-      ],
-      "auto": false,
-      "workflow": true,
-      "createdAt": "2026-12-29"
-    },
-    {
-      "id": "workflow-2026-12-29-words5-0126",
-      "kind": "video",
-      "level": 5,
-      "title": "📚 Өнөөдрийн хэрэгтэй үгс · HSK 5 · 126/200",
-      "titleZh": "汉字老师 · HSK 视频课",
-      "srcType": "file",
-      "src": "https://raw.githubusercontent.com/Asta-13/Hsk5ji/reels/days/2026-12-29/words5-0126.mp4",
-      "lines": [
-        {
-          "zh": "选修",
-          "mn": "сонгон суралцах",
-          "pinyin": "xuǎn xiū"
-        },
-        {
-          "zh": "亚军",
-          "mn": "хоёрдугаар байр, мөнгөн медальт",
-          "pinyin": "yà jūn"
-        },
-        {
-          "zh": "证书",
-          "mn": "гэрчилгээ, диплом",
-          "pinyin": "zhèng shū"
-        },
-        {
-          "zh": "零钱",
-          "mn": "задгай мөнгө",
-          "pinyin": "líng qián"
-        },
-        {
-          "zh": "酸甜苦辣",
-          "mn": "амьдралын сайн муу, зовлон жаргал",
-          "pinyin": "suān tián kǔ là"
-        },
-        {
-          "zh": "变动",
-          "mn": "өөрчлөлт; өөрчлөгдөх",
-          "pinyin": "biàn dòng"
-        },
-        {
-          "zh": "不许",
-          "mn": "зөвшөөрөхгүй, болохгүй",
-          "pinyin": "bù xǔ"
-        },
-        {
-          "zh": "厂长",
-          "mn": "үйлдвэрийн захирал",
-          "pinyin": "chǎng zhǎng"
-        },
-        {
-          "zh": "出差",
-          "mn": "томилолтоор явах",
-          "pinyin": "chū chāi"
-        },
-        {
-          "zh": "防治",
-          "mn": "сэргийлж эмчлэх",
-          "pinyin": "fáng zhì"
-        }
-      ],
-      "auto": false,
-      "workflow": true,
-      "createdAt": "2026-12-29"
-    },
-    {
-      "id": "workflow-2026-12-29-words5-0125",
-      "kind": "video",
-      "level": 5,
-      "title": "📚 Өнөөдрийн хэрэгтэй үгс · HSK 5 · 125/200",
-      "titleZh": "汉字老师 · HSK 视频课",
-      "srcType": "file",
-      "src": "https://raw.githubusercontent.com/Asta-13/Hsk5ji/reels/days/2026-12-29/words5-0125.mp4",
-      "lines": [
-        {
-          "zh": "社",
-          "mn": "нийгэмлэг, газар",
-          "pinyin": "shè"
-        },
-        {
-          "zh": "摄影",
-          "mn": "гэрэл зураг авах, гэрэл зураг",
-          "pinyin": "shè yǐng"
-        },
-        {
-          "zh": "时机",
-          "mn": "таатай цаг, боломж",
-          "pinyin": "shí jī"
-        },
-        {
-          "zh": "时事",
-          "mn": "цаг үеийн мэдээ, өнөөгийн байдал",
-          "pinyin": "shí shì"
-        },
-        {
-          "zh": "示范",
-          "mn": "үлгэр жишээ үзүүлэх",
-          "pinyin": "shì fàn"
-        },
-        {
-          "zh": "输出",
-          "mn": "экспортлох, гаргах",
-          "pinyin": "shū chū"
-        },
-        {
-          "zh": "推行",
-          "mn": "хэрэгжүүлэх, дэлгэрүүлэх",
-          "pinyin": "tuī xíng"
-        },
-        {
-          "zh": "协议",
-          "mn": "гэрээ, тохиролцоо",
-          "pinyin": "xié yì"
-        },
-        {
-          "zh": "心态",
-          "mn": "сэтгэхүй, сэтгэлийн байдал",
-          "pinyin": "xīn tài"
-        },
-        {
-          "zh": "信箱",
-          "mn": "шуудангийн хайрцаг",
-          "pinyin": "xìn xiāng"
-        }
-      ],
-      "auto": false,
-      "workflow": true,
-      "createdAt": "2026-12-29"
-    },
-    {
-      "id": "workflow-2026-12-29-words5-0124",
-      "kind": "video",
-      "level": 5,
-      "title": "📚 Өнөөдрийн хэрэгтэй үгс · HSK 5 · 124/200",
-      "titleZh": "汉字老师 · HSK 视频课",
-      "srcType": "file",
-      "src": "https://raw.githubusercontent.com/Asta-13/Hsk5ji/reels/days/2026-12-29/words5-0124.mp4",
-      "lines": [
-        {
-          "zh": "日用品",
-          "mn": "өдөр тутмын хэрэглээний бараа",
-          "pinyin": "rì yòng pǐn"
-        },
-        {
-          "zh": "不能不",
-          "mn": "... хийхээс өөр аргагүй; зайлшгүй",
-          "pinyin": "bù néng bù"
-        },
-        {
-          "zh": "有利于",
-          "mn": "ашигтай байх, тус болох",
-          "pinyin": "yǒu lì yú"
-        },
-        {
-          "zh": "餐厅",
-          "mn": "хоолны газар",
-          "pinyin": "cān tīng"
-        },
-        {
-          "zh": "吃力",
-          "mn": "хүч их шаардсан, ядарч туйлдмаар",
-          "pinyin": "chī lì"
-        },
-        {
-          "zh": "盒子",
-          "mn": "хайрцаг",
-          "pinyin": "hé zi"
-        },
-        {
-          "zh": "今日",
-          "mn": "өнөөдөр",
-          "pinyin": "jīn rì"
-        },
-        {
-          "zh": "面子",
-          "mn": "нүүр царай, нэр хүнд",
-          "pinyin": "miàn zi"
-        },
-        {
-          "zh": "女性",
-          "mn": "эмэгтэй хүн, эм хүйс",
-          "pinyin": "nǚ xìng"
-        },
-        {
-          "zh": "气象",
-          "mn": "цаг уур",
-          "pinyin": "qì xiàng"
-        }
-      ],
-      "auto": false,
-      "workflow": true,
-      "createdAt": "2026-12-29"
-    },
-    {
-      "id": "workflow-2026-12-29-scene-0030",
-      "kind": "video",
-      "level": 3,
-      "title": "Ярианы дасгал · 🎬 一起做晚饭 — Хамт оройн хоол хийх",
-      "titleZh": "汉字老师 · HSK 视频课",
-      "srcType": "file",
-      "src": "https://raw.githubusercontent.com/Asta-13/Hsk5ji/reels/days/2026-12-29/scene-0030.mp4",
-      "lines": [],
-      "auto": false,
-      "workflow": true,
-      "createdAt": "2026-12-29"
     }
   ],
-  "updated_at": "2026-12-31T06:13:56.446721+00:00"
+  "updated_at": "2026-12-31T16:30:58.248619+00:00"
 }
