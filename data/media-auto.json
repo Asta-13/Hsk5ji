@@ -1,6 +1,70 @@
 {
   "items": [
     {
+      "id": "workflow-2027-01-01-words5-0141",
+      "kind": "video",
+      "level": 5,
+      "title": "📚 Өнөөдрийн хэрэгтэй үгс · HSK 5 · 141/200",
+      "titleZh": "汉字老师 · HSK 视频课",
+      "srcType": "file",
+      "src": "https://raw.githubusercontent.com/Asta-13/Hsk5ji/reels/days/2027-01-01/words5-0141.mp4",
+      "lines": [
+        {
+          "zh": "回头",
+          "mn": "эргэж харах, дараа нь",
+          "pinyin": "huí tóu"
+        },
+        {
+          "zh": "会谈",
+          "mn": "хэлэлцээ хийх, хэлэлцээр",
+          "pinyin": "huì tán"
+        },
+        {
+          "zh": "挤",
+          "mn": "шахаж оруулах, түгчих",
+          "pinyin": "jǐ"
+        },
+        {
+          "zh": "记忆",
+          "mn": "ой санамж",
+          "pinyin": "jì yì"
+        },
+        {
+          "zh": "加上",
+          "mn": "нэмэх, дээр нь нэмэх",
+          "pinyin": "jiā shàng"
+        },
+        {
+          "zh": "夹",
+          "mn": "хавчих, завсар нь хавчуулах",
+          "pinyin": "jiā"
+        },
+        {
+          "zh": "检验",
+          "mn": "шалгаж нягтлах, шалгалт",
+          "pinyin": "jiǎn yàn"
+        },
+        {
+          "zh": "建造",
+          "mn": "барих, байгуулах",
+          "pinyin": "jiàn zào"
+        },
+        {
+          "zh": "将要",
+          "mn": "удахгүй, ...х гэж байна",
+          "pinyin": "jiāng yào"
+        },
+        {
+          "zh": "接触",
+          "mn": "хүрэлцэх, харилцах",
+          "pinyin": "jiē chù"
+        }
+      ],
+      "auto": false,
+      "workflow": true,
+      "createdAt": "2027-01-01"
+    },
+    {
       "id": "workflow-2027-01-01-words5-0140",
       "kind": "video",
       "level": 5,
@@ -124,6 +188,19 @@
           "pinyin": "fēn xiǎng"
         }
       ],
+      "auto": false,
+      "workflow": true,
+      "createdAt": "2027-01-01"
+    },
+    {
+      "id": "workflow-2027-01-01-scene-0033",
+      "kind": "video",
+      "level": 4,
+      "title": "Ярианы дасгал · 🎬 电脑上不了网 — Компьютер интернэтэд холбогдохгүй байна",
+      "titleZh": "汉字老师 · HSK 视频课",
+      "srcType": "file",
+      "src": "https://raw.githubusercontent.com/Asta-13/Hsk5ji/reels/days/2027-01-01/scene-0033.mp4",
+      "lines": [],
       "auto": false,
       "workflow": true,
       "createdAt": "2027-01-01"
@@ -795,5 +872,5 @@
       "createdAt": "2026-12-30"
     }
   ],
-  "updated_at": "2026-12-31T19:56:17.866819+00:00"
+  "updated_at": "2026-12-31T23:30:24.264146+00:00"
 }
