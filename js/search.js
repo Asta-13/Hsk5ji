@@ -1,10 +1,14 @@
 /* Нэг хайлт: хуудас, хичээл (алхам), үг */
-(function () {
-  var input = document.getElementById('sq'), box = document.getElementById('sr'), db, el = HSK.el, btn = HSK.btn;
+window.HSKSearch = (function () {
+  var el = HSK.el, btn = HSK.btn;
   function plain(s) { return String(s).normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[\s']/g, '').toLowerCase(); }
+  /* idle=true бол юу ч бичээгүй үед бүх хуудсыг жагсаана */
+  function mount(input, box, idle) {
+  var db;
   function row(href, title, sub) { var a = el('a', 'card'); a.href = href; a.append(el('b', '', title), el('div', 'muted', sub)); return a; }
   function run() {
     var q = input.value.trim(), k = plain(q), pages = [];
+    if (!q && !idle) { box.replaceChildren(); return; }
     PAGES.forEach(function (g) { g[1].forEach(function (p) { if (!q || plain(p[2] + ' ' + p[3] + ' ' + g[0]).indexOf(k) >= 0) pages.push(row(p[0], p[1] + ' ' + p[2], g[0])); }); });
     box.replaceChildren();
     if (q && db) {
@@ -32,8 +36,12 @@
     if (pages.length) { box.append(el('h2', '', 'Хуудас, хичээл')); box.append.apply(box, pages); }
     if (!box.children.length) box.append(el('p', 'muted', 'Олдсонгүй. Ханз, пиньинь эсвэл монгол утгаар хайгаарай.'));
   }
-  HSKDraw.attach(input);
+  if (!input.parentElement.classList.contains('searchbar')) HSKDraw.attach(input);
   input.addEventListener('input', run);
   run();
   HSK.load().then(function (d) { db = d; run(); }).catch(function () { box.prepend(el('p', 'muted', 'Үгийн сан ачаалж чадсангүй.')); });
+  }
+  var own = document.getElementById('sq');
+  if (own) mount(own, document.getElementById('sr'), true);
+  return { mount: mount };
 })();

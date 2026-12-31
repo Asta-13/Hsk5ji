@@ -40,3 +40,5 @@ input[type=search]{width:100%;font:inherit;font-size:17px;padding:13px 16px;bord
 .cands button{flex:0 0 auto;font-size:22px}
 .searchbar{display:flex;gap:8px}.searchbar input{flex:1;min-width:0}.searchbar button{flex:0 0 56px;font-size:22px}
 .tap{cursor:pointer}
+.topsearch{margin-bottom:10px}
+body.searching>*:not(.topsearch):not(nav):not(.sheet):not(script){display:none!important}
