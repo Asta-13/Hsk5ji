@@ -1,6 +1,70 @@
 {
   "items": [
     {
+      "id": "workflow-2027-01-02-words5-0145",
+      "kind": "video",
+      "level": 5,
+      "title": "📚 Өнөөдрийн хэрэгтэй үгс · HSK 5 · 145/200",
+      "titleZh": "汉字老师 · HSK 视频课",
+      "srcType": "file",
+      "src": "https://raw.githubusercontent.com/Asta-13/Hsk5ji/reels/days/2027-01-02/words5-0145.mp4",
+      "lines": [
+        {
+          "zh": "上涨",
+          "mn": "өсөх, нэмэгдэх",
+          "pinyin": "shàng zhǎng"
+        },
+        {
+          "zh": "稍微",
+          "mn": "жаахан, багахан",
+          "pinyin": "shāo wēi"
+        },
+        {
+          "zh": "社区",
+          "mn": "хороолол, нийгэмлэг",
+          "pinyin": "shè qū"
+        },
+        {
+          "zh": "射击",
+          "mn": "буудах",
+          "pinyin": "shè jī"
+        },
+        {
+          "zh": "摄像",
+          "mn": "видео зураг авах",
+          "pinyin": "shè xiàng"
+        },
+        {
+          "zh": "伸",
+          "mn": "сунгах",
+          "pinyin": "shēn"
+        },
+        {
+          "zh": "神奇",
+          "mn": "гайхалтай",
+          "pinyin": "shén qí"
+        },
+        {
+          "zh": "生成",
+          "mn": "үүсэх, бий болох",
+          "pinyin": "shēng chéng"
+        },
+        {
+          "zh": "失误",
+          "mn": "алдаа гаргах, алдаа",
+          "pinyin": "shī wù"
+        },
+        {
+          "zh": "使得",
+          "mn": "...-эд хүргэх, болгох",
+          "pinyin": "shǐ de"
+        }
+      ],
+      "auto": false,
+      "workflow": true,
+      "createdAt": "2027-01-02"
+    },
+    {
       "id": "workflow-2027-01-02-words5-0144",
       "kind": "video",
       "level": 5,
@@ -60,6 +124,19 @@
           "pinyin": "shāng biāo"
         }
       ],
+      "auto": false,
+      "workflow": true,
+      "createdAt": "2027-01-02"
+    },
+    {
+      "id": "workflow-2027-01-02-scene-0034",
+      "kind": "video",
+      "level": 4,
+      "title": "Ярианы дасгал · 🎬 健康的习惯 — Эрүүл зуршил",
+      "titleZh": "汉字老师 · HSK 视频课",
+      "srcType": "file",
+      "src": "https://raw.githubusercontent.com/Asta-13/Hsk5ji/reels/days/2027-01-02/scene-0034.mp4",
+      "lines": [],
       "auto": false,
       "workflow": true,
       "createdAt": "2027-01-02"
@@ -731,5 +808,5 @@
       "createdAt": "2026-12-31"
     }
   ],
-  "updated_at": "2027-01-01T16:30:41.171901+00:00"
+  "updated_at": "2027-01-01T20:32:06.109277+00:00"
 }
