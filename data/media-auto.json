@@ -1,6 +1,70 @@
 {
   "items": [
     {
+      "id": "workflow-2027-01-01-words5-0142",
+      "kind": "video",
+      "level": 5,
+      "title": "📚 Өнөөдрийн хэрэгтэй үгс · HSK 5 · 142/200",
+      "titleZh": "汉字老师 · HSK 视频课",
+      "srcType": "file",
+      "src": "https://raw.githubusercontent.com/Asta-13/Hsk5ji/reels/days/2027-01-01/words5-0142.mp4",
+      "lines": [
+        {
+          "zh": "经费",
+          "mn": "зардал, санхүүжилт",
+          "pinyin": "jīng fèi"
+        },
+        {
+          "zh": "拒绝",
+          "mn": "татгалзах",
+          "pinyin": "jù jué"
+        },
+        {
+          "zh": "看出",
+          "mn": "анзаарах, ялгаж харах",
+          "pinyin": "kàn chū"
+        },
+        {
+          "zh": "烤肉",
+          "mn": "шарсан мах",
+          "pinyin": "kǎo ròu"
+        },
+        {
+          "zh": "肯定",
+          "mn": "мэдээж, баттай",
+          "pinyin": "kěn dìng"
+        },
+        {
+          "zh": "控制",
+          "mn": "хянах",
+          "pinyin": "kòng zhì"
+        },
+        {
+          "zh": "快活",
+          "mn": "баяр хөөртэй, хөгжилтэй",
+          "pinyin": "kuài huo"
+        },
+        {
+          "zh": "来信",
+          "mn": "ирсэн захидал",
+          "pinyin": "lái xìn"
+        },
+        {
+          "zh": "联想",
+          "mn": "холбоотой санах",
+          "pinyin": "lián xiǎng"
+        },
+        {
+          "zh": "脸盆",
+          "mn": "нүүр угаах сав",
+          "pinyin": "liǎn pén"
+        }
+      ],
+      "auto": false,
+      "workflow": true,
+      "createdAt": "2027-01-01"
+    },
+    {
       "id": "workflow-2027-01-01-words5-0141",
       "kind": "video",
       "level": 5,
@@ -872,5 +936,5 @@
       "createdAt": "2026-12-30"
     }
   ],
-  "updated_at": "2026-12-31T23:30:24.264146+00:00"
+  "updated_at": "2027-01-01T02:56:18.960565+00:00"
 }
