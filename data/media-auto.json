@@ -1,6 +1,70 @@
 {
   "items": [
     {
+      "id": "workflow-2027-01-01-words5-0143",
+      "kind": "video",
+      "level": 5,
+      "title": "📚 Өнөөдрийн хэрэгтэй үгс · HSK 5 · 143/200",
+      "titleZh": "汉字老师 · HSK 视频课",
+      "srcType": "file",
+      "src": "https://raw.githubusercontent.com/Asta-13/Hsk5ji/reels/days/2027-01-01/words5-0143.mp4",
+      "lines": [
+        {
+          "zh": "恋爱",
+          "mn": "хайр дурлал, дурлах",
+          "pinyin": "liàn ài"
+        },
+        {
+          "zh": "漫画",
+          "mn": "комик, хүүхэлдэйн зураг",
+          "pinyin": "màn huà"
+        },
+        {
+          "zh": "明明",
+          "mn": "илт, мэдсээр байж",
+          "pinyin": "míng míng"
+        },
+        {
+          "zh": "难以",
+          "mn": "бэрх, ...хэцүү",
+          "pinyin": "nán yǐ"
+        },
+        {
+          "zh": "陪",
+          "mn": "хамт байх, дагалдах",
+          "pinyin": "péi"
+        },
+        {
+          "zh": "脾气",
+          "mn": "зан чанар, уур",
+          "pinyin": "pí qi"
+        },
+        {
+          "zh": "骗子",
+          "mn": "луйварчин, залилагч",
+          "pinyin": "piàn zi"
+        },
+        {
+          "zh": "品",
+          "mn": "бүтээгдэхүүн; чанар, амталж үзэх",
+          "pinyin": "pǐn"
+        },
+        {
+          "zh": "评估",
+          "mn": "үнэлэх",
+          "pinyin": "píng gū"
+        },
+        {
+          "zh": "评论",
+          "mn": "шүүмж, сэтгэгдэл, тойм",
+          "pinyin": "píng lùn"
+        }
+      ],
+      "auto": false,
+      "workflow": true,
+      "createdAt": "2027-01-01"
+    },
+    {
       "id": "workflow-2027-01-01-words5-0142",
       "kind": "video",
       "level": 5,
@@ -936,5 +1000,5 @@
       "createdAt": "2026-12-30"
     }
   ],
-  "updated_at": "2027-01-01T02:56:18.960565+00:00"
+  "updated_at": "2027-01-01T06:31:32.354425+00:00"
 }
