@@ -1,6 +1,70 @@
 {
   "items": [
     {
+      "id": "workflow-2027-01-02-words5-0146",
+      "kind": "video",
+      "level": 5,
+      "title": "📚 Өнөөдрийн хэрэгтэй үгс · HSK 5 · 146/200",
+      "titleZh": "汉字老师 · HSK 视频课",
+      "srcType": "file",
+      "src": "https://raw.githubusercontent.com/Asta-13/Hsk5ji/reels/days/2027-01-02/words5-0146.mp4",
+      "lines": [
+        {
+          "zh": "视为",
+          "mn": "... гэж үзэх",
+          "pinyin": "shì wéi"
+        },
+        {
+          "zh": "数目",
+          "mn": "тоо хэмжээ",
+          "pinyin": "shù mù"
+        },
+        {
+          "zh": "摔倒",
+          "mn": "унах, бүдрэх",
+          "pinyin": "shuāi dǎo"
+        },
+        {
+          "zh": "搜索",
+          "mn": "хайх",
+          "pinyin": "sōu suǒ"
+        },
+        {
+          "zh": "逃跑",
+          "mn": "зугтах, дүрвэх",
+          "pinyin": "táo pǎo"
+        },
+        {
+          "zh": "特定",
+          "mn": "тусгай, тодорхой",
+          "pinyin": "tè dìng"
+        },
+        {
+          "zh": "提倡",
+          "mn": "сурталчлах",
+          "pinyin": "tí chàng"
+        },
+        {
+          "zh": "提示",
+          "mn": "сануулах, зөвлөх",
+          "pinyin": "tí shì"
+        },
+        {
+          "zh": "团长",
+          "mn": "багийн дарга, ахлагч",
+          "pinyin": "tuán zhǎng"
+        },
+        {
+          "zh": "脱离",
+          "mn": "салах, тасрах",
+          "pinyin": "tuō lí"
+        }
+      ],
+      "auto": false,
+      "workflow": true,
+      "createdAt": "2027-01-02"
+    },
+    {
       "id": "workflow-2027-01-02-words5-0145",
       "kind": "video",
       "level": 5,
@@ -808,5 +872,5 @@
       "createdAt": "2026-12-31"
     }
   ],
-  "updated_at": "2027-01-01T20:32:06.109277+00:00"
+  "updated_at": "2027-01-01T23:55:39.367248+00:00"
 }
