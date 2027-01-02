@@ -12,8 +12,20 @@ function pickPool(){var p=words.filter(function(w){return !level||w.lv===level})
 function say(h){if(!('speechSynthesis'in window))return;try{speechSynthesis.cancel();var u=new SpeechSynthesisUtterance(h);u.lang='zh-CN';u.rate=.88;speechSynthesis.speak(u)}catch(e){}}
 function ping(ok){if(FX)FX.sound(ok?'win':'error')}
 function award(ok,amount){round++;if(ok){combo++;score+=amount+(combo>1?Math.min(combo,5)*2:0);ping(true)}else{combo=0;ping(false)}saveStats()}
-function saveStats(){try{var s=JSON.parse(localStorage.getItem('hsk-mini-arcade-stats')||'{}');s.xp=(s.xp||0)+0;s.games=s.games||{};s.games[mode]=(s.games[mode]||0)+0;s.best=Math.max(s.best||0,score);localStorage.setItem('hsk-mini-arcade-stats',JSON.stringify(s))}catch(e){}}
-function finishGame(){if(sessionSaved)return;sessionSaved=true;try{var s=JSON.parse(localStorage.getItem('hsk-mini-arcade-stats')||'{}');s.xp=(s.xp||0)+score;s.games=s.games||{};s.games[mode]=(s.games[mode]||0)+1;s.best=Math.max(s.best||0,score);localStorage.setItem('hsk-mini-arcade-stats',JSON.stringify(s))}catch(e){}}
+function saveStats(finished){
+  if(sessionSaved)return;
+  try{
+    var stats=JSON.parse(localStorage.getItem('hsk-mini-arcade-stats')||'{}');
+    stats.best=Math.max(stats.best||0,score);
+    if(finished){
+      stats.xp=(stats.xp||0)+score;
+      stats.games=stats.games||{};
+      stats.games[mode]=(stats.games[mode]||0)+1;
+    }
+    localStorage.setItem('hsk-mini-arcade-stats',JSON.stringify(stats));
+    if(finished)sessionSaved=true;
+  }catch(e){}
+}
 function header(title,sub){return '<div class="mini-top"><button data-home>← Arcade</button><span>🐼 MINI ARCADE</span><button data-sound-toggle aria-label="Дуу">🔊</button></div><div class="mini-title"><small>HSK1–6 · 中文学习</small><h1>'+title+'</h1><p>'+sub+'</p></div><div class="mini-score"><span>⭐ '+score+' XP</span><span>🔥 Combo ×'+combo+'</span><span>🎯 '+round+' сорил</span></div>'}
 function home(){
  mode='home';var stats={};try{stats=JSON.parse(localStorage.getItem('hsk-mini-arcade-stats')||'{}')}catch(e){}
@@ -23,24 +35,31 @@ card('listen','🎧','听力闪电战','Сонсож таних сорил','Aud
 card('idiom','🐉','成语接龙','Хэлц үгийн гинжин холбоо','成语 · Үгийн сан','mini-idiom')+
 card('puzzle','🀄','七巧板 · 汉字拼图','Үсгүүдийг зөв дараалалд эвлүүлэх','Puzzle · Ханз','mini-puzzle')+
 card('merge','🔢','数字合成','2048 + Хятад үг','Logic · Vocabulary','mini-merge')+
-'</section><p class="mini-note">💡 Зөв хариулт бүр оноо өгнө. Алдсан үгсийг дараагийн тоглолтод дахин харуулна. Дууг 🔊 товчоор унтрааж болно.</p>';
+'</section><p class="mini-note">💡 Зөв хариулт бүр оноо өгнө. Түвшнээ дээрээс сонгоорой. Тоглоомын эффектийг 🔊 товчоор унтрааж болно.</p>';
 }
 function card(id,icon,name,desc,tag,cls){return '<button class="mini-card '+cls+'" data-start="'+id+'"><span class="mini-card-icon">'+icon+'</span><b>'+name+'</b><small>'+desc+'</small><em>'+tag+'　↗</em></button>'}
-function endScreen(title,detail){finishGame();root.innerHTML=header(title,detail)+'<section class="mini-end"><div>🎉</div><h2>Сайн тоглолоо!</h2><strong>+'+score+' XP</strong><p>'+detail+'</p><button data-replay>Дахин тоглох</button><button data-home>Arcade руу буцах</button></section>'}
+function endScreen(title,detail){saveStats(true);root.innerHTML=header(title,detail)+'<section class="mini-end"><div>🎉</div><h2>Сайн тоглолоо!</h2><strong>+'+score+' XP</strong><p>'+detail+'</p><button data-replay>Дахин тоглох</button><button data-home>Arcade руу буцах</button></section>'}
 function start(id){mode=id;score=0;combo=0;round=0;locked=false;selected=[];sessionSaved=false;if(id==='match')drawMatch();if(id==='listen')drawListen();if(id==='idiom')drawIdiomStart();if(id==='puzzle')drawPuzzle();if(id==='merge')drawMerge()}
-function nextMatch(){var pool=shuffle(pickPool()).slice(0,6);pairs=shuffle(pool.map(function(w,i){return {id:i,type:'hanzi',label:w.h,w:w}}).concat(pool.map(function(w,i){return {id:i,type:'meaning',label:w.m,w:w}})));selected=[];locked=false;drawMatchBoard()}
-function drawMatch(){var pool=pickPool();if(pool.length<6){root.innerHTML=header('连连看','Үгийн сан хүрэлцэхгүй байна.');return}nextMatch()}
-function drawMatchBoard(){root.innerHTML=header('连连看 · Хосоо ол','Ханз болон Монгол утгыг тааруул. Хоёр зөв tile дараалан сонгоорой.')+'<div class="mini-progress">Хос: '+(round)+' / 6</div><div class="match-board">'+pairs.map(function(p,i){var open=selected.indexOf(i)>=0||p.done;return '<button class="match-tile '+(open?'revealed':'')+(p.done?' matched':'')+'" data-pair="'+i+'" '+(p.done?'disabled':'')+'>'+ (open?(p.type==='hanzi'?'<b lang="zh">'+esc(p.label)+'</b>':'<span>'+esc(p.label)+'</span>'):'❔')+'</button>'}).join('')+'</div><p class="mini-feedback" aria-live="polite">Зургаан хосыг бүгдийг олоорой.</p>'}
-function choosePair(i){if(locked||selected.indexOf(i)>=0||pairs[i].done)return;selected.push(i);drawMatchBoard();if(selected.length===2){locked=true;var a=pairs[selected[0]],b=pairs[selected[1]],ok=a.id===b.id&&a.type!==b.type;var fb=root.querySelector('.mini-feedback');if(ok){pairs[selected[0]].done=true;pairs[selected[1]].done=true;award(true,10);if(fb)fb.textContent='🎉 Зөв! '+a.w.h+' · '+a.w.p+' — '+a.w.m;say(a.w.h)}else{award(false,0);if(fb)fb.textContent='💡 Дахин оролдоорой!';}setTimeout(function(){if(pairs.every(function(p){return p.done}))endScreen('连连看 дууслаа','6 хосыг бүгдийг оллоо!');else{selected=[];locked=false;drawMatchBoard()}},ok?700:1050)}}
-function drawListen(){var pool=shuffle(pickPool());if(pool.length<4)return;var w=pool[0],choices=shuffle([w].concat(pool.slice(1,4)));root.innerHTML=header('听力闪电战 · Сонсоод ол','Хятад үгийг сонсоод зөв ханз дээр дар. Хүсвэл дахин сонсож болно.')+'<section class="listen-card"><button class="listen-play" data-speak>🔊 Сонсох</button><p>Ямар үг сонсогдов?</p><div class="listen-choices">'+choices.map(function(c,i){return '<button data-listen="'+i+'" lang="zh">'+esc(c.h)+'</button>'}).join('')+'</div><p class="mini-feedback" aria-live="polite">Чихээ сайн тавиарай 👂</p></section>';root._listen={w:w,choices:choices}}
+function drawMatch(){
+  var pool=W.sampleDistinct(pickPool(),6,'m');
+  if(pool.length<6){root.innerHTML=header('连连看','Үгийн сан хүрэлцэхгүй байна.');return}
+  pairs=shuffle(pool.map(function(w,i){return {id:i,type:'hanzi',label:w.h,w:w}}).concat(pool.map(function(w,i){return {id:i,type:'meaning',label:w.m,w:w}})));selected=[];locked=false;drawMatchBoard()}
+function drawMatchBoard(){root.innerHTML=header('连连看 · Хосоо ол','Хоёр картыг эргүүлж, ханз болон монгол утгыг нь тааруулаарай.')+'<div class="mini-progress">Олсон хос · '+pairs.filter(function(p){return p.done}).length/2+' / 6</div><div class="match-board">'+pairs.map(function(p,i){var open=selected.indexOf(i)>=0||p.done;return '<button class="match-tile '+(open?'revealed':'')+(p.done?' matched':'')+'" data-pair="'+i+'" '+(p.done?'disabled':'')+'>'+ (open?(p.type==='hanzi'?'<b lang="zh">'+esc(p.label)+'</b>':'<span>'+esc(p.label)+'</span>'):'❔')+'</button>'}).join('')+'</div><p class="mini-feedback" aria-live="polite">Зургаан хосыг бүгдийг олоорой.</p>'}
+function choosePair(i){if(locked||selected.indexOf(i)>=0||pairs[i].done)return;selected.push(i);drawMatchBoard();if(selected.length===2){locked=true;var a=pairs[selected[0]],b=pairs[selected[1]],ok=a.id===b.id&&a.type!==b.type;var fb=root.querySelector('.mini-feedback');if(ok){pairs[selected[0]].done=true;pairs[selected[1]].done=true;award(true,10);if(fb)fb.textContent='🎉 Зөв! '+a.w.h+' · '+a.w.p+' — '+a.w.m;say(a.w.h)}else{award(false,0);if(fb)fb.textContent='💡 Дахин оролдоорой!';}var board=pairs;setTimeout(function(){if(mode!=='match'||pairs!==board)return;if(pairs.every(function(p){return p.done}))endScreen('连连看 дууслаа','6 хосыг бүгдийг оллоо!');else{selected=[];locked=false;drawMatchBoard()}},ok?700:1050)}}
+function drawListen(){
+  locked=false;
+  var pool=W.sampleDistinct(pickPool(),4,'p');
+  if(pool.length<4){root.innerHTML=header('听力闪电战','Үгийн сан хүрэлцэхгүй байна.');return}
+  var w=pool[0],choices=shuffle(pool);
+  root.innerHTML=header('听力闪电战 · Сонсоод ол','Хятад үгийг сонсоод зөв ханз дээр дар. Хүсвэл дахин сонсож болно.')+'<section class="listen-card"><button class="listen-play" data-speak>🔊 Сонсох</button><p>Ямар үг сонсогдов?</p><div class="listen-choices">'+choices.map(function(c,i){return '<button data-listen="'+i+'" lang="zh">'+esc(c.h)+'</button>'}).join('')+'</div><p class="mini-feedback" aria-live="polite">Чихээ сайн тавиарай 👂</p></section>';root._listen={w:w,choices:choices}}
 function answerListen(i){if(locked)return;locked=true;var q=root._listen,w=q.w,ok=q.choices[i]===w;root.querySelectorAll('[data-listen]').forEach(function(b,j){b.disabled=true;if(q.choices[j]===w)b.classList.add('correct')});award(ok,12);var fb=root.querySelector('.mini-feedback');if(fb)fb.textContent=(ok?'🎉 Зөв! ':'💡 Зөв хариулт: ')+w.h+' · '+w.p+' — '+w.m;say(w.h);var next=document.createElement('button');next.textContent='Дараагийн сорил →';next.onclick=drawListen;root.querySelector('.listen-card').appendChild(next)}
 function drawIdiomStart(){idiomUsed=[];idiomNow=idioms[0];idiomUsed.push(idiomNow.h);drawIdiom()}
 function drawIdiom(){var options=shuffle(idioms.filter(function(x){return x.h[0]===idiomNow.h[idiomNow.h.length-1]&&!idiomUsed.includes(x.h)})).slice(0,4);root.innerHTML=header('成语接龙 · Хэлцийн гинж','Өмнөх хэлцийн сүүлийн ханзаар дараагийн хэлц эхэлнэ. Дарааллаа үргэлжлүүл!')+'<section class="idiom-card"><small>ЭХНИЙ ХЭЛЦ</small><h2 lang="zh">'+idiomNow.h+'</h2><p>'+idiomNow.p+' · '+idiomNow.m+'</p><div class="idiom-chain">'+idiomUsed.map(function(h){return '<span lang="zh">'+h+'</span>'}).join('<i>→</i>')+'</div><p>Дараагийн хэлц <b lang="zh">'+idiomNow.h[idiomNow.h.length-1]+'</b> ханзаар эхэлнэ.</p><div class="idiom-options">'+options.map(function(x,i){return '<button data-idiom="'+i+'"><b lang="zh">'+x.h+'</b><small>'+x.p+'</small><small>'+x.m+'</small></button>'}).join('')+'</div><p class="mini-feedback" aria-live="polite">'+(options.length?'Зөв хэлцийг сонгоорой.':'Энэ гинж дууслаа!')+'</p></section>';root._idiomOptions=options;if(!options.length){var b=document.createElement('button');b.textContent='Шинэ гинж эхлүүлэх';b.onclick=drawIdiomStart;root.querySelector('.idiom-card').appendChild(b)}}
 function chooseIdiom(i){var x=root._idiomOptions[i];if(!x)return;idiomNow=x;idiomUsed.push(x.h);award(true,15);say(x.h);if(idiomUsed.length>=6)endScreen('成语接龙 дууслаа','Зургаан хэлцийг амжилттай холболоо!');else drawIdiom()}
-function drawPuzzle(){var w=shuffle(pickPool().filter(function(x){return Array.from(x.h).length>=2&&Array.from(x.h).length<=4}))[0];if(!w)return;root._puzzle={w:w,tiles:shuffle(Array.from(w.h)),answer:[]};renderPuzzle()}
+function drawPuzzle(){locked=false;var w=shuffle(pickPool().filter(function(x){return Array.from(x.h).length>=2&&Array.from(x.h).length<=4}))[0];if(!w)return;root._puzzle={w:w,tiles:shuffle(Array.from(w.h)),answer:[]};renderPuzzle()}
 function renderPuzzle(){var q=root._puzzle;root.innerHTML=header('七巧板 · 汉字拼图','Ханзны хэсгүүдийг зөв дарааллаар байрлуулж үгээ бүтээ. Дараа нь Монгол утгыг сур.')+'<section class="puzzle-card"><p>Үгийн утга: <b>'+esc(q.w.m)+'</b></p><div class="puzzle-answer" lang="zh">'+q.answer.map(function(i){return '<span>'+esc(q.tiles[i])+'</span>'}).join('')+'<i>＋</i></div><div class="puzzle-pieces">'+q.tiles.map(function(x,i){return '<button data-piece="'+i+'" '+(q.answer.indexOf(i)>=0?'disabled':'')+' lang="zh">'+esc(x)+'</button>'}).join('')+'</div><button data-undo>↶ Буцаах</button><button data-check-puzzle>Шалгах ✓</button><p class="mini-feedback" aria-live="polite">Ханзны хэсгүүдийг зөв дарааллаар сонго.</p></section>'}
 function addPiece(i){var q=root._puzzle;if(q.answer.length>=q.w.h.length)return;if(q.answer.indexOf(i)>=0)return;q.answer.push(i);renderPuzzle()}
-function checkPuzzle(){var q=root._puzzle,ans=q.answer.map(function(i){return q.tiles[i]}).join(''),ok=ans===q.w.h;award(ok,ok?15:0);var fb=root.querySelector('.mini-feedback');if(fb)fb.textContent=ok?'🎉 '+q.w.h+' · '+q.w.p+' — '+q.w.m:'Дахин оролдоорой. Ханзны дарааллыг шалга.';if(ok){say(q.w.h);var b=document.createElement('button');b.textContent='Дараагийн үг →';b.onclick=drawPuzzle;root.querySelector('.puzzle-card').appendChild(b)}}
+function checkPuzzle(){if(locked)return;var q=root._puzzle,ans=q.answer.map(function(i){return q.tiles[i]}).join(''),ok=ans===q.w.h;award(ok,ok?15:0);var fb=root.querySelector('.mini-feedback');if(fb)fb.textContent=ok?'🎉 '+q.w.h+' · '+q.w.p+' — '+q.w.m:'Дахин оролдоорой. Ханзны дарааллыг шалга.';if(ok){locked=true;root.querySelectorAll('[data-undo],[data-check-puzzle]').forEach(function(b){b.disabled=true});say(q.w.h);var b=document.createElement('button');b.textContent='Дараагийн үг →';b.onclick=drawPuzzle;root.querySelector('.puzzle-card').appendChild(b)}}
 function drawMerge(){var pool=shuffle(pickPool());root._mergeWords=pool.slice(0,12);root._mergeBoard=Array(16).fill(0);root._mergeIds=Array(16).fill(0);root._mergeNextId=1;root._mergeEls={};root._mergeScore=0;root._mergeBest=0;try{root._mergeBest=+(localStorage.getItem('hsk-2048-best')||0)}catch(e){}root._mergeSwipe=null;spawnTile();spawnTile();renderMerge()}
 function spawnTile(){var empty=root._mergeBoard.map(function(v,i){return v? -1:i}).filter(function(i){return i>=0});if(empty.length){var at=empty[Math.floor(Math.random()*empty.length)];root._mergeBoard[at]=Math.random()<.85?1:2;root._mergeIds[at]=root._mergeNextId++}}
 function mergeLabel(v){var q=root._mergeWords[(v-1)%root._mergeWords.length];return q||root._mergeWords[0]}
@@ -54,7 +73,7 @@ root.addEventListener('pointerdown',function(e){if(mode!=='merge'||!e.target.clo
 root.addEventListener('pointerup',function(e){var p=root._mergeSwipe;if(!p||p.id!==e.pointerId)return;root._mergeSwipe=null;var dx=e.clientX-p.x,dy=e.clientY-p.y;if(Math.max(Math.abs(dx),Math.abs(dy))<24)return;moveMerge(Math.abs(dx)>Math.abs(dy)?(dx<0?'left':'right'):(dy<0?'up':'down'))});
 root.addEventListener('pointercancel',function(){root._mergeSwipe=null});
 root.addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;
-if(b.hasAttribute('data-home')){finishGame();home();return}
+if(b.hasAttribute('data-home')){saveStats(true);home();return}
 if(b.hasAttribute('data-replay')){start(mode);return}
 if(b.dataset.start){start(b.dataset.start);return}
 if(b.hasAttribute('data-speak')&&root._listen){say(root._listen.w.h);return}
@@ -62,7 +81,7 @@ if(b.dataset.pair!==undefined){choosePair(+b.dataset.pair);return}
 if(b.dataset.listen!==undefined){answerListen(+b.dataset.listen);return}
 if(b.dataset.idiom!==undefined){chooseIdiom(+b.dataset.idiom);return}
 if(b.dataset.piece!==undefined){addPiece(+b.dataset.piece);return}
-if(b.hasAttribute('data-undo')){root._puzzle.answer.pop();renderPuzzle();return}
+if(!locked&&b.hasAttribute('data-undo')){root._puzzle.answer.pop();renderPuzzle();return}
 if(b.hasAttribute('data-check-puzzle')){checkPuzzle();return}
 if(b.dataset.dir){moveMerge(b.dataset.dir);return}
 if(b.dataset.cell!==undefined&&root._mergeBoard[+b.dataset.cell]){say(mergeLabel(root._mergeBoard[+b.dataset.cell]).h);return}

@@ -17,7 +17,7 @@
 
   var wrap = document.createElement('div'), bar = document.createElement('div'), input = document.createElement('input'), draw = document.createElement('button'), box = document.createElement('div');
   wrap.className = 'topsearch'; bar.className = 'searchbar';
-  input.type = 'search'; input.placeholder = '🔍 Үг, ханз, пиньинь, монголоор…'; input.autocomplete = 'off'; input.setAttribute('aria-label', 'Хайх');
+  input.type = 'search'; input.placeholder = 'Үг, ханз, 한글, түвшин…'; input.autocomplete = 'off'; input.setAttribute('aria-label', 'Хайх');
   draw.type = 'button'; draw.textContent = '✍️'; draw.setAttribute('aria-label', 'Зурж хайх');
   box.setAttribute('aria-live', 'polite');
   bar.append(input, draw); wrap.append(bar, box); document.body.prepend(wrap);
@@ -33,8 +33,10 @@
   }
   /* Хайж байх үед хуудасны бусад хэсгийг нууна */
   input.addEventListener('input', function () { document.body.classList.toggle('searching', !!input.value.trim()); start(); });
-  input.addEventListener('focus', start);
+  input.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape' && !e.isComposing) { input.value = ''; input.dispatchEvent(new Event('input')); }
+  });
   draw.addEventListener('click', function () {
-    start().then(function () { HSKDraw.open(function (t) { input.value = t; input.dispatchEvent(new Event('input')); }); });
+    start().then(function () { if (!window.HSKDraw) return; HSKDraw.open(function (t) { input.value = t; input.dispatchEvent(new Event('input')); }); });
   });
 })();

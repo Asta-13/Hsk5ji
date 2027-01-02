@@ -98,18 +98,15 @@ def main():
                 print("ERROR examples.json expected an object")
                 errors += 1
                 continue
-            malformed = []
-            for word, examples in data.items():
-                if not isinstance(examples, list) or not examples:
-                    malformed.append(word)
-                    continue
-                for example in examples:
-                    if not isinstance(example, list) or len(example) < 2 or not all(isinstance(v, str) and v.strip() for v in example[:2]):
-                        malformed.append(word)
-                        break
+            # Each key holds a single [Chinese sentence, Mongolian translation] pair.
+            malformed = [
+                word for word, pair in data.items()
+                if not isinstance(pair, list) or len(pair) != 2
+                or not all(isinstance(value, str) and value.strip() for value in pair)
+            ]
             if malformed:
-                print(f"WARN examples: {len(malformed)} keys with missing or malformed example pairs")
-                warnings += len(malformed)
+                print(f"ERROR examples: {len(malformed)} invalid pairs, including {malformed[:10]}")
+                errors += len(malformed)
             else:
                 print(f"OK examples: {len(data)} word keys and example pairs scanned")
     print(f"\nSummary: {errors} errors, {warnings} warnings. Warnings require human review.")

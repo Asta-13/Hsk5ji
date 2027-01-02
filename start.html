@@ -1,35 +1,80 @@
-<!doctype html><html lang="mn"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#0b1422"><meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; connect-src 'self' https://nyrhcrsylkhdkzahtgnl.supabase.co https://inputtools.google.com https://cdn.jsdelivr.net; img-src 'self' data:; object-src 'none'; base-uri 'self'"><title>Хэл сурах · Нүүр</title><link rel="stylesheet" href="css/unified.css"><script src="js/sync.js" defer></script><script src="js/course.js" defer></script><script src="js/start.js" defer></script><link rel="stylesheet" href="css/site-nav.css"><script src="js/topsearch.js" defer></script><script src="js/site-nav.js" defer></script><link rel="stylesheet" href="css/course.css"><script src="js/sw-register.js" defer></script></head><body class="u">
-<div class="top"><h1>Хэл сурах</h1><nav class="seg" aria-label="Хэл"><a href="start.html" aria-current="page">中文</a><a href="korean.html">한국어</a></nav></div>
-<main class="course cr-home">
-  <section class="cr-panel cr-banner">
-    <div class="cr-row"><strong>Хятад хэл</strong><a href="path.html#course">Суурь · 50 хичээл ›</a></div>
-    <h2 id="st-title">Пиньинь · Дөрвөн тон</h2>
-    <p id="st-sub">Авиагаа сонсож, анхны ханзаа уншъя.</p>
-    <progress id="st-bar" aria-label="Хятад хэлний ахиц" max="50" value="0"></progress>
-    <small id="st-count">0 / 50 суурь хичээл</small>
-    <a class="cr-primary" id="st-go" href="path.html#lesson-1">Эхний хичээлээ үзэх</a>
-    <a class="cr-shortcut" id="st-hsk" href="path.html#hsk-1">HSK 1–6 · Үгийн сан руу орох →</a>
-  </section>
-  <section class="cr-panel cr-korean">
-    <div class="cr-row"><strong>Солонгос хэл</strong><a href="korean.html#course">Суурь · 18 хичээл ›</a></div>
-    <h2 id="ko-title">Хангыль · 10 эгшиг</h2>
-    <progress id="ko-bar" aria-label="Солонгос хэлний ахиц" max="18" value="0"></progress>
-    <small id="ko-count">0 / 18 суурь хичээл</small>
-    <a class="cr-primary" id="ko-go" href="korean.html#lesson-1">Эхний хичээлээ үзэх</a>
-    <a class="cr-shortcut" href="korean.html">Хангыль, TOPIK 1–6 · Бүх хэсэг →</a>
+<!doctype html>
+<html lang="mn">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#f8f8f3" media="(prefers-color-scheme:light)">
+  <meta name="theme-color" content="#101d21" media="(prefers-color-scheme:dark)">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; connect-src 'self' https://nyrhcrsylkhdkzahtgnl.supabase.co https://inputtools.google.com https://cdn.jsdelivr.net; img-src 'self' data:; object-src 'none'; base-uri 'self'">
+  <title>HSK5ji · Хятад, солонгос хэл</title>
+  <link rel="icon" href="icon-192.png">
+  <link rel="manifest" href="manifest.json">
+  <link rel="stylesheet" href="css/unified.css">
+  <link rel="stylesheet" href="css/site-nav.css">
+  <link rel="stylesheet" href="css/start.css">
+  <link rel="stylesheet" href="css/voice.css">
+  <script src="js/voice.js" defer></script>
+  <script src="js/sync.js" defer></script>
+  <script src="js/course.js" defer></script>
+  <script src="js/start.js" defer></script>
+  <script src="js/topsearch.js" defer></script>
+  <script src="js/site-nav.js" defer></script>
+  <script src="js/sw-register.js" defer></script>
+</head>
+<body class="u" id="home">
+<header class="intro">
+  <div><p id="date"></p><h1>Өнөөдрийн хичээл</h1></div>
+  <a class="plan" href="today.html"><i data-icon="calendar"></i>Төлөвлөгөө</a>
+</header>
+<main>
+  <div class="languages">
+    <section class="track zh-track" aria-labelledby="zh-name">
+      <div class="scene">
+        <span lang="zh">中文</span><h2 id="zh-name">Хятад хэл</h2>
+        <a href="path.html#course">Суурь хичээлүүд <i data-icon="next"></i></a>
+      </div>
+      <div class="track-body">
+        <div class="lesson">
+          <div><small id="st-count">0 / 50 суурь хичээл</small><h3 id="st-title">Пиньинь · Дөрвөн тон</h3></div>
+          <a class="action" id="st-go" href="path.html#lesson-1">Эхлэх</a>
+        </div>
+        <progress id="st-bar" aria-label="Хятад хэлний ахиц" max="50" value="0"></progress>
+        <div class="levels">
+          <div><b>Үгийн сан</b><a id="st-hsk" href="path.html#hsk-1">HSK зам</a></div>
+          <nav aria-label="Хятад хэлний үгийн сан" data-exam="HSK"></nav>
+        </div>
+      </div>
+    </section>
+    <section class="track ko-track" aria-labelledby="ko-name">
+      <div class="scene">
+        <span lang="ko">한국어</span><h2 id="ko-name">Солонгос хэл</h2>
+        <a href="korean.html#course">Суурь хичээлүүд <i data-icon="next"></i></a>
+      </div>
+      <div class="track-body">
+        <div class="lesson">
+          <div><small id="ko-count">0 / 18 суурь хичээл</small><h3 id="ko-title">Хангыль · 10 эгшиг</h3></div>
+          <a class="action" id="ko-go" href="korean.html#lesson-1">Эхлэх</a>
+        </div>
+        <progress id="ko-bar" aria-label="Солонгос хэлний ахиц" max="18" value="0"></progress>
+        <div class="levels">
+          <div><b>Үгийн сан</b><a id="ko-path" href="korean.html#topik">TOPIK зам</a></div>
+          <nav aria-label="Солонгос хэлний үгийн сан" data-exam="TOPIK"></nav>
+        </div>
+      </div>
+    </section>
+  </div>
+  <section aria-labelledby="tools-title">
+    <div class="tool-head"><h2 id="tools-title">Дадлага хийх</h2><a href="menu.html">Бүх хэсэг <i data-icon="next"></i></a></div>
+    <div class="tools">
+      <a href="review.html"><i data-icon="cards"></i><b>Үгийн карт</b><small id="cards-due">Шинэ үг, давталт</small></a>
+      <a href="dict.html"><i data-icon="book"></i><b>Толь бичиг</b><small>Ханз, пиньинь</small></a>
+      <a href="sentences.html"><i data-icon="chat"></i><b>Өгүүлбэр</b><small>Жишээ, дасгал</small></a>
+      <a href="korean.html#practice"><i data-icon="voice"></i><b>Солонгос хэл</b><small>Яриа, сонсгол</small></a>
+      <a href="hsk5-writing.html"><i data-icon="pen"></i><b>Бичих</b><small>HSK 5 · Эсээ</small></a>
+      <a href="games.html"><i data-icon="game"></i><b>Тоглоом</b><small>HSK, TOPIK</small></a>
+    </div>
   </section>
 </main>
-<a class="card" href="today.html"><b>📅 Өнөөдрийн төлөвлөгөө</b><span class="muted"> — юу хийхээ хараад тэмдэглэ</span></a>
-<h2>Юу хийх вэ?</h2>
-<div class="tiles">
-<a class="card" href="path.html"><i>🛤️</i><b>Алхамчилсан зам</b><span class="muted">Пиньинь → HSK1–6</span></a>
-<a class="card" href="review.html"><i>🔁</i><b>Давтах</b><span class="muted">Флаш карт, алдсан үг</span></a>
-<a class="card" href="review.html#new"><i>✨</i><b>Шинэ үг</b><span class="muted">HSK1–6 карт</span></a>
-<a class="card" href="search.html"><i>🔍</i><b>Хайх</b><span class="muted">Үг, хичээл, хуудас</span></a>
-<a class="card" href="hsk5.html"><i>📝</i><b>Шалгалт</b><span class="muted">HSK4 · HSK5 mock</span></a>
-<a class="card" href="hsk5-writing.html"><i>✍️</i><b>Бичих</b><span class="muted">Эсээ, зурагт өгүүллэг</span></a>
-<a class="card" href="sentences.html"><i>💬</i><b>Өгүүлбэр</b><span class="muted">Жишээ, дадлага</span></a>
-<a class="card" href="games.html"><i>🎮</i><b>Тоглоом</b><span class="muted">Амрангаа давтах</span></a>
-</div>
-<a class="card" href="menu.html"><b>☰ Бүх хэсэг</b><span class="muted"> — толь, дүрэм, ном, медиа, миний үг</span></a>
-</body></html>
+<footer><a href="review.html#new">Шинэ үг</a><a href="hsk4.html">HSK 4 шалгалт</a><a href="hsk5.html">HSK 5 шалгалт</a><a href="korean.html#mock">TOPIK сорил</a><a href="profile.html">Миний профайл</a></footer>
+</body>
+</html>

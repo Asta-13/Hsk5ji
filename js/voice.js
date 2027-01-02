@@ -73,7 +73,34 @@
   } else {
     try { window.speechSynthesis = { speak: speak, cancel: cancel, getVoices: function () { return []; }, speaking: false }; } catch (e) {}
   }
-  window.HSKVoice = { hash: hash };
+  // Keep dialogue pacing identical in practice and timed exams.
+  function speakChinese(text, opts) {
+    const speech = window.speechSynthesis;
+    if (!speech || !window.SpeechSynthesisUtterance) return false;
+    speech.cancel();
+    const voices = (speech.getVoices?.() || []).filter(v => /^zh([-_]|$)/i.test(v.lang));
+    const voice = voices.find(v => /^zh[-_](CN|Hans)/i.test(v.lang))
+      || voices.find(v => /mandarin|普通话/i.test(v.name)) || voices[0];
+    for (let line of String(text || '').split(/\r?\n/)) {
+      line = line.trim();
+      const speaker = line.match(/^([男女])：/)?.[1];
+      if (speaker) line = line.slice(2);
+      for (let part of line.match(/[^。！？!?；;，,]+[。！？!?；;，,]?/g) || []) {
+        part = part.trim();
+        if (!part) continue;
+        const question = /[？?]$/.test(part), excited = /[！!]$/.test(part), soft = /[吗呢吧][。！？!?]?$/.test(part);
+        const u = new window.SpeechSynthesisUtterance(part);
+        u.lang = 'zh-CN';
+        if (voice) u.voice = voice;
+        u.rate = (opts?.rate || 0.91) * (excited ? 1.035 : question ? 0.97 : soft ? 0.94 : 1);
+        u.pitch = speaker === '男' ? 0.91 : speaker === '女' ? 1.12 : question ? 1.08 : excited ? 1.13 : soft ? 0.96 : 1.02;
+        u.volume = 1;
+        speech.speak(u);
+      }
+    }
+    return true;
+  }
+  window.HSKVoice = { hash, speakChinese };
   fetch(base + 'index.json').then(function (r) { return r.ok ? r.json() : {}; }).then(function (d) {
     have = {};
     Object.keys(d).forEach(function (lang) {

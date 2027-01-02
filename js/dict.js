@@ -51,11 +51,18 @@
   }
   function run() {
     var q = $('q').value.trim();
+    if (watcher) watcher.disconnect();
     token++;
     $('more').replaceChildren();
     $('chips').hidden = !!q;
     var list = q ? matches(q) : words.filter(function (w) { return /\d/.test(level) ? w[6] === level : w[7] === level; });
     $('count').textContent = list.length + ' үг';
+    if (!q && /^[1-6]$/.test(level)) {
+      const study = el('a', 'link', 'Хичээл'), cards = el('a', 'link', 'Карт');
+      study.href = 'path.html#hsk-' + level;
+      cards.href = 'review.html#new-' + level;
+      $('count').append('　', study, '　', cards);
+    }
     UI.paged($('list'), list, make, 30);
     auto();
     if (q) $('more').append(btn('📚 Бүрэн толиос хайх (CC-CEDICT)', function () { cedict(q); }, 'primary ghost'));
@@ -65,7 +72,23 @@
     es.forEach(function (e) { if (e.isIntersecting) { watcher.unobserve(e.target); e.target.click(); auto(); } });
   }, { rootMargin: '300px' });
   function auto() { var m = $('list').lastElementChild; if (watcher && m && m.tagName === 'BUTTON') watcher.observe(m); }
-  function pick(l) { level = l; UI.chips($('chips'), LEVELS, level, pick); run(); }
+  function pick(l) {
+    if (/^[1-6]$/.test(l)) location.hash = 'hsk-' + l;
+    else location.hash = 'book-' + encodeURIComponent(l);
+  }
+  function route() {
+    const hash = location.hash.slice(1);
+    const book = LEVELS.find(([id]) => hash === 'book-' + encodeURIComponent(id));
+    const hsk = /^hsk-([1-6])$/.exec(hash);
+    let query = '';
+    if (hsk || book) level = hsk ? hsk[1] : book[0];
+    else { try { query = decodeURIComponent(hash); } catch { query = hash; } }
+    $('q').value = query;
+    UI.chips($('chips'), LEVELS, level, pick);
+    run();
+    const current = $('chips').querySelector('[aria-pressed=true]');
+    if (current) current.scrollIntoView({block:'nearest', inline:'nearest'});
+  }
   function add(h, py, mn, tag, lv, grade) {
     if (known[h]) { if (grade) known[h][7] = grade; return; }
     words.push(known[h] = [h, py, mn, tag, !!grade, UI.plain(py), lv, grade]);
@@ -75,9 +98,9 @@
     mnMap = d[2];
     d[0].all.forEach(function (w) { add(w[0], w[1], w[2], 'HSK' + w[3], String(w[3])); });
     d[1].w.forEach(function (w) { add(w[0], w[1], w[3], w[6], 'b', w[7]); });
-    $('q').value = decodeURIComponent(location.hash.slice(1));
     HSKDraw.attach($('q'));
     $('q').addEventListener('input', run);
-    pick(level);
+    window.addEventListener('hashchange', route);
+    route();
   }).catch(function () { UI.fail($('list')); });
 })();

@@ -2,8 +2,7 @@
 (function () {
   var box = document.getElementById('box'), el = HSK.el, KEY = 'hsk5ji_today';
   var DEFMIN = { 1: 60, 2: 60, 3: 120, 4: 120, 5: 180, 6: 180 };
-  function iso(d) { return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0'); }
-  function day(offset) { var d = new Date(); d.setHours(12, 0, 0, 0); d.setDate(d.getDate() + offset); return iso(d); }
+  const day = HSKAccount.day;
   function read(k) { try { return JSON.parse(localStorage.getItem(k) || '{}') || {}; } catch (e) { return {}; } }
   function checked() { var s = read(KEY); return s.date === day(0) ? s.done || {} : {}; }
   function save(done) { try { localStorage.setItem(KEY, JSON.stringify({ date: day(0), done: done })); } catch (e) {}

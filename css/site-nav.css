@@ -1,6 +1,21 @@
-/* Бүх хуудсанд нэг өнгө, нэг доод цэс (start.html-тэй ижил) */
-html:not([data-theme="light"]) body:not(:has(#footbar)):not(.u){--bg:#0b1422;--panel:#132238;--surface:#132238;--line:#243a58}
-body:not(:has(#footbar)){padding-bottom:96px!important}
-.sitenav{position:fixed;z-index:6;left:50%;transform:translateX(-50%);bottom:max(10px,env(safe-area-inset-bottom));display:flex;gap:4px;width:min(612px,calc(100% - 24px));box-sizing:border-box;padding:6px;margin:0;background:#132238;border:1px solid #243a58;border-radius:20px}
-.sitenav a{flex:1;display:block;min-width:0;text-align:center;font:11px/1.5 system-ui,sans-serif;padding:6px 0;border-radius:14px;color:#eef4fb;text-decoration:none}
-.sitenav i{display:block!important;width:auto;height:auto;margin:0;font-style:normal;font-size:18px;line-height:1.5}.sitenav a[aria-current]{background:#5b8cfa;color:#fff}
+body:not(:has(#footbar)){padding-bottom:calc(92px + env(safe-area-inset-bottom))!important}
+.ji-icon{display:block;width:21px;height:21px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex-shrink:0}
+.ji-head{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:3px 0 16px;margin-bottom:16px;border-bottom:1px solid var(--line)}
+.ji-brand,.ji-cards{display:inline-flex;gap:9px;align-items:center;font-weight:700}
+.ji-brand{font:700 26px/1 Georgia,serif;letter-spacing:-1px}
+.ji-brand .ji-icon{color:white;background:#d45339;padding:6px;width:34px;height:34px;border-radius:10px 10px 3px 10px}
+.ji-cards{font-size:14px;padding:9px 14px;border-radius:12px;background:var(--card);border:1px solid var(--line)}
+.ji-cards[aria-current],.ji-cards:hover{color:var(--accent);border-color:currentColor}
+nav.sitenav{--nav-bg:#142436;--nav-ink:#dce8f3;--nav-on:#a5eddd;--nav-active:#24463f;position:fixed;z-index:9;left:50%;transform:translateX(-50%);bottom:max(8px,env(safe-area-inset-bottom));display:flex;flex-wrap:nowrap;gap:2px;width:min(660px,calc(100% - 16px));box-sizing:border-box;padding:5px;margin:0;background:var(--nav-bg);border:1px solid #88989e40;border-radius:19px;box-shadow:0 6px 30px #091b2926;overflow:visible}
+body.u .sitenav{--nav-bg:var(--card);--nav-ink:var(--muted);--nav-on:var(--accent);--nav-active:var(--tint)}
+nav.sitenav a{flex:1;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:4px;min-width:0;text-align:center;font:600 11px/1.3 system-ui,sans-serif;padding:7px 0;border-radius:14px;color:var(--nav-ink);text-decoration:none}
+nav.sitenav span[lang]{height:21px;font:700 18px/21px system-ui,sans-serif}
+nav.sitenav a:is([aria-current],:hover){color:var(--nav-on);background:var(--nav-active)}
+@media(max-width:365px){nav.sitenav a{font-size:9.5px}}
+@media(min-width:920px){
+  body.u:not(:has(#footbar)){padding-bottom:44px!important}
+  .ji-head{padding:0 0 17px;margin:5px 0 26px}
+  .ji-head nav.sitenav{position:static;transform:none;box-shadow:none;border:0;background:none;width:auto;padding:0;gap:6px}
+  .ji-head nav.sitenav a{font-size:14px;padding:12px;gap:7px;flex:auto;flex-direction:row;border-radius:12px}
+  .ji-head .sitenav .ji-icon{width:18px;height:18px}
+}

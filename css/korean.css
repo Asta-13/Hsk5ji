@@ -182,4 +182,42 @@ textarea{width:100%;font:inherit;color:inherit;padding:11px;border:1px solid var
 .ko-guide table{width:100%;border-collapse:collapse;margin:8px 0;font-size:14px}
 .ko-guide th,.ko-guide td{border:1px solid var(--line);padding:6px;text-align:left;vertical-align:middle;overflow-wrap:anywhere}
 .ko-guide td button.ko{font-size:16px;margin:0;padding:2px;text-align:left;border:0;background:none;box-shadow:none;word-break:keep-all}
-.topbar a.home{font-size:24px;line-height:40px;width:40px;text-align:center;text-decoration:none}
+.topbar a.home{font:700 19px/44px Georgia,serif;text-decoration:none}
+.ko-head .topbar{padding:3px 0 12px;border:0;border-bottom:1px solid var(--line);border-radius:0;background:none}
+.ko-head .lang{font-size:14px}
+.ko-head .hero{display:flex;flex-direction:column;justify-content:center;min-height:130px;background:#ffe1c2 url(seoul.svg) center/100% 100% no-repeat;color:#762f2b;border:0}
+.ko-head .hero p{color:inherit;font-weight:650}
+.ko-tools{display:flex;gap:6px;flex-wrap:wrap;margin:10px 0}
+.ko-tools a,.chips a{align-self:center;padding:9px 11px;text-decoration:none;font-size:14px;font-weight:700;border-radius:12px;background:var(--surface);border:1px solid var(--line)}
+#ko-main{overflow-wrap:anywhere}
+#ko-main .pairs button{padding:9px 6px;line-height:1.45}
+.ko-tabs button[aria-current]{background:var(--accent);color:var(--on)}
+@media(max-width:450px){
+ .topbar b{display:none}
+ .topbar .lang{margin-left:auto}
+ .lang a{padding:8px;font-size:13px}
+ .ko-head .hero{min-height:104px;padding:13px}
+ .ko-head h1{font-size:1.2rem}
+ .ko-head .hero p{font-size:.75rem}
+ .ko-tabs button{font-size:10px}
+ .ko-tabs button:last-child{font-size:9px}
+}
+@media(prefers-color-scheme:light){
+ :root{color-scheme:light;--bg:#f8f8f3;--surface:#fff;--fg:#162e30;--muted:#586562;--line:#dee5de;--accent:#9b382d;--on:#fff;--bad:#ab304a;--ok:#106356;--zh:#913623;--card:#fff}
+ body,.ko-tabs,.mock-bar{background:var(--bg)}
+ .ko-tabs{background:white;border-color:var(--line);box-shadow:0 6px 30px #091b2926}
+ .plan-card,.card,.beginner-start,.coach-intro{background:var(--card);box-shadow:0 3px 10px #162e300b;border-color:var(--line)}
+ .coach-item,.passage,.meaning-panel,.trace{background:#f7f6f1}
+ .node.current,button[aria-pressed=true],progress::-webkit-progress-value{background:var(--accent)}
+ .node{box-shadow:0 4px 0 #dee5de}
+ .plan-card{background:#feeada;color:#762f2b}
+ .stars{color:#ae590a}
+ .pairs .sel{color:var(--accent);background:#fde7d6}
+ .opts button[aria-pressed=true]:not(.bad,.good){color:var(--accent);background:#fde7d6}
+}
+@media(max-width:690px){
+ .path-levels{display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}
+ .path-levels button:first-child{grid-column:1/-1}
+ .path-levels button{padding:7px;font-size:14px}
+}
+@media(max-width:360px){.ko-tabs button:last-child{font-size:8px}}

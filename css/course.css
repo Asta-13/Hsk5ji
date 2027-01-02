@@ -12,14 +12,12 @@
 .course small,.course .cr-meta{font-size:.82rem;color:var(--muted);font-weight:600}
 .course .cr-meta{display:block;letter-spacing:.04em}
 .course .cr-panel{display:block;background:var(--card);border:1px solid var(--line);padding:16px;border-radius:19px;margin:10px 0}
-.course .cr-banner,.course .cr-korean{background:radial-gradient(ellipse at top right,#157569,transparent 78%),#102a3b;color:#fff;border-color:transparent}
-.course .cr-korean{background:radial-gradient(ellipse at top right,#425ba4,transparent 78%),#152743;--cr-main:#b9d8ff}
-.course :is(.cr-banner,.cr-korean) small{color:#d3e3ef;display:block}
-.course .cr-primary,.course .cr-back,.course .cr-shortcut{display:block;width:100%;padding:12px;text-align:center;font-weight:750;border-radius:14px;margin:10px 0}
+.course .cr-banner{background:radial-gradient(ellipse at top right,#157569,transparent 78%),#102a3b;color:#fff;border-color:transparent}
+.course .cr-banner small{color:#d3e3ef;display:block}
+.course .cr-primary,.course .cr-back{display:block;width:100%;padding:12px;text-align:center;font-weight:750;border-radius:14px;margin:10px 0}
 .course .cr-primary{background:var(--cr-main);color:#06271f;border-color:transparent}
 .course .cr-primary:disabled{opacity:.5}
 .course .cr-back{width:fit-content;text-align:left;padding:10px 0;border:none;background:transparent;font-size:.92rem}
-.course .cr-shortcut{font-size:.91rem;margin:0;padding:10px 0 2px}
 .course .cr-row{display:flex;align-items:center;gap:10px;padding:9px 0;border-top:1px solid var(--line)}
 .course .cr-row span:nth-child(2){flex:1}
 .course .cr-num{flex:none;font-size:.85rem;text-align:center;background:var(--bg);border-radius:50%;width:32px;line-height:32px}
@@ -48,17 +46,13 @@
 .course .cr-tiles button:disabled{opacity:.35}
 .course .cr-help{margin-top:10px}
 .course .cr-help summary{font-size:.9rem}
-.cr-home .cr-row{justify-content:space-between;padding:0;border:0}
-.cr-home .cr-row a{padding:10px 0;font-size:.86rem}
-.cr-home .cr-panel{padding:12px 18px}
-.cr-home h2{margin-top:2px}
 @media(max-width:400px){
   .course .cr-grid .cr-panel{padding:9px}
   .course .cr-grid .cr-audio{font-size:.78rem;padding:5px 2px}
   .course .cr-grid .cr-actions{gap:3px}
 }
 @media(prefers-color-scheme:light){
-  .u .course .cr-reading{color:#086047}
+  .course .cr-reading{color:#086047}
 }
 .cr-feedback,.course :focus-visible{scroll-margin-bottom:calc(108px + env(safe-area-inset-bottom))}
 .course .cr-recorder{border-top:1px solid var(--line);margin-top:14px;padding-top:10px}

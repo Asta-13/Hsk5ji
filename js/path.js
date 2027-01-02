@@ -57,7 +57,7 @@
   function map() {
     var chips = el('div', 'chips');
     [0, 1, 2, 3, 4, 5, 6].forEach(function (l) { var b = btn(l ? 'HSK' + l : 'Эхлэл', function () { location.hash = l ? 'hsk-' + l : 'course'; }); b.setAttribute('aria-pressed', l === level); chips.append(b); });
-    box.replaceChildren(el('h1', '', '🛤️ Хятад хэлний зам'), el('p', 'muted', 'Алхам бүр: үзэх → утга → сонсох → өгүүлбэр.'), chips);
+    box.replaceChildren(el('h1', '', 'Хятад хэлний зам'), el('p', 'muted', 'Алхам бүр: үзэх → утга → сонсох → өгүүлбэр.'), chips);
     if (!level) {
       Course.catalog(box, 'zh', lessons, state);
       box.append(btn('HSK 1 рүү орох →', function () { location.hash = 'hsk-1'; }, 'primary'));
@@ -65,6 +65,14 @@
     }
     var next = nextAfter(), done = units[level].filter(function (u, i) { return state.done[uid(level, i)]; }).length;
     var bar = el('progress'); bar.max = units[level].length; bar.value = done;
+    bar.setAttribute('aria-label', 'HSK ' + level + ' ахиц');
+    const tools = el('div', 'level-tools');
+    const vocab = el('a', 'link', 'Үгийн сан · ' + units[level].flat().length);
+    vocab.href = 'dict.html#hsk-' + level;
+    const cards = el('a', 'link', 'Шинэ үгийн карт');
+    cards.href = 'review.html#new-' + level;
+    tools.append(vocab, cards);
+    box.append(tools);
     box.append(el('p', 'muted', done + ' / ' + units[level].length + ' алхам'), bar);
     units[level].forEach(function (words, i) {
       var id = uid(level, i), score = state.done[id];
@@ -72,7 +80,7 @@
       var info = el('div'); info.append(el('b', '', (i + 1) + '-р алхам'), el('div', 'muted', words.slice(0, 4).map(function (w) { return w[0]; }).join(' · ') + ' …' + (score ? ' · ' + score + '%' : '')));
       b.append(el('span', 'dot', score ? '✓' : String(i + 1)), info); box.append(b);
     });
-    if (!HSK.account().signedIn) { var a = el('a', 'link', 'Нэвтэрвэл явц тань бүртгэлд хадгалагдана →'); a.href = 'index.html#me'; box.insertBefore(a, chips); }
+    if (!HSK.account().signedIn) { var a = el('a', 'link', 'Нэвтэрвэл явц тань бүртгэлд хадгалагдана →'); a.href = 'profile.html'; box.append(a); }
     var here = box.querySelector('.node.next');
     if (here && next && next.l === level && !/-1$/.test(next.id)) here.scrollIntoView({ block: 'center' });
   }

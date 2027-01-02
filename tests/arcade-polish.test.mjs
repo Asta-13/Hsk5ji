@@ -13,7 +13,7 @@ test('Mahjong renders suit, wind, dragon and flower faces and beginner guide',()
 
 test('Guandan has a first-game guide explaining teams and common combinations',()=>{
  const js=read('js/games/guandan-bot.js');
- for(const token of ['gd-beginner-guide','2 баг','单张','对子','顺子','炸弹','过牌','提示','data-guide','BEGINNER GUIDE'])assert.ok(js.includes(token),token);
+ for(const token of ['gd-beginner-guide','2 баг','单张','对子','顺子','炸弹','过牌','提示','data-guide','FX.showGuide'])assert.ok(js.includes(token),token);
 });
 
 test('Idiom chain uses a dedicated dataset of four-Hanzi idioms with pinyin and Mongolian meanings',()=>{
@@ -32,7 +32,7 @@ test('2048 cells animate smoothly and desktop layouts use larger balanced grids'
  assert.match(mini,/cubic-bezier\(\.2,\.8,\.2,1\)/);assert.match(mini,/merge-tiles/);assert.match(mini,/transition:transform \.12s/);assert.match(mini,/will-change:transform/);
  assert.match(mini,/@media\(min-width:1000px\)/);
  assert.match(board,/@media\(min-width:1100px\)/);
- assert.match(board,/mj-tile/);assert.match(board,/game-help-overlay/);assert.match(read('css/ludo.css'),/\.app\{max-width:430px/);
+ assert.match(board,/mj-tile/);assert.match(board,/game-help-card::backdrop/);assert.match(read('css/ludo.css'),/\.app\{max-width:430px/);
 });
 
 test('New idiom data is precached and cache version refreshed',()=>{

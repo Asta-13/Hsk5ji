@@ -5,8 +5,7 @@
   function load() { acc = HSK.account(); snap = acc.snap || {}; P = snap.P || {}; hidden = (snap.CFG && snap.CFG.hidden) || {}; }
   load();
   var SORTS = [['week', 'Долоо хоногийн үг'], ['xp', 'XP'], ['words', 'Нийт үг'], ['streak', 'Дараалсан өдөр']];
-  function iso(d) { return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0'); }
-  function day(back) { var d = new Date(); d.setHours(12, 0, 0, 0); d.setDate(d.getDate() - back); return iso(d); }
+  const day = back => HSKAccount.day(-back);
   function week(map, pick) { var n = 0; for (var i = 0; i < 7; i++) n += pick((map || {})[day(i)]) || 0; return n; }
   function streak(act) {
     var on = function (i) { var a = (act || {})[day(i)]; return !!a && (a.w > 0 || a.m > 0); };

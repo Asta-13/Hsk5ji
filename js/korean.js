@@ -100,9 +100,11 @@ function mergeProgress(a,b){
   a=a||{};b=b||{};
   var nw=(b.mod||0)>(a.mod||0)?b:a,old=nw===a?b:a,out=Object.assign({},old,nw);
   function keys(x,y){return Object.keys(Object.assign({},x,y))}
-  function by(f,pick){var x=a[f]||{},y=b[f]||{},r={};keys(x,y).forEach(function(k){r[k]=x[k]===undefined?y[k]:y[k]===undefined?x[k]:pick(x[k],y[k])});out[f]=r}
+  function by(f,pick){var x=a[f]||{},y=b[f]||{},r={};keys(x,y).forEach(function(k){r[k]=x[k]===undefined?y[k]:y[k]===undefined?x[k]:pick(x[k],y[k],k)});out[f]=r}
   var max=function(x,y){return Math.max(x,y)},latest=function(x,y){return (y.at||0)>(x.at||0)?y:x};
-  by('days',max);by('best',max);by('units',max);by('done',max);by('unstar',max);by('stars',latest);by('mis',latest);
+  by('days',max);
+  // Matching records are elapsed seconds. A shorter result is better.
+  by('best',function(x,y,key){return /^match[1-6]$/.test(key)?Math.min(x,y):max(x,y)});by('units',max);by('done',max);by('unstar',max);by('stars',latest);by('mis',latest);
   by('course',function(x,y){
     return Object.assign({},latest(x,y),{done:!!(x.done||y.done),best:Math.max(x.best||0,y.best||0)});
   });
@@ -206,7 +208,7 @@ function analyzeKoreanSentence(input){
   if(issues.length===0)add('good','Эхний шалгалт OK','Танигдсан түгээмэл бичлэгийн алдаа илэрсэнгүй. Энэ нь өгүүлбэрийн бүх дүрэм, утга 100% зөв гэсэн баталгаа биш.');
   return{normalized:text,issues:issues,count:Array.from(text).length};
 }
-if(typeof module!=='undefined'){module.exports={analyzeSentence:analyzeKoreanSentence,kindOf:function(k){return kindOf(k)},search:function(rows,k){return searchBank(rows,k)},conjugate:conjugate,streak:streak,dayKey:dayKey,read:read,compose:compose,planDay:planDay,phaseOf:phaseOf,PHASES:PHASES,FAST:FAST,estimate:estimate,noteAnswer:noteAnswer,merge:mergeProgress,split:split,L:L,V:V,T:T};}
+if(typeof module!=='undefined'){module.exports={distinct:distinct,practiceOptions:practiceOptions,levelRoute:levelRoute,analyzeSentence:analyzeKoreanSentence,kindOf:function(k){return kindOf(k)},search:function(rows,k){return searchBank(rows,k)},conjugate:conjugate,streak:streak,dayKey:dayKey,read:read,compose:compose,planDay:planDay,phaseOf:phaseOf,PHASES:PHASES,FAST:FAST,estimate:estimate,noteAnswer:noteAnswer,merge:mergeProgress,split:split,L:L,V:V,T:T};}
 if(typeof document==='undefined')return;
 
 var main=document.getElementById('ko-main'),DATA=null,STORE='hsk-ko-v1';
@@ -243,7 +245,22 @@ function row(ko,mn,extra,say){
 function allWords(lv){var out=[];if(lv>=3&&lv<=6&&BANK[lv])return BANK[lv].map(function(r){return[r[0],r[4],r[6],r[8]]});DATA.words.forEach(function(u){if(!lv||u.lv===lv)out=out.concat(u.w)});return out}
 function shuffle(a){a=a.slice();for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1)),t=a[i];a[i]=a[j];a[j]=t}return a}
 function chips(list,cur,fn){var d=el('div',{class:'chips'});list.forEach(function(x){d.appendChild(btn(x[1],function(){fn(x[0])},x[0]===cur))});return d}
-function lvChips(){return chips([[1,'TOPIK 1'],[2,'TOPIK 2']],st.lv,function(v){st.lv=v;st.unit='';deck=null;quiz=null;save();render()})}
+function lvChips(){
+  return lvRow(st.lv,6,function(v){go(st.tab+'-'+v)});
+}
+// The dictionary keeps every sense. A round needs one unambiguous tile per answer.
+function distinct(rows,columns){
+  const seen=columns.map(()=>new Set());
+  return rows.filter(row=>{
+    if(columns.some((col,i)=>!row[col]||seen[i].has(row[col])))return false;
+    columns.forEach((col,i)=>seen[i].add(row[col]));
+    return true;
+  });
+}
+function practiceOptions(pool,word){
+  const other=pool.filter(x=>x[0]!==word[0]&&x[1]!==word[1]&&(!word[2]||x[2]!==word[2]));
+  return shuffle(distinct(shuffle(other),[0,1]).slice(0,3).concat([word]));
+}
 function rdToggle(){return chips([[true,'Кирилл дуудлага харуулах']],st.rd,function(){st.rd=!st.rd;save();render()})}
 
 /* ---------- Анхан шат ---------- */
@@ -266,9 +283,7 @@ function tracer(letters){
   box.appendChild(pick);box.appendChild(cv);box.appendChild(btn('Арилгах',clear));clear();return box;
 }
 var beginnerLessons;
-function topikStart(){
-  st.stage=1;st.lv=1;save();go('path');
-}
+function topikStart(){go('topik-1')}
 function basic(){
   var intro=el('section',{class:'card beginner-start'},
     el('h2',{text:'Солонгос хэлийг тэгээс эхэлье'}),
@@ -421,16 +436,16 @@ function searchBank(rows,k){
 function studyBank(rows){
   var now=Date.now(),due=rows.filter(function(r){var s=st.srs[r[0]];return s&&s.due<=now}),fresh=shuffle(rows.filter(function(r){return!st.srs[r[0]]})).slice(0,10);
   var seen={},list=shuffle(due).slice(0,30).concat(fresh).filter(function(r){if(seen[r[0]])return false;seen[r[0]]=1;return true});
-  go('cards',function(){bankDeck={src:rows.map(entry),name:'TOPIK '+rows[0].lv};deck=list.map(entry)});
+  go('cards',function(){bankDeck={src:rows.map(entry),name:'TOPIK '+rows[0].lv};deck=list.map(entry);flipped=false});
 }
 function quizBank(rows){
   var pool=rows.map(entry);
-  go('play',function(){quiz={kind:'mean',items:shuffle(pool).slice(0,10),i:0,score:0,pool:pool,picked:null,exam:false,wrong:[],tag:'b'+rows[0].lv}});
+  go('play',function(){st.lv=rows[0].lv;mode='mean';quiz={kind:'mean',items:shuffle(pool).slice(0,10),i:0,score:0,pool:pool,picked:null,exam:false,wrong:[],tag:'b'+rows[0].lv}});
 }
 function words(){
-  main.appendChild(chips([[1,'TOPIK 1'],[2,'2'],[3,'3'],[4,'4'],[5,'5'],[6,'6'],['star','★'],['unit','Хичээлийн']],st.wlv,function(v){st.wlv=v;openW=null;shownN=50;save();render()}));
+  main.appendChild(chips([[1,'TOPIK 1'],[2,'2'],[3,'3'],[4,'4'],[5,'5'],[6,'6'],['star','★'],['unit','Хичээлийн']],st.wlv,function(v){if(location.hash==='#words-'+v){st.q='';openW=null;shownN=50;render()}else go('words-'+v)}));
   if(st.wlv==='unit'){unitWords();return}
-  var q=el('input',{type:'search',placeholder:'Бүх TOPIK-оос хайх: 학교 · сургууль · 学校 · xuexiao · ㅎㄱ','aria-label':'Үг хайх',autocomplete:'off'});q.value=st.q;main.appendChild(q);
+  var q=el('input',{type:'search',placeholder:'TOPIK 1–6 · 학교, сургууль, ㅎㄱ','aria-label':'Үг хайх',autocomplete:'off'});q.value=st.q;main.appendChild(q);
   var pos=el('select',{'aria-label':'Үгсийн аймаг'});
   [['','Бүх үгсийн аймаг'],['명사','Нэр үг (명사)'],['동사','Үйл үг (동사)'],['형용사','Тэмдэг нэр (형용사)'],['부사','Дайвар үг (부사)']].forEach(function(x){pos.appendChild(el('option',{value:x[0],text:x[1]}))});
   pos.value=wq.pos;pos.addEventListener('change',function(){wq.pos=pos.value;shownN=50;fill()});main.appendChild(el('div',{class:'filters'},pos,btn('漢 ханзтай',function(){wq.han=!wq.han;shownN=50;render()},wq.han)));
@@ -439,23 +454,23 @@ function words(){
   function paint(rows,searching){
     var f=rows.filter(function(r){return(!wq.pos||r[3]===wq.pos)&&(!wq.han||r[2])});
     tools.textContent='';list.textContent='';
-    var unique=f.filter(function(r,i,a){return a.findIndex(function(x){return x[0]===r[0]})===i});
+    var unique=distinct(f,[0]);
     var learned=unique.filter(function(r){return st.srs[r[0]]&&st.srs[r[0]].box>=3}).length;
     var due=unique.filter(function(r){return st.srs[r[0]]&&st.srs[r[0]].due<=Date.now()}).length;
-    var savedCount=unique.filter(function(r){return !!st.stars[findKey(r)]}).length;
+    var savedCount=f.filter(function(r){return !!st.stars[findKey(r)]}).length;
     tools.appendChild(el('div',{class:'stats word-stats'},
       el('div',{},el('b',{text:String(unique.length)}),el('span',{text:'Үг'})),
       el('div',{},el('b',{text:String(learned)}),el('span',{text:'Тогтоосон'})),
       el('div',{},el('b',{text:String(due)}),el('span',{text:'Давтах'}))));
-    if(!searching&&st.wlv!=='star'&&f.length)tools.appendChild(el('div',{class:'chips'},btn('🃏 10 шинэ үг цээжлэх',function(){studyBank(f)}),btn('🎯 10 асуулт',function(){quizBank(f)}),btn('★ Хадгалсан '+savedCount,function(){st.wlv='star';save();render()})));
-    list.appendChild(el('div',{class:'hint',text:f.length+(searching?' илэрц (TOPIK 1–6)':' үг')+(f.length?' · дарвал дэлгэрэнгүй':'' )}));
+    if(!searching&&st.wlv!=='star'&&f.length)tools.appendChild(el('div',{class:'chips'},btn('Карт давтах',function(){studyBank(unique)}),unique.length>=4?btn(Math.min(10,unique.length)+' асуулт',function(){quizBank(unique)}):null,btn('★ Хадгалсан '+savedCount,function(){go('words-star')}),el('a',{href:'#topik-'+st.wlv,text:'Хичээл рүү →'})));
+    list.appendChild(el('div',{class:'hint',text:f.length+(searching?' илэрц (TOPIK 1–6)':' утга')+(f.length?' · дарвал дэлгэрэнгүй':'' )}));
     if(!f.length)list.appendChild(el('p',{text:searching?'Олдсонгүй. Өөр бичлэгээр оролдоорой.':st.wlv==='star'?'Үг дээр дарж «☆ Хадгалах» гэвэл энд цугларна.':'Энэ шүүлтүүрт үг алга.'}));
     f.slice(0,shownN).forEach(function(r){list.appendChild(wordCard(r,function(){paint(rows,searching)}))});
     if(f.length>shownN)list.appendChild(btn('Цааш үзэх ('+(f.length-shownN)+')',function(){shownN+=50;paint(rows,searching)}));
   }
   function fill(){
     var k=st.q.trim().toLowerCase(),mine=++ticket;
-    var need=k?[1,2,3,4,5,6]:st.wlv==='star'?Object.keys(st.stars).map(function(x){return st.stars[x].lv}):[st.wlv];
+    var need=k?[1,2,3,4,5,6]:st.wlv==='star'?[...new Set(Object.keys(st.stars).map(function(x){return st.stars[x].lv}))]:[st.wlv];
     if(need.some(function(n){return!BANK[n]})){list.textContent='';list.appendChild(el('p',{class:'hint',text:'Үгийн санг ачаалж байна…'}))}
     Promise.all(need.map(loadLv)).then(function(){
       if(mine!==ticket||!list.isConnected)return;
@@ -471,8 +486,9 @@ function words(){
   fill();
 }
 function unitWords(){
-  main.appendChild(lvChips());main.appendChild(rdToggle());
-  var units=DATA.words.filter(function(u){return u.lv===st.lv});
+  const courseLevel=st.lv===2?2:1;
+  main.appendChild(lvRow(courseLevel,2,function(v){st.lv=v;st.unit='';save();render()}));main.appendChild(rdToggle());
+  var units=DATA.words.filter(function(u){return u.lv===courseLevel});
   main.appendChild(chips([['','Бүгд']].concat(units.map(function(u){return[u.t,u.t]})),st.unit,function(v){st.unit=v;render()}));
   var list=el('div',{class:'card'}),src=[];main.appendChild(list);
   units.filter(function(u){return!st.unit||u.t===st.unit}).forEach(function(u){src=src.concat(u.w)});
@@ -553,12 +569,12 @@ var deck=null,flipped=false,DAYS=[0,1,2,4,8,16,32];
 function cards(){
   main.appendChild(bankDeck?chips([['x','✕ '+bankDeck.name+' үгийн сан']],'x',function(){bankDeck=null;deck=null;render()}):lvChips());
   if(!deck){
-    var now=Date.now(),all=allWords(st.lv);
+    var now=Date.now(),all=distinct(allWords(st.lv),[0]);
     var due=all.filter(function(w){var s=st.srs[w[0]];return s&&s.due<=now});
     var fresh=all.filter(function(w){return!st.srs[w[0]]}).slice(0,10);
     deck=shuffle(due).concat(fresh);flipped=false;
   }
-  var src=bankDeck?bankDeck.src:allWords(st.lv),learned=src.filter(function(w){return st.srs[w[0]]&&st.srs[w[0]].box>=3}).length;
+  var src=bankDeck?bankDeck.src:distinct(allWords(st.lv),[0]),learned=src.filter(function(w){return st.srs[w[0]]&&st.srs[w[0]].box>=3}).length;
   main.appendChild(el('div',{class:'hint',text:'Үлдсэн: '+deck.length+' · Сайн тогтоосон: '+learned+' / '+src.length}));
   if(!deck.length){main.appendChild(el('div',{class:'card'},el('b',{text:'Өнөөдрийн карт дууслаа 🎉'}),el('div',{class:'chips'},btn(bankDeck?'Өөр багц сонгох':'Дараагийн 10 шинэ үг',function(){if(bankDeck)go('flash');else{deck=null;render()}}))));return}
   var w=deck[0],isG=!!(bankDeck&&bankDeck.gram),c=el('div',{class:'card'});
@@ -585,7 +601,7 @@ function cards(){
 var quiz=null,mode='mean';
 var MODES=[['mean','Утга таах'],['rev','Солонгосоор нь'],['listen','Сонсоод таах'],['type','Бичих'],['zh','中文 → 한국어']];
 function newQuiz(kind,count){
-  var pool=allWords(st.lv);
+  var pool=distinct(allWords(st.lv),kind==='zh'||kind==='mix'?[0,2]:[0]);
   quiz={kind:kind,items:shuffle(pool).slice(0,count),i:0,score:0,pool:pool,picked:null,exam:count>10,wrong:[]};
 }
 function question(){
@@ -602,9 +618,8 @@ function question(){
     if(quiz.picked===null)c.appendChild(el('div',{class:'chips'},btn('Шалгах',function(){var v=inp.value.trim();if(v)done(v===w[0],v)})));
   }else{
     if(!quiz.opts){
-      var seen={};seen[answer(w)]=1;
-      var other=shuffle(quiz.pool).filter(function(x){var a=answer(x);if(seen[a]||x[1]===w[1]||x[2]===w[2])return false;seen[a]=1;return true}).slice(0,3);
-      quiz.opts=shuffle(other.concat([w]));
+      quiz.opts=practiceOptions(quiz.pool,w);
+      if(quiz.opts.length<4&&BANK[st.lv])quiz.opts=practiceOptions(BANK[st.lv].map(entry),w);
     }
     var o=el('div',{class:'opts'});
     quiz.opts.forEach(function(x){
@@ -719,7 +734,7 @@ function grammarCard(g){
   return c;
 }
 function unit(){
-  if(!run){st.tab='path';return path()}
+  if(!run){go('path');return}
   var s=run.steps[run.i];
   if(!s){
     var pct=run.total?Math.round(run.right/run.total*100):100,stars=pct>=90?3:pct>=70?2:pct>=50?1:0;
@@ -739,7 +754,7 @@ function unit(){
     if(!S.spoke){S.spoke=1;speak(s.w[0])}
   }else if(s.k==='mean'||s.k==='listen'){
     var w=s.w;
-    if(!S.opts){var seen={};seen[w[1]]=1;S.opts=shuffle(shuffle(allWords(st.lv)).filter(function(x){if(x[0]===w[0]||seen[x[1]])return false;seen[x[1]]=1;return true}).slice(0,3).concat([w]));S.pick=null}
+    if(!S.opts){S.opts=practiceOptions(allWords(st.lv),w);S.pick=null}
     c.appendChild(el('div',{class:'hint',text:s.k==='mean'?'Утга нь юу вэ?':'Сонсоод утгыг сонго'}));
     if(s.k==='mean')c.appendChild(el('span',{class:'big',lang:'ko',text:w[0]}));
     else{c.appendChild(btn('🔊 Дахин сонсох',function(){speak(w[0])}));
@@ -773,22 +788,15 @@ function path(){
     el('div',{},el('b',{text:Math.min(today,goal)+'/'+goal}),el('span',{text:'өнөөдрийн зорилго'}))));
   var pc=btn('',function(){go('plan')});pc.className='plan-card';
   pc.appendChild(el('b',{text:'🎯 Анхан шатнаас TOPIK 6 хүртэл'}));pc.appendChild(el('small',{text:st.plan?'Өнөөдрийн даалгавраа харах →':'6 сарын хурдан эсвэл 18 сарын зам сонгох →'}));main.appendChild(pc);
-  main.appendChild(chips([[0,'한글 Үсэг'],[1,'TOPIK 1'],[2,'TOPIK 2'],[3,'TOPIK 3'],[4,'TOPIK 4'],[5,'TOPIK 5'],[6,'TOPIK 6']],st.stage,function(v){
-    if(v>=3&&!BANK[v]){
-      main.appendChild(el('p',{class:'hint',text:'TOPIK '+v+' үгийн санг ачаалж байна…'}));
-      loadLv(v).then(function(){st.stage=v;st.lv=v;save();render()}).catch(bankLoadError);
-      return;
-    }
-    st.stage=v;if(v)st.lv=v;save();render();
-  }));
+  const levels=chips([[0,'한글 Үсэг'],[1,'TOPIK 1'],[2,'TOPIK 2'],[3,'TOPIK 3'],[4,'TOPIK 4'],[5,'TOPIK 5'],[6,'TOPIK 6']],st.stage,function(v){go(v?'topik-'+v:'course')});
+  levels.classList.add('path-levels');
+  main.appendChild(levels);
   if(!st.stage){basic();return}
-  if(st.stage>=3&&!BANK[st.stage]){
-    main.appendChild(el('div',{class:'card'},el('p',{text:'TOPIK '+st.stage+' үгийн санг ачаалж байна…'})));
-    loadLv(st.stage).then(function(){if(st.tab==='path')render()}).catch(bankLoadError);
-    return;
-  }
   st.lv=st.stage;
   if(hangulDone()<DATA.basics.length)main.appendChild(el('div',{class:'hint',text:'Үсэг уншиж чаддаггүй бол эхлээд «한글 Үсэг» хэсгийг дуусга.'}));
+  main.appendChild(el('div',{class:'ko-tools'},
+    el('a',{href:'#words-'+st.lv,text:'Үгийн сан'}),el('a',{href:'#play-'+st.lv,text:'Сорил'}),
+    el('a',{href:'#match-'+st.lv,text:'Хос тааруулах'})));
   var us=units(st.lv),cur=-1,done=0,i;
   for(i=0;i<us.length;i++){if(st.units[us[i].id])done++;else if(cur<0)cur=i}
   main.appendChild(el('div',{class:'card'},el('b',{text:'TOPIK '+st.lv+' зам: '+done+' / '+us.length+' нэгж'}),el('progress',{max:us.length,value:done})));
@@ -851,25 +859,26 @@ function conj(){
 var match=null;
 function matching(){
   main.appendChild(lvChips());
-  if(!match){var seen={},ws=shuffle(allWords(st.lv)).filter(function(w){if(seen[w[1]])return false;seen[w[1]]=1;return true}).slice(0,6);
+  if(!match){var ws=distinct(shuffle(allWords(st.lv)),[0,1]).slice(0,6);
     match={tiles:shuffle(ws.map(function(w){return{w:w,ko:true}}).concat(ws.map(function(w){return{w:w,ko:false}}))),sel:null,got:{},miss:0,bad:[],t0:Date.now(),end:0}}
-  var m=match,left=6-Object.keys(m.got).length;
+  var m=match,left=m.tiles.length/2-Object.keys(m.got).length;
   if(!left){
-    var sec=Math.round((m.end-m.t0)/1000),k='match'+st.lv;
+    var sec=Math.max(1,Math.round((m.end-m.t0)/1000)),k='match'+st.lv;
     if(!m.saved){m.saved=true;if(!st.best[k]||sec<st.best[k])st.best[k]=sec;addXp(10);setTimeout(confetti,50)}
     main.appendChild(el('div',{class:'card finish'},el('h2',{text:sec+' секунд!'}),el('p',{text:'Алдаа: '+m.miss+' · Шилдэг: '+st.best[k]+' сек'}),btn('Дахин тоглох',function(){match=null;render()})));return;
   }
-  main.appendChild(el('p',{class:'hint',text:'Солонгос үгийг утгатай нь хослуул. Үлдсэн: '+left}));
+  main.appendChild(el('p',{class:'hint',text:'Солонгос үгийг утгатай нь хослуул. Үлдсэн '+left+' · Алдаа '+m.miss}));
   var g=el('div',{class:'pairs'});
   m.tiles.forEach(function(t,i){
     var b=btn(t.ko?t.w[0]:t.w[1],function(){
       if(m.got[t.w[0]])return;m.bad=[];
       if(m.sel===null||m.tiles[m.sel].ko===t.ko){m.sel=i;if(t.ko)speak(t.w[0])}
-      else if(m.tiles[m.sel].w===t.w){m.got[t.w[0]]=1;m.sel=null;beep(true);speak(t.w[0]);if(Object.keys(m.got).length===6)m.end=Date.now()}
+      else if(m.tiles[m.sel].w===t.w){m.got[t.w[0]]=1;m.sel=null;beep(true);speak(t.w[0]);if(Object.keys(m.got).length===m.tiles.length/2)m.end=Date.now()}
       else{m.bad=[i,m.sel];m.sel=null;m.miss++;beep(false)}
       render();
     });
-    if(m.got[t.w[0]])b.className='gone';else if(m.sel===i)b.className='sel';else if(m.bad.indexOf(i)>-1)b.className='bad';
+    b.setAttribute('aria-pressed',String(m.sel===i));
+    if(m.got[t.w[0]]){b.className='gone';b.disabled=true}else if(m.sel===i)b.className='sel';else if(m.bad.indexOf(i)>-1)b.className='bad';
     g.appendChild(b);
   });
   main.appendChild(g);
@@ -1011,10 +1020,10 @@ function cloze(){
 function bankLoadError(){var t=el('div',{class:'toast',role:'status',text:'Үгийн сан ачаалж чадсангүй. Интернэтээ шалгана уу.'});document.body.appendChild(t);setTimeout(function(){t.remove()},2500)}
 function openDeck(list,name){
   if(!list.length){var t=el('div',{class:'toast',role:'status',text:'Одоогоор карт алга 🎉'});document.body.appendChild(t);setTimeout(function(){t.remove()},1800);return}
-  go('cards',function(){bankDeck={src:list.map(entry),name:name};deck=list.map(entry)});
+  go('cards',function(){bankDeck={src:list.map(entry),name:name};deck=list.map(entry);flipped=false});
 }
 function newWords(lv){
-  loadLv(lv).then(function(rows){openDeck(rows.filter(function(r){return!st.srs[r[0]]}).slice(0,perDay()),'TOPIK '+lv+' шинэ үг')}).catch(bankLoadError);
+  loadLv(lv).then(function(rows){openDeck(distinct(rows,[0]).filter(function(r){return!st.srs[r[0]]}).slice(0,perDay()),'TOPIK '+lv+' шинэ үг')}).catch(bankLoadError);
 }
 function reviewDue(maxLv){
   var lvs=[];for(var i=1;i<=maxLv;i++)lvs.push(i);
@@ -1271,7 +1280,9 @@ function doSync(first){
     sync.applying=true;store();sync.applying=false;
     return sync.sb.from('ko_progress').upsert({uid:sync.uid,data:snapshot(),updated_at:new Date().toISOString()}).then(function(w){if(w.error)throw w.error});
   }).then(function(){sync.state='ok'},function(){sync.state='err'}).then(function(){
-    sync.busy=false;if(DATA&&((first&&st.tab!=='lesson')||st.tab==='practice'))render();
+    sync.busy=false;
+    if(first&&levelRoute(location.hash.slice(1))?.level)selectView();
+    if(DATA&&((first&&st.tab!=='lesson')||st.tab==='practice'))render();
     if(sync.again){sync.again=false;queueSync()}
   });
 }
@@ -1299,7 +1310,18 @@ function render(){
   document.body.classList.toggle('in-unit',st.tab==='unit');document.querySelector('.hero').hidden=st.tab!=='path';
   if(st.tab==='cards')main.appendChild(btn('← Карт',function(){go('flash')}));
   if(PARENT[st.tab]==='practice')main.appendChild(btn('← Дасгал',function(){go('practice')}));
-  VIEWS[st.tab]();
+  // A fresh link or reload can arrive before the advanced bank is in memory.
+  const lv=st.tab==='path'?st.stage:st.lv, tab=st.tab;
+  const needsBank=['path','match','play','exam','cards'].includes(tab)&&lv>=3&&lv<=6&&!BANK[lv]&&!bankDeck;
+  if(needsBank){
+    const loading=el('div',{class:'card',text:'TOPIK '+lv+' үгийн санг ачаалж байна…'});
+    main.append(loading);
+    loadLv(lv).then(()=>{
+      if(loading.isConnected){shown='';render()}
+    }).catch(()=>{
+      if(loading.isConnected)loading.replaceChildren(el('p',{text:'Үгийн сан ачаалагдсангүй.'}),btn('Дахин оролдох',render));
+    });
+  }else VIEWS[st.tab]();
   main.classList.remove('enter');if(entering){void main.offsetWidth;main.classList.add('enter')}
   window.scrollTo(0,entering?0:y);
 }
@@ -1310,11 +1332,38 @@ function go(tab,then){
   quiz=null;deck=null;game=null;match=null;bankDeck=null;
   route();
 }
+function levelRoute(h){
+  const parts=/^(topik|words|cards|play|exam|match)-([1-6])$/.exec(h);
+  if(parts)return {view:parts[1]==='topik'?'path':parts[1],level:Number(parts[2])};
+  if(h==='topik')return {view:'path',level:1};
+  if(h==='words-star'||h==='words-unit')return {view:'words',level:h.slice(6)};
+  if(h.startsWith('lookup/')){
+    try{return {view:'words',query:decodeURIComponent(h.slice(7))}}
+    catch{return {view:'words',query:''}}
+  }
+  return null;
+}
+function selectView(){
+  const h=location.hash.slice(1),target=levelRoute(h);
+  st.tab=target?target.view:viewName(h);
+  if(st.tab==='unit'&&!run){
+    st.tab='path';
+    history.replaceState(null,'','#path');
+  }
+  if(!target)return;
+  if(st.tab==='words'){
+    st.wlv=target.level||st.lv;
+    st.q=target.query||'';st.unit='';openW=null;shownN=50;wq={pos:'',han:false};
+  }else{
+    st.lv=target.level;
+    if(st.tab==='path')st.stage=target.level;
+  }
+}
 function route(){
-  var h=location.hash.slice(1);
-  if(h==='topik'){st.stage=1;st.lv=1}
-  st.tab=viewName(h);
-  if(st.tab!=='unit')save();if(after){after();after=null}if(DATA)render();
+  selectView();
+  if(after){const apply=after;after=null;apply()}
+  if(st.tab!=='unit')save();
+  if(DATA)render();
 }
 function viewName(h){
   if(/^lesson-[1-9]\d*$/.test(h))return 'lesson';
@@ -1322,8 +1371,8 @@ function viewName(h){
 }
 window.addEventListener('hashchange',function(){if(window.speechSynthesis)speechSynthesis.cancel();stopRec();mrun=null;quiz=null;deck=null;game=null;match=null;bankDeck=null;route()});
 document.querySelectorAll('.ko-tabs button').forEach(function(b){b.addEventListener('click',function(){run=null;go(b.dataset.tab)})});
-st.tab=location.hash==='#unit'?'path':viewName(location.hash.slice(1));
-if(location.hash==='#topik'){st.stage=1;st.lv=1;save()}
+selectView();
+if(levelRoute(location.hash.slice(1))?.level)save();
 function voiceCheck(){var vs=window.speechSynthesis?speechSynthesis.getVoices():[];document.getElementById('ko-voice').hidden=!window.speechSynthesis?false:!vs.length||vs.some(function(v){return /^ko/i.test(v.lang)})}
 if(window.speechSynthesis)speechSynthesis.onvoiceschanged=voiceCheck;voiceCheck();
 function getJson(u){return fetch(u).then(function(r){if(!r.ok)throw new Error(r.status);return r.json()})}
