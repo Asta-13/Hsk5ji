@@ -30,7 +30,7 @@ window.HSK = (function () {
         list.forEach(function (w, i) { w[4] = Math.floor(i / SIZE); if (!map[w[0]]) { map[w[0]] = w; all.push(w); } });
       }
       return { units: units, all: all, map: map, ex: d[2] };
-    }));
+    }).catch(function (e) { cache = null; throw e; }));
   }
   function slow() { try { return localStorage.getItem('hsk-rate') === 'slow'; } catch (e) { return false; } }
   function say(t) { if (!window.speechSynthesis) return; speechSynthesis.cancel(); var u = new SpeechSynthesisUtterance(t); u.lang = 'zh-CN'; u.rate = slow() ? 0.55 : 0.85; speechSynthesis.speak(u); }

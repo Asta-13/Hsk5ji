@@ -1,15 +1,8 @@
 /* Хятад хэлний алхамчилсан зам: үзэх → утга → сонсох → өгүүлбэр */
 (function () {
-  var box = document.getElementById('pt'), units = {}, ex = {}, level = 1, openGuide = -1;
-  var GUIDE = [
-    ['🔤 Пиньинь гэж юу вэ', ['Пиньинь бол хятад ханзны дуудлагыг латин үсгээр тэмдэглэсэн бичиг. Үе бүр эхлэл (b, p, m, f…) ба төгсгөл (a, o, e, ai, ang…) хоёроос бүтнэ.', 'Анхаарах авиа: q = «ч» (зөөлөн), x = «ш» (зөөлөн), zh = «ж» (хэл эргүүлж), c = «ц», z = «з/дз».']],
-    ['🎵 4 өргөлт', ['mā 妈 (ээж) — өндөр тэгш. má 麻 — доороос дээш. mǎ 马 (морь) — доошлоод өгсөнө. mà 骂 (загнах) — огцом доошилно. ma 吗 — өргөлтгүй, асуулт.', 'Өргөлт өөр бол үгийн утга өөр. Шинэ үгээ үргэлж өргөлттэй нь цээжил.']],
-    ['🏗️ Өгүүлбэрийн бүтэц', ['Хятад: хэн → хийх → юуг. 我喝茶。(Би уух цай = Би цай ууна.) Үйл үг монголоос өөрөөр тусагдахууны өмнө орно.', 'Цаг, газар үйл үгийн өмнө: 我明天在家学习。(Би маргааш гэртээ хичээллэнэ.)', 'Асуулт: төгсгөлд 吗 нэмнэ. 你好吗？ Үгүйсгэл: 不 эсвэл 没.']],
-    ['✍️ Ханз бичих дараалал', ['Дээрээс доош, зүүнээс баруун, хэвтээг босооноос түрүүлж, гадна талыг дотор талаас түрүүлж бичнэ.']]
-  ];
+  var box = document.getElementById('pt'), units = {}, ex = {}, level = 0, lessons, routeId = 0;
   var state = { done: {} };
-  try { state = JSON.parse(localStorage.getItem('hsk5ji_path')) || state; } catch (e) {}
-  state.done = state.done || {};
+  reload();
   var say = HSK.say, el = HSK.el, btn = HSK.btn;
   function shuffle(a) { a = a.slice(); for (var i = a.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)), t = a[i]; a[i] = a[j]; a[j] = t; } return a; }
   function uid(l, i) { return 'u' + l + '-' + (i + 1); }
@@ -27,24 +20,47 @@
   function save() {
     state.legacy = HSK.legacy(); state.v = 2;
     state.next = nextAfter(); state.total = Object.keys(units).reduce(function (n, l) { return n + units[l].length; }, 0);
-    try { localStorage.setItem('hsk5ji_path', JSON.stringify(state)); } catch (e) {}
+    try { localStorage.setItem('hsk5ji_path', JSON.stringify(state)); } catch (e) { warning(); }
     if (window.HSKSync) window.HSKSync.queue();
   }
   function reload() {
-    try { state = JSON.parse(localStorage.getItem('hsk5ji_path')) || state; } catch (e) {}
+    try { state = JSON.parse(localStorage.getItem('hsk5ji_path')) || { done: {} }; } catch (e) {}
     state.done = state.done || {};
+  }
+  function study(id) {
+    if (!lessons[id - 1]) { level = 0; return map(); }
+    box.replaceChildren();
+    Course.lesson(box, {
+      lang: 'zh', id: id, list: lessons, state: state,
+      write: function (ch) { HSKDetail.open([ch]); },
+      save: function (number, result) {
+        var latest = state;
+        try { latest = JSON.parse(localStorage.getItem('hsk5ji_path')) || state; } catch (e) {}
+        result.title = lessons[number - 1].t;
+        latest.course = Object.assign({}, latest.course, { [number]: result });
+        state.course = latest.course;
+        try { localStorage.setItem('hsk5ji_path', JSON.stringify(latest)); }
+        catch (e) { warning(); }
+        if (window.HSKSync) window.HSKSync.queue();
+      },
+      graduate: function () {
+        return btn('HSK 1 эхлэх →', function () { location.hash = 'hsk-1'; }, 'cr-primary');
+      }
+    });
+  }
+  function warning() {
+    if (!document.getElementById('path-warning')) {
+      var n = el('p', 'card', 'Энэ төхөөрөмж дээр ахиц хадгалагдсангүй. Хөтчийн хадгалах зайг шалгаарай.');
+      n.id = 'path-warning'; box.before(n);
+    }
   }
   function map() {
     var chips = el('div', 'chips');
-    [0, 1, 2, 3, 4, 5, 6].forEach(function (l) { var b = btn(l ? 'HSK' + l : 'Эхлэл', function () { level = l; map(); }); b.setAttribute('aria-pressed', l === level); chips.append(b); });
+    [0, 1, 2, 3, 4, 5, 6].forEach(function (l) { var b = btn(l ? 'HSK' + l : 'Эхлэл', function () { location.hash = l ? 'hsk-' + l : 'course'; }); b.setAttribute('aria-pressed', l === level); chips.append(b); });
     box.replaceChildren(el('h1', '', '🛤️ Хятад хэлний зам'), el('p', 'muted', 'Алхам бүр: үзэх → утга → сонсох → өгүүлбэр.'), chips);
     if (!level) {
-      GUIDE.forEach(function (g, i) {
-        var card = el('div', 'card'), head = btn(g[0], function () { openGuide = openGuide === i ? -1 : i; map(); });
-        card.append(head); if (openGuide === i) g[1].forEach(function (p) { card.append(el('p', '', p)); });
-        box.append(card);
-      });
-      box.append(btn('HSK1 эхлэх →', function () { level = 1; map(); }, 'primary'));
+      Course.catalog(box, 'zh', lessons, state);
+      box.append(btn('HSK 1 рүү орох →', function () { location.hash = 'hsk-1'; }, 'primary'));
       return;
     }
     var next = nextAfter(), done = units[level].filter(function (u, i) { return state.done[uid(level, i)]; }).length;
@@ -64,7 +80,7 @@
   function unit(l, i) {
     var words = units[l][i], right = 0, asked = 0;
     state.cur = { id: uid(l, i), at: Date.now() }; save();
-    function head(step, name) { var p = el('progress'); p.max = 4; p.value = step; box.replaceChildren(btn('← Зам', function () { location.hash = ''; }), el('h2', '', title(l, i) + ' · ' + name), p); window.scrollTo(0, 0); }
+    function head(step, name) { var p = el('progress'); p.max = 4; p.value = step; box.replaceChildren(btn('← Зам', function () { location.hash = 'hsk-' + level; }), el('h2', '', title(l, i) + ' · ' + name), p); window.scrollTo(0, 0); }
     function look() {
       head(1, 'Шинэ үг');
       words.forEach(function (w) {
@@ -88,14 +104,32 @@
         var q = list[k], answered = false;
         head(2 + r, rounds[r].name);
         var big = el('div', r === 2 ? 'zh' : 'big', q.show); box.append(big);
-        if (q.listen) { big.addEventListener('click', function () { say(q.listen); }); say(q.listen); box.append(el('p', 'muted', '🔊 дээр дарж дахин сонс')); }
+        if (q.listen) {
+          big.replaceWith(btn('▶ Дахин сонсох', function () { say(q.listen); }));
+          say(q.listen);
+          var hint = btn('Дуу гарахгүй бол бичгээр харах', function () {
+            hint.replaceWith(el('p', 'muted', q.word[1] + ' · ' + q.word[2]));
+          });
+          box.append(hint);
+        }
         if (q.sub) box.append(el('p', 'muted', q.sub));
-        var others = shuffle(words.filter(function (w) { return w[q.pool] !== q.answer; })).slice(0, 3).map(function (w) { return w[q.pool]; });
+        var others = [];
+        function addOptions(pool) {
+          shuffle(pool).some(function (w) {
+            var value = w[q.pool];
+            if (value && value !== q.answer && others.indexOf(value) < 0 &&
+              (!q.listen || w[1] !== q.word[1])) others.push(value);
+            return others.length === 3;
+          });
+        }
+        addOptions(words);
+        if (others.length < 3) addOptions(units[l].flat());
         shuffle(others.concat(q.answer)).forEach(function (o) {
           var b = btn(o, function () {
             if (answered) return; answered = true; asked++;
             var ok = o === q.answer; b.classList.add(ok ? 'ok' : 'no'); if (ok) right++; else HSK.grade(q.word[0], false);
             box.querySelectorAll('.opt').forEach(function (x) { if (x.textContent === q.answer) x.classList.add('ok'); });
+            box.append(el('p', '', q.word[0] + ' · ' + q.word[1] + ' · ' + q.word[2]));
             box.append(btn('Дараах →', function () { k++; ask(); }, 'primary'));
           }, 'opt');
           box.append(b);
@@ -113,17 +147,42 @@
     look();
   }
 
-  function route() {
-    var m = /^#u([1-6])-(\d+)$/.exec(location.hash);
-    if (m && units[m[1]][m[2] - 1]) { level = +m[1]; unit(level, m[2] - 1); } else map();
+  // The introductory course works independently of the much larger HSK datasets.
+  var order = String(HSK.legacy());
+  async function route() {
+    HSKDetail.close();
+    var token = ++routeId, h = location.hash;
+    var m = /^#u([1-6])-(\d+)$/.exec(h), step = /^#hsk-([1-6])$/.exec(h), lesson = /^#lesson-(\d+)$/.exec(h);
+    if (!h) level = Number((state.next || state.cur || {}).id?.charAt(1)) || 0;
+    else level = m ? +m[1] : step ? +step[1] : 0;
+    box.textContent = 'Ачаалж байна…';
+    window.scrollTo(0, 0);
+    try {
+      if (!level) {
+        if (!lessons) {
+          var d = await Promise.all([Course.data('course-lessons'), Course.data('course-practice')]);
+          lessons = Course.lessons('zh', d[0], d[1]);
+        }
+        if (token !== routeId) return;
+        return lesson ? study(+lesson[1]) : map();
+      }
+      var hsk = await HSK.load();
+      if (token !== routeId) return;
+      units = hsk.units; ex = hsk.ex;
+      if (m && units[level][m[2] - 1]) unit(level, m[2] - 1);
+      else map();
+    } catch (e) {
+      if (token !== routeId) return;
+      box.replaceChildren(el('p', '', 'Хичээл ачаалагдсангүй. Холболтоо шалгаарай.'), btn('Дахин оролдох', route));
+    }
   }
-  HSK.load().then(function (d) {
-    units = d.units; ex = d.ex;
-    var order = String(HSK.legacy());
-    function pickLevel() { var n = nextAfter(); if (n) level = state.cur || Object.keys(state.done).length ? n.l : 0; }
-    pickLevel();
-    window.addEventListener('hashchange', route);
-    window.addEventListener('hsk-synced', function () { if (String(HSK.legacy()) !== order) return location.reload(); reload(); if (!/^#u/.test(location.hash)) { pickLevel(); map(); } });
-    route();
-  }).catch(function () { box.textContent = 'Өгөгдөл ачаалж чадсангүй. Интернетээ шалгаад дахин нээнэ үү.'; });
+  window.addEventListener('hashchange', function () { window.speechSynthesis?.cancel(); route(); });
+  window.addEventListener('hsk-synced', function () {
+    if (String(HSK.legacy()) !== order) return location.reload();
+    var active = state;
+    reload();
+    if (/^#lesson-/.test(location.hash)) { Object.assign(active, state); state = active; }
+    if (!/^#(u\d|lesson-)/.test(location.hash)) route();
+  });
+  route();
 })();
