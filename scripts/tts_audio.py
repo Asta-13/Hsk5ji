@@ -36,6 +36,11 @@ def chinese():
         if level <= '3':
             out += [examples[h][0] for h in heads if h in examples]
     out += [w[0] for w in load('book-words.json')['w']]
+    extra = [w[0] for w in load('book-words.json')['w']]
+    extra += [x['word'] for x in load('hsk4-official-vocab.json')]
+    extra += [x['word'] for x in load('hsk5-official-vocab-batch1.json')['entries']]
+    graded = {r.split('|')[0] for r in words['6'].split(',')}
+    out += [examples[h][0] for h in extra if h in examples and h not in graded]
     out += [r.split('|')[3] for r in load('grammar.json').split('\n') if r.count('|') >= 3]
     out += [z for o in load('hsk4-5-official-grammar.json')['items'] for z in o.get('examples', [])]
     for lesson in load('course-lessons.json'):
