@@ -1,6 +1,70 @@
 {
   "items": [
     {
+      "id": "workflow-2027-01-03-words5-0150",
+      "kind": "video",
+      "level": 5,
+      "title": "📚 Өнөөдрийн хэрэгтэй үгс · HSK 5 · 150/200",
+      "titleZh": "汉字老师 · HSK 视频课",
+      "srcType": "file",
+      "src": "https://raw.githubusercontent.com/Asta-13/Hsk5ji/reels/days/2027-01-03/words5-0150.mp4",
+      "lines": [
+        {
+          "zh": "执行",
+          "mn": "биелүүлэх",
+          "pinyin": "zhí xíng"
+        },
+        {
+          "zh": "值班",
+          "mn": "жижүүр хийх, жижүүрлэх",
+          "pinyin": "zhí bān"
+        },
+        {
+          "zh": "指示",
+          "mn": "зааж өгөх, заавар",
+          "pinyin": "zhǐ shì"
+        },
+        {
+          "zh": "治理",
+          "mn": "удирдах, засаж сайжруулах",
+          "pinyin": "zhì lǐ"
+        },
+        {
+          "zh": "主导",
+          "mn": "тэргүүлэх, гол нөлөөтэй",
+          "pinyin": "zhǔ dǎo"
+        },
+        {
+          "zh": "祝贺",
+          "mn": "баяр хүргэх",
+          "pinyin": "zhù hè"
+        },
+        {
+          "zh": "转化",
+          "mn": "хувирах, шилжих",
+          "pinyin": "zhuǎn huà"
+        },
+        {
+          "zh": "转换",
+          "mn": "солих, хөрвүүлэх",
+          "pinyin": "zhuǎn huàn"
+        },
+        {
+          "zh": "转让",
+          "mn": "шилжүүлэх, шилжүүлэн өгөх",
+          "pinyin": "zhuǎn ràng"
+        },
+        {
+          "zh": "转向",
+          "mn": "чиглэл өөрчлөх",
+          "pinyin": "zhuǎn xiàng"
+        }
+      ],
+      "auto": false,
+      "workflow": true,
+      "createdAt": "2027-01-03"
+    },
+    {
       "id": "workflow-2027-01-03-words5-0149",
       "kind": "video",
       "level": 5,
@@ -744,5 +808,5 @@
       "createdAt": "2027-01-01"
     }
   ],
-  "updated_at": "2027-01-02T16:31:47.801867+00:00"
+  "updated_at": "2027-01-02T19:55:31.902671+00:00"
 }
