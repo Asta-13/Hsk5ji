@@ -1,6 +1,70 @@
 {
   "items": [
     {
+      "id": "workflow-2027-01-02-words5-0147",
+      "kind": "video",
+      "level": 5,
+      "title": "📚 Өнөөдрийн хэрэгтэй үгс · HSK 5 · 147/200",
+      "titleZh": "汉字老师 · HSK 视频课",
+      "srcType": "file",
+      "src": "https://raw.githubusercontent.com/Asta-13/Hsk5ji/reels/days/2027-01-02/words5-0147.mp4",
+      "lines": [
+        {
+          "zh": "外界",
+          "mn": "гадаад ертөнц, гаднах орчин",
+          "pinyin": "wài jiè"
+        },
+        {
+          "zh": "完了",
+          "mn": "дууслаа; баларлаа",
+          "pinyin": "wán le"
+        },
+        {
+          "zh": "违法",
+          "mn": "хууль зөрчих",
+          "pinyin": "wéi fǎ"
+        },
+        {
+          "zh": "违规",
+          "mn": "дүрэм зөрчих",
+          "pinyin": "wéi guī"
+        },
+        {
+          "zh": "相应",
+          "mn": "тохирох, харгалзах",
+          "pinyin": "xiāng yìng"
+        },
+        {
+          "zh": "享受",
+          "mn": "таашаал авах",
+          "pinyin": "xiǎng shòu"
+        },
+        {
+          "zh": "心疼",
+          "mn": "өрөвдөж шаналах, харамлах",
+          "pinyin": "xīn téng"
+        },
+        {
+          "zh": "信念",
+          "mn": "итгэл үнэмшил",
+          "pinyin": "xìn niàn"
+        },
+        {
+          "zh": "修复",
+          "mn": "сэргээн засах, засварлах",
+          "pinyin": "xiū fù"
+        },
+        {
+          "zh": "修建",
+          "mn": "барих, барьж байгуулах",
+          "pinyin": "xiū jiàn"
+        }
+      ],
+      "auto": false,
+      "workflow": true,
+      "createdAt": "2027-01-02"
+    },
+    {
       "id": "workflow-2027-01-02-words5-0146",
       "kind": "video",
       "level": 5,
@@ -872,5 +936,5 @@
       "createdAt": "2026-12-31"
     }
   ],
-  "updated_at": "2027-01-01T23:55:39.367248+00:00"
+  "updated_at": "2027-01-02T03:30:52.946829+00:00"
 }
