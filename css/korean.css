@@ -215,3 +215,9 @@ textarea{width:100%;font:inherit;color:inherit;padding:11px;border:1px solid var
  .pairs .sel{color:var(--accent);background:#fde7d6}
  .opts button[aria-pressed=true]:not(.bad,.good){color:var(--accent);background:#fde7d6}
 }
+@media(max-width:690px){
+ .path-levels{display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}
+ .path-levels button:first-child{grid-column:1/-1}
+ .path-levels button{padding:7px;font-size:14px}
+}
+@media(max-width:360px){.ko-tabs button:last-child{font-size:8px}}

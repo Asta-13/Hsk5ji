@@ -33,13 +33,13 @@ window.HSKSearch = (function () {
         if (w[0] === q || py === k) exact.push(w);
         else if (some.length < 40 && (w[0].indexOf(q) >= 0 || (k.length > 1 && /^[a-z]+$/.test(k) && py.indexOf(k) === 0) || (/[а-яөү]/i.test(q) && q.length > 1 && w[2].toLowerCase().indexOf(q.toLowerCase()) >= 0))) some.push(w);
       });
-      var words = exact.concat(some).slice(0, 30);
+      var words = exact.concat(some).slice(0, 30), cards = HSK.cards();
       if (words.length) box.append(el('h2', '', 'Үг'));
       words.forEach(function (w) {
         var c = el('div', 'card'), t = el('div'), e = db.ex[w[0]], a = el('a', 'link', 'HSK' + w[3] + ' · ' + (w[4] + 1) + '-р алхам →');
         a.href = 'path.html#u' + w[3] + '-' + (w[4] + 1);
         t.append(el('span', 'zh', w[0]), el('div', 'muted', w[1]), el('div', '', w[2])); if (e) t.append(el('div', 'muted', e[0] + ' — ' + e[1]));
-        var acts = el('div', 'row'), add = btn(HSK.cards()[w[0]] ? '✓ Картанд бий' : '＋ Карт', function () { if (!HSK.cards()[w[0]]) HSK.grade(w[0], false); add.textContent = '✓ Картанд бий'; });
+        var acts = el('div', 'row'), add = HSK.addCard(w[0], cards);
         acts.append(btn('🔊', function () { HSK.say(w[0]); }), add, btn('✍️', function () { HSKDetail.open([w[0], w[1], w[2], 'HSK' + w[3]], { ex: e, card: true }); }));
         c.append(t, acts, a); box.append(c);
       });

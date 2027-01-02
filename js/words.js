@@ -60,14 +60,31 @@ window.HSK = (function () {
     c[word] = { box: box, due: (now || Date.now()) + DAYS[box] * 864e5, at: now || Date.now() };
     try {
       localStorage.setItem(CARDS, JSON.stringify(c));
+    } catch (e) { return false; }
+    if (window.HSKSync) window.HSKSync.queue();
+    try {
       var q = JSON.parse(localStorage.getItem('hsk5ji_widget_q') || '[]'); q.push([word, known ? 2 : 0]);
       localStorage.setItem('hsk5ji_widget_q', JSON.stringify(q.slice(-200)));
-      if (window.HSKSync) window.HSKSync.queue();
     } catch (e) {}
+    return true;
+  }
+  // Add from a result, the dictionary or a detail sheet without grading twice.
+  function addCard(word, snapshot = cards()) {
+    const added = '✓ Картанд бий';
+    const button = btn(snapshot[word] ? added : '＋ Карт', () => {
+      if (!cards()[word] && !grade(word, false)) {
+        button.textContent = 'Хадгалж чадсангүй. Дахин оролдох';
+        return;
+      }
+      button.textContent = added;
+      button.disabled = true;
+    });
+    button.disabled = !!snapshot[word];
+    return button;
   }
   /* Үндсэн апп-ын өгөгдөл (зөвхөн уншина): нэвтэрсэн бол серверийн хуулбар, үгүй бол энэ төхөөрөмжийнх */
+  function read(k) { try { return JSON.parse(localStorage.getItem(k) || 'null'); } catch (e) { return null; } }
   function account() {
-    function read(k) { try { return JSON.parse(localStorage.getItem(k) || 'null'); } catch (e) { return null; } }
     var t = read('sb-nyrhcrsylkhdkzahtgnl-auth-token'), u = t && (t.user || (t.currentSession && t.currentSession.user));
     if (u && u.id) { var snap = read('hsk-snap-' + u.id); return { signedIn: true, id: u.id, snap: snap || null, data: (snap && snap.S) || null }; }
     return { signedIn: false, data: read('hsk-v3') };
@@ -77,5 +94,5 @@ window.HSK = (function () {
     return Object.keys(w).map(function (k) { return w[k]; }).filter(function (x) { return x && x.h; })
       .sort(function (a, b) { return String(b.d || '').localeCompare(String(a.d || '')); });
   }
-  return { get: get, plain: plain, legacy: legacy, account: account, myWords: myWords, load: load, say: say, el: el, btn: btn, cards: cards, grade: grade };
+  return { addCard, read, get: get, plain: plain, legacy: legacy, account: account, myWords: myWords, load: load, say: say, el: el, btn: btn, cards: cards, grade: grade };
 })();

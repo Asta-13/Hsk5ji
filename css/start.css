@@ -8,7 +8,8 @@
 .plan,.tool-head a,.scene a{display:inline-flex;gap:7px;align-items:center;min-height:40px;color:var(--accent);font-weight:650;font-size:14px}
 .plan{align-self:end;margin-right:5px}
 #home:not(.searching) .topsearch{align-self:end}
-#home.searching{display:block;max-width:760px}
+#home.searching{display:block}
+#home.searching .topsearch{max-width:760px;margin-inline:auto}
 #home .searchbar button{display:grid;place-items:center;color:var(--accent);flex-basis:48px}
 #home .searchbar input{font-size:16px;padding:10px 14px}
 .languages{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px;margin:24px 0}

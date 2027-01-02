@@ -34,7 +34,19 @@
       function flip() { back.hidden = !back.hidden; hint.hidden = !back.hidden; }
       card.addEventListener('click', flip);
       card.addEventListener('keydown', function (ev) { if (ev.key === 'Enter' || ev.key === ' ') { ev.preventDefault(); flip(); } });
-      function answer(known) { answered = true; HSK.grade(w[0], known); if (known) ok++; else if (deck.length < 40) deck.push(w); i++; show(); }
+      function answer(known) {
+        if (!HSK.grade(w[0], known)) {
+          hint.hidden = false;
+          hint.setAttribute('role','alert');
+          hint.textContent = 'Карт хадгалагдсангүй. Хөтчийн хадгалах зайг шалгаарай.';
+          return;
+        }
+        answered = true;
+        if (known) ok++;
+        else if (deck.length < 40) deck.push(w);
+        i++;
+        show();
+      }
       var row = el('div', 'row'); row.append(btn('✗ Мэдэхгүй', function () { answer(false); }, 'opt no'), btn('✓ Мэднэ', function () { answer(true); }, 'opt ok'));
       stage.replaceChildren(el('p', 'muted', (i + 1) + ' / ' + deck.length), card, btn('🔊 Сонсох', function () { HSK.say(w[0]); }, 'primary ghost'), row);
     }

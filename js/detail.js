@@ -21,10 +21,7 @@ window.HSKDetail = (function () {
     var chars = Array.from(w[0]).filter(function (c) { return /[\u4e00-\u9fff]/.test(c); }).slice(0, 4), size = chars.length > 2 ? 90 : 140;
     head.append(el('span', 'zh', w[0]), btn('✕', close));
     acts.append(btn('🔊 Сонсох', function () { HSK.say(w[0]); }));
-    if (o.card) {
-      var add = btn(HSK.cards()[w[0]] ? '✓ Картанд бий' : '＋ Карт', function () { if (!HSK.cards()[w[0]]) HSK.grade(w[0], false); add.textContent = '✓ Картанд бий'; });
-      acts.append(add);
-    }
+    if (o.card) acts.append(HSK.addCard(w[0]));
     var nodes = chars.map(function () { var n = el('div', 'stroke'); strokes.append(n); return n; });
     var write = btn('✍️ Өөрөө бичиж шалгах', function () {
       stop(); var turn = gen, i = 0;

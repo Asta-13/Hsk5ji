@@ -21,13 +21,6 @@ window.UI = (function () {
     if (!items.length) box.append(el('p', 'muted', 'Олдсонгүй.')); else next();
   }
   function speaker(text) { var b = btn('🔊', function () { HSK.say(text); }); b.setAttribute('aria-label', text + ' сонсох'); return b; }
-  function addCard(word) {
-    var b = btn(HSK.cards()[word] ? '✓ Картанд бий' : '＋ Карт', function () {
-      if (!HSK.cards()[word]) HSK.grade(word, false);
-      b.textContent = '✓ Картанд бий';
-    });
-    return b;
-  }
   /* [ханз, пиньинь, утга, шошго, жишээ?]; withCard=false бол карт нэмэхгүй */
   function wordCard(w, ex, withCard) {
     var c = el('div', 'card'), head = el('div', 'word'), acts = el('div', 'row');
@@ -35,7 +28,7 @@ window.UI = (function () {
     c.append(head, el('div', 'muted', w[1] || ''), el('div', '', w[2] || ''));
     if (ex) c.append(el('div', 'muted', ex[0] + ' — ' + ex[1]));
     acts.append(speaker(w[0]));
-    if (withCard) acts.append(addCard(w[0]));
+    if (withCard) acts.append(HSK.addCard(w[0]));
     c.append(acts);
     return c;
   }

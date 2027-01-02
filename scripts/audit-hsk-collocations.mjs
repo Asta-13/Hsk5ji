@@ -103,7 +103,7 @@ if (writeIndex >= 0) {
   const target = process.argv[writeIndex + 1];
   if (!target) throw new Error('--write requires an output path');
   fs.mkdirSync(path.dirname(path.resolve(target)), { recursive: true });
-  fs.writeFileSync(target, JSON.stringify(summary, null, 2) + '\\n', 'utf8');
+  fs.writeFileSync(target, JSON.stringify(summary, null, 2) + '\n', 'utf8');
 }
 console.log(JSON.stringify({
   vocabularyWords: summary.vocabularyWords,

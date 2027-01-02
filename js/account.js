@@ -120,5 +120,5 @@ window.HSKAccount = (function () {
       return s.client.auth.signOut();
     });
   }
-  return { refresh: refresh, saveWord: saveWord, deleteWord: deleteWord, saveProfile: saveProfile, password: password, signOut: signOut };
+  return { day, refresh: refresh, saveWord: saveWord, deleteWord: deleteWord, saveProfile: saveProfile, password: password, signOut: signOut };
 })();

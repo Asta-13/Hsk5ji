@@ -1,8 +1,8 @@
 /* Профайл: бүртгэл, дууны хурд, энэ төхөөрөмжийн явцын нөөц */
 (function () {
   var box = document.getElementById('box'), el = HSK.el, btn = HSK.btn;
-  var LOCAL = ['hsk5ji_cards', 'hsk5ji_path'];
-  function read(k) { try { return JSON.parse(localStorage.getItem(k) || 'null'); } catch (e) { return null; } }
+  var LOCAL = ['hsk5ji_cards', 'hsk5ji_path', 'hsk5ji_today'];
+  const read = HSK.read;
   function link(text, href) { var a = el('a', 'link', text); a.href = href; return a; }
   function card(title) { var c = el('div', 'card'); c.append(el('b', 'pattern', title)); return c; }
   function account() {
@@ -74,7 +74,7 @@
     return c;
   }
   function backup() {
-    var c = card('💾 Карт, замын явц'), msg = el('p', 'muted', HSK.account().signedIn ? 'Нэвтэрсэн тул бүртгэлд тань автоматаар хадгалагдана. Файлаар нөөцөлж бас болно.' : 'Нэвтрээгүй бол зөвхөн энэ төхөөрөмжид хадгалагдана. Нэвтрэх эсвэл нөөцөлж аваарай.');
+    var c = card('Хятад хэлний карт, хичээл, өдрийн явц'), msg = el('p', 'muted', HSK.account().signedIn ? 'Нэвтэрсэн тул бүртгэлд тань автоматаар хадгалагдана. Файлаар нөөцөлж бас болно.' : 'Нэвтрээгүй бол зөвхөн энэ төхөөрөмжид хадгалагдана. Нэвтрэх эсвэл нөөцөлж аваарай.');
     var file = el('input');
     file.type = 'file'; file.accept = 'application/json,.json'; file.hidden = true;
     function save() {
@@ -93,11 +93,13 @@
         var data = JSON.parse(text);
         if (!data || data.app !== 'HSK5ji-local') throw new Error('format');
         /* Байгаа явцыг устгахгүй, нэгтгэнэ */
-        var cards = Object.assign({}, data.hsk5ji_cards, HSK.cards());
-        var mine = read('hsk5ji_path') || {}, theirs = data.hsk5ji_path || {};
-        var path = Object.assign({}, theirs, mine, { done: Object.assign({}, theirs.done, mine.done) });
+        const {cards, path, today} = HSKSync.merge(
+          {cards: HSK.cards(), path: read('hsk5ji_path'), today: read('hsk5ji_today')},
+          {cards: data.hsk5ji_cards, path: data.hsk5ji_path, today: data.hsk5ji_today}
+        );
         localStorage.setItem('hsk5ji_cards', JSON.stringify(cards));
         localStorage.setItem('hsk5ji_path', JSON.stringify(path));
+        if (today.date) localStorage.setItem('hsk5ji_today', JSON.stringify(today));
         if (window.HSKSync) window.HSKSync.queue();
         msg.textContent = '✓ Сэргээлээ: ' + Object.keys(cards).length + ' карт, ' + Object.keys(path.done).length + ' алхам.';
       }).catch(function () { msg.textContent = 'Энэ файлыг уншиж чадсангүй.'; }).then(function () { file.value = ''; });
