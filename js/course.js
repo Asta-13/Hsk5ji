@@ -375,7 +375,10 @@
           tiles.querySelectorAll('button').forEach(b => { b.disabled = !!input.value; });
         });
         input.addEventListener('keydown', e => {
-          if (e.key === 'Enter' && !e.isComposing && e.keyCode !== 229) check.click();
+          if (e.key !== 'Enter' || e.isComposing || e.keyCode === 229) return;
+          // Focus moves to Next on submit. Suppress the same Enter activating it too.
+          e.preventDefault();
+          if (!e.repeat) check.click();
         });
         const parts = shuffle(model.parts);
         if (parts.join(model.join) === model.parts.join(model.join)) parts.reverse();
