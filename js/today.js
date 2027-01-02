@@ -18,8 +18,12 @@
   function steps() {
     var path = read('hsk5ji_path'), cards = HSK.cards(), now = Date.now();
     var due = Object.keys(cards).filter(function (k) { return cards[k].due <= now; }).length;
+    var s = Course.summary('zh', path), ko = read('hsk-ko-v1'), k = Course.summary('ko', ko);
+    var zhLesson = s.resume || s.due[0] || (!path.next && !Object.keys(path.done || {}).length && s.next);
+    var koLesson = k.resume || k.due[0] || (!ko.stage && k.next);
     return [
-      ['path', '🛤️ Замын нэг алхам', path.next ? path.next.title : 'HSK1 · 1-р алхам', path.next ? 'path.html#' + path.next.id : 'path.html'],
+      ['path', 'Хятад хэл', zhLesson ? Course.title('zh', zhLesson) : path.next ? path.next.title : 'HSK 1–6', zhLesson ? Course.url('zh', zhLesson) : path.next ? 'path.html#' + path.next.id : 'path.html#hsk-1'],
+      ['ko', 'Солонгос хэл', koLesson ? Course.title('ko', koLesson) : 'TOPIK дасгал', koLesson ? Course.url('ko', koLesson) : 'korean.html'],
       ['cards', '🔁 Карт давтах', due ? due + ' карт хүлээж байна' : 'Хүлээж буй карт алга', 'review.html'],
       ['new', '✨ Шинэ үг', 'HSK картаас шинэ үг цуглуулах', 'review.html#new'],
       ['gram', '📐 Нэг дүрэм', 'Жишээг нь чангаар унш', 'grammar.html']

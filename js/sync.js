@@ -22,7 +22,14 @@
     Object.keys(b.done || {}).forEach(function (k) { done[k] = Math.max(done[k] || 0, b.done[k]); });
     var newer = at(b.cur) > at(a.cur) ? b : a, older = newer === a ? b : a;
     var old = legacy(a).concat(legacy(b)).filter(function (l, i, x) { return x.indexOf(l) === i; }).sort();
-    return Object.assign({}, older, newer, { done: done, v: 2, legacy: old });
+    var course = Object.assign({}, a.course);
+    Object.keys(b.course || {}).forEach(function (k) {
+      var x = course[k], y = b.course[k];
+      course[k] = x ? Object.assign({}, at(y) > at(x) ? y : x, {
+        best: Math.max(x.best || 0, y.best || 0), done: !!(x.done || y.done)
+      }) : y;
+    });
+    return Object.assign({}, older, newer, { done: done, course: course, v: 2, legacy: old });
   }
   function mergeCards(a, b) {
     var out = Object.assign({}, a);
