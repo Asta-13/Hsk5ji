@@ -1,6 +1,70 @@
 {
   "items": [
     {
+      "id": "workflow-2027-01-02-words5-0148",
+      "kind": "video",
+      "level": 5,
+      "title": "📚 Өнөөдрийн хэрэгтэй үгс · HSK 5 · 148/200",
+      "titleZh": "汉字老师 · HSK 视频课",
+      "srcType": "file",
+      "src": "https://raw.githubusercontent.com/Asta-13/Hsk5ji/reels/days/2027-01-02/words5-0148.mp4",
+      "lines": [
+        {
+          "zh": "修养",
+          "mn": "төлөвшил, соёл боловсрол",
+          "pinyin": "xiū yǎng"
+        },
+        {
+          "zh": "延伸",
+          "mn": "сунаж үргэлжлэх, тэлэх",
+          "pinyin": "yán shēn"
+        },
+        {
+          "zh": "意识",
+          "mn": "ухамсар; ухаарах",
+          "pinyin": "yì shí"
+        },
+        {
+          "zh": "雨水",
+          "mn": "борооны ус, ус",
+          "pinyin": "yǔ shuǐ"
+        },
+        {
+          "zh": "预备",
+          "mn": "бэлтгэх, бэлэн болох",
+          "pinyin": "yù bèi"
+        },
+        {
+          "zh": "在场",
+          "mn": "оролцож байх, байлцах",
+          "pinyin": "zài chǎng"
+        },
+        {
+          "zh": "增多",
+          "mn": "олшрох, нэмэгдэх",
+          "pinyin": "zēng duō"
+        },
+        {
+          "zh": "赠",
+          "mn": "бэлэглэх, өгөх",
+          "pinyin": "zèng"
+        },
+        {
+          "zh": "赠送",
+          "mn": "бэлэглэх",
+          "pinyin": "zèng sòng"
+        },
+        {
+          "zh": "展现",
+          "mn": "илэрхийлэх, нүдэнд тодрох",
+          "pinyin": "zhǎn xiàn"
+        }
+      ],
+      "auto": false,
+      "workflow": true,
+      "createdAt": "2027-01-02"
+    },
+    {
       "id": "workflow-2027-01-02-words5-0147",
       "kind": "video",
       "level": 5,
@@ -936,5 +1000,5 @@
       "createdAt": "2026-12-31"
     }
   ],
-  "updated_at": "2027-01-02T03:30:52.946829+00:00"
+  "updated_at": "2027-01-02T06:54:41.035153+00:00"
 }
