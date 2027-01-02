@@ -1,7 +1,7 @@
 /* Нэг хайлт: хуудас, хичээл (алхам), үг */
 window.HSKSearch = (function () {
   var el = HSK.el, btn = HSK.btn;
-  function plain(s) { return String(s).normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[\s']/g, '').toLowerCase(); }
+  var plain = HSK.plain;
   /* idle=true бол юу ч бичээгүй үед бүх хуудсыг жагсаана */
   function mount(input, box, idle) {
   var db;
@@ -11,6 +11,21 @@ window.HSKSearch = (function () {
     if (!q && !idle) { box.replaceChildren(); return; }
     PAGES.forEach(function (g) { g[1].forEach(function (p) { if (!q || plain(p[2] + ' ' + p[3] + ' ' + g[0]).indexOf(k) >= 0) pages.push(row(p[0], p[1] + ' ' + p[2], g[0])); }); });
     box.replaceChildren();
+    if (q) {
+      const level = /^(hsk|topik)([1-6])$/.exec(k);
+      if (level) {
+        const n = level[2];
+        if (level[1] === 'hsk') {
+          box.append(row('dict.html#hsk-' + n, 'HSK ' + n + ' · Үгийн сан', 'Хятад хэл'),
+            row('path.html#hsk-' + n, 'HSK ' + n + ' · Хичээл', 'Алхамчилсан зам'));
+        } else {
+          box.append(row('korean.html#words-' + n, 'TOPIK ' + n + ' · Үгийн сан', 'Солонгос хэл'),
+            row('korean.html#topik-' + n, 'TOPIK ' + n + ' · Хичээл', 'Алхамчилсан зам'));
+        }
+      } else {
+        box.append(row('korean.html#lookup/' + encodeURIComponent(q), '한국어 · Солонгос толиос хайх', q));
+      }
+    }
     if (q && db) {
       var exact = [], some = [];
       db.all.forEach(function (w) {
@@ -39,7 +54,16 @@ window.HSKSearch = (function () {
   if (!input.parentElement.classList.contains('searchbar')) HSKDraw.attach(input);
   input.addEventListener('input', run);
   run();
-  HSK.load().then(function (d) { db = d; run(); }).catch(function () { box.prepend(el('p', 'muted', 'Үгийн сан ачаалж чадсангүй.')); });
+  let loading;
+  function loadWords() {
+    if (db || loading || !input.value.trim() || /[가-힣ㄱ-ㅎㅏ-ㅣ]/.test(input.value)) return;
+    loading = HSK.load().then(function (d) { db = d; run(); }).catch(function () {
+      loading = null;
+      if (input.value.trim()) box.prepend(el('p', 'muted', 'Үгийн сан ачаалж чадсангүй.'));
+    });
+  }
+  input.addEventListener('input', loadWords);
+  loadWords();
   }
   var own = document.getElementById('sq');
   if (own) mount(own, document.getElementById('sr'), true);

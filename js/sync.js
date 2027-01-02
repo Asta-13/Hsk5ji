@@ -70,15 +70,18 @@
       document.head.appendChild(s);
     });
   }
+  function getSession() {
+    return library().then(function () {
+      client = client || window.supabase.createClient(URL_, KEY);
+      return client.auth.getSession();
+    });
+  }
   function sync() {
     clearTimeout(timer);
     if (!get(TOKEN)) return Promise.resolve('guest');
     if (busy) { again = true; return Promise.resolve('busy'); }
     busy = true;
-    return library().then(function () {
-      client = client || window.supabase.createClient(URL_, KEY);
-      return client.auth.getSession();
-    }).then(function (r) {
+    return getSession().then(function (r) {
       var user = r.data && r.data.session && r.data.session.user;
       if (!user) return 'guest';
       var table = client.from('zh_progress');
@@ -106,10 +109,7 @@
   /* Бусад хуудсанд: нэвтэрсэн хэрэглэгч болон Supabase клиент */
   function session() {
     if (!get(TOKEN)) return Promise.reject(new Error('guest'));
-    return library().then(function () {
-      client = client || window.supabase.createClient(URL_, KEY);
-      return client.auth.getSession();
-    }).then(function (r) {
+    return getSession().then(function (r) {
       var user = r.data && r.data.session && r.data.session.user;
       if (!user) throw new Error('guest');
       return { client: client, user: user };

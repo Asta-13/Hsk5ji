@@ -1,3 +1,4 @@
+import vm from 'node:vm';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
@@ -6,14 +7,23 @@ const read = (p) => readFileSync(new URL('../' + p, import.meta.url), 'utf8');
 test('Chinese TTS selects a Mandarin voice and varies prosody by punctuation and speaker', () => {
   for (const path of ['js/hsk4.js','js/hsk5.js','js/hsk4-exam.js','js/hsk5-exam.js']) {
     const js = read(path);
-    assert.match(js, /function speakChinese\(/, path + ' missing shared-style TTS helper');
-    assert.match(js, /zh-CN/, path + ' missing Mandarin locale');
-    assert.match(js, /getVoices/, path + ' missing available Chinese voice selection');
-    assert.match(js, /!window\.speechSynthesis/, path + ' must safely handle browsers without speech synthesis');
-    assert.match(js, /question=.*excited=/, path + ' missing expressive punctuation handling');
-    assert.match(js, /u\.pitch=/, path + ' missing speaker prosody');
-    assert.match(js, /split\(\/\\r\?\\n\/\)/, path + ' must preserve dialogue line boundaries');
+    assert.match(js, /window\.HSKVoice\.speakChinese/, path);
+    assert.doesNotMatch(js, /function speakChinese\(/);
   }
+  const window = {};
+  vm.runInNewContext(read('js/voice.js'), {window, fetch: async () => ({ok:false})});
+  const calls = [];
+  let cancelled = 0;
+  const voices = [{lang:'en-US'}, {lang:'zh-HK'}, {lang:'zh-CN'}];
+  window.speechSynthesis = {cancel(){ cancelled++; }, getVoices:()=>voices, speak:u=>calls.push(u)};
+  window.HSKVoice.speakChinese('男：你好！\r\n女：你好吗？\n明天，去吧。');
+  assert.equal(cancelled, 1);
+  assert.deepEqual(calls.map(u=>u.text), ['你好！','你好吗？','明天，','去吧。']);
+  assert.ok(calls.every(u=>u.lang==='zh-CN' && u.voice===voices[2]));
+  assert.ok(calls[0].pitch < calls[1].pitch && calls[0].rate > calls[1].rate);
+  assert.ok(calls[3].rate < calls[2].rate);
+  window.speechSynthesis = null;
+  assert.equal(window.HSKVoice.speakChinese('你好'),false);
 });
 
 test('HSK4 and HSK5 mock exams expose visible section progress', () => {

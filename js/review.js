@@ -1,6 +1,6 @@
 /* Флаш карт: давтах, шинэ үг, миний үг */
 (function () {
-  var box = document.getElementById('rv'), db, mode = location.hash === '#new' ? 'new' : location.hash === '#mine' ? 'mine' : 'due', level = 1, answered = false, el = HSK.el, btn = HSK.btn;
+  var box = document.getElementById('rv'), db, mode = 'due', level = 1, answered = false, el = HSK.el, btn = HSK.btn;
   try { level = Number(localStorage.getItem('hsk5ji_cards_lv')) || 1; } catch (e) {}
   /* Үндсэн апп-д өөрөө нэмсэн үгс */
   function mine() { return HSK.myWords().map(function (w) { return [w.h, w.p || '', w.m || '', 0]; }); }
@@ -15,14 +15,14 @@
     var all = pool(), deck = all.slice(0, 20), i = 0, ok = 0;
     var total = Object.keys(HSK.cards()).length;
     var modes = [['due', '🔁 Давтах'], ['new', '✨ Шинэ үг']]; if (mine().length) modes.push(['mine', '⭐ Миний үг']);
-    var head = [el('h1', '', '🃏 Карт'), chips(modes, mode, function (m) { mode = m; home(); })];
-    if (mode === 'new') head.push(chips([1, 2, 3, 4, 5, 6].map(function (l) { return [l, 'HSK' + l]; }), level, function (l) { level = l; try { localStorage.setItem('hsk5ji_cards_lv', l); } catch (e) {} home(); }));
+    var head = [el('h1', '', '🃏 Карт'), chips(modes, mode, function (m) { location.hash = m; })];
+    if (mode === 'new') head.push(chips([1, 2, 3, 4, 5, 6].map(function (l) { return [l, 'HSK' + l]; }), level, function (l) { location.hash = 'new-' + l; }));
     var stage = el('div');
     box.replaceChildren.apply(box, head.concat(el('p', 'muted', all.length + ' карт · нийт цуглуулсан ' + total), stage));
     function show() {
       if (i >= deck.length) {
         stage.replaceChildren(el('div', 'big', deck.length ? '🎉' : '👌'), el('p', '', deck.length ? deck.length + ' картаас ' + ok + '-ийг мэдлээ.' : mode === 'due' ? 'Одоо давтах карт алга. Шинэ үг нэмээрэй.' : 'Энэ хэсэгт карт алга.'),
-          btn(deck.length ? 'Дараагийн багц →' : '✨ Шинэ үг үзэх', function () { if (!deck.length) mode = 'new'; home(); }, 'primary'));
+          btn(deck.length ? 'Дараагийн багц →' : '✨ Шинэ үг үзэх', function () { if (!deck.length && mode !== 'new') location.hash = 'new'; else home(); }, 'primary'));
         return;
       }
       var w = deck[i], card = el('div', 'card flip'), back = el('div'), e = db.ex[w[0]];
@@ -40,6 +40,18 @@
     }
     show();
   }
+  function route() {
+    const m = /^#new(?:-([1-6]))?$/.exec(location.hash);
+    mode = m ? 'new' : location.hash === '#mine' ? 'mine' : 'due';
+    if (m && m[1]) {
+      level = Number(m[1]);
+      try { localStorage.setItem('hsk5ji_cards_lv', level); } catch (e) {}
+    }
+    if (!Number.isInteger(level) || level < 1 || level > 6) level = 1;
+    answered = false;
+    if (db) home();
+  }
+  window.addEventListener('hashchange', route);
   window.addEventListener('hsk-synced', function () { if (db && !answered) home(); });
-  HSK.load().then(function (d) { db = d; home(); }).catch(function () { box.textContent = 'Өгөгдөл ачаалж чадсангүй. Интернетээ шалгаад дахин нээнэ үү.'; });
+  HSK.load().then(function (d) { db = d; route(); }).catch(function () { box.textContent = 'Өгөгдөл ачаалж чадсангүй. Интернетээ шалгаад дахин нээнэ үү.'; });
 })();

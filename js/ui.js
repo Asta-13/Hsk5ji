@@ -1,8 +1,6 @@
 /* Дүрэм, толь, ном хуудсуудын нийтлэг хэсэг: чип, хуудаслалт, үгийн карт */
 window.UI = (function () {
   var el = HSK.el, btn = HSK.btn;
-  function get(f) { return fetch('data/' + f).then(function (r) { if (!r.ok) throw new Error(f); return r.json(); }); }
-  function plain(s) { return String(s).normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[\s']/g, '').toLowerCase(); }
   function chips(box, items, current, pick) {
     box.replaceChildren.apply(box, items.map(function (it) {
       var b = btn(it[1], function () { pick(it[0]); });
@@ -42,5 +40,5 @@ window.UI = (function () {
     return c;
   }
   function fail(box) { box.replaceChildren(el('p', 'muted', 'Өгөгдөл ачаалж чадсангүй. Интернэтээ шалгаад дахин нээнэ үү.')); }
-  return { get: get, plain: plain, chips: chips, paged: paged, speaker: speaker, wordCard: wordCard, fail: fail };
+  return { get: HSK.get, plain: HSK.plain, chips: chips, paged: paged, speaker: speaker, wordCard: wordCard, fail: fail };
 })();
