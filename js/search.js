@@ -9,7 +9,7 @@ window.HSKSearch = (function () {
   function run() {
     var q = input.value.trim(), k = plain(q), pages = [];
     if (!q && !idle) { box.replaceChildren(); return; }
-    PAGES.forEach(function (g) { g[1].forEach(function (p) { if (!q || plain(p[2] + ' ' + p[3] + ' ' + g[0]).indexOf(k) >= 0) pages.push(row(p[0], p[1] + ' ' + p[2], g[0])); }); });
+    PAGES.forEach(function (g) { g[1].forEach(function (p) { if (!q || plain(p[2] + ' ' + p[3] + ' ' + g[0]).indexOf(k) >= 0) pages.push(row(p[0], p[1] + '　' + p[2], g[0])); }); });
     box.replaceChildren();
     if (q) {
       const level = /^(hsk|topik)([1-6])$/.exec(k);

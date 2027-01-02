@@ -57,3 +57,39 @@ details.study-fold>summary small{margin-left:auto}
 .mj-hand-fold .mj-hand-tools{margin:8px 0 0}
 .mj-discard-btn{width:100%;min-height:48px;margin:8px 0 0;border:0;border-radius:13px;background:#f5d67a;color:#14231c;font-weight:800;cursor:pointer}
 .mj-discard-btn:disabled{opacity:.4;cursor:default}
+
+/* Keep the game picker above the fold and the full progress panel available. */
+.arcade .games-home{width:min(100%,1080px);max-width:1080px;gap:12px;padding-top:0}
+.arcade .games-hero{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px;background:radial-gradient(circle at 85% 145%,#de7058 0 19%,transparent 19.2%),radial-gradient(circle at 85% 145%,transparent 0 26%,#d1eec932 26.2% 26.4%,transparent 26.6% 33%,#d1eec935 33.2% 33.4%,transparent 33.6%),linear-gradient(120deg,#112f35,#175654);color:white}
+.arcade .games-hero h1{font:700 clamp(1.65rem,4vw,2.6rem)/1.15 Georgia,"Noto Serif",serif;letter-spacing:-.03em}
+.arcade .games-hero p,.arcade .games-eyebrow{color:#d1ede9}
+.arcade .player{border-radius:16px;background:var(--surface);border:1px solid var(--line)}
+.arcade .player summary{cursor:pointer;padding:14px;font-size:14px;font-weight:700}
+.arcade .player summary span{float:right;color:var(--accent)}
+.arcade .player p{font-size:14px;padding-inline:14px}
+#lastGame{padding:11px 16px;border-radius:14px;color:#152e33;background:#fff4df;text-decoration:none;font-size:14px;font-weight:700}
+.arcade .games-toolbar{align-items:center}
+#gameQuery{width:100%;max-width:480px;background:var(--surface);margin:0;padding:12px 16px;border-radius:14px;font-size:16px}
+#gameQuery::placeholder{color:var(--muted)}
+.arcade .games-filters{flex-wrap:wrap;overflow:visible;padding:0}
+.arcade .games-filters button{padding:9px 13px;min-height:42px;font-size:14px}
+.arcade .games-filters button.active{background:#a4ead4;color:#102d29;box-shadow:none;border-color:transparent}
+.arcade .games-grid .g-card{min-width:0;overflow-wrap:anywhere}
+.arcade .games-grid .g-card-icon{aspect-ratio:2.8}
+.arcade .games-grid .g-card-mini{--tile-a:#d9924a;--tile-b:#a73a2b}
+.arcade .games-grid .g-card-korean{--tile-a:#488b7b;--tile-b:#06463e}
+.arcade .games-grid .g-card-quiz{--tile-a:#827bcf;--tile-b:#413e7b}
+.arcade .games-grid .g-card-merge{--tile-a:#4e8caf;--tile-b:#163c5e}
+.arcade :focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+@media(min-width:970px){.arcade .games-grid{grid-template-columns:repeat(4,minmax(0,1fr))!important}}
+@media(max-width:480px){
+ .arcade{padding-inline:10px}
+ .arcade .games-filters button{font-size:12px;padding:8px 10px}
+ .arcade .games-grid{gap:8px}
+ .arcade .games-grid .g-card-icon{aspect-ratio:1.65}
+ .arcade .games-grid .g-card>small{display:block;font-size:13px!important}
+ .arcade .games-home{gap:10px}
+ .arcade .games-hero{padding:15px!important}
+}
+.arcade #gamesCount{white-space:nowrap}
+.arcade #gameQuery{min-width:0}

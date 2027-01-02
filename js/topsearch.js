@@ -17,7 +17,7 @@
 
   var wrap = document.createElement('div'), bar = document.createElement('div'), input = document.createElement('input'), draw = document.createElement('button'), box = document.createElement('div');
   wrap.className = 'topsearch'; bar.className = 'searchbar';
-  input.type = 'search'; input.placeholder = 'Үг, ханз, 한글, HSK эсвэл TOPIK хайх…'; input.autocomplete = 'off'; input.setAttribute('aria-label', 'Хайх');
+  input.type = 'search'; input.placeholder = 'Үг, ханз, 한글, түвшин…'; input.autocomplete = 'off'; input.setAttribute('aria-label', 'Хайх');
   draw.type = 'button'; draw.textContent = '✍️'; draw.setAttribute('aria-label', 'Зурж хайх');
   box.setAttribute('aria-live', 'polite');
   bar.append(input, draw); wrap.append(bar, box); document.body.prepend(wrap);
