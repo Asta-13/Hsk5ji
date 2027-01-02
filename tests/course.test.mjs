@@ -27,7 +27,8 @@ for (const [lang, file, count] of [['zh','course-lessons',50], ['ko','korean',18
       }
       const last = qs.at(-1);
       assert.ok(last.build && l.model.parts.length > 1);
-      assert.match(last.script, lang === 'ko' ? /^[가-힣 ]+$/u : /^[一-鿿]+$/u);
+      assert.match(last.script, lang === 'ko' ? /^[가-힣 .?]+$/u : /^[一-鿿，。！？]+$/u);
+      assert.equal(course.normalize(last.script, lang), l.model.parts.join(l.model.join));
       assert.match(l.model.mn, /[А-Яа-яөү]/u);
       assert.match(l.model.why, /[А-Яа-яөү]/u);
       if (lang === 'zh') assert.ok(l.model.py && !/[А-Яа-я]/.test(l.model.py));
@@ -108,9 +109,34 @@ test('both sync engines retain course completion, the highest score and the late
 test('course and HSK dependencies load from the installed shell', () => {
   const sw = read('sw.js').split('var OPT=')[0];
   for (const file of ['js/course.js','css/course.css','data/course-practice.json','data/course-lessons.json',
-    'data/examples.json','data/korean.json','data/korean-topik.json']) assert.ok(sw.includes("'./"+file+"'"),file);
+    'data/hsk-order-v2.json','data/korean.json','data/korean-topik.json']) assert.ok(sw.includes("'./"+file+"'"),file);
   for (const file of ['path','korean','start','today']) {
     const html = read(file + '.html');
     assert.ok(html.includes('js/course.js') && html.indexOf('js/course.js') < html.indexOf('js/'+file+'.js'));
+  }
+});
+
+test('offline HSK keeps the same numbered units without preloading the full examples file', async () => {
+  async function load(offline, legacy) {
+    const window = {};
+    const fetch = async file => {
+      if (offline && file === 'data/examples.json') throw Error('offline');
+      return {ok:true, json:() => JSON.parse(read(file))};
+    };
+    vm.runInNewContext(read('js/words.js'), {window,fetch,localStorage:{getItem:()=>JSON.stringify({v:2,legacy})}});
+    return window.HSK.load();
+  }
+  const online = await load(false, []), offline = await load(true, []), old = await load(true,[2,4]);
+  const source = JSON.parse(read('data/hsk-words.json'));
+  const order = JSON.parse(read('data/hsk-order-v2.json'));
+  const words = (d,l) => d.units[l].flat().map(w=>w[0]).join(',');
+  assert.ok(Object.keys(offline.ex).length > 0);
+  for (let l=1;l<=6;l++) {
+    assert.equal(words(online,l),words(offline,l));
+    if (l === 1) continue;
+    const raw = source[l].split(',').map(x=>x.split('|')[0]);
+    assert.deepEqual(order[l].split(',').sort(), raw.slice().sort());
+    assert.equal(words(online,l),order[l]);
+    if ([2,4].includes(l)) assert.equal(words(old,l),raw.join(','));
   }
 });

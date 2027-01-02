@@ -91,7 +91,7 @@
     };
     const q = l.i.map(make);
     if (l.e.length > 1) q.push(make(l.e[(l.id - 1) % l.e.length], 1, l.e));
-    q.push({ build: true, script: l.model.parts.join(l.model.join), gloss: l.model.mn });
+    q.push({ build: true, script: l.model.sentence, gloss: l.model.mn });
     return q;
   }
   function node(tag, cls, value) {
@@ -191,7 +191,7 @@
       record.disabled = true;
       try {
         stream = await navigator.mediaDevices.getUserMedia({ audio: true });
-        if (disposed || !wrap.isConnected) return release();
+        if (disposed || !wrap.isConnected || document.hidden) return release();
         window.speechSynthesis?.cancel();
         discard();
         const chunks = [];
@@ -218,6 +218,14 @@
     }
     window.addEventListener('hashchange', close);
     window.addEventListener('pagehide', close);
+    // A page restored from browser history may keep the same connected buttons.
+    record.addEventListener('click', () => {
+      if (disposed && wrap.isConnected) {
+        disposed = false;
+        window.addEventListener('hashchange', close);
+        window.addEventListener('pagehide', close);
+      }
+    }, {capture:true});
     return { wrap, close };
   }
   function lesson(host, { lang, list, id, state, save, sound = x => x, supplement, graduate, write }) {
@@ -246,7 +254,8 @@
     }
     let take, current = begin(state.course?.[id], qs.length);
     function study() {
-      const resume = state.course?.[id]?.pending?.length;
+      current = begin(current, qs.length);
+      const resume = current.pending.length < qs.length || current.missed.length;
       body.replaceChildren();
       if (resume) body.append(button('Үргэлжлүүлэх · ' + current.pending.length + ' даалгавар үлдсэн', ask, 'cr-primary'));
       const panel = node('div', 'cr-panel');
@@ -369,7 +378,7 @@
           if (e.key === 'Enter' && !e.isComposing && e.keyCode !== 229) check.click();
         });
         const parts = shuffle(model.parts);
-        if (parts.join(model.join) === q.script) parts.reverse();
+        if (parts.join(model.join) === model.parts.join(model.join)) parts.reverse();
         for (const part of parts) {
           const tile = button(part, () => { chosen.push(tile); tile.disabled = true; refresh(); });
           tile.lang = lang;

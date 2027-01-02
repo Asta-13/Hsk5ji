@@ -10,21 +10,37 @@ window.HSK = (function () {
     if (s.v === 2) return s.legacy || [];
     return Object.keys(s.done || {}).map(function (k) { return Number(k.charAt(1)); }).filter(function (l, i, a) { return l > 1 && a.indexOf(l) === i; }).sort();
   }
-  /* Амархнаас нь: жишээ өгүүлбэрүүдэд олон таардаг, богино үг түрүүлнэ */
-  function byUse(list, ex) {
-    var text = Object.keys(ex).map(function (k) { return ex[k][0]; }).join(' '), n = {};
-    list.forEach(function (w) { n[w[0]] = text.split(w[0]).length - 1; });
-    return list.sort(function (a, b) { return n[b[0]] - n[a[0]] || a[0].length - b[0].length; });
+  // Frozen v2 order (example frequency, then word length). Adding examples or going
+  // offline must never move learned words between numbered units. Append new words.
+  function ordered(list, order) {
+    var rank = new Map(order.split(',').map(function (w, i) { return [w, i]; }));
+    function index(w) { return rank.has(w[0]) ? rank.get(w[0]) : rank.size; }
+    return list.sort(function (a, b) { return index(a) - index(b); });
+  }
+  function examples() {
+    return get('examples.json').catch(function () {
+      // On a first offline visit use the bilingual examples in the introductory course.
+      return get('course-lessons.json').then(function (lessons) {
+        var out = {};
+        lessons.forEach(function (l) {
+          l.i.forEach(function (row) {
+            var ex = l.e.find(function (e) { return e[0].includes(row[0]); });
+            if (ex && !out[row[0]]) out[row[0]] = [ex[0], ex[2]];
+          });
+        });
+        return out;
+      }).catch(function () { return {}; });
+    });
   }
   function load() {
-    return cache || (cache = Promise.all([get('hsk-words.json'), get('hsk-mongolian.json'), get('examples.json')]).then(function (d) {
+    return cache || (cache = Promise.all([get('hsk-words.json'), get('hsk-mongolian.json'), examples(), get('hsk-order-v2.json')]).then(function (d) {
       var mn = {}, units = {}, all = [], map = {}, keep = legacy();
       d[1].split('|').forEach(function (p) { var i = p.indexOf('='); if (i > 0) mn[p.slice(0, i)] = p.slice(i + 1); });
       for (var l = 1; l <= 6; l++) {
         var list = d[0][l].split(',').map(function (r) { var a = r.split('|'); return [a[0], a[1] || '', mn[a[0]], l]; }).filter(function (w) { return w[2]; });
         /* HSK жагсаалт пиньинь эрэмбэтэй тул HSK1-ийг хамгийн хэрэгтэй үгээс эхлүүлнэ */
         if (l === 1) { var rank = function (w) { var i = FIRST.indexOf(w[0]); return i < 0 ? FIRST.length : i; }; list.sort(function (a, b) { return rank(a) - rank(b); }); }
-        else if (keep.indexOf(l) < 0) byUse(list, d[2]);
+        else if (keep.indexOf(l) < 0) ordered(list, d[3][l]);
         units[l] = [];
         for (var i = 0; i < list.length; i += SIZE) units[l].push(list.slice(i, i + SIZE));
         list.forEach(function (w, i) { w[4] = Math.floor(i / SIZE); if (!map[w[0]]) { map[w[0]] = w; all.push(w); } });
